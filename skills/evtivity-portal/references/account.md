@@ -40,7 +40,7 @@ The Personal Info page holds your profile and display settings.
    - **First name** and **Last name**
    - **Email** (shown only: ask the operator to change it)
    - **Phone** (used for SMS notifications and MFA)
-   - **Language** (English, Deutsch, Español, 한국어, 简体中文, or 繁體中文)
+   - **Language** (English, Deutsch, Español, 简体中文, or 繁體中文)
    - **Timezone** (affects how timestamps are displayed)
    - **Theme** (Default, Soft, or High Contrast, see [Themes](https://www.evtivity.com/docs/csms/profile#themes))
    - **Mode** (Light or Dark)

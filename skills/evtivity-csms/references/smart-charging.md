@@ -132,6 +132,18 @@ On the station detail page, the **Charging Profiles** tab provides:
 - **Clear All Profiles**: Remove every profile the CSMS may clear from the station. External constraints and local generation profiles stay on the station.
 - **Push Charging Profile**: Push a single template to this specific station.
 
+## Grid Control Commands
+
+An energy management system or a grid operator integration can steer OCPP 2.1 stations through the OCPP command routes of the API. It needs an API key with `stations:write` and `smartCharging:write`.
+
+| Route | What it does |
+|---|---|
+| `POST /v1/ocpp/commands/v21/UpdateDynamicSchedule` | Changes periods of a `Dynamic` charging profile on the station in place, without sending the whole profile again |
+| `POST /v1/ocpp/commands/v21/SetDERControl`, `GetDERControl`, `ClearDERControl` | Sets, reads and clears distributed energy resource (DER) controls |
+| `POST /v1/ocpp/commands/v21/AFRRSignal` | Sends an automatic frequency restoration reserve (aFRR) signal |
+
+These messages exist only in OCPP 2.1. For an OCPP 2.0.1 or 1.6 station the API answers 400 `OCPP_VERSION_MISMATCH` and sends nothing. Load management does not read them back, so they do not change the limits it sends (see [Energy Management Systems](https://www.evtivity.com/docs/csms/load-management#energy-management-systems)). The request and response fields are in the API reference.
+
 ## EV Charging Needs and Variable Monitors
 
 On the station detail page of an OCPP 2.1 station, the **Charging Needs and Monitors** tab shows what EVs ask for over ISO 15118 and the variable monitors set on the station. OCPP 1.6 stations do not show the tab.

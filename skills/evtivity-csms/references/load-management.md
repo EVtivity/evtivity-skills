@@ -125,7 +125,7 @@ The **Energy Storage and Solar** card lists the batteries and solar arrays of th
    - **Connection Point**: a transformer, a panel, or **Not Connected**
    - For a battery: **Grid Charging** (**Never Charges from the Grid** or **May Charge from the Grid**) and **Reserve (%)**, default 10
    - **Readings**: **None**, **Sent by an EMS or Gateway (API)**, or **Simulated (Development and Demos)**
-   - **Reading Lifetime (Seconds)**: how long a reading stays fresh, 15 to 600 seconds, default 60
+   - **Reading Lifetime (Seconds)**: how long a reading stays fresh, 15 to 600 seconds, default 120. A lifetime of 70 seconds or less gives no credit (see [When the Credit Is Used](#when-the-credit-is-used)).
 3. Save the form.
 
 ![Edit Battery or Solar form for a battery](https://www.evtivity.com/screenshots/csms/site-energy-asset-battery.png)
@@ -165,6 +165,13 @@ On a depot that plans charging by departure, only the current slot of the plan u
 
 **Simulated (Development and Demos)** computes readings in the CSMS: solar from the site's position and the time of day, and a battery that follows the site type. At a Depot site it discharges overnight while the buses charge and charges at midday. At other sites it discharges in the evening peak and charges at night and midday. It is offered only where the API and worker run with `ENERGY_ASSETS_ALLOW_SIMULATED` on, which is off in production by default. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#load-management).
 
+### When the Credit Is Used
+
+A fresh reading is not enough on its own. Load management uses the credit in a cycle only when:
+
+- The credit can last more than one 10 second cycle. The credit limit ends 60 seconds before the reading goes stale, so a station whose clock runs behind still drops it in time. A reading lifetime of 70 seconds or less therefore gives no credit, and the form says so.
+- The station can hold a second limit at stack level 2 (see [Interaction with Smart Charging](#interaction-with-smart-charging)). A station that cannot gets only the limit computed without readings.
+
 ## Reporting Readings
 
 An energy management system (EMS), battery management system or gateway sends the readings of a battery or solar array with an API key:
@@ -188,6 +195,18 @@ curl -X PUT "https://api.example.com/v1/sites/sit_abc123/energy-assets/ena_def45
 | `socPercent` | No | Battery state of charge, 0 to 100, or null when unknown. |
 
 The API answers 204. The reading replaces the stored one. A reading reported earlier than the stored one changes nothing, and the API answers 409 `ENERGY_ASSET_READING_OUTDATED`. The CSMS keeps the latest reading of each asset only. It answers 400 `VALIDATION_ERROR` when the asset does not take readings from the API, `reportedAt` is out of range or a value is out of range, 404 `ENERGY_ASSET_NOT_FOUND` for an asset of another site or outside the API key's sites, and 429 after 60 readings a minute per asset and API key. See [Error Codes](https://www.evtivity.com/api-reference/error-codes#load-management).
+
+## Energy Management Systems
+
+An energy management system (EMS) can work with EVtivity in three ways. Load management treats each one differently:
+
+| What the EMS does | How it reaches EVtivity | What load management does with it |
+|---|---|---|
+| Reports battery and solar readings | `PUT /v1/sites/{siteId}/energy-assets/{assetId}/reading` with an API key (see [Reporting Readings](#reporting-readings)) | Uses the credit while the reading is fresh (see [When the Credit Is Used](#when-the-credit-is-used)) |
+| Limits a station as the station's own EMS | The OCPP 2.1 station reports the limit (`NotifyChargingLimit`, source `EMS`) | Stores it as a station-reported charging profile. Local generation counts as extra load, never as credit (see [Station Local Generation](#station-local-generation)). Any other limit the station applies itself, and it charges at the lowest of all its limits |
+| Sends grid control commands to stations | The OCPP 2.1 command routes of the API (see [Grid Control Commands](https://www.evtivity.com/docs/csms/smart-charging#grid-control-commands)) | Does not read them back. They do not change the capacity load management shares |
+
+EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec or OpenADR. The EMS calls the EVtivity API, or the station talks to its own EMS.
 
 ## Configure Load Management
 

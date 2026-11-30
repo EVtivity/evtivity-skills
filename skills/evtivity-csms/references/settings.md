@@ -162,7 +162,7 @@ Google Analytics tracking configuration.
 
 Manage the legal content displayed in the driver portal. Content is edited per language using a WYSIWYG editor.
 
-**Language** selector - choose between English, German, Spanish, Korean, Simplified Chinese, and Traditional Chinese (6 languages). Each language has independent content. The privacy policy and terms pages show the version for the language the visitor selected.
+**Language** selector - choose between English, German, Spanish, Simplified Chinese, and Traditional Chinese (5 languages). Each language has independent content. The privacy policy and terms pages show the version for the language the visitor selected.
 
 ### Privacy Policy
 
@@ -463,7 +463,7 @@ Station display message configuration. Drives the all-state push pipeline that w
 - **Pricing Format** - `compact` or `standard` (`stationMessage.pricingFormat`). Controls the format of the `{{pricingDisplay}}` variable inside the Available template.
 - **Charging Refresh Interval (seconds)** - per-station refresh threshold for the Charging template during an active session (`stationMessage.charging.refreshSeconds`, default 30). The cron handler ticks every 30 seconds and skips stations whose Charging slot was pushed within this window. Lower values increase OCPP traffic and risk display flicker on slow stations.
 - **Brand Line** - optional first line shown on every state (`stationMessage.brandLine`, the `{{brandLine}}` variable). Empty falls back to the company name.
-- **Display Language** - default language of the station screens (`stationMessage.language`, default `en`): English, German, Spanish, Korean, Simplified Chinese, or Traditional Chinese. It picks the template language and formats prices, numbers, the tax rate, times, and the elapsed charging time. A site can set its own language on its Details tab ([Sites](https://www.evtivity.com/docs/csms/sites)).
+- **Display Language** - default language of the station screens (`stationMessage.language`, default `en`): English, German, Spanish, Simplified Chinese, or Traditional Chinese. It picks the template language and formats prices, numbers, the tax rate, times, and the elapsed charging time. A site can set its own language on its Details tab ([Sites](https://www.evtivity.com/docs/csms/sites)).
 
 Saving these settings, a state template, or the company name, support phone, currency, price display, or tax basis updates the screens of every online station within a few seconds. Screens whose text did not change are not sent again.
 

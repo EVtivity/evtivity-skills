@@ -104,7 +104,7 @@ A session billed across tariffs with split billing gets one line per tax rate, s
 
 #### Language and PDF
 
-**Download** produces a PDF in the driver's language (English, German, Spanish, Korean, Simplified Chinese, or Traditional Chinese), the language the driver chose in the portal or you set on the driver. Invoices without a driver render in English. Korean and Chinese PDFs use the Noto Sans CJK fonts installed in the API Docker image. Outside Docker (for example `npm run dev:api` on macOS) the fonts are missing, and those invoices render in English.
+**Download** produces a PDF in the driver's language (English, German, Spanish, Simplified Chinese, or Traditional Chinese), the language the driver chose in the portal or you set on the driver. Invoices without a driver render in English. Chinese PDFs use the Noto Sans CJK fonts installed in the API Docker image. Outside Docker (for example `npm run dev:api` on macOS) the fonts are missing, and those invoices render in English.
 
 Every invoice and credit note PDF shows the PDF logo at the top and the PDF footer centered at the bottom of each page, as set in [Settings](https://www.evtivity.com/docs/csms/settings#pdf-branding). The "From" block shows the company name and address and the [invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details): tax ID, registration number, and invoice contact. Empty fields are left out.
 
