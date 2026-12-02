@@ -14,6 +14,20 @@ Load management shares power within the limits you enter. It does not replace br
 
 ![Load management tab](https://www.evtivity.com/screenshots/csms/site-load-management-tab.png)
 
+## Page Tabs
+
+The settings of the site (**Allocation Strategy**, **Enable Load Management** and **Save**) sit at the top of the Load Management tab and apply to every tab below them:
+
+| Tab | What it holds |
+|---|---|
+| **Electrical Infrastructure** | The tree of transformers, panels, circuits, stations and units, and the details of the selected item. It opens first. |
+| **Station Live View** | One card per station with a charging session, live. See [Station Live View](#station-live-view). |
+| **Energy Storage and Solar** | The batteries and solar arrays of the site. See [Energy Storage and Solar](#energy-storage-and-solar). |
+| **Allocation Chart** | The limits sent over time and the CSV export. See [Allocation Chart](#allocation-chart). |
+| **Allocations** | The allocation changes, each with its time. See [Allocation Log and Export](#allocation-log-and-export). |
+
+A tab loads its data when you first open it and keeps its state while you switch tabs. A link to a station of the tree opens the **Electrical Infrastructure** tab.
+
 ## Electrical Safety
 
 Load management shares power within the limits you enter. It does not replace breakers, correctly sized wiring, listed equipment or a licensed electrical design. Make sure every transformer, panel and circuit rating you enter matches the installed equipment. The site layout is a representation of the site, never a certified or compliant design.
@@ -117,7 +131,7 @@ The **Energy Storage and Solar** card lists the batteries and solar arrays of th
 
 ### Add a Battery or Solar Array
 
-1. On the **Load Management** tab, click **Add Battery or Solar**.
+1. On the **Load Management** tab, open the **Energy Storage and Solar** tab and click **Add Battery or Solar**.
 2. Enter:
    - **Type**: **Battery** or **Solar**
    - **Name**
@@ -248,15 +262,17 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 | Strategy | Behavior |
 |----------|----------|
 | Equal Share | Distributes available power equally among stations with active sessions. Stations hitting their max cap get capped and surplus is redistributed. |
-| Priority Based | Every session first gets its station minimum. Then stations are grouped by priority (1-10, default 5) and higher priority groups get first claim, with an equal share within each group. Stations with earlier departure times get secondary priority. |
+| Priority Based | Every session first gets its station minimum. Then stations are grouped by priority (1-10, default 5) and higher priority groups get first claim, with an equal share within each group. On a circuit, the sessions of a priority group are ranked by the **Load Management Priority** of their tariffs next (see [Tariff Load Priority](#tariff-load-priority)). Stations with earlier departure times get secondary priority. |
 | Departure Aware | Plans the charging of fleet vehicles so each is ready by its departure, within the site capacity and at the lowest electricity price. Shown while the **Fleet Charging** setting is on. Set the **Finish Buffer (Minutes)**, 0 to 180, to finish charging that long before each departure. See [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging). |
 
 3. Save the configuration.
 
+Some chargers keep a running session at the default limit it started with (OCPP 1.6 firmware before errata 3.8). On such a charger, a session that already charges when you turn load management on is not held by load management until it ends: the station counts at its rating, and the site's operators get the **Charging Station Not Load Managed** alert.
+
 ### Step 3: Set Station Priorities and Minimums
 
 1. In **Electrical Infrastructure**, select a station in the tree. The station pane shows **Type** and **Max Power** on one row, then **Allocated** on its own row while load management gives the station a limit. A bar under it shows **Draw** on the left, **Limit** (the allocated limit) in the middle and **Max** (the station's max power) on the right. Without an allocated limit, **Max Power** shows the draw beside it and the bar shows the draw against the max power. The limit settings follow. A **Reserved** badge means power is kept for the station because its limit is not confirmed. It is not a limit sent to it.
-2. Set the **Priority** (1 = lowest, 10 = highest, default 5). It orders power in the Priority Based strategy. In every strategy it decides which sessions are paused first and resumed first. The field shows only while the saved strategy is **Priority Based**.
+2. Set the **Priority** (1 = lowest, 10 = highest, default 5). It orders power in the Priority Based strategy. In every strategy it decides which sessions are paused first and resumed first, and under Priority Based the tariff **Load Management Priority** comes next. The field shows only while the saved strategy is **Priority Based**.
 3. On a station with a DC EVSE, optionally set **Min Power (kW)**: the least power a DC session there keeps. Leave it empty for no minimum.
 
 Min Power applies to DC EVSEs only. On a station with AC and DC EVSEs it applies only to a DC session. An AC session needs no Min Power, because it always gets 0 A or at least 6 A per phase, the lowest current the charging pilot signal offers (IEC 61851-1, SAE J1772). The field does not show on a station without a DC EVSE, and the CSMS refuses a value there with `LOAD_MIN_POWER_DC_ONLY`.
@@ -274,13 +290,26 @@ The station pane has a **Balancing** select:
 
 **Limit Method** next to it decides which OCPP profile carries the limit. **Save** sends both picks together. See [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) for the methods offered with each balancing mode and for the Charging Limit Check.
 
-An AC session with a tariff current limit gets its own EVSE limit in either mode. A station that refuses an EVSE limit stays balanced per EVSE. Load management sends the limit again after a wait (30 seconds, doubling up to 5 minutes) and counts the station at its rating meanwhile.
+An AC session with a tariff current limit gets its own EVSE limit in either mode. Under Priority Based, so does every session of a station whose charging sessions have different tariff priorities (see [Tariff Load Priority](#tariff-load-priority)). A station that refuses an EVSE limit stays balanced per EVSE. Load management sends the limit again after a wait (30 seconds, doubling up to 5 minutes) and counts the station at its rating meanwhile.
 
 ## Tariff Current Limits
 
 A tariff can carry a **Max Current (A)** per phase (6 to 500 A, AC only). See [Pricing](https://www.evtivity.com/docs/csms/pricing). At a site with load management on, every AC session on that tariff is held to that current per phase. The limit is taken when the session or its tariff segment starts, so editing the tariff does not change a running session. When split billing moves a session to another tariff, the new tariff's limit applies.
 
 A tariff with a current limit lists the sites where load management is off, because the limit does not apply there.
+
+## Tariff Load Priority
+
+A tariff can carry a **Load Management Priority** (1 to 10, default 5). See [Pricing](https://www.evtivity.com/docs/csms/pricing#load-management-priority). It ranks sessions under the **Priority Based** strategy only:
+
+- Across the stations of one circuit, sessions rank by the station **Priority** first, then by the tariff priority. A higher rank gets power first, up to what its station, EVSE and tariff allow. Lower-ranked sessions drop toward their 6 A floor first.
+- Panel and transformer cuts stay proportional above the floors. Tariff priority ranks sessions within one circuit only.
+- A station whose charging sessions have different tariff priorities is balanced per EVSE, so each car gets the share of its rank. On EVSE Default Limits the station keeps its EVSE defaults, filled rank by rank.
+- When the floors do not fit, the lowest rank pauses first. See [When Cars Do Not Fit: Pausing](https://www.evtivity.com/docs/csms/load-management-sharing#when-cars-do-not-fit-pausing).
+
+Under **Equal Share** and **Departure Aware** the tariff priority changes nothing. A session without a tariff, and a roaming session, counts at 5. The priority is taken when the session or its tariff segment starts, so editing the tariff does not change a running session. When a time-of-day tariff starts a new segment, the next cycle uses the priority of the new tariff.
+
+For example, two stations of priority 5 share a 32 A circuit. A car on a tariff of priority 8 charges on one, a car on a tariff of priority 5 on the other, and each could take 32 A. The priority 8 car gets 26 A and the priority 5 car keeps its 6 A floor. With both tariffs at priority 5, each car gets 16 A.
 
 ## Station Unit Budgets
 
@@ -400,18 +429,34 @@ The **Allocation Chart** shows the limits sent over the last 6 hours, 24 hours o
 
 ## View Allocation Status
 
-The Load Management tab displays:
+Each tab of the Load Management tab shows part of the status:
 
-- **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
-- **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
-- **Energy Storage and Solar**: Each battery and solar array with its supply state, last reading and credit.
 - **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. A station shows its badges (**Active Session**, **Reserved**, **Limit Refused, Retrying**), its limit settings, the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
-- **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity, with the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
-- **Over Limit From Stations Load Management Cannot Control**: an alert at the top of **Electrical Infrastructure** while stations that do not answer put a limit point over its limit.
-- **Allocations**: Timestamped log of allocation changes.
+  - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
+  - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
+  - **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity, with the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
+  - **Over Limit From Stations Load Management Cannot Control**: an alert at the top of **Electrical Infrastructure** while stations that do not answer put a limit point over its limit.
+- **Station Live View**: the stations with a charging session, their limits and their sessions.
+- **Energy Storage and Solar**: Each battery and solar array with its supply state, last reading and credit.
 - **Allocation Chart**: The limits sent over time, the sessions and tariffs, and the CSV export.
+- **Allocations**: Timestamped log of allocation changes. The list loads while its tab is open.
 
 Data refreshes every 5 seconds automatically.
+
+## Station Live View
+
+The **Station Live View** tab shows one card per station of the site with a charging session. Stations without a charging session are not shown. When no station charges, the tab says so. The tab is read only: change a station in the **Electrical Infrastructure** tab.
+
+Each card shows:
+
+- The station ID and its online state. Under Priority Based, the station **Priority**.
+- **Held by**: what holds the station's limit, for example a circuit limit or a tariff current limit.
+- A bar with **Draw**, **Limit** (the allocated limit) and **Max** (the station's max power).
+- A table with one row per session, with `sessions:read`: **EVSE** (with a **Paused** badge while load management pauses the session), **Draw**, **Limit** (the EVSE limit in A or kW), **Reason** (what set the EVSE limit) and **Started**.
+  - **Tariff**, with `pricing:read`: the tariff name, its **Load Management Priority** and its **Max Current** when it has one.
+  - **Driver**, with `drivers:read`: the driver's name, linked to the driver.
+
+The cards refresh with the rest of the tab. The tab also holds the **Automatic Simulation** card on a site with simulator stations. See [Automatic Simulation](https://www.evtivity.com/docs/simulator/overview#automatic-simulation).
 
 ## Permissions
 

@@ -25,7 +25,7 @@ A DC car gets 0 W or at least the station's **Min Power (kW)**. Min Power applie
 The site strategy shares the free power among the sessions that charge:
 
 - **Equal Share** gives each session the same share, up to what its station, EVSE and tariff allow. What a capped session leaves goes to the others.
-- **Priority Based** gives every session its floor first, then serves stations by **Priority**, highest first.
+- **Priority Based** gives every session its floor first, then serves stations by **Priority**, highest first. On one circuit, sessions at stations of the same priority are then served by the **Load Management Priority** of their tariffs. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management#tariff-load-priority).
 - **Departure Aware** follows the depot plan. See [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
 
 A paused session and an idle charging point take no share.
@@ -35,10 +35,11 @@ A paused session and an idle charging point take no share.
 When the floors of the charging cars do not fit a limit point, load management pauses sessions until the rest fit:
 
 1. It pauses the session with the lowest station **Priority** first.
-2. Among sessions of equal priority, it pauses the one that started last.
-3. It pauses as many sessions in one cycle as the shortfall needs.
+2. Under Priority Based, among sessions of equal station priority, it pauses the session with the lowest tariff **Load Management Priority** first.
+3. Among sessions of equal rank, it pauses the one that started last.
+4. It pauses as many sessions in one cycle as the shortfall needs.
 
-A paused session gets 0 A (0 W on DC). The session stays open: the car stays plugged in and the session continues when it resumes. Priority decides the pause order in every strategy, also while the **Priority** field is hidden.
+A paused session gets 0 A (0 W on DC). The session stays open: the car stays plugged in and the session continues when it resumes. Station priority decides the pause order in every strategy, also while the **Priority** field is hidden. Tariff priority counts under Priority Based only.
 
 Example: a circuit in Germany has a 32 A breaker on a 230 V three-phase supply. Load management uses 100 percent of it, the default for Germany, 32 A per phase (22.08 kW). Five three-phase cars need 5 x 6 A = 30 A, which fits, so they share 32 A at 6.4 A each. A sixth car would need 36 A, more than 32 A. Load management pauses the newest session of the lowest priority, and five cars keep charging.
 
@@ -48,8 +49,8 @@ The same holds on a North American 240 V single-phase circuit with a 40 A breake
 
 A paused session resumes as soon as its floor fits again:
 
-1. The session with the highest priority resumes first.
-2. Among sessions of equal priority, the one that started first resumes first.
+1. The session with the highest station priority resumes first, and under Priority Based, then the highest tariff priority.
+2. Among sessions of equal rank, the one that started first resumes first.
 
 A paused session stays paused for at least 15 minutes. It resumes earlier only when another session at the site ends and frees power. The hold protects cars that fail to resume after repeated pauses. A 2024 study by Brinkel and others found that about a third of the car models tested did not resume after a pause. The ElaadNL 2025 smart charging test also pauses for at least 15 minutes.
 

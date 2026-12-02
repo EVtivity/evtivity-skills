@@ -95,6 +95,51 @@ About 1 in 8 chaos sessions at a public station start with a card of a fleet tha
 >
 > Chaos mode and a large number of simulated stations need large database storage. Every OCPP message is a row in `ocpp_message_logs`, heartbeats included, and every meter reading is a row in `meter_values`. Every enabled simulated station stays connected and sends heartbeats, also in standby mode. On a test network of about 2,000 simulated stations the database reached 90 GB: 57 GB in `ocpp_message_logs` and 32 GB in `meter_values`. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) to plan storage and lower the retention.
 
+## Automatic Simulation
+
+The **Automatic Simulation** card keeps simulated cars charging on the simulated stations of one site, for example to test or show load management. It runs in standby and chaos mode.
+
+### Who Sees It
+
+The card shows in the **Station Live View** tab of the site's [Load Management](https://www.evtivity.com/docs/csms/load-management#station-live-view) tab when:
+
+- You have the `stations:write` and `loadManagement:write` permissions.
+- The site has at least one enabled simulated station. See [Managing Simulated Stations](https://www.evtivity.com/docs/simulator/stations).
+
+A run starts only while at least one of those stations is online.
+
+### Start a Run
+
+1. Open the site, then its **Load Management** tab, then the **Station Live View** tab.
+2. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations.
+3. Pick the **Run Length**: 15 minutes, 30 minutes, 1 hour, 2 hours (the default), 4 hours, 8 hours or 24 hours.
+4. Click **Start Simulation**.
+
+While the run lasts, the card shows how many cars charge and until when. One run at a time can run at a site.
+
+### What the Simulated Cars Do
+
+- A car plugs in on a free EVSE (its station online and every connector Available). 5 to 30 seconds later it starts charging with an RFID card.
+- It charges for a random 5 to 30 minutes, stops, and unplugs 10 to 60 seconds later. Then a new car takes a free EVSE.
+- The cards come from the same pool as chaos mode. A card charges one car at a time.
+- Sessions are priced with the site's tariffs, and are free when the site has none.
+- Real stations at the site are never used. A station that stops being an enabled simulated station during a run gets no further action.
+- Chaos mode sends nothing to the stations a run drives.
+- After a simulator restart, the sessions on the stations of a running run continue as its cars.
+
+### Stop a Run
+
+Click **Stop Simulation** and confirm. No new car starts, and the cars that charge are stopped and unplugged. The same happens when the run length ends.
+
+### When a Run Cannot Start
+
+The card names the reason and **Start Simulation** stays off:
+
+- No simulated station of the site is online. Start the simulator, then try again.
+- The payment provider takes real payments. A run starts only with no payment provider, the simulated provider, a Stripe test key or the Adyen test environment. When the payment provider switches to real payments during a run, the simulator stops the run's cars.
+
+The API refuses a start with 409 `SITE_SIMULATION_UNAVAILABLE` (its `details.reason` is `no_simulator_stations`, `simulator_offline`, `live_payments` or `too_many_cars`), and with 409 `SITE_SIMULATION_RUNNING` while a run already runs at the site. The routes are `GET /v1/sites/{siteId}/simulation`, `POST /v1/sites/{siteId}/simulation` and `POST /v1/sites/{siteId}/simulation/stop`. See [Error Codes](https://www.evtivity.com/api-reference/error-codes#load-management).
+
 ## Meter Value Generation
 
 Once a transaction is active, the simulator emits realistic meter values on a periodic timer. The same formula runs in both standby and chaos modes — chaos only differs by triggering transactions automatically. The values are deterministic physics, not random walks; the only stochastic element is a small per-tick jitter on the power level.

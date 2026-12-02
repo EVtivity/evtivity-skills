@@ -36,6 +36,7 @@ Treat simulator station output as secret. `GET /v1/css/stations` and `GET /v1/cs
    - `standby` (default): stations connect and idle until you send an action or the CSMS sends a command. Use it for predictable tests.
    - `chaos`: every `CSS_ACTION_INTERVAL_MS` one random valid action runs on a random simulated station. Use it for demos and load. It interferes with manual tests on the same stations.
 4. Change the mode in the checkout's `.env` (`CSS_MODE=chaos`, optional `CSS_STATION_LIMIT`, `CSS_ACTION_INTERVAL_MS`), then `docker compose up -d simulator`. `CSS_MODE` accepts only `standby` or `chaos`. Ask the user before switching a shared environment to chaos.
+5. To keep one site's simulated stations charging without chaos (for example to test load management), use the site's Automatic Simulation card (Load Management > Station Live View, needs `stations:write` and `loadManagement:write`, refused while payments are live). See "Automatic Simulation" in `references/overview.md`.
 
 ## 2. Create a simulated station (`references/stations.md`)
 
@@ -179,6 +180,6 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 
 Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
 
-- `references/overview.md`: architecture, modes, environment variables, meter value physics, TLS, reconnects.
+- `references/overview.md`: architecture, modes, per-site automatic simulation, environment variables, meter value physics, TLS, reconnects.
 - `references/stations.md`: creating, enabling, disabling and deleting simulated stations, real stations on a simulator row.
 - `references/actions.md`: each action, its body, the OCPP messages sent and the connector status per version.

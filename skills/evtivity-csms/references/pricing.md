@@ -69,6 +69,12 @@ Where a price is shown before the EVSE is known, a station whose EVSEs are all A
 
 The optional **Max Current (A)** of a tariff (6 to 500 A per phase, at most one decimal) limits every AC session on the tariff to that current per phase at sites with load management on. A DC tariff takes none (`TARIFF_CURRENT_LIMIT_DC`); a tariff for both kinds applies it to AC sessions only. The drivers see the limit next to the price on a load-managed AC charger. See [Tariff Current Limits](https://www.evtivity.com/docs/csms/load-management#tariff-current-limits).
 
+### Load Management Priority
+
+The **Load Management Priority** of a tariff (1 to 10, default 5) ranks its sessions under the **Priority Based** load management strategy. 1 is the lowest and 10 the highest. On the stations of one circuit, sessions on a higher-priority tariff get power before sessions on a lower-priority tariff at stations of the same **Priority**. Station priority comes first. It applies to AC and DC sessions. Under **Equal Share** and **Departure Aware** it changes nothing.
+
+Set it on the tariff create and edit pages, next to **Max Current (A)**. The **Tariffs** tab of the pricing group shows it in its own column. It is not the restriction priority that picks which tariff of a group applies (see [Tariff Restrictions](#tariff-restrictions)). The priority is taken when the session or its tariff segment starts, so editing the tariff does not change a running session. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management#tariff-load-priority).
+
 ## Default Tariff
 
 A pricing group with active tariffs needs exactly one active default tariff, and the default has no restrictions. It applies whenever no tariff with restrictions matches, so every time of day and every amount of energy has a price.
