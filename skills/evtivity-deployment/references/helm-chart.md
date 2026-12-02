@@ -271,6 +271,9 @@ Non-sensitive environment variables are stored in a shared ConfigMap mounted by 
 | `API_PORT` | `api.port` | API listen port |
 | `RATE_LIMIT_MAX` | `api.env.rateLimitMax` | Rate limit ceiling |
 | `RATE_LIMIT_WINDOW` | `api.env.rateLimitWindow` | Rate limit window |
+| `FLEET_INVITATION_ADDRESS_DAILY_LIMIT` | `api.env.fleetInvitationAddressDailyLimit` | Fleet invitations per address and fleet per day |
+| `FLEET_INVITATION_USER_HOURLY_LIMIT` | `api.env.fleetInvitationUserHourlyLimit` | Fleet invitations per user per hour |
+| `FLEET_INVITATION_FLEET_DAILY_LIMIT` | `api.env.fleetInvitationFleetDailyLimit` | Fleet invitations per fleet per day |
 | `OCPI_COUNTRY_CODE` | `ocpi.env.countryCode` | OCPI country code |
 | `OCPI_PARTY_ID` | `ocpi.env.partyId` | OCPI party ID |
 | `TRUST_PROXY` | `api.env.trustProxy` | Proxy IPs or CIDRs whose `X-Forwarded-For` the API and OCPI trust (empty by default) |

@@ -56,6 +56,9 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `RATE_LIMIT_WINDOW` | `1 minute` | Time window for rate limiting |
 | `AUTH_RATE_LIMIT_MAX` | `30` | Max requests per window for auth endpoints |
 | `AUTH_RATE_LIMIT_WINDOW` | `1 minute` | Time window for auth endpoint rate limiting |
+| `FLEET_INVITATION_ADDRESS_DAILY_LIMIT` | `5` | Fleet member invitations per fleet and email address per 24 hours (1 to 100) |
+| `FLEET_INVITATION_USER_HOURLY_LIMIT` | `20` | Fleet member invitations per sending user per hour (1 to 10000) |
+| `FLEET_INVITATION_FLEET_DAILY_LIMIT` | `100` | Fleet member invitations per fleet per 24 hours (1 to 100000) |
 | `METRICS_PORT` | `9091` | Prometheus metrics endpoint port |
 | `CSMS_URL` | `http://localhost:7100` | Public URL of the CSMS frontend |
 | `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal |
