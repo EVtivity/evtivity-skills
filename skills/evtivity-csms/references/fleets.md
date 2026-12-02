@@ -81,7 +81,7 @@ The **Invitations** card lists each invitation with its status (**Pending**, **A
 
 - An invitation expires after 7 days.
 - Sending to an address with a pending invitation that is a day or more old replaces it.
-- One invitation per address and fleet goes out per 24 hours, at most 20 per user per hour and 100 per fleet per 24 hours. Past these the CSMS answers `FLEET_INVITATION_RATE_LIMITED`.
+- At most 5 invitations per address and fleet go out per 24 hours (revoked and declined ones count), at most 20 per user per hour and 100 per fleet per 24 hours. Past these the CSMS answers `FLEET_INVITATION_RATE_LIMITED` with the limit reached, its size and the seconds until it frees (`details`, and the `Retry-After` header), and the Invite Driver dialog names the limit and the time you can send again.
 - The CSMS answers the same for every address, so nobody learns from the reply whether a driver account exists. An inactive or erased driver gets no email.
 - The sender receives a notice when the driver accepts or declines, or when the invitation expires.
 - A driver joins only while the sender may still manage the fleet's members. Otherwise the invitation is revoked when the driver tries to join.
