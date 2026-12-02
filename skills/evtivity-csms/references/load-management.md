@@ -43,15 +43,15 @@ Site
 
 **Transformers** feed the panels: a service transformer feeds the top-level panels of the site, and a step-down transformer sits between a panel and a sub-panel. **Panels** represent electrical panels with breaker ratings, voltage, and phase count. Panels can contain sub-panels (nested hierarchy). **Circuits** represent individual breakers within a panel. Stations attach to circuits. **Unmanaged loads** represent non-EV electrical loads (HVAC, lighting) attached to a panel or circuit. Their power draw is subtracted from available capacity. **Batteries and solar** connect at a transformer or a panel and add capacity above that point while they report fresh readings.
 
-The maximum continuous power of panels and circuits is computed automatically using the NEC 80% continuous load rule:
+The maximum continuous power of panels and circuits is computed automatically from the breaker rating and its **Continuous Load (%)**, the share of the rating that may carry a continuous load such as EV charging:
 
 ```bash
-maxContinuousKw = breakerRatingAmps * voltageV * phaseFactor * 0.8 / 1000
+maxContinuousKw = breakerRatingAmps * voltageV * phaseFactor * continuousLoadPercent / 100 / 1000
 ```
 
 The phase factor is 1 for one phase, 3 for three phases, and the square root of 3 (1.73) for a circuit on two phases of a three-phase panel, which runs at the line-to-line voltage.
 
-For example, a 40 A circuit on a 230 V three-phase panel gives 40 A x 230 V x 3 x 0.8 = 22.08 kW. A 40 A circuit on a 240 V single-phase panel gives 40 A x 240 V x 0.8 = 7.68 kW. Load management uses 80 percent on IEC installations too. See [Capacity and the 80 Percent Rule](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-the-80-percent-rule).
+Leave **Continuous Load (%)** empty to use the default of the site's country: 80 percent in the United States, Canada and every country not on the IEC list, and 100 percent in IEC countries such as Germany. For example, a 40 A circuit on a 240 V single-phase panel in the United States gives 40 A x 240 V x 0.8 = 7.68 kW. A 40 A circuit on a 230 V three-phase panel in Germany gives 40 A x 230 V x 3 x 1.0 = 27.6 kW. See [Capacity and Continuous Load](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-continuous-load).
 
 Enter the rating of the real branch breaker on every circuit. An EVSE without a rating counts at the continuous capacity of its circuit.
 
@@ -93,7 +93,7 @@ The capacity of a transformer is:
 maxContinuousKw = ratedKva * powerFactor * loadingLimitPercent / 100
 ```
 
-For example, a 500 kVA transformer at power factor 0.95 and a loading limit of 100% gives 475 kW. The 80% rule of breakers does not apply to a transformer. A three-phase transformer is also checked per phase, at a third of its capacity on each phase.
+For example, a 500 kVA transformer at power factor 0.95 and a loading limit of 100% gives 475 kW. A transformer has no **Continuous Load (%)**. Its **Loading Limit (%)** sets its share instead. A three-phase transformer is also checked per phase, at a third of its capacity on each phase.
 
 ### Link a Transformer
 
@@ -222,6 +222,7 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 3. Click **Add Panel** to create your first electrical panel. Enter:
    - Panel name
    - Breaker rating (amps)
+   - Continuous Load (%) (optional, the site country default when empty)
    - Voltage (V)
    - Number of phases
    - Feeding phases (a single-phase sub-panel under a three-phase panel, optional)
@@ -229,6 +230,7 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 4. Within the panel, click **Add Circuit** to create circuits. Enter:
    - Circuit name
    - Breaker rating (amps)
+   - Continuous Load (%) (optional, the site country default when empty)
    - Circuit voltage (single-phase panels, optional, the panel voltage by default)
    - Phase connections (three-phase panels, **Auto** uses all panel phases)
 5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on the station pane takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Stations Not on a Circuit**. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-methods#run-the-charging-limit-check) on each station you add.
@@ -253,7 +255,7 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 
 ### Step 3: Set Station Priorities and Minimums
 
-1. In **Electrical Infrastructure**, select a station in the tree. The station pane shows its type, max power, allocated limit and draw, and its limit settings. A **Reserved** badge means power is kept for the station because its limit is not confirmed. It is not a limit sent to it.
+1. In **Electrical Infrastructure**, select a station in the tree. The station pane shows **Type** and **Max Power** on one row, then **Allocated** on its own row while load management gives the station a limit. A bar under it shows **Draw** on the left, **Limit** (the allocated limit) in the middle and **Max** (the station's max power) on the right. Without an allocated limit, **Max Power** shows the draw beside it and the bar shows the draw against the max power. The limit settings follow. A **Reserved** badge means power is kept for the station because its limit is not confirmed. It is not a limit sent to it.
 2. Set the **Priority** (1 = lowest, 10 = highest, default 5). It orders power in the Priority Based strategy. In every strategy it decides which sessions are paused first and resumed first. The field shows only while the saved strategy is **Priority Based**.
 3. On a station with a DC EVSE, optionally set **Min Power (kW)**: the least power a DC session there keeps. Leave it empty for no minimum.
 
@@ -286,9 +288,9 @@ On a station with [units](https://www.evtivity.com/docs/csms/stations#units) (a 
 
 - **Fuse Rating per Phase (AC)**: 7.5 to 1000 A, on 1 or 3 phases (the circuit's phases by default).
 - **Power Rating (DC)**: 0.01 to 5000 kW.
-- **Rated for Continuous Load**: check it only when the box's fuse, breaker or device is rated for continuous load at 100 percent.
+- **Continuous Load (%)**: the share of the rating the box may carry continuously, 50 to 100. Leave it empty to use the default of the site's country, as for circuits.
 
-Load management keeps each box at 80 percent of its rating, the continuous load a fuse carries, or at 100 percent with **Rated for Continuous Load** checked. For example, a 32 A fuse allows 25.6 A, and 25.6 A shared by two charging cars gives each 12.8 A. An AC fuse rating starts at 7.5 A, because 80 percent of it must reach the 6 A a car needs.
+Load management keeps each box at its **Continuous Load (%)** of its rating. For example, at 80 percent a 32 A fuse allows 25.6 A, and 25.6 A shared by two charging cars gives each 12.8 A. At 100 percent the same fuse allows 32 A, 16 A for each car. On an AC box, the fuse rating times the percent must reach the 6 A a car needs, or the CSMS refuses it. For example, 7.5 A at 80 percent gives 6 A.
 
 A unit whose EVSEs mix AC and DC takes no fuse rating. An EVSE of the other kind cannot be moved into a unit with a fuse rating (`UNIT_LOAD_BUDGET_EVSE_KIND_MISMATCH`).
 
@@ -297,7 +299,7 @@ How the fuse rating is held depends on the balancing mode:
 - **Separate Limit per EVSE**: each box is held under its fuse with one limit per EVSE. Such a station takes EVSE Default Limits only (see [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods#which-methods-are-offered)).
 - **Station Shares One Limit**: the station gets one limit, capped at a box's fuse while that box's EVSE ratings together pass it. The station still shares its limit between its EVSEs its own way.
 
-The station pane lists the **EVSE Limit Profiles** grouped by unit, each unit with its total against its continuous limit.
+The station pane lists the **EVSE Limit Profiles** grouped by unit. Each unit starts with one summary line: its name, then its total against its continuous limit and the share used, for example "Total 12.8 / Max 25.6 A" and "50 % Used". The EVSEs of the unit follow, one row each.
 
 Unit fuse ratings also count in the oversubscription check of a circuit: a unit counts at the lower of its EVSE ratings and its continuous limit.
 
@@ -404,6 +406,7 @@ The Load Management tab displays:
 - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
 - **Energy Storage and Solar**: Each battery and solar array with its supply state, last reading and credit.
 - **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. A station shows its badges (**Active Session**, **Reserved**, **Limit Refused, Retrying**), its limit settings, the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
+- **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity, with the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
 - **Over Limit From Stations Load Management Cannot Control**: an alert at the top of **Electrical Infrastructure** while stations that do not answer put a limit point over its limit.
 - **Allocations**: Timestamped log of allocation changes.
 - **Allocation Chart**: The limits sent over time, the sessions and tariffs, and the CSV export.

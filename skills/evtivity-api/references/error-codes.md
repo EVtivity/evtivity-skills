@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.6 (https://github.com/EVtivity/evtivity-csms, commit d85c9a08262d) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -124,6 +124,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `FLEET_CARD_DEACTIVATED` | 409 | This RFID card was deactivated and cannot be turned on again |
 | `FLEET_CARD_DRIVER_NOT_MEMBER` | 400 | The driver is not an active member of the fleet that owns this RFID card |
 | `FLEET_CARD_NOT_BILLABLE` | 409 | The fleet does not bill on account, so its RFID cards cannot charge. Turn on account billing for the fleet first |
+| `FLEET_CHARGE_SCOPE_NOT_ALLOWED` | 403 | The fleet billed for this charge does not allow charging at this station |
 | `FLEET_CHARGING_DISABLED` | 400 | Fleet charging is turned off. Turn it on in Settings before you use departure planning. |
 | `FLEET_CREDIT_LIMIT_REACHED` | 402 | The credit limit of the fleet your sessions are billed to is reached. Contact your fleet manager. |
 | `FLEET_DISABLED` | 403 | Fleet is disabled |
@@ -423,6 +424,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `TEMPLATE_NOT_FOUND` | 404 | Template not found |
 | `TERMINAL_TRANSACTION_NOT_FOUND` | 404 | Terminal payment not found |
 | `TERMINAL_TRANSACTION_STATE` | 409 | The terminal payment cannot do this in its current state |
+| `TOKEN_ALREADY_CHARGING` | 409 | This RFID card already has an active charging session |
 | `TOKEN_BLOCKED_BY_OPERATOR` | 403 | This card was deactivated by the operator. Contact the operator to reactivate it. |
 | `TOKEN_DUPLICATE` | 409 | Token already registered |
 | `TOKEN_IN_USE` | 409 | Token is currently in use by an active charging session |

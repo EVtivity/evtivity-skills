@@ -17,7 +17,7 @@ A site represents a physical location (parking garage, office building, retail c
 3. Fill in the required fields: name and address.
    Pick the **Site Type**: **Parking Lot** (the default), **Office or Retail**, **Curbside**, **Depot** or **Custom**. It decides how the [layout](#layout) shows the site. For a Parking Lot, also pick the **Charger Placement**: **Islands** (the default) or **Lot Edge**.
 4. Optionally add coordinates (latitude/longitude) for map display, contact information, and hours of operation.
-   The **Country** field takes an ISO 3166-1 code (for example `US` or `DE`) or an English country name (for example `Germany`).
+   The **Country** field takes an ISO 3166-1 code (for example `US` or `DE`) or an English country name (for example `Germany`). It also sets the default **Continuous Load (%)** of the site's panels and circuits for [load management](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-continuous-load).
 5. Click **Create**.
 
 ![Create site](https://www.evtivity.com/screenshots/csms/sites-create.png)

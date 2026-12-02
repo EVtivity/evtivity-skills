@@ -40,9 +40,9 @@ When the floors of the charging cars do not fit a limit point, load management p
 
 A paused session gets 0 A (0 W on DC). The session stays open: the car stays plugged in and the session continues when it resumes. Priority decides the pause order in every strategy, also while the **Priority** field is hidden.
 
-Example: a circuit has a 40 A breaker on a 230 V three-phase supply. Load management uses 80 percent of it, 32 A per phase (22.08 kW). Five three-phase cars need 5 x 6 A = 30 A, which fits, so they share 32 A at 6.4 A each. A sixth car would need 36 A, more than 32 A. Load management pauses the newest session of the lowest priority, and five cars keep charging.
+Example: a circuit in Germany has a 32 A breaker on a 230 V three-phase supply. Load management uses 100 percent of it, the default for Germany, 32 A per phase (22.08 kW). Five three-phase cars need 5 x 6 A = 30 A, which fits, so they share 32 A at 6.4 A each. A sixth car would need 36 A, more than 32 A. Load management pauses the newest session of the lowest priority, and five cars keep charging.
 
-The same holds on a North American 240 V single-phase circuit with a 40 A breaker: 32 A continuous fits five cars at 6 A (30 A), and a sixth is paused.
+The same holds on a North American 240 V single-phase circuit with a 40 A breaker at the default of 80 percent: 32 A continuous fits five cars at 6 A (30 A), and a sixth is paused.
 
 ## Resuming and the 15-Minute Hold
 
@@ -104,19 +104,27 @@ A limit point may be over its limit only while a new limit, pause or stop is on 
 
 Each limit is the sum of the shares of the sessions it carries. A paused or idle session's share is 0. A load-managed station takes one `TxProfile` per session, the one load management sends. The CSMS refuses every other `TxProfile` to such a station with `CHARGING_PROFILE_LOAD_MANAGED`. See [Interaction with Smart Charging](https://www.evtivity.com/docs/csms/load-management#interaction-with-smart-charging).
 
-## Capacity and the 80 Percent Rule
+## Capacity and Continuous Load
 
-A circuit or a unit fuse carries 80 percent of its breaker or fuse rating continuously. A unit fuse marked **Rated for Continuous Load** carries 100 percent.
+EV charging is a continuous load: a car can draw its full current for hours. A panel, circuit or unit box carries its **Continuous Load (%)** of its breaker or fuse rating continuously. The percent is a whole number from 50 to 100. Leave it empty to use the default of the site's country, which the site's **Country** field sets.
 
-| Rule | Standard | What load management does |
+| Where the site is | Default | Standard |
 |---|---|---|
-| A continuous load such as EV charging is held to 80 percent of the breaker | NEC 625.41, 625.42, 210.19, 210.20 | Uses 80 percent of every circuit and unit fuse |
-| A breaker listed for 100 percent continuous operation | UL 489 | Uses 100 percent of a unit fuse with **Rated for Continuous Load** checked |
-| Each charging point is assumed to run at its rated current, demand factor 1 | IEC 60364-7-722, clause 722.311 | Uses 80 percent as well, which leaves more margin on an IEC installation |
+| United States, Canada, every other country not listed below, and a site without a known country | 80 percent | NEC 210.20(A), 215.2 and 625.41, CEC Rule 8-104 |
+| IEC countries: the CENELEC members (such as Germany, France, the United Kingdom, Switzerland and Norway), Australia and New Zealand | 100 percent | IEC 60364-4-43, clause 433.1, and its national adoptions |
 
-Example: a 32 A fuse allows 25.6 A (32 A x 0.8). With **Rated for Continuous Load**, it allows 32 A.
+The usable continuous current is the rating times the percent. For example, a 40 A breaker at 80 percent allows 32 A (40 A x 0.8). The same breaker at 100 percent allows 40 A.
 
-Load management assumes every charger is installed to code, at most 80 percent of its branch breaker. So an EVSE without a rating counts at the continuous capacity of its circuit.
+When to change the default:
+
+- North America: set 100 only when the breaker and the panel it sits in are listed for 100 percent continuous load (UL 489, the NEC 210.20(A) exception, CEC Rule 8-104). A breaker alone is not enough. The listing covers the breaker in its enclosure.
+- IEC countries: your installer may set a lower value when the breaker runs hotter than its reference temperature, or when breakers are grouped in one enclosure and the panel builder declares a rated diversity factor below 1 (IEC 61439).
+
+A transformer has no **Continuous Load (%)**. Its **Loading Limit (%)** sets its share.
+
+Changing the site's **Country** recomputes the capacity of every panel and circuit of the site that uses the default.
+
+Load management assumes every charger is installed to code, at most the continuous capacity of its branch circuit. So an EVSE without a rating counts at the continuous capacity of its circuit.
 
 The Min Power values of all DC stations under a circuit, panel, transformer or DC unit fuse must fit its continuous capacity together. The CSMS checks this when you save Min Power and refuses a value that does not fit with `LOAD_MIN_POWER_EXCEEDS_CAPACITY`. When a capacity is lowered later, DC sessions that do not fit are paused at 0 W until power frees up.
 
