@@ -98,10 +98,10 @@ Account > RFID Cards > **Add RFID Card**, enter the printed number (alphanumeric
 2. Pick a category, enter Subject and Description, **Submit Case**. The case gets a number such as CASE-00001.
 3. Reply in the thread with **Send**. Drivers never see internal operator notes.
 
-
 ## Workflow 10: join a fleet by invitation (`references/fleet-invitations.md`)
 
 - A fleet manager invites a driver by email; the driver opens the link, signs in or registers, and accepts on the Join a Fleet page. Pending invitations show in the portal until accepted, declined or expired.
+
 ## Account (`references/account.md`)
 
 Personal Info (Edit Avatar: Create with Random, or Upload a JPEG, PNG or WebP under 1 MB; name, email, phone, language, timezone, theme, distance unit, Show prices), Security, Notification preferences, the notification bell, sign out.
