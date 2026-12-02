@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Notifications
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

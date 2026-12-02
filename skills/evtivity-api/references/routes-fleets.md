@@ -1,6 +1,6 @@
 # EVtivity API routes: Fleets
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -22,7 +22,7 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/fleets/{id}/drivers` | fleets:read | List drivers in a fleet |
 | POST | `/v1/fleets/{id}/drivers` | fleets:write | Add a driver to a fleet |
 | PATCH | `/v1/fleets/{id}/drivers/{driverId}` | fleets:write | Set a member's opt-out of charge on account |
-| DELETE | `/v1/fleets/{id}/drivers/{driverId}` | fleets:write | Remove a driver from a fleet |
+| DELETE | `/v1/fleets/{id}/drivers/{driverId}` | fleets:read | Remove a driver from a fleet |
 | GET | `/v1/fleets/{id}/stations` | fleets:read | List stations in a fleet |
 | POST | `/v1/fleets/{id}/stations` | fleets:write | Add a station to a fleet |
 | DELETE | `/v1/fleets/{id}/stations/{stationId}` | fleets:write | Remove a station from a fleet |
@@ -39,10 +39,16 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/fleets/{id}/cards` | fleets:read | List the RFID cards of a fleet |
 | POST | `/v1/fleets/{id}/cards` | fleets:read | Add an RFID card to a fleet |
 | GET | `/v1/fleets/{id}/cards/{tokenId}/history` | fleets:read | List the history of an RFID card of a fleet |
+| GET | `/v1/fleets/{id}/card-sites` | fleets:read | List the sites a fleet RFID card may be limited to |
 | POST | `/v1/fleets/{id}/cards/import` | fleets:read | Import RFID cards to a fleet from a CSV file |
 | PATCH | `/v1/fleets/{id}/cards/{tokenId}` | fleets:read | Change an RFID card of a fleet |
 | DELETE | `/v1/fleets/{id}/cards/{tokenId}` | fleets:read | Deactivate an RFID card of a fleet |
+| GET | `/v1/fleets/{id}/usage-limits` | fleets:read | Get a fleet's usage limits and their use |
+| PATCH | `/v1/fleets/{id}/usage-limits` | fleets:read | Set a fleet's usage limits |
 | GET | `/v1/fleets/{id}/managers` | fleets:read | List the fleet users of a fleet |
+| GET | `/v1/fleets/{id}/invitations` | fleets:read | List the invitations of a fleet |
+| POST | `/v1/fleets/{id}/invitations` | fleets:read | Invite a driver to a fleet by email |
+| DELETE | `/v1/fleets/{id}/invitations/{invitationId}` | fleets:read | Revoke a fleet invitation |
 | GET | `/v1/fleets/dashboard-sessions` | fleets:read | List the newest charging sessions of the fleets for the Dashboard |
 | GET | `/v1/fleets/metrics-summary` | fleets:read | Get the fleet summary of the Dashboard |
 | GET | `/v1/fleets/{id}/departure-schedules` | fleets:read | List departure schedules of a fleet |

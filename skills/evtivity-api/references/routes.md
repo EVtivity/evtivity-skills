@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -24,19 +24,19 @@ A `write` permission includes `read` for the same resource.
 | OCPP 1.6 Commands | 27 | `references/routes-ocpp-1-6-commands.md` |
 | OCPP | 1 | `references/routes-ocpp.md` |
 | Transactions | 3 | `references/routes-transactions.md` |
-| Fleets | 54 | `references/routes-fleets.md` |
+| Fleets | 60 | `references/routes-fleets.md` |
 | Tokens | 12 | `references/routes-tokens.md` |
 | Dashboard | 22 | `references/routes-dashboard.md` |
 | Settings | 53 | `references/routes-settings.md` |
 | Documentation | 1 | `references/routes-documentation.md` |
 | Payments | 40 | `references/routes-payments.md` |
 | Events | 1 | `references/routes-events.md` |
-| Load Management | 38 | `references/routes-load-management.md` |
+| Load Management | 47 | `references/routes-load-management.md` |
 | Notifications | 15 | `references/routes-notifications.md` |
 | Reservations | 9 | `references/routes-reservations.md` |
 | Maintenance | 11 | `references/routes-maintenance.md` |
-| Portal Auth | 18 | `references/routes-portal-auth.md` |
-| Portal Driver | 31 | `references/routes-portal-driver.md` |
+| Portal Auth | 20 | `references/routes-portal-auth.md` |
+| Portal Driver | 34 | `references/routes-portal-driver.md` |
 | Portal Payments | 9 | `references/routes-portal-payments.md` |
 | Portal Sessions | 8 | `references/routes-portal-sessions.md` |
 | Portal Chargers | 19 | `references/routes-portal-chargers.md` |

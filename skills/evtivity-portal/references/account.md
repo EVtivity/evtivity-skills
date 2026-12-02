@@ -112,6 +112,10 @@ Language, timezone, theme, mode, and distance unit live under **Personal Info**,
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
 
+## Fleet Invitations
+
+While you have open fleet invitations, tap **Fleet Invitations** to accept or decline them. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
+
 ## Invoices
 
 Tap **Invoices** to see your invoices and credit notes and download them as PDFs. See [Invoices](https://www.evtivity.com/docs/portal/invoices).

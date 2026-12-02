@@ -6,9 +6,9 @@ Distribute available power across charging stations within the limits of the sit
 
 ## Overview
 
-Load management prevents electrical infrastructure overload by dynamically distributing available power across charging stations at a site. It models your physical electrical hierarchy (transformers, panels, circuits, unmanaged loads, batteries and solar) and runs a 10-second control loop that sets each station's power limit with an OCPP `ChargingStationMaxProfile` (OCPP 1.6: `ChargePointMaxProfile`).
+Load management prevents electrical infrastructure overload by dynamically distributing available power across charging stations at a site. It models your physical electrical hierarchy (transformers, panels, circuits, unmanaged loads, batteries and solar) and runs a 10-second control loop that sends each station its limit as an OCPP charging profile. The station's [limit method](https://www.evtivity.com/docs/csms/load-management-limit-methods) decides which profile carries it.
 
-Load management is configured per site from the site detail page.
+Load management is configured per site from the site detail page. This page sets it up. [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing) explains the rules it follows, and [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) shows how to test a station and pick the profile it follows.
 
 Load management shares power within the limits you enter. It does not replace breakers or correctly sized wiring, so make sure every panel and circuit rating matches the installed equipment. The Load Management tab shows this warning while load management is on.
 
@@ -50,6 +50,10 @@ maxContinuousKw = breakerRatingAmps * voltageV * phaseFactor * 0.8 / 1000
 ```
 
 The phase factor is 1 for one phase, 3 for three phases, and the square root of 3 (1.73) for a circuit on two phases of a three-phase panel, which runs at the line-to-line voltage.
+
+For example, a 40 A circuit on a 230 V three-phase panel gives 40 A x 230 V x 3 x 0.8 = 22.08 kW. A 40 A circuit on a 240 V single-phase panel gives 40 A x 240 V x 0.8 = 7.68 kW. Load management uses 80 percent on IEC installations too. See [Capacity and the 80 Percent Rule](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-the-80-percent-rule).
+
+Enter the rating of the real branch breaker on every circuit. An EVSE without a rating counts at the continuous capacity of its circuit.
 
 The panel voltage is the voltage of a single-phase panel or the phase-to-neutral voltage of a three-phase panel: 120 V for 208Y/120, 230 V for 400Y/230, 277 V for 480Y/277. The voltages offered are 120, 208, 220, 230, 240, 277 and 480 V. A three-phase panel does not accept 208 V or 480 V, because those are line-to-line voltages.
 
@@ -171,6 +175,7 @@ A fresh reading is not enough on its own. Load management uses the credit in a c
 
 - The credit can last more than one 10 second cycle. The credit limit ends 60 seconds before the reading goes stale, so a station whose clock runs behind still drops it in time. A reading lifetime of 70 seconds or less therefore gives no credit, and the form says so.
 - The station can hold a second limit at stack level 2 (see [Interaction with Smart Charging](#interaction-with-smart-charging)). A station that cannot gets only the limit computed without readings.
+- The station uses the Whole-Station Limit. A station on EVSE Default Limits gets no credit (see [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods#what-each-method-supports)).
 
 ## Reporting Readings
 
@@ -226,7 +231,7 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
    - Breaker rating (amps)
    - Circuit voltage (single-phase panels, optional, the panel voltage by default)
    - Phase connections (three-phase panels, **Auto** uses all panel phases)
-5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on a station row takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Stations Not on a Circuit**.
+5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on the station pane takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Stations Not on a Circuit**. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-methods#run-the-charging-limit-check) on each station you add.
 6. Add unmanaged loads to panels or circuits if applicable.
 7. Add the site's transformers and link them to their panels (see [Transformers](#transformers)).
 8. Add batteries and solar arrays and their connection points (see [Energy Storage and Solar](#energy-storage-and-solar)).
@@ -248,22 +253,26 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 
 ### Step 3: Set Station Priorities and Minimums
 
-1. In the Load Management tab, find the station rows under each circuit. Each row shows the station status, session, power draw against its allocated limit, priority, minimum power and limit unit on one line. On a phone the tree scrolls sideways. A **Reserved** value is power kept for the station, not a limit sent to it.
-2. Set the **Priority** for each station (1 = lowest, 10 = highest). Priority 5 is the default. The priority orders power in the Priority Based strategy and decides which sessions stop first in both strategies. You can change it only while the saved strategy is **Priority Based**. Otherwise the row shows the value.
-3. Optionally set **Min Power (kW)** for a station: the lowest power a charging session there gets. Many EVs stop charging below about 6 A (1.4 kW on one phase, 4.1 kW on three phases at 230 V). Leave it empty for no minimum.
+1. In **Electrical Infrastructure**, select a station in the tree. The station pane shows its type, max power, allocated limit and draw, and its limit settings. A **Reserved** badge means power is kept for the station because its limit is not confirmed. It is not a limit sent to it.
+2. Set the **Priority** (1 = lowest, 10 = highest, default 5). It orders power in the Priority Based strategy. In every strategy it decides which sessions are paused first and resumed first. The field shows only while the saved strategy is **Priority Based**.
+3. On a station with a DC EVSE, optionally set **Min Power (kW)**: the least power a DC session there keeps. Leave it empty for no minimum.
 
-When the minimums of all sessions do not fit in a circuit or panel, the lowest priority sessions stop (limit 0) until the rest fit. The others never drop below their minimum.
+Min Power applies to DC EVSEs only. On a station with AC and DC EVSEs it applies only to a DC session. An AC session needs no Min Power, because it always gets 0 A or at least 6 A per phase, the lowest current the charging pilot signal offers (IEC 61851-1, SAE J1772). The field does not show on a station without a DC EVSE, and the CSMS refuses a value there with `LOAD_MIN_POWER_DC_ONLY`.
+
+Min Power is 0 to 1000 kW and at most the station's max power. When you save it, the CSMS adds the Min Power of every DC station under each circuit, panel, transformer and DC unit fuse above the station. When the sum is more than the continuous capacity of one of them, it refuses the value with `LOAD_MIN_POWER_EXCEEDS_CAPACITY` and names it.
+
+When the 6 A floors and the Min Power values do not fit, load management pauses sessions at 0 A or 0 W, lowest priority and newest first, and resumes them when power frees up. See [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing#when-cars-do-not-fit-pausing).
 
 ## Balancing Mode
 
-Each station row has a **Balancing** select:
+The station pane has a **Balancing** select:
 
-- **Station Balances Its EVSEs** (default): load management sends one limit for the whole station, which the station shares between its EVSEs.
-- **EVtivity Balances Each EVSE**: load management also sends each charging EVSE its own limit, a `TxProfile` for the transaction (stack level 1, the transaction ID, OCPP 1.6: on the connector). The station limit stays the ceiling of all of them.
+- **Station Shares One Limit** (default): load management sends one limit for the whole station, which the station firmware divides among its EVSEs its own way.
+- **Separate Limit per EVSE**: load management gives each charging EVSE its own share, so it holds each session's limit itself.
 
-An AC session with a tariff current limit gets its own EVSE limit in either mode. An AC EVSE never gets less than 6 A per phase: when its share is lower, the session with the lowest priority, then the one that started later, is paused at 0 A and resumes as soon as 6 A frees up. A DC session gets a share in kW and is never paused.
+**Limit Method** next to it decides which OCPP profile carries the limit. **Save** sends both picks together. See [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) for the methods offered with each balancing mode and for the Charging Limit Check.
 
-A station that refuses an EVSE limit falls back to one station limit and shows **EVSE limits refused**. Choose the balancing mode again to send EVSE limits again.
+An AC session with a tariff current limit gets its own EVSE limit in either mode. A station that refuses an EVSE limit stays balanced per EVSE. Load management sends the limit again after a wait (30 seconds, doubling up to 5 minutes) and counts the station at its rating meanwhile.
 
 ## Tariff Current Limits
 
@@ -273,16 +282,24 @@ A tariff with a current limit lists the sites where load management is off, beca
 
 ## Station Unit Budgets
 
-On a station with [units](https://www.evtivity.com/docs/csms/stations#units) (a master box with extenders, for example), each unit row under the station has a budget: the most that box draws, shared by its charging EVSEs.
+On a station with [units](https://www.evtivity.com/docs/csms/stations#units) (a master box with extenders, for example), each unit has a **Fuse Rating**: the rating of the box's fuse or breaker, shared by its charging EVSEs. Select the unit in the **Electrical Infrastructure** tree to set it.
 
-- **Current per Phase (AC)**: 6 to 1000 A, on 1 or 3 phases (the circuit's phases by default).
-- **Power (DC)**: up to 5000 kW.
+- **Fuse Rating per Phase (AC)**: 7.5 to 1000 A, on 1 or 3 phases (the circuit's phases by default).
+- **Power Rating (DC)**: 0.01 to 5000 kW.
+- **Rated for Continuous Load**: check it only when the box's fuse, breaker or device is rated for continuous load at 100 percent.
 
-A unit whose EVSEs mix AC and DC takes no budget. An EVSE of the other kind cannot be moved into a unit with a budget (`UNIT_LOAD_BUDGET_EVSE_KIND_MISMATCH`).
+Load management keeps each box at 80 percent of its rating, the continuous load a fuse carries, or at 100 percent with **Rated for Continuous Load** checked. For example, a 32 A fuse allows 25.6 A, and 25.6 A shared by two charging cars gives each 12.8 A. An AC fuse rating starts at 7.5 A, because 80 percent of it must reach the 6 A a car needs.
 
-A station limited per EVSE (**EVtivity Balances Each EVSE**, or a session with a tariff current limit) holds the EVSEs of each box within its budget. A station limited as a whole gets one limit only, so a budget there only lowers the station demand: the station still shares its limit between its EVSEs.
+A unit whose EVSEs mix AC and DC takes no fuse rating. An EVSE of the other kind cannot be moved into a unit with a fuse rating (`UNIT_LOAD_BUDGET_EVSE_KIND_MISMATCH`).
 
-Unit budgets also count in the oversubscription check of a circuit: a unit counts at the lower of its EVSE ratings and its budget.
+How the fuse rating is held depends on the balancing mode:
+
+- **Separate Limit per EVSE**: each box is held under its fuse with one limit per EVSE. Such a station takes EVSE Default Limits only (see [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods#which-methods-are-offered)).
+- **Station Shares One Limit**: the station gets one limit, capped at a box's fuse while that box's EVSE ratings together pass it. The station still shares its limit between its EVSEs its own way.
+
+The station pane lists the **EVSE Limit Profiles** grouped by unit, each unit with its total against its continuous limit.
+
+Unit fuse ratings also count in the oversubscription check of a circuit: a unit counts at the lower of its EVSE ratings and its continuous limit.
 
 ## Single-Phase and Three-Phase Charging
 
@@ -306,7 +323,16 @@ A limit in watts bounds the total power only. A single-phase car may draw all of
 
 ### When the Phases Are Not Known
 
-Until the station reports a session's charging phases, load management counts the session on every circuit phase. Without the phase rotation it knows how many phases a car uses but not which panel phases, so for the 6 A minimums it counts cars of unknown wiring as sharing the same phases. This keeps each limit high enough that every session reaches its 6 A.
+Load management learns a session's charging phases from the station only:
+
+- A phase counts when the station reports at least 1 A on it (`Current.Import` per phase in the meter values).
+- An OCPP 2.x station can also report the number of phases in use.
+
+The driver's vehicle profile is not used. Until the station reports the phases, load management counts the session on every circuit phase for a limit in amps. For a limit in watts it counts the session as single-phase, in full on any one phase, because the whole limit could land on one phase. A station that never reports phases keeps its sessions counted this way.
+
+Without the phase rotation it knows how many phases a car uses but not which panel phases, so for the 6 A minimums it counts cars of unknown wiring as sharing the same phases. This keeps each limit high enough that every session reaches its 6 A.
+
+Charging phases matter on AC only. On DC the station's rectifier draws evenly from its own supply, so the car's phases do not change the load. A DC station on a single-phase supply puts all its load on that phase.
 
 ### Phase Rotation
 
@@ -323,10 +349,10 @@ The **AC Phases** of a vehicle (CSMS vehicle page, operators only) record which 
 The algorithm runs bottom-up through the hierarchy:
 
 1. **Circuit level**: Compute available power (`maxContinuousKw` minus the circuit's unmanaged loads and the power kept for offline stations). Distribute among active stations using the selected strategy.
-2. **Panel and transformer level (bottom-up)**: Compute available power (`maxContinuousKw - safetyMarginKw` plus the battery and solar credit, minus every unmanaged load, battery charging load and power kept for offline stations below it). If the stations below need more, the power above their minimums is reduced proportionally. On a three-phase panel or transformer, each phase is checked the same way.
-3. **Final output**: Per-station power limits, never below zero.
+2. **Panel and transformer level (bottom-up)**: Compute available power (`maxContinuousKw - safetyMarginKw` plus the battery and solar credit, minus every unmanaged load, battery charging load and power kept for offline stations below it). If the stations below need more, the power above their floors is reduced proportionally. When the floors alone do not fit, sessions are paused. On a three-phase panel or transformer, each phase is checked the same way.
+3. **Final output**: Per-station limits, each 0 or at least the floors of the sessions it carries.
 
-A station that goes offline during a session keeps charging at the last limit it received, so that power stays reserved for it until it reconnects.
+A station that goes offline, or whose limit is not confirmed, counts at what it may still draw until it answers. See [Stations That Do Not Answer](https://www.evtivity.com/docs/csms/load-management-sharing#stations-that-do-not-answer).
 
 ### Per-Phase Split
 
@@ -344,13 +370,15 @@ When enabled, the system runs a 10-second polling cycle for each site:
 2. Build the hierarchy tree with current power consumption.
 3. Compute new allocations.
 4. Compare them with the allocations last sent.
-5. If they changed, send each station a `SetChargingProfile` with a `ChargingStationMaxProfile` on EVSE 0 (the whole station). Unchanged limits are sent again every 5 minutes, and after a failed send on the next cycle.
+5. If they changed, send each station a `SetChargingProfile` in the shape of its [limit method](https://www.evtivity.com/docs/csms/load-management-limit-methods). Unchanged limits are sent again every 5 minutes, and after a failed send on the next cycle.
 
-Each cycle sends every lowered limit first and the raised limits only after all cuts went out, so the stations together never hold more than the capacity while the limits change. When a cut fails, the raises wait for the next cycle.
+Load management also recalculates within seconds after a session starts or ends, a station connects or a connector status changes.
 
-A station that refuses its limit, or does not support smart charging, counts at its maximum power until it accepts one.
+Each cycle sends every lowered limit first and the raised limits only after the lowered ones are accepted, so the stations together never hold more than the capacity while the limits change. When a cut is not accepted within 5 seconds, the raises wait for the next cycle.
 
-The limit is in watts. A station that reports support for amps only (OCPP 2.1 `SmartChargingCtrlr.RateUnit`, OCPP 1.6 `ChargingScheduleAllowedChargingRateUnit`) gets it in amps per phase, computed from its circuit's voltage and phases. The **Limit Unit** of each station row shows which one the station gets.
+A station that refuses its limit, does not answer, or does not support smart charging counts at its full rating until it accepts one. After a refusal load management waits 30 seconds, doubling up to 5 minutes, before it sends the limit again. When such stations alone put a circuit, panel, transformer or unit fuse over its limit, the tab shows an alert and the site's operators are notified. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-sharing#the-over-limit-alert).
+
+The limit goes out in amps per phase (A) whenever the station reports that it takes amps (OCPP 2.1 `SmartChargingCtrlr.RateUnit`, OCPP 1.6 `ChargingScheduleAllowedChargingRateUnit`), and to a station with an AC EVSE that reports no unit. Such a station gets watts (W) only after it refused a limit in amps. A station that reports units without amps gets watts, and so does a station with no typed AC connector that reports nothing. A limit in amps is computed from the circuit's voltage and phases. The **Limit Unit** on the station pane shows which unit the station gets.
 
 When you turn load management off, or a station leaves its circuit or the site, its limit is removed from the station.
 
@@ -375,7 +403,8 @@ The Load Management tab displays:
 - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
 - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
 - **Energy Storage and Solar**: Each battery and solar array with its supply state, last reading and credit.
-- **Station rows**: Under each circuit, each station with its status, session, power draw against its allocated limit, priority, minimum power and limit unit.
+- **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. A station shows its badges (**Active Session**, **Reserved**, **Limit Refused, Retrying**), its limit settings, the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
+- **Over Limit From Stations Load Management Cannot Control**: an alert at the top of **Electrical Infrastructure** while stations that do not answer put a limit point over its limit.
 - **Allocations**: Timestamped log of allocation changes.
 - **Allocation Chart**: The limits sent over time, the sessions and tariffs, and the CSV export.
 
@@ -391,20 +420,28 @@ Load management sends a `ChargingStationMaxProfile` with its own profile ID (100
 
 | Feature | OCPP Purpose |
 |---------|-------------|
-| Load Management | `ChargingStationMaxProfile`, stack level 1, and stack level 2 while a battery or solar reading raises the limit |
-| Per-EVSE limits | `TxProfile` of the transaction, stack level 1 |
+| Load management, Whole-Station Limit | `ChargingStationMaxProfile`, stack level 1, and stack level 2 while a battery or solar reading raises the limit |
+| Load management, Separate Limit per EVSE | `TxProfile` of the transaction, stack level 1 |
+| Load management, EVSE Default Limits | `TxDefaultProfile` per EVSE, stack level 1 or 0 |
 | Smart Charging | `ChargingStationMaxProfile` or `TxDefaultProfile` |
 
-A station applies the lowest limit across purposes, so a `TxDefaultProfile` template still caps sessions below the load management limit. Within the same purpose the highest stack level wins: on a load-managed station, the load management limit replaces a `ChargingStationMaxProfile` template at stack level 0.
+A station applies the lowest limit across purposes, so a `TxDefaultProfile` template at stack level 0 still caps sessions below the load management limit. Within the same purpose the highest stack level wins: on a load-managed station, the load management limit replaces a `ChargingStationMaxProfile` template at stack level 0.
 
-On a load-managed station, the CSMS refuses a `ChargingStationMaxProfile` at stack level 1 or higher and any profile with either load management profile ID (`CHARGING_PROFILE_LOAD_MANAGED`), so no other profile lifts the breaker limit.
+On a load-managed station, the CSMS refuses with `CHARGING_PROFILE_LOAD_MANAGED`:
+
+- A `ChargingStationMaxProfile` at stack level 1 or higher, and any profile with a load management profile ID.
+- Any `TxProfile`. A load-managed station takes one `TxProfile` per session, the one load management sends. A remote start that carries a charging profile is refused too: start it without the profile.
+- A `TxDefaultProfile` at stack level 1 or higher.
+- A clear that could remove a load management limit.
+
+So no other profile lifts the breaker limit. The depot plan and ISO 15118 limits of a session go into the limit load management sends for it.
 
 ## Requirements
 
 - Stations must be on a circuit to take part in load management (**Add Station** on the circuit).
 - Stations on no circuit show under **Stations Not on a Circuit** and are excluded from allocation.
 - The station must be online to receive power limit commands.
-- Set a max power on every connector. A connector without one is capped at its equal share of the circuit, not at its rating. OCPP 2.1 stations fill in the max power from their configuration report. For OCPP 1.6 stations, set it on the station **EVSE & Connectors** tab, where a **Max power unknown** badge marks the missing value. See [Max power](https://www.evtivity.com/docs/csms/stations#connectors).
+- Set a max power on every connector. A connector without one is capped at its equal share of the circuit, not at its rating, and counts at the continuous capacity of its circuit. OCPP 2.1 stations fill in the max power from their configuration report. For OCPP 1.6 stations, set it on the station **EVSE & Connectors** tab, where a **Max power unknown** badge marks the missing value. See [Max power](https://www.evtivity.com/docs/csms/stations#evse--connectors).
 - OCPP 1.6, 2.0.1 and 2.1 stations are supported (command translation handles version differences).
 
 ## Notes

@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -56,11 +56,11 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/stations/{id}/events` | stations:read | List OCPP events for a station |
 | GET | `/v1/stations/{id}/variables` | stations:read | List reported variables for a station |
 | GET | `/v1/stations/{id}/firmware-history` | stations:read | List firmware update history for a station |
-| GET | `/v1/stations/{id}/charging-profiles` | stations:read | List charging profiles for a station |
-| POST | `/v1/stations/{id}/charging-profiles/refresh` |  | Refresh charging profiles from the station via OCPP GetChargingProfiles |
-| POST | `/v1/stations/{id}/charging-profiles/composite` |  | Get composite charging schedule from the station |
-| POST | `/v1/stations/{id}/charging-profiles/clear` |  | Clear charging profiles from the station |
-| POST | `/v1/stations/{id}/charging-profiles/push` |  | Push a charging profile template to this station |
+| GET | `/v1/stations/{id}/charging-profiles` | smartCharging:read | List charging profiles for a station |
+| POST | `/v1/stations/{id}/charging-profiles/refresh` | smartCharging:write | Refresh charging profiles from the station via OCPP GetChargingProfiles |
+| POST | `/v1/stations/{id}/charging-profiles/composite` | smartCharging:write | Get composite charging schedule from the station |
+| POST | `/v1/stations/{id}/charging-profiles/clear` | smartCharging:write | Clear charging profiles from the station |
+| POST | `/v1/stations/{id}/charging-profiles/push` | smartCharging:write | Push a charging profile template to this station |
 | POST | `/v1/stations/{id}/configurations/push` |  | Push a configuration template to this station |
 | GET | `/v1/stations/{id}/ev-charging-needs` | stations:read | List EV charging needs for a station |
 | GET | `/v1/stations/{id}/ev-charging-schedules` | stations:read | List the charging schedules EVs reported for a station |

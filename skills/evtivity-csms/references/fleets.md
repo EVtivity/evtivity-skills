@@ -37,7 +37,7 @@ A member whose data was erased shows as **Erased Driver** in the session details
 
 ### Stations
 
-Add or remove stations associated with the fleet. This is informational grouping rather than access control.
+Add or remove stations associated with the fleet. The list does not limit who charges there. It decides where a fleet RFID card set to **This Fleet's Stations** may charge (see [Where an RFID Card Charges](#where-an-rfid-card-charges)).
 
 ![Fleet stations](https://www.evtivity.com/screenshots/csms/fleet-stations-tab.png)
 
@@ -66,6 +66,29 @@ To add drivers:
 To remove a driver, click the remove icon next to their name.
 
 ![Fleet drivers](https://www.evtivity.com/screenshots/csms/fleet-drivers-tab.png)
+
+#### Invite a Driver
+
+An invitation lets a driver join the fleet with their own consent, also a driver who has no account yet.
+
+1. On the **Drivers** tab, click **Invite Driver**.
+2. Enter the driver's email address.
+3. Click **Send Invitation**.
+
+A driver with a portal account gets an email and sees the invitation on the portal's **Fleet Invitations** page, where they accept or decline it. Anyone else gets an email with a link to create an account and join the fleet. The link works also while portal self-registration is off. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
+
+The **Invitations** card lists each invitation with its status (**Pending**, **Accepted**, **Declined**, **Revoked** or **Expired**), **Invited By**, **Sent** and **Expires**. **Revoke** closes a pending invitation, and its link stops working.
+
+- An invitation expires after 7 days.
+- Sending to an address with a pending invitation that is a day or more old replaces it.
+- One invitation per address and fleet goes out per 24 hours, at most 20 per user per hour and 100 per fleet per 24 hours. Past these the CSMS answers `FLEET_INVITATION_RATE_LIMITED`.
+- The CSMS answers the same for every address, so nobody learns from the reply whether a driver account exists. An inactive or erased driver gets no email.
+- The sender receives a notice when the driver accepts or declines, or when the invitation expires.
+- A driver joins only while the sender may still manage the fleet's members. Otherwise the invitation is revoked when the driver tries to join.
+
+Operators invite and remove members with `fleets:write`. An operator with access to specific sites can invite only to a fleet without a pricing group and without charge on account. [Fleet users](https://www.evtivity.com/docs/csms/users#fleet-users) need the **Manage Fleet Members** permission (`fleetMembers:write`): they see **Invite Driver**, the **Invitations** card and **Remove** for their fleets. Drivers cannot leave a fleet themselves.
+
+Invitations need **Enable Fleet** on. While it is off, the CSMS refuses them with `FLEET_DISABLED`.
 
 ### Pricing
 
@@ -99,7 +122,7 @@ Drivers see a fleet card in the portal and the mobile app as managed by the flee
 
 **Import CSV** (with `fleetCards:write`) adds many cards at once. Click **Download Template** for the columns: `idToken`, `tokenType` (`ISO14443` when empty; a fleet user's file takes only `ISO14443` or `ISO15693`), an optional `label`, and an optional `memberEmail` of an active member of the fleet. Only operators give imported cards to members by email: the template a fleet user downloads has no `memberEmail` column, and a fleet user's file that holds one is refused whole. A fleet user gives the cards to members on this tab after the import. A file holds at most 2,000 cards and 512 KB. Each row is checked like a single card; the result lists the cards added and each refused row with its line, field, and reason. A refused row adds nothing.
 
-Roaming partners get every fleet RFID card. A card a member holds is listed to them like the member's own RFID cards. A card no member holds is listed to them as not valid, so a card taken back from its member stops working at partner stations.
+Fleet RFID cards never charge on roaming partner networks. Partners get every fleet RFID card as not valid, whether a member holds it or not. A card moved out of its fleet is listed to them as valid again.
 
 **History** on a card's row lists the card's changes while it belonged to the fleet: added, given to a member or taken back, renamed, monthly limit changed, turned off and on, and deactivated, each with its date and who made it. A fleet user sees the names of the fleet's own fleet users; every other person shows as **Operator**. Card values, earlier values, and notes never show.
 
@@ -114,6 +137,41 @@ A fleet without RFID cards shows how to start, with **Import CSV** and **Add RFI
 - When the limit refuses a card given to a member, or stops its session, the member gets the notice "This RFID card reached its monthly spending limit" by email, SMS or push, once per card and month (again after the limit is changed and reached). A card with no member notifies nobody: only the station screen shows it. Drivers can turn the notice off with their other RFID card notifications.
 - The month starts at midnight in the company time zone.
 - A card moved out of its fleet loses its limit. Only a card of a fleet has one.
+
+#### Card Usage Limits
+
+The add and edit dialogs also set three usage limits per card. Leave a field empty for no limit.
+
+| Field | Values | What it limits |
+|---|---|---|
+| **Daily Session Limit** | 1 to 1,000 | Sessions the card may start in one calendar day |
+| **Sessions at Once Limit** | 1 to 100 | Sessions the card may run at the same time |
+| **Monthly Energy Limit (kWh)** | 1 to 1,000,000 | Energy the card may charge in one calendar month |
+
+Each limit counts every session of the card, whoever charges with it. A start past a limit is refused (see [How a Limit Refuses a Start](#how-a-limit-refuses-a-start)). A session stops when the month's energy of the card reaches its energy limit, and it is billed up to the stop. A card moved out of its fleet loses its limits.
+
+#### Where an RFID Card Charges
+
+**Where This RFID Card Charges** in the add and edit dialogs decides where the card may start charging on your network:
+
+| Option | The card charges at |
+|---|---|
+| **Whole Network** (default) | Every station |
+| **This Fleet's Stations** | The stations on the fleet's **Stations** tab |
+| **Chosen Sites** | The stations of the sites you check, at least 1 and up to 100 |
+
+A start at any other station is refused: OCPP 2.1 stations get `NotAtThisLocation`, OCPP 1.6 stations get `Blocked`. The local authorization list of such a station lists the card as blocked. A session that still starts there, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the station message for the card's charge area.
+
+A fleet user picks only sites that hold the fleet's stations. The **Charges At** column of the **RFID Cards** tab shows each card's choice. A card moved out of its fleet charges on the whole network again.
+
+A member who starts charging in the portal or the mobile app, billed to the fleet account, follows the choice of their own fleet RFID cards of that fleet:
+
+- A usable card (active, not expired) set to **Whole Network** lets the member start anywhere.
+- Otherwise the member may start where any of their usable cards may charge.
+- When none of their cards is usable, the member may start only where every card may charge.
+- A member without a fleet RFID card of the fleet may start anywhere.
+
+The portal and the mobile app refuse a start elsewhere with `FLEET_CHARGE_SCOPE_NOT_ALLOWED`.
 
 ### Fleet Managers
 
@@ -312,6 +370,56 @@ The session ends with the stopped reason `AccountCreditLimit` and is billed to t
 
 Once per month each, the fleet receives `fleet.CreditLimitWarning` when the open amount reaches the warning percent and `fleet.CreditLimitReached` when it reaches the limit. Both go to the fleet's billing contacts. The reached notice also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. Both also go out while a session charges, when its cost raises the open amount to the warning percent or the limit.
 
+### Usage Limits
+
+Usage limits cap how much the fleet account is used. They count the fleet's account sessions only: sessions paid by credit card do not count, because the fleet does not pay them.
+
+To set them:
+
+1. Open the fleet and select the **Billing** tab.
+2. In the **Usage Limits** card, click **Edit**.
+3. Enter the limits you want. Leave a field empty for no limit.
+4. Click **Save**.
+
+| Field | Values | What it limits |
+|---|---|---|
+| **Daily Session Limit** | 1 to 100,000 | Account sessions the fleet's drivers may start in one calendar day |
+| **Sessions at Once Limit** | 1 to 10,000 | Account sessions of the fleet running at the same time |
+| **Monthly Energy Limit (kWh)** | 1 to 100,000,000 | Energy of the fleet's account sessions in one calendar month |
+| **Monthly Spending Limit** | Up to 20,000,000 in the company currency | The cost of all account sessions of the fleet together in one calendar month |
+| **Monthly Spending Limit per Member** | Up to 1,000,000 in the company currency | The cost of each member's account sessions in one calendar month |
+| **Usage Alert At (%)** | 1 to 99, default 80 | When the fleet managers get a warning |
+
+The card shows each limit with its use, for example "3 of 10 used today", "2 of 5 running now" or "1,200 of 2,000 used this month". The day and the month start at midnight in the company time zone.
+
+Operators edit the limits with `fleets:write` and `payments:write`. [Fleet users](https://www.evtivity.com/docs/csms/users#fleet-users) edit them with `fleetBilling:write`. The two spending limits show and can be changed only with `payments:read`.
+
+Example: a fleet sets **Monthly Spending Limit** to 2,000.00 and **Monthly Spending Limit per Member** to 150.00. A member who has spent 140.00 this month starts a session. The session's cost ceiling is 10.00, what the member has left, so the session stops at 10.00 even though the fleet has 1,860.00 left.
+
+#### How a Limit Refuses a Start
+
+The fleet's usage limits and the [card usage limits](#card-usage-limits) refuse a start the same way:
+
+| Limit reached | OCPP 2.1 answer | OCPP 1.6 answer |
+|---|---|---|
+| Daily session limit | `NotAtThisTime` | `Blocked` |
+| Sessions at once limit | `ConcurrentTx` | `ConcurrentTx` |
+| Energy or spending limit | `NoCredit` | `Blocked` |
+
+- The portal and the mobile app refuse the start with `FLEET_USAGE_LIMIT_REACHED`.
+- A session that still starts, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the **Usage Limit Reached** station message. A refused start never counts toward the daily limit.
+- A running session's cost ceiling is never more than what the spending limits leave. It stops at the ceiling as described in [While Charging](#while-charging).
+- A running session stops when the month's energy reaches an energy limit, and it is billed up to the stop. The energy can pass the limit by what each running session charges between two meter readings.
+
+#### Usage Alerts
+
+The fleet's fleet users with `payments:read` and every active operator with `fleets:write` receive:
+
+- `fleet.UsageLimitWarning` when the use of an energy or spending limit of the fleet, a member or a fleet RFID card reaches **Usage Alert At (%)**.
+- `fleet.UsageLimitReached` when a limit is reached. The daily and sessions at once limits send only this alert.
+
+Each alert goes out once per limit and period. No alert goes out while **Enable Fleet** is off.
+
 ### Fleet Invoice
 
 The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `payments:read` permission to see it and `payments:write` to issue, send and correct it.
@@ -427,5 +535,7 @@ The CSMS also refuses to delete a fleet that still owns RFID cards and answers `
 Drivers receive `fleet.AccountBillingChanged` when their billing changes: when the fleet turns charge on account on or off, when it changes who receives the invoices, when they opt out or back in, and when they join or leave a fleet that bills on account. The session receipt of an account session names the fleet and says that no card was charged. For a session invoiced to the driver, it says that the session is invoiced to the driver monthly via the fleet.
 
 The fleet's fleet users with `payments:read` receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit, and `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
+
+The sender of a fleet invitation receives `fleet.InvitationAccepted`, `fleet.InvitationDeclined` or `fleet.InvitationExpired`. A driver with a portal account receives `fleet.InvitationExistingDriver` with a link to the portal's **Fleet Invitations** page. Anyone else receives `fleet.InvitationNewDriver` with a link to create an account and join. See [Usage Alerts](#usage-alerts) for the usage limit alerts.
 
 A new fleet user, and a fleet user an operator sends **Resend Invite** to, receives `operator.FleetManagerInvite` instead of the operator account email. It is a security template: changing it needs the `settings.system:write` permission.

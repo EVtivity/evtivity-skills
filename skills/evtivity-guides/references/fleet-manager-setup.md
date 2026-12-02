@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/guides/fleet-manager-setup. Do not 
 
 Give a fleet customer their own CSMS access, from creating the fleet manager to downloading the first fleet invoice.
 
-A fleet manager is a CSMS user who sees only the fleets assigned to them: when and where the fleet charged, the fleet invoices, and the fleet's RFID cards. This guide sets one up step by step. The operator steps need access to all sites and the `users:write` permission.
+A fleet manager is a CSMS user who sees only the fleets assigned to them: when and where the fleet charged, the fleet invoices, the fleet's RFID cards, and the fleet's members. This guide sets one up step by step. The operator steps need access to all sites and the `users:write` permission.
 
 ## Before You Start
 
@@ -48,7 +48,7 @@ On the fleet's **RFID Cards** tab, the fleet manager adds cards, gives them to m
 
 ![RFID Cards tab](https://www.evtivity.com/screenshots/csms/fleet-guide-cards.png)
 
-The **Monthly Limit** field of the edit dialog sets the most a card may cost in a calendar month. **This Month** shows what it spent.
+The **Monthly Limit** field of the edit dialog sets the most a card may cost in a calendar month. **This Month** shows what it spent. The same dialog sets the card's **Daily Session Limit**, **Sessions at Once Limit** and **Monthly Energy Limit (kWh)**, and **Where This RFID Card Charges**: the whole network, the fleet's stations, or chosen sites (see [Where an RFID Card Charges](https://www.evtivity.com/docs/csms/fleets#where-an-rfid-card-charges)).
 
 ![Monthly limit of an RFID card](https://www.evtivity.com/screenshots/csms/fleet-guide-card-limit.png)
 
@@ -69,6 +69,19 @@ With the **Manage Fleet Billing Profile** permission (`fleetBilling:write`), whi
 Click an invoice to open it and click **Download** for its PDF.
 
 ![Fleet invoice](https://www.evtivity.com/screenshots/csms/fleet-guide-invoice.png)
+
+## 8. Invite Members
+
+With the **Manage Fleet Members** permission, which the **Fleet Manager** role starts with, the fleet manager invites drivers on the fleet's **Drivers** tab:
+
+1. Click **Invite Driver**.
+2. Enter the driver's email address and click **Send Invitation**.
+
+The driver accepts in the driver portal, or creates an account from the email link. The **Invitations** card shows each invitation's status, and **Revoke** closes a pending one. The fleet manager can also remove members. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver).
+
+## 9. Set Usage Limits
+
+With `fleetBilling:write`, the fleet manager sets the fleet's usage limits in the **Usage Limits** card of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
 
 ## What a Fleet Manager Cannot Do
 

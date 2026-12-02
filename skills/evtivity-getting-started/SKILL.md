@@ -5,8 +5,8 @@ license: MIT
 compatibility: The setup script needs bash, git, curl, Docker with Docker Compose v2 and Node.js 24 or later with npm (the database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.1"
-  evtivity-commit: "6efb28ce1cc4332b618e2554dd8e6445c02e095d"
+  evtivity-release: "v0.1.53-beta.5"
+  evtivity-commit: "e9d3817481dbd641a1981f361948f0a01b2298b8"
   evtivity-docs-section: getting-started
 ---
 

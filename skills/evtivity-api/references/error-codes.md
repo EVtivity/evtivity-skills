@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -130,12 +130,17 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `FLEET_HAS_CARDS` | 409 | This fleet still owns RFID cards. Remove them from the fleet first. |
 | `FLEET_HAS_OPEN_BILLING` | 409 | The fleet has sessions billed to its account and cannot be deleted. Turn off account billing instead. |
 | `FLEET_HAS_RESERVATIONS` | 409 | The fleet has fleet reservations and cannot be deleted. Reservations are kept as history. |
+| `FLEET_INVITATION_ACCOUNT_EXISTS` | 409 | An account with this email already exists. Sign in to the driver portal to accept the invitation. |
+| `FLEET_INVITATION_NOT_FOUND` | 404 | The fleet invitation was not found. |
+| `FLEET_INVITATION_NOT_PENDING` | 409 | This invitation is no longer open. It was accepted, declined, revoked or has expired. |
+| `FLEET_INVITATION_RATE_LIMITED` | 429 | Too many invitations were sent. Try again later. |
 | `FLEET_INVOICE_NOTHING_TO_BILL` | 409 | The fleet has no unbilled sessions with a cost to invoice for this period. |
 | `FLEET_INVOICE_PERIOD_EXISTS` | 409 | The fleet already has an invoice for this period. Credit it to bill the period again. |
 | `FLEET_NOT_FOUND` | 404 | Fleet not found |
 | `FLEET_RESERVATION_ALREADY_CANCELLED` | 400 | Fleet reservation is already cancelled |
 | `FLEET_RESERVATION_CREATE_FAILED` | 400 | Failed to create fleet reservation |
 | `FLEET_RESERVATION_NOT_FOUND` | 404 | Fleet reservation not found |
+| `FLEET_USAGE_LIMIT_REACHED` | 402 | A usage limit of the fleet your charging is billed to is reached. |
 | `FLEET_USER_NO_FLEETS` |  | No fleets are assigned to you. Contact your operator. |
 | `FLEET_USER_PERMISSION_NOT_ALLOWED` | 400 | A fleet user cannot hold this permission |
 | `FORBIDDEN` | 403 | Forbidden |
@@ -170,7 +175,18 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_NO_DRIVER` | 400 | This invoice has no driver to send to |
 | `INVOICE_NO_DRIVER_EMAIL` | 400 | The driver of this invoice has no email address |
 | `INVOICE_NO_SESSIONS` | 400 | No uninvoiced sessions in the selected date range |
+| `LIMIT_CHECK_CONFIRMATION_REQUIRED` |  | Confirm sending without a full profile check. |
+| `LIMIT_CHECK_METHOD_NOT_PASSED` |  | This Charging Limit Check did not pass that method. |
+| `LIMIT_CHECK_NOT_FOUND` |  | Charging limit check not found. |
+| `LIMIT_CHECK_NOT_NEWEST` |  | Only the newest finished check, run on the station's current firmware and OCPP version, can be applied. |
+| `LIMIT_CHECK_NO_PROFILE_ID` |  | The station leaves no free profile ID for the test limits. |
+| `LIMIT_CHECK_RUNNING` |  | A charging limit check is already running for this station. |
+| `LIMIT_CHECK_STATION_NOT_IDLE` |  | The station is not idle: every connector must report Available. |
+| `LIMIT_CHECK_STEP_NOT_READY` |  | This step is not ready to send. |
 | `LOAD_ALLOCATION_RANGE_TOO_LONG` | 400 | The time range is longer than 31 days |
+| `LOAD_LIMIT_METHOD_NEEDS_STATION_MODE` | 409 | This station has unit fuse ratings and EVtivity balances each EVSE, so it takes EVSE Default Limits only. To use the Whole-Station Limit, let the station balance its EVSEs. |
+| `LOAD_MIN_POWER_DC_ONLY` | 400 | A minimum power applies to DC EVSEs only, and this station has none. AC sessions keep their 6 A floor. |
+| `LOAD_MIN_POWER_EXCEEDS_CAPACITY` | 400 | Together with the DC minimums of all other stations under {{nodeName}}, the minimum power ({{minPowerKw}} kW) exceeds its continuous capacity ({{capacityKw}} kW). |
 | `LOAD_NOT_FOUND` | 404 | Load not found |
 | `LOCAL_CA_EXISTS` | 409 | A local contract CA already exists |
 | `LOCAL_CA_NOT_CONFIGURED` | 409 | Create the local contract CA first |
@@ -277,6 +293,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PNC_CONTRACT_NOT_FOUND` | 404 | Plug & Charge contract not found |
 | `PNC_CONTRACT_TOKEN_LOCKED` | 409 | This token belongs to a Plug & Charge contract. Manage it through the driver's contracts. |
 | `PNC_DISABLED` |  | Plug & Charge is disabled |
+| `PNC_PROVIDER_INCOMPLETE` | 400 | The Plug & Charge provider settings are incomplete. The local provider needs a contract CA and an eMAID country and provider ID. Hubject needs a base URL, client ID, client secret and token URL. |
 | `PORTAL_ALREADY_ACTIVE` | 409 | Driver already has portal access |
 | `PORTAL_REGISTRATION_DISABLED` | 403 | Driver self-registration is disabled. Contact your operator to be invited. |
 | `PREPAID_BALANCE_CONFLICT` | 409 | The prepaid balance changed since you opened the form, for example after a session. Reload the token and enter the balance again. |
@@ -368,6 +385,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `STATION_HAS_SIM` | 409 | This station already has a SIM attached. Detach it first |
 | `STATION_ID_EXISTS` | 409 | A station with this name already exists. Please choose a different name. |
 | `STATION_NOT_FOUND` | 400, 404 | Station not found |
+| `STATION_NOT_ON_SITE` |  | The station has no site. |
 | `STATION_OFFLINE` | 400, 403, 409 | Station is offline |
 | `STATION_ONLINE` | 409 | The station is online. Stop the session at the station instead. |
 | `STATION_REJECTED` | 502 | Station rejected start: ... |

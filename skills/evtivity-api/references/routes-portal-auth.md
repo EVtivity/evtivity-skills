@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Auth
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -28,3 +28,5 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/portal/auth/webauthn/verify` | public | Complete the MFA step with a passkey or security key |
 | POST | `/v1/portal/auth/passkey/options` | public | Start a passkey sign-in |
 | POST | `/v1/portal/auth/passkey/verify` | public | Sign in with a passkey |
+| POST | `/v1/portal/auth/fleet-invitation` | public | Read a fleet invitation by its emailed token |
+| POST | `/v1/portal/auth/register-invitation` | public | Register through a fleet invitation |

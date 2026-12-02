@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Driver
 
-Generated from EVtivity CSMS v0.1.53-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 6efb28ce1cc4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.5 (https://github.com/EVtivity/evtivity-csms, commit e9d3817481db) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -33,6 +33,9 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/portal/driver/avatar/image` | driver | Confirm an uploaded avatar image |
 | GET | `/v1/portal/driver/notification-preferences` | driver | Get driver notification preferences |
 | PUT | `/v1/portal/driver/notification-preferences` | driver | Update driver notification preferences |
+| GET | `/v1/portal/fleet-invitations` | driver | List the fleet invitations of the driver |
+| POST | `/v1/portal/fleet-invitations/{id}/accept` | driver | Accept a fleet invitation |
+| POST | `/v1/portal/fleet-invitations/{id}/decline` | driver | Decline a fleet invitation |
 | GET | `/v1/portal/favorites` | driver | List favorite stations |
 | POST | `/v1/portal/favorites` | driver | Add a station to favorites |
 | GET | `/v1/portal/favorites/check/{stationId}` | driver | Check if a station is favorited |
