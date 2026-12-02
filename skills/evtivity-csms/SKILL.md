@@ -64,6 +64,8 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Firmware campaigns, signed firmware | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
 | Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
 | Panels, circuits, power allocation | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
+| Sharing, pausing and resuming charging, idle points | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
+| Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
@@ -172,7 +174,7 @@ Confirm: the group Schedule tab, and the station Pricing tab or `GET /v1/station
 - Window errors: `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG` (`reservation.maxHours`, default 3), `RESERVATION_CONFLICT`.
 - Operator cancels charge a fee only with **Charge cancellation fee** ticked, inside the window.
 
-### Smart charging and load management (`references/smart-charging.md`, `references/load-management.md`)
+### Smart charging and load management (`references/smart-charging.md`, `references/load-management.md`, `references/load-management-sharing.md`, `references/load-management-limit-methods.md`)
 
 - Smart charging: Settings > Smart Charging > Create. Pick a purpose, Absolute or Recurring, stack level, periods and a target filter. Check **Matching Stations**, then **Push to Stations**.
 - Load management: Site > Load Mgmt. Add panels and circuits, assign stations to circuits, add unmanaged loads. Toggle **Enable Load Management**, pick Equal Share or Priority Based (1 to 10, default 5). Stations without a circuit are not managed.
