@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.7 (https://github.com/EVtivity/evtivity-csms, commit 530cc2de9b4b) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.8 (https://github.com/EVtivity/evtivity-csms, commit 48d7f0b43d0a) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -374,6 +374,8 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SITE_HAS_STATIONS` | 409 | Cannot delete site with stations. Remove or reassign stations first. |
 | `SITE_NOT_FOUND` | 404 | Site not found |
 | `SITE_PAYMENT_CONFIG_IN_USE` | 409 | This site's payment configuration has payments and cannot be deleted. Disable it instead. |
+| `SITE_SIMULATION_RUNNING` | 409 | A simulation already runs at this site. |
+| `SITE_SIMULATION_UNAVAILABLE` | 409 | This site cannot run a simulation now. |
 | `SMS_NOT_CONFIGURED` | 400 | SMS provider not configured |
 | `SMS_SEND_FAILED` | 500 | Failed to send SMS |
 | `SSO_DISABLED` | 400 | SSO is not configured |

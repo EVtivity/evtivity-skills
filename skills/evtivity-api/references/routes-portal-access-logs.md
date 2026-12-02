@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Access Logs
 
-Generated from EVtivity CSMS v0.1.53-beta.7 (https://github.com/EVtivity/evtivity-csms, commit 530cc2de9b4b) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.8 (https://github.com/EVtivity/evtivity-csms, commit 48d7f0b43d0a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

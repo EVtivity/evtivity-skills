@@ -1,6 +1,6 @@
 # EVtivity API routes: Sites
 
-Generated from EVtivity CSMS v0.1.53-beta.7 (https://github.com/EVtivity/evtivity-csms, commit 530cc2de9b4b) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.8 (https://github.com/EVtivity/evtivity-csms, commit 48d7f0b43d0a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -44,4 +44,7 @@ A `write` permission includes `read` for the same resource.
 | DELETE | `/v1/sites/{id}/electricity-rates/{periodId}` | sites:write | Delete an electricity rate period |
 | POST | `/v1/sites/{id}/electricity-cost/recalculate` | sites:write | Fill missing electricity costs from the site rates |
 | GET | `/v1/sites/{id}/ocpp-messages` | stations:read | List the live OCPP messages of a site |
+| GET | `/v1/sites/{id}/simulation` | stations:read | Get the automatic simulation of a site |
+| POST | `/v1/sites/{id}/simulation` | stations:write | Start the automatic simulation of a site |
+| POST | `/v1/sites/{id}/simulation/stop` | stations:write | Stop the automatic simulation of a site |
 | GET | `/v1/sites/{id}/neighbors` | sites:read | Get previous and next entity IDs in default list order |
