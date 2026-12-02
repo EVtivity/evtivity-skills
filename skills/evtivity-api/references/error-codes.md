@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.6 (https://github.com/EVtivity/evtivity-csms, commit d85c9a08262d) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.7 (https://github.com/EVtivity/evtivity-csms, commit 530cc2de9b4b) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 

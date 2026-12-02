@@ -1,6 +1,6 @@
 # EVtivity API routes: Reservations
 
-Generated from EVtivity CSMS v0.1.53-beta.6 (https://github.com/EVtivity/evtivity-csms, commit d85c9a08262d) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.7 (https://github.com/EVtivity/evtivity-csms, commit 530cc2de9b4b) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
