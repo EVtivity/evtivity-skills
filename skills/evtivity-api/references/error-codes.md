@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.12 (https://github.com/EVtivity/evtivity-csms, commit 6527d4a3f6b1) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.13 (https://github.com/EVtivity/evtivity-csms, commit 252fc868180f) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -363,6 +363,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SESSION_STOP_REJECTED` | 409 | The station rejected the stop request. The session is still charging. |
 | `SESSION_VEHICLE_OPERATOR_ASSIGNED` | 409 | An operator assigned the vehicle of this session for the depot charging plan; only an operator can change it. |
 | `SETTING_NOT_FOUND` | 404 | Setting not found |
+| `SIMULATOR_CLIENT_CERTIFICATE_REQUIRED` | 409 | This simulator uses security profile 3 and has no client certificate, on its station record or in the simulator deployment, so it cannot connect |
 | `SIM_ACTION_UNSUPPORTED` | 409 | The SIM provider does not support this action for this SIM |
 | `SIM_ATTACHED` | 409 | Detach the SIM from its station before deleting it |
 | `SIM_ATTACHED_ELSEWHERE` | 409 | This SIM is attached to another station |

@@ -5,8 +5,8 @@ license: MIT
 compatibility: Requires bash, Docker with Docker Compose v2 and curl. Written for Docker Compose installs; the symptoms and fixes also apply to Helm and AWS deployments.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.12"
-  evtivity-commit: "6527d4a3f6b17c1f0ee023597924fb09cbc4aef3"
+  evtivity-release: "v0.1.53-beta.13"
+  evtivity-commit: "252fc868180ffd7c4bf811b1aff26de8a6b3ef43"
 ---
 
 # EVtivity troubleshooting

@@ -5,8 +5,8 @@ license: MIT
 compatibility: Requires the GitHub CLI (gh) signed in to a GitHub account. The diagnostics step needs bash, Docker and curl.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.12"
-  evtivity-commit: "6527d4a3f6b17c1f0ee023597924fb09cbc4aef3"
+  evtivity-release: "v0.1.53-beta.13"
+  evtivity-commit: "252fc868180ffd7c4bf811b1aff26de8a6b3ef43"
 ---
 
 # Report an EVtivity issue
