@@ -5,8 +5,8 @@ license: MIT
 compatibility: Examples use curl and jq against a running EVtivity API (default http://localhost:7102 with Docker Compose).
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.9"
-  evtivity-commit: "568215d25e08ded191889954203e847006b986d9"
+  evtivity-release: "v0.1.53-beta.10"
+  evtivity-commit: "816c584528b3c48cffb8a9e3c59fe5eedf147f34"
 ---
 
 # EVtivity REST API
