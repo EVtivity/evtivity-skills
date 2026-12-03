@@ -14,7 +14,7 @@ Reports require admin-level access.
 
 ## Report Types
 
-The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site or station. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, and NEVI Compliance.
+The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site or station. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, Tariff Usage, and NEVI Compliance.
 
 ![Reports History tab](https://www.evtivity.com/screenshots/csms/reports-history-tab.png)
 
@@ -67,11 +67,15 @@ The By Site table adds **Energy (kWh)**, and a **Payments** table totals payment
 
 ### Sessions report
 
-One row per session, with **Cost (incl. tax)** (the final cost, or the running cost while the session is active), **Cost Final** (`yes` once the session has its final cost), **Net**, **Tax**, **Tax Rate (%)**, **Refunded**, and **Currency**. Net and tax are the split stored with the session's cost. Each session's amounts are in its own currency. After the station, the CSV and Excel files list **Unit**, **EVSE**, **Connector**, and **Connector Type**, empty when unknown.
+One row per session, with **Cost (incl. tax)** (the final cost, or the running cost while the session is active), **Cost Final** (`yes` once the session has its final cost), **Net**, **Tax**, **Tax Rate (%)**, **Refunded**, and **Currency**. Net and tax are the split stored with the session's cost. Each session's amounts are in its own currency. After the station, the CSV and Excel files list **Unit**, **EVSE**, **Connector**, and **Connector Type**, empty when unknown. After the site, they list **Pricing Group** and **Tariff**: every tariff the session used, in the order it used them, and their pricing groups.
 
 ### Driver Activity report
 
 **Total Spend (incl. tax)** per driver uses the revenue definition: final costs minus refunds.
+
+### Tariff Usage report
+
+One row per pricing group and tariff, for the sessions that started in the period: **Sessions**, **Energy (kWh)**, **Charging Time (h)**, **Charged (incl. tax)**, and **Currency**. A session that switched tariffs during charging counts in each tariff it used, with the energy, time, and amount of its part on that tariff. A reservation fee counts in the session's first tariff. **Charged** counts ended sessions only, before refunds, and each currency has its own rows. Sessions without a tariff show as **No Tariff**. Generating the report needs the Pricing read permission, and the **Charged** and **Currency** columns need the Payments read permission.
 
 ## Sustainability Report
 
