@@ -25,7 +25,7 @@ The portal then asks you to check your inbox. Open the verification link, then s
 
 A phone number can be used for at most three new accounts in 24 hours.
 
-If the operator has disabled portal self-registration (`portal.registrationEnabled = false`), the login screen shows no **Create One** link, opening `/register` takes you to the login screen, and the API refuses a registration with `PORTAL_REGISTRATION_DISABLED`. The mobile app behaves the same. In that case, the operator creates your account and sends you an invitation. See [Accept an Invitation](#accept-an-invitation).
+If the operator has turned off **Allow Driver Sign-Up** in Settings > Integrations & Features > Driver Sign-Up (`portal.registrationEnabled`), the login screen shows no **Create One** link, opening `/register` takes you to the login screen, and the API refuses a registration with `PORTAL_REGISTRATION_DISABLED`. The mobile app behaves the same. In that case, the operator creates your account and sends you an invitation. See [Accept an Invitation](#accept-an-invitation).
 
 ## Accept an Invitation
 

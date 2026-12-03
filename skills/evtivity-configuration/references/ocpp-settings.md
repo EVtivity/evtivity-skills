@@ -100,7 +100,7 @@ The CSMS pings a station only when it received nothing from it for the station's
 These are configured through the CSMS settings UI, not environment variables:
 
 - **Data plan settings**: the heartbeat interval, meter value settings and CSMS ping interval of the Wi-Fi or wired and Cellular data plans. Each station uses one plan. See [Data Usage Defaults](https://www.evtivity.com/docs/configuration/data-usage-defaults) and [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations).
-- **Offline command queue TTL**: Default 24 hours. Commands queued for offline stations expire after this duration.
+- **Offline Command Expiry (hours)**: 1 to 8760 hours, default 24, in Settings > Integrations & Features > OCPP. A command queued for an offline station is dropped when the station does not reconnect within this time.
 
 ## Message Pipeline
 

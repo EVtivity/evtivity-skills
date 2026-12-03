@@ -137,7 +137,7 @@ A prepaid card holds a balance in the company currency. Check **Prepaid card** o
 
 The driver gets two notices from the **Prepaid Cards** group on the Driver Events tab ([Notifications](https://www.evtivity.com/docs/csms/notifications#driver-events)):
 
-- `prepaid.LowCredit` - a debit took the balance below the low credit threshold. Each drop below the threshold sends it once. You set the threshold on the General tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings#general).
+- `prepaid.LowCredit` - a debit took the balance below the low credit threshold. Each drop below the threshold sends it once. You set the threshold on the Prepaid Cards tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings#prepaid-cards).
 - `prepaid.CreditExhausted` - the CSMS stopped a session because its prepaid credit ran out. The station also shows a short message on its screen, which you edit with the station messages in [Settings](https://www.evtivity.com/docs/csms/settings#messages).
 
 ## Notifications

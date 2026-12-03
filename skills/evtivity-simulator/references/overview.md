@@ -101,7 +101,7 @@ The **Automatic Simulation** card keeps simulated cars charging on the simulated
 
 ### Who Sees It
 
-The card shows in the **Station Live View** tab of the site's [Load Management](https://www.evtivity.com/docs/csms/load-management#station-live-view) tab when:
+The card shows in the **Live View** tab of the site's [Load Management](https://www.evtivity.com/docs/csms/load-management#live-view) tab when:
 
 - You have the `stations:write` and `loadManagement:write` permissions.
 - The site has at least one enabled simulated station. See [Managing Simulated Stations](https://www.evtivity.com/docs/simulator/stations).
@@ -110,7 +110,7 @@ A run starts only while at least one of those stations is online.
 
 ### Start a Run
 
-1. Open the site, then its **Load Management** tab, then the **Station Live View** tab.
+1. Open the site, then its **Load Management** tab, then the **Live View** tab.
 2. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations.
 3. Pick the **Run Length**: 15 minutes, 30 minutes, 1 hour, 2 hours (the default), 4 hours, 8 hours or 24 hours.
 4. Click **Start Simulation**.

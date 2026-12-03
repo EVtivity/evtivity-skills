@@ -21,10 +21,9 @@ The settings of the site (**Allocation Strategy**, **Enable Load Management** an
 | Tab | What it holds |
 |---|---|
 | **Electrical Infrastructure** | The tree of transformers, panels, circuits, stations and units, and the details of the selected item. It opens first. |
-| **Station Live View** | One card per station with a charging session, live. See [Station Live View](#station-live-view). |
-| **Energy Storage and Solar** | The batteries and solar arrays of the site. See [Energy Storage and Solar](#energy-storage-and-solar). |
-| **Allocation Chart** | The limits sent over time and the CSV export. See [Allocation Chart](#allocation-chart). |
-| **Allocations** | The allocation changes, each with its time. See [Allocation Log and Export](#allocation-log-and-export). |
+| **Live View** | One card per station with a charging session, live. See [Live View](#live-view). |
+| **Allocation** | The **Allocation Chart** card with the limits sent over time and the CSV export, then the **Allocations** card with the allocation changes, each with its time. See [Allocation Chart](#allocation-chart) and [Allocation Log and Export](#allocation-log-and-export). |
+| **Battery and Solar** | The batteries and solar arrays of the site. See [Battery and Solar](#battery-and-solar). |
 
 A tab loads its data when you first open it and keeps its state while you switch tabs. A link to a station of the tree opens the **Electrical Infrastructure** tab.
 
@@ -125,13 +124,13 @@ Below a three-phase panel, a three-phase step-down transformer carries the load 
 
 Deleting a transformer keeps the panels it feeds. They no longer have its limit. Deleting a panel also deletes the step-down transformers fed from it.
 
-## Energy Storage and Solar
+## Battery and Solar
 
-The **Energy Storage and Solar** card lists the batteries and solar arrays of the site with their rating, **Connection Point**, **Supply** state, **Last Reading** (time, kW and state of charge) and **Credit**. A battery or solar array raises the capacity above its connection point while a fresh reading arrives.
+The **Battery and Solar** card lists the batteries and solar arrays of the site with their rating, **Connection Point**, **Supply** state, **Last Reading** (time, kW and state of charge) and **Credit**. A battery or solar array raises the capacity above its connection point while a fresh reading arrives.
 
 ### Add a Battery or Solar Array
 
-1. On the **Load Management** tab, open the **Energy Storage and Solar** tab and click **Add Battery or Solar**.
+1. On the **Load Management** tab, open the **Battery and Solar** tab and click **Add Battery or Solar**.
 2. Enter:
    - **Type**: **Battery** or **Solar**
    - **Name**
@@ -250,7 +249,7 @@ EVtivity does not connect to an EMS directly, for example over Modbus, SunSpec o
 5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on the station pane takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Stations Not on a Circuit**. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-methods#run-the-charging-limit-check) on each station you add.
 6. Add unmanaged loads to panels or circuits if applicable.
 7. Add the site's transformers and link them to their panels (see [Transformers](#transformers)).
-8. Add batteries and solar arrays and their connection points (see [Energy Storage and Solar](#energy-storage-and-solar)).
+8. Add batteries and solar arrays and their connection points (see [Battery and Solar](#battery-and-solar)).
 
 ![Add Station dialog of a circuit](https://www.evtivity.com/screenshots/csms/site-load-management-assign-station.png)
 
@@ -436,16 +435,15 @@ Each tab of the Load Management tab shows part of the status:
   - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
   - **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity, with the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
   - **Over Limit From Stations Load Management Cannot Control**: an alert at the top of **Electrical Infrastructure** while stations that do not answer put a limit point over its limit.
-- **Station Live View**: the stations with a charging session, their limits and their sessions.
-- **Energy Storage and Solar**: Each battery and solar array with its supply state, last reading and credit.
-- **Allocation Chart**: The limits sent over time, the sessions and tariffs, and the CSV export.
-- **Allocations**: Timestamped log of allocation changes. The list loads while its tab is open.
+- **Live View**: the stations with a charging session, their limits and their sessions.
+- **Allocation**: the **Allocation Chart** card with the limits sent over time, the sessions and tariffs, and the CSV export. Below it, the **Allocations** card, a timestamped log of allocation changes. The list loads while its tab is open.
+- **Battery and Solar**: each battery and solar array with its supply state, last reading and credit.
 
 Data refreshes every 5 seconds automatically.
 
-## Station Live View
+## Live View
 
-The **Station Live View** tab shows one card per station of the site with a charging session. Stations without a charging session are not shown. When no station charges, the tab says so. The tab is read only: change a station in the **Electrical Infrastructure** tab.
+The **Live View** tab shows one card per station of the site with a charging session. Stations without a charging session are not shown. When no station charges, the tab says so. The tab is read only: change a station in the **Electrical Infrastructure** tab.
 
 Each card shows:
 

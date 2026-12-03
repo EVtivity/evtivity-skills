@@ -40,7 +40,7 @@ Use it for planned electrical work, firmware rollouts, software upgrades, networ
 
 ## Rollout in the Background
 
-Creating, ending, or editing a maintenance window returns immediately. The per-station work -- OCPP commands, display messages, reservation cancellations, session stops -- runs as a background job in the worker, so a 90-station site never ties up the dashboard request. Stations are commanded 10 at a time, and jobs for the same site always run one after another (including when the worker is scaled to multiple replicas), so the start of one window and the end of another can never interleave on a station.
+Creating, ending, or editing a maintenance window returns immediately. The per-station work (OCPP commands, display messages, reservation cancellations, session stops) runs as a background job in the worker, so a 90-station site never ties up the dashboard request. Stations are commanded 10 at a time, and jobs for the same site always run one after another (including when the worker is scaled to multiple replicas), so the start of one window and the end of another can never interleave on a station.
 
 Each action is its own run: starting the window, adding stations, removing stations, and ending the window each produce a separate background job with its own per-station results.
 
@@ -56,7 +56,7 @@ The Maintenance Windows table shows three rollout columns. Each counts stations 
 | **Re-asserted** | Stations that reconnected mid-window and were commanded offline again, out of all such reconnects. A station that missed the initial run is covered here. |
 | **Restored** | Stations confirmed back in service after the window ended, was cancelled, or stations were removed from it, out of all stations commanded back. |
 
-A green badge (for example "96 of 96") means every commanded station accepted. A yellow badge means some stations did not confirm -- click the row for per-station details.
+A green badge (for example "96 of 96") means every commanded station accepted. A yellow badge means some stations did not confirm. Click the row for per-station details.
 
 ## Station Results
 
@@ -70,7 +70,7 @@ Clicking a Maintenance Windows row opens the Station Results page: one row per s
 | `rejected` | The station refused the command. |
 | `scheduled` | The station accepted but will apply the change when its current transaction ends. |
 | `offline` | The station was not connected when the command was sent. It is re-asserted automatically when it reconnects. |
-| `failed` | The station did not answer within 35 seconds. The command may still have applied late -- check Current Status. |
+| `failed` | The station did not answer within 35 seconds. The command may still have applied late. Check Current Status. |
 
 **Current Status** is computed live from the station and uses the same status badge as the station list. It is the ground truth when a snapshot or timeout looks ambiguous.
 
@@ -135,6 +135,8 @@ A maintenance window covers a site or a subset of its stations for a planned per
 | Key | Default | Description |
 | --- | --- | --- |
 | `maintenance.defaultMessageTemplate` | `This site is temporarily unavailable for maintenance. {{reason}}` | Handlebars template rendered on station displays during a window. Variables: `companyName`, `siteName`, `endTime`, `durationMinutes`, `reason`. Only variables, comments, and `{{#if}}` / `{{#unless}}` blocks on one variable are allowed, here and in an event's custom message. |
+
+Edit the default message in **Default Message** on the **Maintenance Message** card, Settings > Integrations & Features > Messages. See [Messages](https://www.evtivity.com/docs/csms/settings#messages).
 
 ## Audit Trail
 

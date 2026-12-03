@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.53-beta.10 (https://github.com/EVtivity/evtivity-csms, commit 816c584528b3) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.11 (https://github.com/EVtivity/evtivity-csms, commit 13a9b6cc6ded) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -48,7 +48,7 @@ A `write` permission includes `read` for the same resource.
 | Reports | 13 | `references/routes-reports.md` |
 | NEVI | 6 | `references/routes-nevi.md` |
 | Webhooks | 3 | `references/routes-webhooks.md` |
-| Invoices | 12 | `references/routes-invoices.md` |
+| Invoices | 22 | `references/routes-invoices.md` |
 | Support Cases | 16 | `references/routes-support-cases.md` |
 | Portal Vehicles | 6 | `references/routes-portal-vehicles.md` |
 | Portal Invoices | 3 | `references/routes-portal-invoices.md` |

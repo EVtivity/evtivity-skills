@@ -27,7 +27,7 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 | `SEED_DEMO` | `false` | Read by `npm run db:seed`. Set to `true` to populate demo data (stations, sessions, drivers) when seeding. When `false`, only settings, roles, and the admin user are created. The migrate container does not auto-seed; seeding is always explicit. The demo data includes 2,000 simulated stations, which need large database storage once the simulator connects them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention). |
 | `SEED_CSS_TARGET_URL` | `ws://ocpp:7103` | Override for the OCPP URL written to simulator station rows by the demo seed, as reachable from the simulator container. |
 | `SEED_CSS_TLS_TARGET_URL` | `wss://ocpp:8443` | TLS variant of the seeded simulator target URL. |
-| `REGISTRATION_POLICY` | `approval-required` | Station onboarding policy at first install. `approval-required` or `open`. Change later via dashboard, API, or Helm. |
+| `REGISTRATION_POLICY` | `approval-required` | Station onboarding policy at first install. `approval-required` or `open`. Change it later in the dashboard or with the API. |
 
 ## Initial Seed Credentials
 
@@ -144,7 +144,7 @@ Read by the API and worker.
 
 | Variable | Default | Description |
 |---|---|---|
-| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Energy Storage and Solar](https://www.evtivity.com/docs/csms/load-management#energy-storage-and-solar). |
+| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar). |
 
 ## Integrations
 

@@ -275,6 +275,23 @@ Changing the profile needs the `fleets:write` permission. Every change is record
 
 A [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) with the **Manage Fleet Billing Profile** permission (`fleetBilling:write`) edits the billing contacts, the legal name and address, the VAT ID or tax ID, and the invoice language of its own fleets. The payment terms, the invoice date and automatic monthly invoicing stay with operators. The VAT ID is printed on the invoice: a new one applies to invoices issued after the change, and invoices already issued keep theirs. Every change of the VAT ID notifies the operators who manage fleet billing (users with access to every site who hold `payments:write` or `fleetBilling:write`), and every change shows in the fleet history under the name of the user who made it. Billing contacts are not verified before invoices are sent to them, whoever adds them.
 
+### Invoice Template and Discount
+
+The **Billing Profile** card also sets the look of the fleet's invoices and an optional discount.
+
+- **Invoice Template**: the [invoice template](https://www.evtivity.com/docs/csms/settings#invoice-templates) of the fleet invoices, the fleet's member invoices, and their credit notes. **Default Template** uses the default template. The field shows to users with the `settings.invoiceTemplates:read` permission. An archived template cannot be picked.
+- **Invoice Discount**: a discount on every line of the fleet's and its members' account invoices, applied when the invoice is issued.
+  - **No Discount** (the default).
+  - **Percent of Each Line**: a **Percent** from 0.01 to 100 with at most two decimals. Each line gets that share of its net amount off, rounded to the cent.
+  - **Fixed Amount per Session**: an **Amount per Session (Net)** above 0. It is split over the lines of each session by their net amount and never exceeds the session's net.
+  - **Discount Label**: printed under each discounted line, 1 to 100 characters. Required with a discount.
+
+The form shows an example of the discount. Tax is calculated on the discounted amount, and the totals and the tax summary add up the discounted lines. The PDF prints a discount row with the label and the amount under each discounted line, and a **Discounts** row in the totals. The invoice pages of the CSMS and the portal show the same amounts.
+
+An issued invoice keeps its template and its discount. A changed or removed rule applies to invoices issued after the change. A credit note reverses the discounted amounts exactly. The credit limit counts sessions at their full cost. Revenue counts the discounted amount once the invoice is paid. Card-paid driver invoices never get a discount.
+
+Only operators set the template and the discount: they need `fleets:write`, `payments:write`, and access to all sites. A fleet user cannot change them. A discount cannot be set while services of an earlier release are still connected (`FLEET_BILLING_OLD_PODS_CONNECTED`). Removing a discount is always allowed. Every change is recorded in the fleet history.
+
 ### Which Fleet Bills a Driver
 
 A driver can belong to several fleets. The oldest membership in a fleet with charge on account wins, as long as the driver has not opted out there. With fleets turned off in the settings, every driver pays by card.
@@ -425,7 +442,7 @@ Each alert goes out once per limit and period. No alert goes out while **Enable 
 The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `payments:read` permission to see it and `payments:write` to issue, send and correct it.
 
 1. Open the fleet and select the **Billing** tab.
-2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice.
+2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice. For a fleet with an invoice discount, the amounts are before the discount. The invoice applies the discount when it is issued.
 3. Click **Generate Invoice** and confirm.
 
 ![Unbilled sessions of the fleet](https://www.evtivity.com/screenshots/csms/fleet-billing-unbilled.png)
@@ -446,7 +463,7 @@ A credit note cancels the whole invoice and is emailed to the billing contacts (
 
 ### Monthly Run
 
-The monthly run invoices every fleet with **Automatic monthly invoice** checked for the previous calendar month. From the **Monthly Fleet Invoice Day** (**Settings** > **Payment** > **General**, 1 to 28, default 1, in the system time zone) to the end of the month, it checks every hour and issues the invoice of each such fleet that has no invoice for that month yet. The invoice is the same as one from **Generate Invoice**, and it is emailed to the billing contacts. A month with nothing to bill issues nothing. A fleet that no longer charges on account still gets its unbilled sessions invoiced. Each month gets its own invoice, which bills only the sessions that ended in that month. If the run missed a month, for example because the worker was down for the whole window, it bills the oldest missed month first and the next month on a later run.
+The monthly run invoices every fleet with **Automatic monthly invoice** checked for the previous calendar month. From the **Monthly Fleet Invoice Day** (**Settings** > **Payment** > **Invoices**, 1 to 28, default 1, in the system time zone) to the end of the month, it checks every hour and issues the invoice of each such fleet that has no invoice for that month yet. The invoice is the same as one from **Generate Invoice**, and it is emailed to the billing contacts. A month with nothing to bill issues nothing. A fleet that no longer charges on account still gets its unbilled sessions invoiced. Each month gets its own invoice, which bills only the sessions that ended in that month. If the run missed a month, for example because the worker was down for the whole window, it bills the oldest missed month first and the next month on a later run.
 
 The run never issues a second invoice for a month, and it does not bill a month whose invoice was credited. After a credit note, generate the corrected invoice on the **Billing** tab.
 

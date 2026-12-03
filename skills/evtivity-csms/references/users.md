@@ -205,7 +205,7 @@ These features span every site and need all-site access:
 - Creating sites
 - Importing, attaching, confirming, deactivating, reactivating, and deleting SIMs, and SIMs without a confirmed attachment to a station of the user's sites
 
-A site-restricted user keeps the **Payment** (site configurations only), **API Keys**, **Firmware Campaign**, **Station Configurations**, **Smart Charging**, and **Conformance** tabs. With the permission to read system settings, the **Payment** tab also shows three company-wide settings read-only: **Low Credit Notice Threshold**, **Payment Terms (days)**, and **Monthly Fleet Invoice Day**. A notice says that only users with access to all sites can change them.
+A site-restricted user keeps the **Payment** (site configurations only), **API Keys**, **Firmware Campaign**, **Station Configurations**, **Smart Charging**, and **Conformance** tabs. With the permission to read system settings, the **Payment** tab also shows the **Prepaid Cards** and **Invoices** sub-tabs read-only and opens on Prepaid Cards. They hold the company-wide **Low Credit Notice Threshold**, **Payment Terms (days)**, **Monthly Fleet Invoice Day**, and **Attach the PDF to Driver Invoice Emails**. A notice says that only users with access to all sites can change them.
 
 The dashboard hides these controls from a site-restricted user. A page opened by its address shows **Access to every site required** or returns to an allowed page. The API answers these requests as if the item does not exist (404). Users with the read permission can still view pricing groups, tariffs, holidays, and notification templates.
 

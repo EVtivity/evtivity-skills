@@ -103,7 +103,7 @@ The Gateway creates a `type: LoadBalancer` Service. DNS records for each hostnam
 
 Bus depot systems connect to `wss://<api host>/vdv463`. The API route carries it, WebSocket upgrades included, so it needs no route of its own. The API accepts these connections only over TLS: end TLS at the gateway and set `api.env.trustProxy` to the gateway pod range, so the API trusts the forwarded protocol.
 
-`appSettings.features.vdv463Enabled` turns the interface on or off. It is empty by default, which keeps the value set in the dashboard (off on a fresh install). The chart writes it only when you set `true` or `false`. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
+Turn the interface on in the CSMS settings (off on a fresh install). See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
 
 ## OCPP TLS
 
@@ -326,7 +326,7 @@ Database migrations run as a Helm hook job with the migrate image:
 - Init container waits for PostgreSQL
 - `backoffLimit: 1`
 
-The job runs on both `helm install` and `helm upgrade` before Helm creates or updates the Deployments, so pods never start against an empty or old schema. If a migration fails, the release fails and the old pods keep running. During an install the chart ConfigMap and Secret do not exist yet, so the job reads `DATABASE_URL` from a short-lived hook Secret rendered from `secrets.databaseUrl` and removed after the hooks succeed, from `secrets.existingSecret`, or, with credential rotation, from the owner connection in `<fullname>-credentials`. The settings seed job (`post-install`, `post-upgrade`, weight 1) runs after the migration.
+The job runs on both `helm install` and `helm upgrade` before Helm creates or updates the Deployments, so pods never start against an empty or old schema. If a migration fails, the release fails and the old pods keep running. During an install the chart ConfigMap and Secret do not exist yet, so the job reads `DATABASE_URL` from a short-lived hook Secret rendered from `secrets.databaseUrl` and removed after the hooks succeed, from `secrets.existingSecret`, or, with credential rotation, from the owner connection in `<fullname>-credentials`. The settings job (`post-install`, `post-upgrade`, weight 1) runs after the migration and writes the deployment settings. See [Settings in Deployment Values](#settings-in-deployment-values).
 
 Helm waits for the job up to the `--timeout` of the `helm` command (default 5 minutes). Some migrations build indexes concurrently, which can take a long time on a large database, so run `helm upgrade` on a large database with a longer timeout, for example `--timeout 60m`. If Helm times out, the release fails while the job keeps working. The next `helm upgrade` runs the job again, which waits for a migration still in progress and skips the work already done.
 
@@ -461,46 +461,44 @@ Key sections in `values.yaml`:
 | `initialAdmin.*` | Admin user creation settings |
 | `monitoring.*` | Prometheus, Grafana, Loki, Alloy config |
 | `storage.*` | Image origins of an S3-compatible storage provider (`storage.imgSrc`) |
-| `appSettings.*` | Application settings seeded into the database |
+| `appSettings.*` | Deployment settings written into the database, see [Settings in Deployment Values](#settings-in-deployment-values) |
 
-### Currency and price settings
+### Settings in Deployment Values
 
-These `appSettings` keys seed the matching dashboard settings. Leave a key empty to keep the value set in the dashboard. A fresh install then starts at the default. The chart fails to render with an unsupported value.
+The settings job runs at every install and upgrade. It writes only deployment settings from `appSettings` into the database:
+
+| Group | Values | Settings |
+|-------|--------|----------|
+| Secrets | `appSettings.sensitive.*`, or `appSettings.sensitive.existingSecret` | Every setting ending in `Enc`, stored encrypted |
+| Object storage | `appSettings.s3.*` | `s3.*`, see [Storage settings](#storage-settings) |
+| Mobile app | `appSettings.mobile.*` | `mobile.*`, see [Payment settings](#payment-settings) |
+| Network limits | `appSettings.notifications.webhookAllowedPrivateHosts`, `appSettings.guest.startsPerIpPerHour`, `appSettings.guest.declinesPerIpPerHour` | The same keys |
+| Update check | `appSettings.system.updateCheckEnabled` | `system.updateCheckEnabled` |
+
+An empty value is skipped, so the stored value stays. A rerun with the same values changes nothing.
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
-| `appSettings.company.currency` | Two-decimal ISO 4217 code, for example `USD` or `EUR` | `USD` | Settings > Company Info > Currency |
-| `appSettings.company.taxBasis` | `net` or `gross` | `net` | Settings > Company Info > Tariff prices are entered. Whether tariff prices exclude or include tax. See [Settings](https://www.evtivity.com/docs/csms/settings). |
-| `appSettings.company.priceDisplay` | `gross` or `net` | `net` | Settings > Company Info > Prices in the driver portal. Whether drivers see prices including or excluding tax. See [Settings](https://www.evtivity.com/docs/csms/settings). |
-| `appSettings.company.weekStart` | `monday` or `sunday` | `monday` | Settings > Company Info > Week Start. The first day of a week in report periods. See [Reports](https://www.evtivity.com/docs/csms/reports#report-period). |
-| `appSettings.stationMessage.language` | `en`, `de`, `es`, `zh`, `zh-TW` | `en` | Settings > Integrations & Features > Messages > Display Language. The language of every station screen. |
+| `appSettings.notifications.webhookAllowedPrivateHosts` | List of at most 20 private host names or IP addresses | `[]` | Private hosts that notification webhooks may reach |
 | `appSettings.guest.startsPerIpPerHour` | Whole number, 0 to 10000 (0 means no limit) | empty (30 on a fresh install) | Settings > Integrations & Features > Guest Charging > Guest Starts per IP per Hour. Needs `api.env.trustProxy` behind a gateway or load balancer. |
 | `appSettings.guest.declinesPerIpPerHour` | Whole number, 0 to 10000 (0 means no limit) | empty (5 on a fresh install) | Settings > Integrations & Features > Guest Charging > Declined Cards per IP per Hour. Needs `api.env.trustProxy` behind a gateway or load balancer. |
+| `appSettings.system.updateCheckEnabled` | `true` or `false` | empty (on on a fresh install) | Settings > System > Update Check. See [Update check](https://www.evtivity.com/docs/csms/settings#update-check). |
 
-```yaml
-appSettings:
-  company:
-    currency: "EUR"
-    taxBasis: "gross"
-    priceDisplay: "gross"
-  stationMessage:
-    language: "de"
-```
+Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, notifications, sustainability, smart charging, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every upgrade. The publishable and identifier values (the Stripe publishable key, the reCAPTCHA site key, the Twilio account SID and number, the Hubject URLs and client ID, the Google tags) are dashboard settings too.
 
-### Sign-in security settings
+A values file that still sets a dashboard setting does not fail. The chart ignores the value:
 
-These keys configure multi-factor authentication and passkeys. They are also set in Settings > Security > MFA. Leave a key empty to keep the value set in the dashboard. The chart fails to render with an unsupported value. See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/authentication#multi-factor-authentication).
+- The install notes list each ignored setting with where to set it in the CSMS.
+- The settings job log names it (`Ignored N settings set in deployment values: ...`), never its value.
+- Settings > **System Information** lists it under **Deployment Values**. See [System Information](https://www.evtivity.com/docs/csms/settings#system-information).
+
+From v0.2.0, the chart refuses a values file that sets a dashboard setting.
+
+### Passkey relying party ID
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
-| `appSettings.security.mfaRequired` | `"off"`, `"all"` or `"roles"`, quoted | empty (off on a fresh install) | **Require MFA**. Quote the value: YAML reads an unquoted `off` as `false`, which fails the render. `all` and `roles` fail the render while `mfaEmailEnabled` and `mfaTotpEnabled` are both `false`. |
-| `appSettings.security.mfaRequiredRoles` | List of role names, each listed once, for example `[Admin]` | `[]` | **Roles That Must Use MFA**. Required with `roles`. |
-| `appSettings.security.mfaRequireDrivers` | `true` or `false` | empty (off on a fresh install) | **Require MFA for Drivers**. `true` fails the render while `mfaEmailEnabled` and `mfaTotpEnabled` are both `false`. |
-| `appSettings.security.mfaWebauthnEnabled` | `true` or `false` | empty (on on a fresh install) | **Passkeys and Security Keys** |
-| `appSettings.security.mfaPasskeyLoginEnabled` | `true` or `false` | empty (off on a fresh install) | **Passkey Sign-In**. `true` fails the render while `mfaWebauthnEnabled` is `false`. |
 | `api.env.webauthnRpId` | A domain name | empty | `WEBAUTHN_RP_ID`. Empty uses the CSMS host for operators and the portal host for drivers. |
-
-`appSettings.security.mfaEmailEnabled`, `mfaTotpEnabled` and `mfaSmsEnabled` (`true`, `true` and `false` by default) seed the **Email Code**, **Authenticator App (TOTP)** and **SMS Code** switches.
 
 `api.env.webauthnRpId` must be the CSMS route host or a parent domain of it. An IP address, a single label other than `localhost`, or any value while the CSMS host is an IP address fails the render, since browsers refuse passkeys there. The portal shares the ID only when it is also a parent of the portal host. Otherwise the portal uses its own host, and the install notes say so. Changing the value later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/authentication#passkeys-and-security-keys).
 
@@ -508,42 +506,9 @@ These keys configure multi-factor authentication and passkeys. They are also set
 api:
   env:
     webauthnRpId: "example.com"
-appSettings:
-  security:
-    mfaRequired: "roles"
-    mfaRequiredRoles: [Admin]
-    mfaPasskeyLoginEnabled: true
 ```
 
-### SIM provider settings
-
-These keys configure the SIM provider and the station signal reads. They are also set in Settings > Integrations & Features > SIM Providers. Leave a key empty to keep the value set in the dashboard. The chart fails to render with an unsupported value. See [SIM Providers](https://www.evtivity.com/docs/integrations/sim-providers).
-
-| Key | Values | Default | Setting |
-|-----|--------|---------|---------|
-| `appSettings.sim.hologramEnabled` | `true` or `false` | empty (off on a fresh install) | **Enable Hologram** |
-| `appSettings.sim.hologramOrgId` | 1 to 15 digits. Quote it, for example `"123456"`. | empty | **Organization ID** |
-| `appSettings.sim.oneNceEnabled` | `true` or `false` | empty (off on a fresh install) | **Enable 1NCE** |
-| `appSettings.sim.oneNceClientId` | 1 to 128 printable characters without a space or colon | empty | **Client ID** |
-| `appSettings.sim.sessionsFetchDays` | Whole number, 1 to 31 | empty (7 on a fresh install) | **Default Refresh Period (Days)** |
-| `appSettings.sim.stationSignalEnabled` | `true` or `false` | empty (off on a fresh install) | **Read Signal from Stations** |
-| `appSettings.sim.signalAlertBelowDbm` | Whole number, -140 to -40 | empty (off on a fresh install) | **Low Signal Alert (dBm)**. Turn the alert off in the dashboard. |
-| `appSettings.sim.signalGoodDbm` | Whole number, -140 to -40, above `signalFairDbm` | empty (-65 on a fresh install) | **Good Signal From (dBm)** |
-| `appSettings.sim.signalFairDbm` | Whole number, -140 to -40, below `signalGoodDbm` | empty (-85 on a fresh install) | **Fair Signal From (dBm)** |
-| `appSettings.sim.ocpp16SignalKeys` | List of at most 20 configuration key names, each listed once, 1 to 50 characters, for example `[RSSI]` | `[]` (keeps the dashboard value, none on a fresh install) | **OCPP 1.6 Signal Keys** |
-
-Enter the Hologram API key and the 1NCE client secret in the dashboard. The chart has no value for them, and `appSettings.sim.oneNceClientSecret` fails the render.
-
-```yaml
-appSettings:
-  sim:
-    hologramEnabled: true
-    hologramOrgId: "123456"
-    oneNceEnabled: true
-    oneNceClientId: "my-api-client"
-    stationSignalEnabled: true
-    ocpp16SignalKeys: [RSSI]
-```
+Set the multi-factor authentication policy in Settings > Security > MFA. See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/authentication#multi-factor-authentication).
 
 ### Storage settings
 
@@ -562,39 +527,25 @@ Enter the bucket and the access keys in the dashboard.
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
-| `loadManagement.allowSimulatedEnergyAssets` | `true` or `false` | `false` | Sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker. Allows simulated battery and solar readings, which credit supply that no real equipment gives. Keep it `false` in production. The chart fails to render with any other value. See [Energy Storage and Solar](https://www.evtivity.com/docs/csms/load-management#energy-storage-and-solar). |
+| `loadManagement.allowSimulatedEnergyAssets` | `true` or `false` | `false` | Sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker. Allows simulated battery and solar readings, which credit supply that no real equipment gives. Keep it `false` in production. The chart fails to render with any other value. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar). |
 
 ### Payment settings
 
-These keys configure payments. For the `appSettings.payments.*`, `appSettings.simulated.*`, and `appSettings.adyen.*` keys, leave a key empty to keep the value set in the dashboard. The chart fails to render with an unsupported value. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers).
+Select the payment provider and set the payment amounts, the test provider, and the plain Adyen values in Settings > Payment. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers).
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
 | `payments.allowSimulatedProvider` | `true` or `false` | `false` | Sets `PAYMENTS_ALLOW_SIMULATED` on the API, OCPP server, and worker. Allows the test payment provider, which moves no money. Required when demo data is seeded (`seedDemo`). Keep it `false` in production. |
-| `appSettings.payments.provider` | `none`, `stripe`, or `simulated` (needs `payments.allowSimulatedProvider`) | empty | Provider of new payments. A fresh install starts at `none`, or `stripe` when a Stripe secret key is stored. `adyen` is refused: select Adyen in Settings > Payment. See [Select Adyen](https://www.evtivity.com/docs/integrations/adyen#9-select-adyen). |
-| `appSettings.payments.preAuthAmountCents` | Whole cents, 1 to 1000000 | empty (5000 on a fresh install) | Settings > Payment > General > Default Pre-Auth Amount (`payments.preAuthAmountCents`) |
-| `appSettings.payments.platformFeePercent` | 0 to 100 | empty (0 on a fresh install) | Settings > Payment > General > Platform Fee % (`payments.platformFeePercent`) |
-| `appSettings.simulated.resultMode` | `sync` or `async` | empty (`sync`) | Settings > Payment > General > Test Provider > Result Mode (`simulated.resultMode`) |
-| `appSettings.simulated.asyncDelaySeconds` | Whole seconds, 0 to 3600 | empty (`3`) | Test Provider > Async Result Delay (`simulated.asyncDelaySeconds`) |
-| `appSettings.simulated.randomFailureRate` | 0 to 1 | empty (`0.2`) | Test Provider > Random Failure Rate (`simulated.randomFailureRate`) |
-| `appSettings.adyen.merchantAccount` | Adyen merchant account code | empty | `adyen.merchantAccount` |
-| `appSettings.adyen.clientKey` | Adyen client key. Its allowed origins must list the portal and CSMS URLs. | empty | `adyen.clientKey` |
-| `appSettings.adyen.environment` | `test` or `live` | empty (`test`) | `adyen.environment` |
-| `appSettings.adyen.liveUrlPrefix` | For example `1797a841fbb37ca7-AdyenDemo`. Required when live. | empty | `adyen.liveUrlPrefix` |
-| `appSettings.adyen.liveRegion` | `eu`, `us`, `au`, `nea`, or `in` | empty (`eu`) | `adyen.liveRegion` |
-| `appSettings.adyen.webhookUsername` | Basic auth username of the Adyen webhook | empty | `adyen.webhookUsername` |
-| `appSettings.adyen.authorisationAdjustment` | `true` or `false` | empty (`false`) | `adyen.authorisationAdjustment`. Set `true` only after Adyen enables authorisation adjustment for your merchant category. |
 | `appSettings.mobile.app.urlSchemes` | List of lowercase app URL schemes, not `http`, `https`, or `adyencheckout` | `[evtivity]` | `mobile.app.urlSchemes`. The `scheme` of each mobile app brand. The API accepts an Adyen 3D Secure return to the iOS app only for these. |
 | `appSettings.mobile.app.androidPackageNames` | List of Android application ids | `[com.evtivity.driver]` | `mobile.app.androidPackageNames`. The `androidPackage` of each mobile app brand, for the Adyen 3D Secure return on Android. |
 
-The chart refuses `appSettings.stripe.preAuthAmountCents` and `appSettings.stripe.platformFeePercent`. The mobile app lists have defaults, so every upgrade writes them. Set them to your brands, or edit them with `PUT /v1/settings/:key` and keep the chart values in step.
+The mobile app lists have defaults, so every upgrade writes them. Set them to your brands.
 
-Pass payment credentials with `--set` under `appSettings.sensitive`. Never commit them to `values.yaml`. Secret keys are stored encrypted.
+Pass payment secrets with `--set` under `appSettings.sensitive`. Never commit them to `values.yaml`. They are stored encrypted.
 
 | Key | Setting |
 |-----|---------|
 | `appSettings.sensitive.stripeSecretKey` | Settings > Payment > Stripe > Secret Key |
-| `appSettings.sensitive.stripePublishableKey` | Settings > Payment > Stripe > Publishable Key |
 | `appSettings.sensitive.stripeWebhookSecret` | Settings > Payment > Stripe > Webhook Signing Secret, the secret of the platform webhook endpoint. There is no environment variable for it. |
 | `appSettings.sensitive.stripeConnectWebhookSecret` | Settings > Payment > Stripe > Connect Webhook Signing Secret, the secret of the Connect webhook endpoint (`stripe.connectWebhookSecretEnc`) |
 | `appSettings.sensitive.adyenApiKey` | `adyen.apiKeyEnc` |

@@ -27,6 +27,7 @@ The **System Information** button at the top of the Settings page opens a read-o
 - **SIM Providers** - whether Hologram and 1NCE are on and configured, the days of SIM sessions fetched, and the low signal monitor switch.
 - **Station Data Plans** - the number of stations on the Wi-Fi or wired and on the cellular data plan, and the number of sites set to each plan.
 - **Integrations** - whether each secret and integration is configured: `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, Stripe, Adyen, SMTP, Twilio, S3, reCAPTCHA, Hubject, Google Maps, the webhook signing secret, the Hologram API key, and the 1NCE client secret.
+- **Deployment Values** - the last run of the Helm or AWS CDK settings job: **Last Applied** (when it ran), **Deployment Settings Set** (the number and names of the deployment settings it wrote), and **Ignored Settings**. Each ignored setting is a warning row that names where to set it in the CSMS and says "Ignored; removed in v0.2.0". The section shows names only, never values. Before the first run it says that the Helm or CDK settings job has not run yet. See [Settings in Deployment Values](https://www.evtivity.com/docs/deployment/helm-chart#settings-in-deployment-values).
 
 ![System Information dialog](https://www.evtivity.com/screenshots/csms/settings-system-information.png)
 
@@ -107,14 +108,25 @@ EU and UK consumer price rules usually require gross prices at the point of sale
 
 ### Invoice seller details
 
-The **Invoice seller details** section sets what invoices print as the seller, in the "From" block under the company name and address. This covers driver invoices, credit notes, and fleet invoices. Many countries require the seller's address and tax number on an invoice, for example the VAT ID on an EU invoice.
+The **Invoice Seller Details** section sets what invoices print as the seller, in the "From" block under the company name and address. This covers driver invoices, credit notes, fleet invoices, and member invoices. Many countries require the seller's address and tax number on an invoice, for example the VAT ID on an EU invoice.
 
-- **Tax ID** - your VAT ID or tax number.
-- **Tax ID label** - printed before the tax ID, for example `VAT ID`. Leave it empty to print "Tax ID" in the invoice language.
+- **VAT ID** - your VAT identification number with its two-letter country prefix, for example `DE123456789`. Spaces are removed and letters are stored in upper case. A value without the country prefix, or longer than 16 characters, is refused. Use it for an EU VAT ID. Printed under its label.
+- **VAT ID Label** - the label printed before the VAT ID, up to 40 characters. It prints exactly as you type it, in every invoice language. When empty, the invoice prints the template label in the invoice language: "VAT ID" on an English invoice, "USt-IdNr." on a German one.
+- **Tax Number** - any other tax number: the number your tax office gave you, or a tax ID without a country prefix, such as a US EIN, up to 32 characters. Printed on its own line under the VAT ID.
+- **Tax Number Label** - the label printed before the tax number, up to 40 characters, for example `EIN`. It prints exactly as you type it, in every invoice language. When empty, the invoice prints the template label in the invoice language: "Tax ID" on an English invoice, "Steuernummer" on a German one.
 - **Company registration number** - for example your trade register entry.
 - **Invoice contact email** and **Invoice contact phone** - contact details for questions about an invoice.
 
-Each field is one line of text. An empty field is left off the invoice. A new installation starts with every field empty. Changing these settings needs `settings.system:write` and access to all sites.
+Examples:
+
+- A US company enters its EIN `12-3456789` in **Tax Number** and `EIN` in **Tax Number Label**, and leaves **VAT ID** empty. Its invoices print "EIN: 12-3456789".
+- A German company enters its USt-IdNr. `DE123456789` in **VAT ID** and its Steuernummer `12/345/67890` in **Tax Number**, and leaves both labels empty. A German invoice prints "USt-IdNr.: DE123456789" and "Steuernummer: 12/345/67890", an English one "VAT ID" and "Tax ID".
+
+Each field is one line of text. An empty field is left off the invoice. A new installation starts with every field empty. Changing these settings needs `settings.system:write` and access to all sites. Settings `company.vatId`, `company.vatIdLabel`, `company.taxNumber`, `company.taxNumberLabel`, `company.registrationNumber`, `company.invoiceEmail` and `company.invoicePhone`.
+
+Every invoice keeps the seller details it was issued with. A change applies to invoices issued after it. Under **Missing Invoice Content** the section lists what German invoice rules (section 14 UStG) need and the settings still lack, for example neither a VAT ID nor a tax number. It is a warning only: invoices are still issued. The invoice detail page shows the same list for an issued invoice.
+
+**Preview Invoice** opens the default [invoice template](#invoice-templates) on a sample driver invoice with the values of the form, before you save them. It shows to users with the `settings.invoiceTemplates:read` permission and access to all sites.
 
 ![Invoice seller details](https://www.evtivity.com/screenshots/csms/settings-invoice-seller.png)
 
@@ -127,6 +139,7 @@ The **Invoice Payment Information** section sets the bank details that invoices 
 - **BIC** - 8 or 11 characters. Optional.
 - **Bank name** - optional.
 - **EPC QR code on EUR invoices** - on by default. Prints a QR code (EPC069-12, SEPA credit transfer) that banking apps scan to fill in the account holder, the IBAN, the amount, and the invoice number.
+- **Payment QR Code Without EPC** - a text or an `https://` link printed as a QR code on open invoices that get no EPC QR code: another currency than EUR, no IBAN, or the EPC code turned off. The variables `{invoiceNumber}`, `{amount}` and `{currency}` are filled in, for example `https://pay.example.com/?ref={invoiceNumber}&amount={amount}`. One line of at most 300 characters with the values filled in. Other link types, such as `http://`, are refused. Empty by default: no QR code. Paid invoices and credit notes never get a QR code.
 
 What the block shows depends on the invoice:
 
@@ -134,7 +147,7 @@ What the block shows depends on the invoice:
 - **Paid invoice** - states that the invoice is paid, "by card" for a driver invoice paid by card when it was issued, and asks for no transfer, so nobody pays twice. A payment reference recorded with **Mark Paid** is printed.
 - **Credit note** - states that no payment is due and that the amount is refunded or offset. No QR code.
 
-The block is printed in the invoice language. A new installation starts with no bank details. Changing these settings needs `settings.system:write` and access to all sites. Settings `company.bankAccountHolder`, `company.iban`, `company.bic`, `company.bankName` and `invoice.epcQrEnabled`.
+The block is printed in the invoice language. A new installation starts with no bank details. Changing these settings needs `settings.system:write` and access to all sites. Settings `company.bankAccountHolder`, `company.iban`, `company.bic`, `company.bankName`, `invoice.epcQrEnabled` and `invoice.paymentQrFallback`. The section has the same **Preview Invoice** button as the seller details. An invoice keeps the bank details and QR code settings it was issued with.
 
 ### PDF branding
 
@@ -143,7 +156,7 @@ The **PDF branding** section sets the logo and the footer of every PDF the platf
 - **PDF logo** - upload a PNG or SVG file (max 512 KB). The preview shows the logo in use. Scripts and references to other files are removed from SVG files. **Reset to default** returns to the default logo: the EVtivity mark with the word EVtivity.
 - **PDF footer** - plain text centered at the bottom of every page, up to 5 lines and 500 characters. Long lines wrap. The footer is shown exactly as entered in every PDF, whatever its language. It is not translated. A new installation starts with `www.evtivity.com`. Leave it empty for no footer.
 
-Changing these settings needs `settings.system:write` and access to all sites.
+Changing these settings needs `settings.system:write` and access to all sites. **Preview Invoice** shows the unsaved logo and footer on a sample invoice. An invoice keeps the logo and footer it was issued with. An [invoice template](#invoice-templates) can set its own footer text per language, which replaces the PDF footer on its invoices.
 
 ![PDF branding](https://www.evtivity.com/screenshots/csms/settings-pdf-branding.png)
 
@@ -234,7 +247,9 @@ Parameters for CO₂ emissions calculations on the sustainability report.
 
 **Permission:** `settings.payment:read` / `settings.payment:write`. Creating webhooks, saving Adyen settings, and site payout actions also need `payments:write`. Without it, those controls are hidden.
 
-Card payment configuration with five sub-tabs: General, Stripe, Adyen, Payment Terminals, and Site Configurations. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
+Card payment, prepaid card, and invoice configuration with seven sub-tabs: **General**, **Prepaid Cards**, **Invoices**, **Stripe**, **Adyen**, **Payment Terminals**, and **Site Configurations**. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
+
+Each sub-tab has its own link: `/settings?tab=payment&sub=<id>`, where `<id>` is `general`, `prepaid`, `invoices`, `stripe`, `adyen`, `terminals`, or `siteConfigs`.
 
 The **Payment Terminals** sub-tab holds the ID TECH account of the card readers at the chargers: environment, merchant ID, API key, API secret and webhook secret. Changing the environment, the merchant ID or a credential asks you to confirm your sign-in again, and an API key cannot change them. See [Payment Terminals](https://www.evtivity.com/docs/integrations/payment-terminals#settings).
 
@@ -252,14 +267,90 @@ The **Payment Terminals** sub-tab holds the ID TECH account of the card readers 
   - **Result Mode** - **Synchronous** returns each result in the API response. **Asynchronous** answers captures, cancels, and refunds as pending and confirms them through the webhook pipeline after the delay, as Adyen does.
   - **Async Result Delay (seconds)** - delay of asynchronous results, 0 to 3600.
   - **Random Failure Rate** - share of payments that fail for cards without a test scenario, 0 to 1.
-- **Prepaid Cards** card - shown to users who can change system settings. **Low Credit Notice Threshold** is the balance below which a debit sends the driver the low credit notice `prepaid.LowCredit`, entered in the company currency (default 5.00). 0 turns the notice off. Setting `prepaid.lowCreditThresholdCents`. See [Prepaid Cards](https://www.evtivity.com/docs/csms/tokens#prepaid-cards).
-- **Invoices** card - shown to users who can change system settings. **Payment Terms (days)** is the days from issue to the due date of a new invoice (0 to 365, default 30, 0 makes it due on issue). Setting `invoice.paymentTermsDays`. **Monthly Fleet Invoice Day** is the day of the month, in the system time zone, from which the monthly run invoices the previous month for every fleet with automatic monthly invoice (1 to 28, default 1). Setting `fleet.invoiceRunDay`. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run).
-
-![Invoice settings](https://www.evtivity.com/screenshots/csms/settings-payment-terms.png)
-
-A site-restricted user does not see the provider, Stripe, Adyen, and Payment Terminals settings. It sees the **Site Configurations** sub-tab, and the **Prepaid Cards** and **Invoices** cards read-only when it can read system settings. See [Company-Wide Features](https://www.evtivity.com/docs/csms/users#company-wide-features).
 
 Save sends only the changed fields. When the selection is refused, the previous provider stays selected and the panel shows the details.
+
+A site-restricted user does not see the General, Stripe, Adyen, and Payment Terminals sub-tabs. It sees **Site Configurations**, and **Prepaid Cards** and **Invoices** read-only when it can read system settings. The tab then opens on Prepaid Cards. See [Company-Wide Features](https://www.evtivity.com/docs/csms/users#company-wide-features).
+
+### Prepaid Cards
+
+**Permission:** `settings.system:read` to view, `settings.system:write` and access to all sites to change.
+
+The **Prepaid Cards** card holds **Low Credit Notice Threshold**, the balance below which a debit sends the driver the low credit notice `prepaid.LowCredit`. Enter it in the company currency (default 5.00). 0 turns the notice off. Setting `prepaid.lowCreditThresholdCents`. See [Prepaid Cards](https://www.evtivity.com/docs/csms/tokens#prepaid-cards).
+
+![Payment settings, Prepaid Cards tab](https://www.evtivity.com/screenshots/csms/settings-prepaid-cards.png)
+
+### Invoices
+
+**Permission:** `settings.system:read` to view the **Invoices** card, `settings.system:write` and access to all sites to change it. The **Invoice Templates** card needs `settings.invoiceTemplates:read` and access to all sites.
+
+The **Invoices** card holds:
+
+- **Payment Terms (days)** - the days from issue to the due date of a new invoice (0 to 365, default 30). 0 makes it due on issue. Setting `invoice.paymentTermsDays`.
+- **Monthly Fleet Invoice Day** - the day of the month, in the system time zone, from which the monthly run invoices the previous month for every fleet with automatic monthly invoice (1 to 28, default 1). Setting `fleet.invoiceRunDay`. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run).
+- **Attach the PDF to Driver Invoice Emails** - sends the invoice or credit note PDF with the driver's invoice email. While it is off (the default), the email links to the invoice instead. Setting `invoice.attachPdfToDriverEmail`. Fleet and member invoice emails always carry the PDF.
+
+Below it, the **Invoice Templates** card has **Manage Templates**, which opens the invoice templates. See [Invoice Templates](#invoice-templates).
+
+![Payment settings, Invoices tab](https://www.evtivity.com/screenshots/csms/settings-payment-terms.png)
+
+### Invoice Templates
+
+**Permission:** `settings.invoiceTemplates:read` / `settings.invoiceTemplates:write`, and access to all sites.
+
+Invoice templates shape the invoice and credit note PDFs: style, colors, font, number format, body blocks, table columns, labels and texts per language, and an optional letterhead. EVtivity still computes every amount, tax and number. Open them from **Settings** > **Payment** > **Invoices** > **Invoice Templates** > **Manage Templates**, or open the Invoices sub-tab directly at `/settings?tab=payment&sub=invoices`.
+
+The list shows each template with its style, revision, status, and when it was updated. Two system templates come with every installation: **Standard** (Classic style) and **Modern** (Modern style). Standard is the default until you make another template the default. Check **Show Archived** to list archived templates too.
+
+Every invoice uses the template assigned to its fleet or driver, else the default template. A fleet invoice, the fleet's member invoices, and their credit notes use the fleet's template. A driver invoice uses the driver's template. See [Fleets](https://www.evtivity.com/docs/csms/fleets#invoice-template-and-discount) and [Drivers](https://www.evtivity.com/docs/csms/drivers#invoice-template). An issued invoice keeps the template revision, seller details, bank details, logo, and footer it was issued with, so its PDF never changes.
+
+#### Create a Template
+
+1. Click **New Template**.
+2. Enter a **Name** and pick a template in **Start From**, for example Standard or Modern. The new template copies its current settings.
+3. Click **New Template**. The template page opens on the **Editor** tab.
+
+#### Edit a Template
+
+The editor shows the form on the left and the **Live Preview** on the right. On a narrow screen, switch between the **Edit** and **Preview** tabs. Each save adds a new revision. The page shows the current revision number. Invoices already issued keep their revision.
+
+- **Style** - **Classic** (the standard layout) or **Modern** (an accent bar at the top, the title and table headers in the accent color, and a lighter table).
+- **Accent Color** - the color of the Modern style title, table headers, and the bar at the top. Invoice emails also use it. The Modern style refuses a color with less than 4.5:1 contrast on white, because its captions would be hard to read. Every label and caption needs text.
+- **Font** - **Helvetica** or **Noto Sans**. Noto Sans also prints Latin Extended, Greek, and Cyrillic letters. Chinese invoices always use Noto Sans CJK.
+- **Number Format** - **As the Invoice Language**, `1.234,56`, `1,234.56`, `1 234,56`, or `1'234.56`. It sets the separators of amounts, kWh, quantities, and tax rates. The currency symbol and its place follow the invoice language. The form shows an example amount.
+- **Logo Position** - **Left** or **Right**, for the Modern style. The Classic style always draws the logo on the left. The logo itself is the PDF logo of [PDF branding](#pdf-branding).
+- **Address Window** - **Standard**, **DIN 5008 Form A**, or **DIN 5008 Form B**. The DIN 5008 forms place the address in the window of a German window envelope. Their positions are the commonly published values and are not yet verified against the standard. Check a printed invoice in a window envelope before you use them.
+- **Small Invoices up to 250 EUR** - leaves the recipient and the seller tax numbers off EUR invoices of at most 250 EUR gross, as section 33 UStDV allows. Off by default.
+- **Seller Details on the Letterhead** - check it when the letterhead already prints the company name, address, and tax numbers. The invoice then leaves its seller block out. It needs a letterhead.
+- **Body Blocks** - the order of the blocks under the header: Intro Text, Line Table, Tax Summary, Totals, Credit Note Reference, Payment Details, Payment QR Code, and Closing Text. Show or hide a block and use **Move Up** and **Move Down**. The Line Table, Tax Summary, Totals, Payment Details, and Credit Note Reference are required by section 14 UStG and always print. The header (logo, title, invoice number, seller, recipient, dates) is always printed.
+- **Line Table Columns** - 4 to 10 columns in order, for example date, start and end time, site, station, EVSE, RFID card, driver, energy, price per kWh, tax, gross, transaction, or tariff. The description, quantity, tax rate, and amount are always printed.
+- **Labels** - the wording printed on the invoice, per **Invoice Language** (English, German, Spanish, Chinese (Simplified), Chinese (Traditional)). The editor starts in the language of the CSMS interface and follows it when you switch the interface language, until you pick an invoice language yourself. Each field shows the standard wording as its placeholder. **Reset to Default** puts it back.
+- **Texts** - the **Intro Text**, **Closing Text**, and **Footer Text** per language, with bold, italic, and lists, and **Insert Variable** for the customer name, invoice number, issue date, service period, billed month, due date, total, company name, or fleet name. An empty footer text prints the PDF footer of [PDF branding](#pdf-branding). The **Exemption Note for 0% Tax** prints under the tax summary when a line has a 0% tax rate.
+
+A save that hides a required block, removes a required column, uses a variable that does not exist, or leaves the seller details to a missing letterhead is refused, with the reason under **Fix These Before Saving**. Warnings under **Please Check** do not block the save. While an active tariff bills at 0% tax or has no tax rate, one warning names every invoice language whose exemption note is empty, for example "Some active tariffs charge 0% tax, and the exemption note for 0% tax is empty in: German, Spanish." Without such a tariff, the editor shows no exemption note warning.
+
+The seller and recipient addresses print in the postal order of their country: the street, then the city line, then the country. The US and Canada print "City, ST ZIP" on one line, for example "San Francisco, CA 94105". Australia prints "City STATE ZIP". Other countries print "ZIP City", with the state on its own line.
+
+#### Letterhead
+
+A letterhead is one PDF of one or two A4 pages, at most 2 MB, printed under the invoice. Page 1 lies under the first invoice page. Page 2, else page 1, lies under the following pages.
+
+1. Click **Upload Letterhead** and choose the PDF.
+2. EVtivity checks the file and stores a clean copy. A file that is encrypted, has more than two pages, has a page that is not A4, or holds forms, links, scripts, or attachments is refused with the reason.
+3. Set **Space Above the Content (mm)** and **Space Below the Content (mm)** (0 to 100) to keep the letterhead's own header and footer free.
+4. Save the template.
+
+Uploading a letterhead needs file storage. Configure it in [Storage](#storage). **Remove Letterhead** takes it off the template.
+
+#### Live Preview
+
+The live preview shows the exact PDF the server renders for the unsaved template, with the real page breaks, fonts, letterhead, and QR code. It updates shortly after each change. **Preview With** picks a sample invoice (driver, fleet, member, credit note, small invoice, or 40 lines) or a **Real Invoice** by its invoice number. A real invoice needs the `payments:read` permission. **Download Test PDF** saves the shown PDF. The preview shows up to 10 pages. A preview is never stored and changes nothing.
+
+#### Default, Archive, and History
+
+- **Make Default** makes the template the default of every invoice without an assigned template.
+- **Archive** hides the template from new assignments. Issued invoices keep it. The default template, the system templates, and a template that a fleet or driver uses cannot be archived. The page shows how many fleets and drivers use it. **Restore** brings an archived template back.
+- The **History** tab lists who created the template, saved each revision, changed the default, archived, or restored it.
 
 ### Stripe
 
@@ -319,7 +410,7 @@ See [Stripe Connect](https://www.evtivity.com/docs/integrations/stripe#4-stripe-
 
 **Permission:** `settings.integrations:read` / `settings.integrations:write`
 
-Feature toggles and third-party service configuration with 17 sub-tabs.
+Feature toggles and third-party service configuration with 21 sub-tabs.
 
 ### OCPP
 
@@ -343,6 +434,7 @@ The tab also has:
 
 - **Command timeout (seconds)** - seconds to wait for a station to respond to a command before timing out (default 120).
 - **Reset retries** - number of reset command retries (default 3).
+- **Offline Command Expiry (hours)** - how long a command for an offline station waits in the queue, 1 to 8760 hours (default 24). The station gets the command when it reconnects within this time. After it, the command is dropped. Setting `ocpp.offlineCommandTtlHours`.
 - **Require approval for new stations** - when on, new stations need manual approval. When off, stations are auto-accepted.
 
 ### Station
@@ -437,6 +529,16 @@ Guest charging feature toggle and card testing limits.
 
 0 means no limit. The limits apply only when the server knows the guest's real IP address: set `TRUST_PROXY` behind a load balancer or ingress. A public address reaching the API directly is limited as is. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging#start-protection).
 
+The Helm chart and the AWS CDK config can also set these two limits. A value set there replaces the value of this tab at every install and upgrade. An empty value keeps it.
+
+### Driver Sign-Up
+
+The **Driver Sign-Up** card decides whether drivers can create their own account.
+
+- **Allow Driver Sign-Up** - lets drivers create their own account in the driver portal and the mobile app (default on). While it is off, drivers cannot sign up, and operators create driver accounts. Turning it off asks you to confirm: drivers can no longer create their own account, and existing drivers keep signing in. Setting `portal.registrationEnabled`. See [Registration](https://www.evtivity.com/docs/portal/registration).
+
+![Driver Sign-Up settings](https://www.evtivity.com/screenshots/csms/settings-driver-sign-up.png)
+
 ### Idling
 
 Idle fee configuration.
@@ -470,6 +572,10 @@ Saving these settings, a state template, or the company name, support phone, cur
 The Messages tab also includes a per-state template editor. Each state has a template per language, chosen with **Template Language** (defaults to the display language). Each of the eight state templates is a Handlebars body with a click-to-insert variable picker filtered by state (e.g., `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}` show up only for Charging, Suspended, and Discharging). A live preview renders the compiled template with sample values in the company currency, the price display, and the chosen language. Save persists to the `station_message_templates` table. Reset reverts that language's template to the default. Templates accept only variables, comments, and `{{#if}}` / `{{#unless}}` blocks on one variable with an optional `{{else}}`. Save refuses a template that uses any other Handlebars feature.
 
 OCPP 1.6 stations have no native equivalent. They receive the Idle screen (Available, Occupied, Reserved) as a vendor `DataTransfer`.
+
+Below the templates, the **Maintenance Message** card holds **Default Message**, the message station screens show during a site maintenance window that has no message of its own (at most 2000 characters). It can use the placeholders `{{companyName}}`, `{{siteName}}`, `{{endTime}}`, `{{durationMinutes}}`, and `{{reason}}`. Setting `maintenance.defaultMessageTemplate`. See [Maintenance](https://www.evtivity.com/docs/csms/maintenance).
+
+![Maintenance Message card](https://www.evtivity.com/screenshots/csms/settings-maintenance-message.png)
 
 ### SIM Providers
 
@@ -813,7 +919,16 @@ Embeds the Configuration Templates page. Create templates of OCPP configuration 
 
 **Permission:** `settings.smartCharging:read` / `settings.smartCharging:write`
 
-Embeds the Smart Charging Templates page. Create charging profile templates with time-of-day power schedules and push them to stations. See [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging) for details.
+The tab starts with the **ISO 15118 Charging Profiles** card, the charging profiles the CSMS sends when an ISO 15118 EV reports its charging needs:
+
+- **Send Profiles from Charging Needs** - sends a charging profile built from the charging needs the EV reports, such as its energy request and departure time (default on). While it is off, the CSMS sends no such profile. Turning it off asks you to confirm. Setting `smartCharging.iso15118Enabled`.
+- **Default EV Maximum Power (W)** - the EV power limit a profile assumes when the EV reports none, a whole number of watts from 1 to 10000000 (default 22000). The maximum power of the connector still applies. Setting `smartCharging.defaultMaxPowerW`.
+
+See [EV Charging Needs](https://www.evtivity.com/docs/csms/smart-charging#ev-charging-needs).
+
+![ISO 15118 Charging Profiles card](https://www.evtivity.com/screenshots/csms/settings-smart-charging-iso15118.png)
+
+Below the card, the tab embeds the Smart Charging Templates page. Create charging profile templates with time-of-day power schedules and push them to stations. See [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging) for details.
 
 ## AI
 
@@ -1051,7 +1166,7 @@ The **System** tab holds the settings of the CSMS installation itself.
 
 ### Update check
 
-The **Update Check** card tells admins when a newer EVtivity CSMS release is out. While **Check for New Releases** is on (the default), the worker reads `https://evtivity.com/csms-version.txt` once a day and when it starts, at most once in 23 hours, and users with `users:write` see a notice on the dashboard when a newer stable release exists. The request comes from the server and sends only its IP address: the browsers of your staff never contact evtivity.com, and no details of your installation are sent. Turn the switch off to stop the request; the dashboard then shows no notice. Deployments can set it with the `system.updateCheckEnabled` app setting (Helm `appSettings.system.updateCheckEnabled`).
+The **Update Check** card tells admins when a newer EVtivity CSMS release is out. While **Check for New Releases** is on (the default), the worker reads `https://evtivity.com/csms-version.txt` once a day and when it starts, at most once in 23 hours, and users with `users:write` see a notice on the dashboard when a newer stable release exists. The request comes from the server and sends only its IP address: the browsers of your staff never contact evtivity.com, and no details of your installation are sent. Turn the switch off to stop the request; the dashboard then shows no notice. Deployments can set it with the `system.updateCheckEnabled` deployment setting (Helm `appSettings.system.updateCheckEnabled`, AWS CDK `appSettings['system.updateCheckEnabled']`).
 
 Changing this setting needs `settings.system:write` and access to all sites.
 

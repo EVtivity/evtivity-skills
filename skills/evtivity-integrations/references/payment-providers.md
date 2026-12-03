@@ -29,7 +29,7 @@ The `payments.provider` setting selects the provider of new payments:
 | `adyen` | New cards and new holds use Adyen. Select it in Settings > Payment. Helm and CDK refuse it. See [Select Adyen](https://www.evtivity.com/docs/integrations/adyen#9-select-adyen). |
 | `simulated` | New cards and new holds use the test provider. Only allowed where the test provider is enabled. Its sync and async modes are both allowed in deployments. |
 
-Select the provider in Settings > Payment > General, in **Provider for New Payments**. Saving a provider's keys does not select it. The list shows which providers are ready, and a provider without credentials cannot be selected. A fresh install starts at `none`, or at `stripe` when a Stripe secret key is already stored. On Helm, set `appSettings.payments.provider`. On CDK, set `appSettings['payments.provider']`. Leave it empty to keep the value stored in the database. The API is `GET` and `PUT /v1/settings/payments`.
+Select the provider in Settings > Payment > General, in **Provider for New Payments**. Saving a provider's keys does not select it. The list shows which providers are ready, and a provider without credentials cannot be selected. A fresh install starts at `none`, or at `stripe` when a Stripe secret key is already stored. The API is `GET` and `PUT /v1/settings/payments`.
 
 ### Payment Settings
 

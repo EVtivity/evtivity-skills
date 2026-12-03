@@ -15,7 +15,7 @@ Seventeen entity types have dedicated audit tables. Each row records who acted, 
 | Category | Entities |
 | --- | --- |
 | Operations | sites, stations, drivers, fleets, vehicles, support cases |
-| Configuration | settings, smart-charging templates, config templates, firmware campaigns, station images, local auth list |
+| Configuration | settings, smart-charging templates, config templates, firmware campaigns, station images, local auth list, invoice templates |
 | Identity | users, roles, API keys |
 | Roaming and certs | OCPI partners, PnC certificates |
 
@@ -23,7 +23,7 @@ Every audit table uses the same shape. Tokens, reservations, and pricing (split 
 
 ## Where to find it
 
-- **Per-entity History tab.** Open any Site, Station, Driver, Fleet, User, Support Case, Roaming Partner, Smart Charging Template, Config Template, or Firmware Campaign detail page. Click the History tab to see every change ever made to that entity, newest first.
+- **Per-entity History tab.** Open any Site, Station, Driver, Fleet, User, Support Case, Roaming Partner, Smart Charging Template, Config Template, Firmware Campaign, or Invoice Template detail page. Click the History tab to see every change ever made to that entity, newest first.
 - **Global Audit Log page.** From the operator dashboard nav, choose Audit Log. Filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
 
 Both views require the `audit:read` permission. Admins receive it by default; operators do too.
@@ -31,6 +31,17 @@ Both views require the `audit:read` permission. Admins receive it by default; op
 Entity types, actions, and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action without a label shows its code in words.
 
 ![Audit Log page](https://www.evtivity.com/screenshots/csms/audit.png)
+
+### Invoice templates
+
+Invoice template entries record:
+
+- `created` - a new template, with its name, the template it started from, and its first revision.
+- `revision_created` - a save, with the previous and the new revision. The template content itself is not stored in the entry: each revision is kept as its own record.
+- `default_changed` - the previous and the new default template.
+- `archived` and `restored` - the archive date before and after.
+
+**Go to Entity** opens the template for users with the `settings.invoiceTemplates:read` permission. A template assigned to a fleet or a driver is recorded in that fleet's or driver's history. A live preview and a letterhead upload are not recorded: the letterhead becomes part of a template only when you save it, which records a `revision_created` entry.
 
 ## Reading an audit row
 

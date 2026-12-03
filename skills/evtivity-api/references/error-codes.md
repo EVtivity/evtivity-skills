@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.10 (https://github.com/EVtivity/evtivity-csms, commit 816c584528b3) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.11 (https://github.com/EVtivity/evtivity-csms, commit 13a9b6cc6ded) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -170,12 +170,17 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_ALREADY_PAID` | 409 | The invoice is already paid |
 | `INVOICE_CREATION_FAILED` | 400 | Failed to create invoice |
 | `INVOICE_IS_CREDIT_NOTE` | 409 | A credit note cannot be marked paid or credited |
+| `INVOICE_LETTERHEAD_REJECTED` | 400 | The letterhead was refused. Upload a PDF of one or two A4 pages without forms, links, scripts, attachments or encryption. |
+| `INVOICE_LETTERHEAD_TOO_LARGE` | 400 | The letterhead PDF is larger than 2 MB. |
 | `INVOICE_NOT_FOUND` | 404 | Invoice not found |
 | `INVOICE_NOT_ISSUED` | 409 | The invoice must be issued for this action |
 | `INVOICE_NOT_VOIDABLE` | 409 | Only a draft invoice can be voided. Correct an issued invoice with a credit note |
 | `INVOICE_NO_DRIVER` | 400 | This invoice has no driver to send to |
 | `INVOICE_NO_DRIVER_EMAIL` | 400 | The driver of this invoice has no email address |
 | `INVOICE_NO_SESSIONS` | 400 | No uninvoiced sessions in the selected date range |
+| `INVOICE_TEMPLATE_ARCHIVED` | 409 | The invoice template is archived. Restore it before you change it. |
+| `INVOICE_TEMPLATE_IN_USE` | 409 | The invoice template is the default, a system template, or assigned to a fleet or driver, so it cannot be archived. |
+| `INVOICE_TEMPLATE_NOT_FOUND` | 404 | Invoice template not found |
 | `LIMIT_CHECK_CONFIRMATION_REQUIRED` |  | Confirm sending without a full profile check. |
 | `LIMIT_CHECK_METHOD_NOT_PASSED` |  | This Charging Limit Check did not pass that method. |
 | `LIMIT_CHECK_NOT_FOUND` |  | Charging limit check not found. |

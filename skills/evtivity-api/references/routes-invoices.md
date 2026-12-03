@@ -1,6 +1,6 @@
 # EVtivity API routes: Invoices
 
-Generated from EVtivity CSMS v0.1.53-beta.10 (https://github.com/EVtivity/evtivity-csms, commit 816c584528b3) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.11 (https://github.com/EVtivity/evtivity-csms, commit 13a9b6cc6ded) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -21,4 +21,14 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/invoices/print-logo` | payments:read | Get the logo of the printed invoice |
 | GET | `/v1/invoices/{id}/pdf` | payments:read | Download an invoice as a PDF |
 | GET | `/v1/invoices/{id}/download` | payments:read | Download an invoice as JSON |
+| GET | `/v1/invoice-templates` | settings.invoiceTemplates:read | List invoice templates |
+| POST | `/v1/invoice-templates` | settings.invoiceTemplates:write | Create an invoice template from another template |
+| GET | `/v1/invoice-templates/{id}` | settings.invoiceTemplates:read | Get an invoice template with its current revision |
+| PUT | `/v1/invoice-templates/{id}` | settings.invoiceTemplates:write | Save an invoice template (appends a revision) |
+| PUT | `/v1/invoice-templates/{id}/default` | settings.invoiceTemplates:write | Make an invoice template the default |
+| POST | `/v1/invoice-templates/{id}/archive` | settings.invoiceTemplates:write | Archive an invoice template |
+| POST | `/v1/invoice-templates/{id}/restore` | settings.invoiceTemplates:write | Restore an archived invoice template |
+| POST | `/v1/invoice-templates/preview-pdf` | settings.invoiceTemplates:read | Render a template document as a PDF preview |
+| POST | `/v1/invoice-templates/letterheads/upload-url` | settings.invoiceTemplates:write | Get an upload URL for an invoice letterhead PDF |
+| POST | `/v1/invoice-templates/letterheads/confirm` | settings.invoiceTemplates:write | Check and store an uploaded invoice letterhead |
 | GET | `/v1/invoices/{id}/neighbors` | payments:read | Get previous and next entity IDs in default list order |

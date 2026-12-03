@@ -4,8 +4,8 @@ description: "EVtivity how-to guides: onboard a station, station lifecycle, sess
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.10"
-  evtivity-commit: "816c584528b3c48cffb8a9e3c59fe5eedf147f34"
+  evtivity-release: "v0.1.53-beta.11"
+  evtivity-commit: "13a9b6cc6dedfc5cc61f1803cab1b10f1ea87eb9"
   evtivity-docs-section: guides
 ---
 

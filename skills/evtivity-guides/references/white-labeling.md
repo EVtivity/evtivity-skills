@@ -23,6 +23,7 @@ White labeling for your own network is single-tenant and falls under the free pa
 | Driver portal | Logo, colors, name, footer, favicon, OG image | Settings &rarr; Company Info |
 | Operator dashboard | Logo, name, brand color | Settings &rarr; Company Info |
 | Email notifications | From-address, sender name, layout, footer | Settings &rarr; Notification |
+| Invoices and credit notes | Logo, footer, style, accent color, font, labels, texts, letterhead | Settings &rarr; Company Info (PDF branding) and Settings &rarr; Payment &rarr; Invoices &rarr; Invoice Templates |
 | SMS notifications | Sender ID, brand prefix in body | Settings &rarr; Notification &rarr; Twilio SMS |
 | Station displays | Per-state text on the EVSE screen | Settings &rarr; Integrations & Features &rarr; Messages |
 | Legal pages | Privacy Policy, Terms of Service per language | Settings &rarr; Content |
@@ -100,6 +101,15 @@ Image upload limits: 512 KB per file. SVG recommended for the logo and QR icon (
 
 Brand color cascades to the operator dashboard and the driver portal. Pick a hex value (e.g., `#0f7a3e`) and the rest of the UI re-tints automatically.
 
+### Invoices
+
+Invoice and credit note PDFs carry your brand in two places:
+
+- **PDF branding** (Settings &rarr; Company Info): the logo and the footer of every PDF. See [PDF branding](https://www.evtivity.com/docs/csms/settings#pdf-branding).
+- **Invoice templates** (Settings &rarr; Payment &rarr; Invoices &rarr; Invoice Templates): the Classic or Modern style, the accent color, the font, the number format, the order of the body blocks, the line table columns, the labels and texts in each invoice language, and an optional PDF letterhead under every page. Make your template the default, or assign templates per fleet or driver. The live preview shows the exact PDF while you edit. See [Invoice Templates](https://www.evtivity.com/docs/csms/settings#invoice-templates).
+
+Set the seller details (VAT ID, tax number, registration number, invoice contact) and the bank details in [Settings](https://www.evtivity.com/docs/csms/settings#invoice-seller-details) too. Each invoice keeps the branding it was issued with, so set them before you issue the first invoices.
+
 ## 3. Email Notifications
 
 ### SMTP
@@ -123,6 +133,8 @@ A single HTML template wraps every outgoing email. Two placeholders are required
 Standard variables also available: `companyContactEmail`, `companySupportEmail`, `companySupportPhone`, `companyStreet`, `companyCity`, `companyState`, `companyZip`, `companyCountry`, `companyCurrency`.
 
 Click any variable pill to copy. The live preview updates as you type. Save commits the new wrapper for all subsequent emails (driver notifications, MFA codes, password resets, scheduled reports).
+
+Invoice emails (driver invoices and credit notes, fleet invoices, member invoices) also pass `invoiceLogo` and `invoiceAccentColor`. They come from the invoice itself: the PDF logo it was issued with, sent as an inline image (`cid:invoice-logo`), and the accent color of its invoice template. The default layout shows the logo inside `{{#if invoiceLogo}}` and colors its header with the accent color. A custom layout can use the same variables. To send the PDF with driver invoice emails, turn on **Attach the PDF to Driver Invoice Emails** on the Invoices tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings#invoices). Fleet and member invoice emails always carry the PDF.
 
 ### Per-event Templates
 
@@ -219,6 +231,7 @@ Before announcing the launch:
 - [ ] Twilio test SMS arrives.
 - [ ] Privacy Policy and Terms of Service drafted in every language you support.
 - [ ] Email wrapper preview matches your brand guidelines.
+- [ ] Invoice template live preview shows your logo, colors, seller details, and bank details.
 - [ ] Station display messages tested on at least one OCPP 2.1 station.
 - [ ] Analytics IDs replaced with yours.
 - [ ] A driver can register, charge, and pay end-to-end.
