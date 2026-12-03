@@ -5,8 +5,8 @@ license: MIT
 compatibility: Needs a running EVtivity CSMS (v0.1.38 or later for Adyen and the provider-neutral payment API). API examples use curl and jq. Stripe or Adyen setup needs an account with that provider. Provider webhooks need a public HTTPS URL for the API.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.8"
-  evtivity-commit: "48d7f0b43d0a8489c5561d56fc3dc0a2bc306b03"
+  evtivity-release: "v0.1.53-beta.9"
+  evtivity-commit: "568215d25e08ded191889954203e847006b986d9"
   evtivity-docs-section: integrations
 ---
 
