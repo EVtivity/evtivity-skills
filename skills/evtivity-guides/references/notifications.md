@@ -53,7 +53,7 @@ Templates resolve through a three-tier hierarchy:
 
 ### Languages
 
-Templates support six languages: English (`en`), German (`de`), Spanish (`es`), Korean (`ko`), Simplified Chinese (`zh`), and Traditional Chinese (`zh-TW`). The system falls back to English if a translation is missing.
+Templates support five languages: English (`en`), German (`de`), Spanish (`es`), Simplified Chinese (`zh`), and Traditional Chinese (`zh-TW`). The system falls back to English if a translation is missing.
 
 ### Template Editor
 

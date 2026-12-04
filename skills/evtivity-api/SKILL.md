@@ -90,6 +90,7 @@ Permissions are `resource:action`, with `read` and `write`. `write` includes `re
 | Sessions, transactions, meter values | `sessions:read` / `sessions:write` |
 | Drivers and driver tokens (RFID) | `drivers:read` / `drivers:write` |
 | Fleets, reservations, pricing, payments and invoices | `fleets:*`, `reservations:*`, `pricing:*`, `payments:*` |
+| Invoice templates, numbering check, template preview | `settings.invoiceTemplates:read` / `settings.invoiceTemplates:write` (all sites) |
 | Reports, NEVI, sustainability, dashboard metrics | `reports:*`, `sustainability:*`, `dashboard:*` |
 | Load management, smart charging, maintenance | `loadManagement:*`, `smartCharging:*`, `maintenance:*` |
 | OCPI roaming, certificates and Plug and Charge, conformance runs | `roaming:*`, `certificates:*`, `conformance:*` |
@@ -185,6 +186,12 @@ Bill a session the CSMS could not end (status `faulted`, stopped reason `EndRequ
 
 ```bash
 curl -s "${H[@]}" -X POST "$EVTIVITY_API/v1/sessions/<sessionId>/rebill"
+```
+
+Download the e-invoice of an issued invoice (`payments:read`). Without `format` it returns the format decided at issue (404 `EINVOICE_NOT_AVAILABLE` when there is none); `format` is `zugferd`, `xrechnung_cii`, `xrechnung_ubl`, `peppol_bis`, `pint_anz`, `pint_sg` or `jp_pint`. 422 `EINVOICE_DATA_INCOMPLETE` lists the missing data in `details.problems`:
+
+```bash
+curl -s "${H[@]}" -o einvoice.xml "$EVTIVITY_API/v1/invoices/<invoiceId>/einvoice?format=xrechnung_cii"
 ```
 
 ## AI routes and MCP

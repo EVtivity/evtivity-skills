@@ -24,7 +24,7 @@ Stripe is the production card payment provider of EVtivity. This page walks thro
 
 The secret fields show the stored value, hidden until you click the eye icon. Edit a field to replace the value, or empty it to remove the value when you save. The default pre-auth amount and the platform fee are on the General tab (`payments.preAuthAmountCents`, `payments.platformFeePercent`) and apply to every provider. See [Payment Settings](https://www.evtivity.com/docs/integrations/payment-providers#payment-settings).
 
-On Helm, pass the keys as `appSettings.sensitive.stripeSecretKey` and `appSettings.sensitive.stripePublishableKey`. There are no environment variables for Stripe credentials.
+On Helm, you can pass the secret key as `appSettings.sensitive.stripeSecretKey`. Enter the publishable key in the dashboard. There are no environment variables for Stripe credentials.
 
 When you go live, repeat these steps with the live keys (`sk_live_...`, `pk_live_...`) and create the webhooks again in live mode. Test and live webhook endpoints have different signing secrets.
 

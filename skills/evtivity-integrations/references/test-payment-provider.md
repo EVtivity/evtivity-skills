@@ -19,7 +19,7 @@ The `PAYMENTS_ALLOW_SIMULATED` environment variable of the API, OCPP server, and
 
 Set the same value on all three services. Demo data requires it, because demo drivers have test cards. Helm and CDK refuse to deploy demo data without it. Never enable it in production.
 
-To make it the active provider, select **Test provider** in Settings > Payment > General > **Provider for New Payments**, or set `payments.provider` to `simulated`: on Helm `appSettings.payments.provider`, on CDK `appSettings['payments.provider']`. When the test provider is off, Helm and CDK refuse the `simulated` value, and cards or payments made with the test provider are treated as not configured.
+To make it the active provider, select **Test provider** in Settings > Payment > General > **Provider for New Payments**. When the test provider is off, it is not listed, and cards or payments made with the test provider are treated as not configured.
 
 ## Test Cards
 
@@ -63,7 +63,7 @@ Settings > Payment > General shows a **Test Provider** card where the test provi
 | **Async Result Delay (seconds)** | `simulated.asyncDelaySeconds` | `3` | Delay of asynchronous results, 0 to 3600 |
 | **Random Failure Rate** | `simulated.randomFailureRate` | `0.2` | Share of payments that fail for cards without a test scenario, 0 to 1 |
 
-On Helm, set `appSettings.simulated.*`. On CDK, set `appSettings['simulated.*']`. Leave a value empty to keep the one set in the dashboard. Both refuse values outside these ranges.
+Set them in the dashboard. The CSMS refuses values outside these ranges.
 
 ## Events
 

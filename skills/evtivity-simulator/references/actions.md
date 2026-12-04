@@ -39,6 +39,8 @@ Simulates a driver plugging the EV cable into the connector.
 
 If the connector was already in state Authorized (e.g. authorize ran first, or RemoteStart accepted before plug-in), this step auto-starts the transaction.
 
+In the Simulate tab, **Car AC Limit (A)** (6 to 80) and **Car DC Limit (kW)** (1 to 1000) set the most the plugged-in car takes. Leave them empty for no car limit. The API takes them as `ev.maxAcCurrentA` and `ev.maxDcPowerKw` in the Plug In body.
+
 #### Unplug
 
 Simulates removing the EV cable from the connector. Behavior depends on whether a transaction is active and the `StopTransactionOnEVSideDisconnect` (1.6) / `TxCtrlr.StopTxOnEVSideDisconnect` (2.1) configuration variable.
@@ -58,6 +60,8 @@ Simulates removing the EV cable from the connector. Behavior depends on whether 
 #### Authorize
 
 Simulates a driver tapping an RFID card or presenting an authorization token.
+
+In the Simulate tab, the driver search button next to the **ID Token** field opens a list of a driver's RFID cards. It starts with the simulator test driver of the dev and demo seed. Pick another driver to see that driver's cards. Click a card to fill the field. Inactive, revoked and expired cards show but cannot be picked. You need `drivers:read` to see the button.
 
 - **Action**: `authorize`
 - **Body**: `{ "stationId": "CS-001", "evseId": 1, "idToken": "DRIVER-TOKEN-001" }`

@@ -129,18 +129,35 @@ The Helm chart offers the same three entry points. See [Helm Chart](https://www.
 
 ### Load Management
 
-- `loadManagement.allowSimulatedEnergyAssets` (default `false`) allows simulated battery and solar readings, which credit supply that no real equipment gives. It sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker and is refused in the `prod` environment. See [Energy Storage and Solar](https://www.evtivity.com/docs/csms/load-management#energy-storage-and-solar).
+- `loadManagement.allowSimulatedEnergyAssets` (default `false`) allows simulated battery and solar readings, which credit supply that no real equipment gives. It sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker and is refused in the `prod` environment. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar).
+
+### Settings in appSettings
+
+The database job writes only deployment settings from `appSettings`:
+
+| Group | Keys |
+|-------|------|
+| Mobile app | `mobile.app.urlSchemes` and `mobile.app.androidPackageNames`, the lists of your mobile app builds for the Adyen 3D Secure return (defaults `[evtivity]` and `[com.evtivity.driver]`). These two keys take lists, as in `mobile.app.urlSchemes: [evtivity, acme]`. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling). |
+| Network limits | `notifications.webhookAllowedPrivateHosts`, `guest.startsPerIpPerHour`, `guest.declinesPerIpPerHour` |
+| Update check | `system.updateCheckEnabled` |
+
+The stack adds `s3.bucket` and `s3.region`. The config refuses credentials (keys ending in `Enc`): enter them in the dashboard. A rerun with the same values changes nothing.
+
+Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, payment terminals, notifications, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every deploy.
+
+A config that still sets a dashboard setting in `appSettings` does not fail. The stack ignores the value:
+
+- The synth prints `Warning: Ignored N appSettings set in the config: <keys>`, key names only.
+- The database job logs each ignored key.
+- Settings > **System Information** lists it under **Deployment Values**. See [System Information](https://www.evtivity.com/docs/csms/settings#system-information).
+
+From v0.2.0, the config refuses an `appSettings` key for a dashboard setting.
 
 ### Payments
 
-Enter payment credentials in the dashboard (Settings > Payment), not in the config. Leave a key out to keep the value set in the dashboard. The config validates these payment keys:
+Enter payment credentials and choose the payment settings in the dashboard (Settings > Payment), not in the config.
 
 - `payments.allowSimulatedProvider` (default `false`) allows the test payment provider, which moves no money. It is refused in the `prod` environment and required when `seedDemo.enabled` is true, because demo drivers have test cards.
-- `appSettings['payments.provider']` is `none`, `stripe`, or `simulated` (only with `payments.allowSimulatedProvider`). `adyen` is refused: select Adyen in Settings > Payment. See [Select Adyen](https://www.evtivity.com/docs/integrations/adyen#9-select-adyen).
-- `appSettings['payments.preAuthAmountCents']` (whole cents, 1 to 1000000) and `appSettings['payments.platformFeePercent']` (0 to 100).
-- `appSettings['simulated.resultMode']` (`sync` or `async`), `appSettings['simulated.asyncDelaySeconds']` (whole seconds, 0 to 3600), and `appSettings['simulated.randomFailureRate']` (0 to 1), for the test provider.
-- `appSettings['mobile.app.urlSchemes']` and `appSettings['mobile.app.androidPackageNames']`, the lists of your mobile app builds for the Adyen 3D Secure return (defaults `[evtivity]` and `[com.evtivity.driver]`). These two keys take lists, as in `mobile.app.urlSchemes: [evtivity, acme]`. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling).
-- `appSettings['adyen.environment']` (`test` or `live`), `appSettings['adyen.liveUrlPrefix']` (required when live), `appSettings['adyen.liveRegion']` (`eu`, `us`, `au`, `nea`, or `in`), and `appSettings['adyen.authorisationAdjustment']` (boolean).
 
 The WAF lets Stripe webhooks through only on `/v1/webhooks/payments/stripe` and only from Stripe's published addresses. A POST to exactly `/v1/webhooks/payments/adyen` on the API host skips the country rule, because Adyen sends from outside the allowed countries and publishes no addresses. It has its own rate limit, `waf.adyenWebhookRateLimitPer5Min` (default 1000 per IP per 5 minutes).
 
@@ -148,31 +165,19 @@ See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-provi
 
 ### Sign-In Security
 
-The config can set the multi-factor authentication settings. Leave a key out to keep the value set in the dashboard (Settings > Security > MFA). The config load fails with an unsupported value.
+Set the multi-factor authentication policy in the dashboard (Settings > Security > MFA). The config holds only the passkey relying party ID:
 
-- `appSettings['security.mfa.required']` (`off`, `all` or `roles`) and `appSettings['security.mfa.requiredRoles']` (a list of role names, each listed once, required with `roles`). `all` and `roles` are refused while `security.mfa.emailEnabled` and `security.mfa.totpEnabled` are both false.
-- `appSettings['security.mfa.requireDrivers']` (true or false), refused as true while email and authenticator app codes are both false.
-- `appSettings['security.mfa.webauthnEnabled']` and `appSettings['security.mfa.passkeyLoginEnabled']` (true or false). Passkey sign-in is refused while passkeys are false.
 - `services.api.env.WEBAUTHN_RP_ID`, the passkey relying party ID. Unset by default, so operators use the CSMS host and drivers the portal host. It must be the CSMS host or a parent domain of it, and not an IP address. When it does not cover the portal host, the config load prints a note and the portal uses its own host. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties.
 
 See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/authentication#multi-factor-authentication).
 
 ### SIM Providers
 
-The config can set the SIM provider settings. Leave a key out to keep the value set in the dashboard (Settings > Integrations & Features > SIM Providers). The config load fails with an unsupported value.
-
-- `appSettings['sim.hologram.enabled']`, `appSettings['sim.1nce.enabled']` and `appSettings['sim.stationSignal.enabled']` (true or false).
-- `appSettings['sim.hologram.orgId']`, the Hologram organization ID: a quoted string of 1 to 15 digits, as in `'123456'`.
-- `appSettings['sim.1nce.clientId']`, the 1NCE client ID: a quoted string of 1 to 128 printable characters without a space or colon.
-- `appSettings['sim.sessions.fetchDays']` (whole number, 1 to 31). The SIM retention is set in **Settings > Data Retention**.
-- `appSettings['sim.signal.alertBelowDbm']`, `appSettings['sim.signal.goodDbm']` and `appSettings['sim.signal.fairDbm']` (whole numbers, -140 to -40). The good threshold must be above the fair one.
-- `appSettings['sim.ocpp16.signalKeys']`, a list of at most 20 configuration key names, each listed once and 1 to 50 characters long, as in `sim.ocpp16.signalKeys: [RSSI]`.
-
-Enter the Hologram API key and the 1NCE client secret in the dashboard. The config load refuses `sim.hologram.apiKey`, `sim.1nce.clientSecret` and `sim.1nce.clientSecretEnc`. See [SIM Providers](https://www.evtivity.com/docs/integrations/sim-providers).
+Set the SIM provider settings and their credentials in the dashboard (Settings > Integrations & Features > SIM Providers). The config load refuses the secrets `sim.hologram.apiKey`, `sim.1nce.clientSecret` and `sim.1nce.clientSecretEnc`. See [SIM Providers](https://www.evtivity.com/docs/integrations/sim-providers).
 
 ### Bus Depot Interface
 
-Bus depot systems connect to `wss://<api host>/vdv463`. The ALB sends every path of the API host to the API service, `/vdv463` and its WebSocket upgrade included, and ends TLS there. The API trusts the ALB through `TRUST_PROXY`. In qa and prod the WAF lets `/vdv463` skip the country rule, so a depot system in another country can connect. Every other WAF rule still applies to the upgrade request, the anonymous IP list included, which blocks VPN exits. Turn the interface on in the dashboard, or set `appSettings['vdv463.enabled']` (true or false) in the config. Leave it out to keep the value set in the dashboard. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
+Bus depot systems connect to `wss://<api host>/vdv463`. The ALB sends every path of the API host to the API service, `/vdv463` and its WebSocket upgrade included, and ends TLS there. The API trusts the ALB through `TRUST_PROXY`. In qa and prod the WAF lets `/vdv463` skip the country rule, so a depot system in another country can connect. Every other WAF rule still applies to the upgrade request, the anonymous IP list included, which blocks VPN exits. Turn the interface on in the dashboard. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
 
 ### Storage Image Origins
 

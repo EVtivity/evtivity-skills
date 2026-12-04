@@ -48,6 +48,7 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Open or approval-based station onboarding | `REGISTRATION_POLICY` at first install, later in the dashboard | `references/environment-variables.md` |
 | Turn on automatic insights, AI workers or the MCP server | Settings > AI in the dashboard: `opsAi.enabled`, `aiInsights.*`, `aiWorkers.*`, `ai.mcp.*` (all AI features off by default) | evtivity-csms skill, Settings page |
 | Cap AI token use | `ai.budget.companyMonthlyTokens`, `ai.budget.siteMonthlyTokens`, `ai.budget.siteDailyTokens`, `ai.budget.userDailyTokens` (input plus output tokens, days in UTC, months in the system timezone) | evtivity-csms skill, AI usage page |
+| Invoice rules and e-invoices for your country | Settings > Company > **Country** (stored as the ISO code, `company.country`), the seller VAT ID or tax number and, for Peppol BIS and PINT, `company.einvoiceEndpointScheme` and `company.einvoiceEndpointId` | evtivity-csms skill, invoice rules and e-invoicing pages |
 | Allow the test payment provider | `PAYMENTS_ALLOW_SIMULATED=true` on API, OCPP and worker (never in production) | `references/environment-variables.md` |
 
 `references/environment-variables.md` is long: grep it for the variable, for example `grep -n 'OCPP_TLS' references/environment-variables.md`.

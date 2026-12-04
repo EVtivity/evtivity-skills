@@ -13,10 +13,10 @@ Run EVtivity CSMS locally with Docker in under 5 minutes.
 ```bash
 git clone https://github.com/evtivity/evtivity-csms.git
 cd evtivity-csms
-docker compose up -d
+./scripts/docker-build.sh
 ```
 
-No `.env` file needed. All defaults work out of the box.
+`scripts/docker-build.sh` writes random `JWT_SECRET` and `SETTINGS_ENCRYPTION_KEY` values into `.env`, asks which optional services to start (press Enter for the defaults), then builds and starts the stack. To update later, run `git pull` and the script again.
 
 Wait about 60 seconds for the database to migrate and all services to become healthy. Check status with:
 

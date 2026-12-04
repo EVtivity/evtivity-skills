@@ -42,7 +42,7 @@ All packages use the `@evtivity/*` namespace, ESM modules, and strict TypeScript
 | Database   | PostgreSQL 17                                 |
 | Cache      | Redis 8                                       |
 | Frontend   | React 19, Vite, Tailwind CSS                  |
-| i18n       | i18next (6 languages: English, German, Spanish, Simplified Chinese, Traditional Chinese, Korean) |
+| i18n       | i18next (5 languages: English, German, Spanish, Simplified Chinese, Traditional Chinese) |
 
 ## License
 

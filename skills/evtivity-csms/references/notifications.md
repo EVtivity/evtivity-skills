@@ -89,11 +89,17 @@ The **System Events** tab groups them:
 - **Support Cases**: `supportCase.NewCaseFromDriver`, `supportCase.DriverReply`
 - **Session Alerts**: `session.EndRequestFailed`
 - **Site Hosts**: `site.PayoutOnboarding` (email only)
-- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.InvoiceRunFailed`
+- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.InvoiceRunFailed`
+- **Fleet Invitations**: `fleet.InvitationNewDriver`, `fleet.InvitationAccepted`, `fleet.InvitationDeclined`, `fleet.InvitationExpired`
+- **Load Management Alerts**: `loadManagement.StationHeldCharging`
 - **Fleet Invoices**: `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` (email only)
 - **AI**: `ai.ProposalDigest` (email only)
 
-The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amount on account reaches the warning percent of the fleet's credit limit (`fleet.CreditLimitWarning`) or the limit (`fleet.CreditLimitReached`), each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleets#credit-limit).
+The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amount on account reaches the warning percent of the fleet's credit limit (`fleet.CreditLimitWarning`) or the limit (`fleet.CreditLimitReached`), each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleets#credit-limit). `fleet.UsageLimitWarning` and `fleet.UsageLimitReached` go to the fleet's fleet users with `payments:read` and to every active operator with `fleets:write` when a usage limit nears or is reached. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleets#usage-alerts).
+
+The **Fleet Invitations** events go to the sender of an invitation when the driver accepts, declines or lets it expire. `fleet.InvitationNewDriver` goes to an invited address without a driver account, with a link to create one. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver).
+
+**Charging Station Not Load Managed** (`loadManagement.StationHeldCharging`) goes to the site's operators when stations that do not answer their limit put a circuit, panel, transformer or unit fuse over its limit. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-sharing#the-over-limit-alert).
 
 The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleets#fleet-invoice).
 

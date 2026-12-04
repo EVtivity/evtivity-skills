@@ -126,7 +126,7 @@ The CSMS has an `ocpp.registrationPolicy` setting with two values:
 - `approval-required` **(default)**: new stations land in `pending`. The first BootNotification returns `Pending` and the station polls (per OCPP spec) until you approve it. Recommended for production so unfamiliar hardware doesn't auto-onboard itself.
 - `open`: a pending station is accepted at its first BootNotification. The CSMS answers `Accepted`, sets `onboarding_status = accepted` and records the change in the station's **History** tab. The station is online and drivers can charge there without operator approval. A blocked station stays blocked. Convenient for dev/lab; use cautiously in production.
 
-You can change the policy via the dashboard (Settings > Integrations & Features > OCPP), the API (`PUT /v1/settings/ocpp.registrationPolicy`), the Helm chart (`appSettings.ocpp.registrationPolicy` in `values.yaml`), or — at first install — the `REGISTRATION_POLICY` environment variable read by the seed step.
+You can change the policy in the dashboard (Settings > Integrations & Features > OCPP) or with the API (`PUT /v1/settings/ocpp.registrationPolicy`). At first install, the seed step reads the `REGISTRATION_POLICY` environment variable.
 
 To approve a pending station:
 

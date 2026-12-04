@@ -104,9 +104,9 @@ A session billed across tariffs with split billing gets one line per tax rate, s
 
 #### Language and PDF
 
-**Download** produces a PDF in the driver's language (English, German, Spanish, Korean, Simplified Chinese, or Traditional Chinese), the language the driver chose in the portal or you set on the driver. Invoices without a driver render in English. Korean and Chinese PDFs use the Noto Sans CJK fonts installed in the API Docker image. Outside Docker (for example `npm run dev:api` on macOS) the fonts are missing, and those invoices render in English.
+**Download** produces a PDF in the driver's language (English, German, Spanish, Simplified Chinese, or Traditional Chinese), the language the driver chose in the portal or you set on the driver. Invoices without a driver render in English. Chinese PDFs use the Noto Sans CJK fonts installed in the API Docker image. Outside Docker (for example `npm run dev:api` on macOS) the fonts are missing, and those invoices render in English.
 
-Every invoice and credit note PDF shows the PDF logo at the top and the PDF footer centered at the bottom of each page, as set in [Settings](https://www.evtivity.com/docs/csms/settings#pdf-branding). The "From" block shows the company name and address and the [invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details): tax ID, registration number, and invoice contact. Empty fields are left out.
+Every invoice and credit note PDF shows the PDF logo at the top and the PDF footer centered at the bottom of each page, as set in [Settings](https://www.evtivity.com/docs/csms/settings#pdf-branding). The "From" block shows the company name and address and the [invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details): VAT ID, tax number, registration number, and invoice contact. Empty fields are left out. The layout follows the driver's [invoice template](#invoice-template). An issued invoice keeps the seller details, bank details, logo, footer, and template it was issued with, so its PDF never changes.
 
 ### Authorize Log
 
@@ -151,6 +151,15 @@ The **Billing Address** card on the Details view holds the bill-to block of the 
 Drivers edit the same address in the portal and the mobile app. Editing it needs the `drivers:write` permission, and each change is recorded in the driver history with the fields that changed.
 
 A driver without a billing address shows "No billing address. Invoices show the name and email." A missing address never blocks an invoice. The fleet's **Driver Invoices** table marks the driver with a **No Address** badge, and the portal and the app ask the driver to add one.
+
+### Invoice Template
+
+The **Invoice Template** card on the Details view picks the [invoice template](https://www.evtivity.com/docs/csms/settings#invoice-templates) of the driver's invoices and credit notes. **Default Template** uses the default template.
+
+1. Pick a template in **Invoice Template**.
+2. Click **Save**.
+
+The card shows to users with the `settings.invoiceTemplates:read` permission. Changing it also needs `payments:write` and access to all sites. An archived template cannot be picked. Invoices already issued keep their template. Member invoices a fleet sends to the driver use the fleet's template. Each change is recorded in the driver history.
 
 ## Deactivating or Deleting a Driver
 

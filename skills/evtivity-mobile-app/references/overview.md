@@ -17,7 +17,7 @@ This section has two parts. The [End User Guide](https://www.evtivity.com/docs/m
 - Styling with NativeWind (Tailwind classes in React Native).
 - Server state with TanStack Query, talking to the CSMS REST API.
 - Local native modules for device attestation (Apple App Attest, Google Play Integrity).
-- Six languages built in (English, Spanish, Simplified Chinese, German, Korean, Traditional Chinese), driver-selectable in-app.
+- Five languages built in (English, Spanish, Simplified Chinese, German, Traditional Chinese), driver-selectable in-app.
 - A white-label brand system so a single codebase ships under many brands.
 
 The app is a thin client. All business logic, pricing, payments, and OCPP communication live in the CSMS. The app reads and writes through the `/v1/portal/*` API and reflects real-time changes through polling and server events.
@@ -32,7 +32,7 @@ The API base URL is baked into the JavaScript bundle at build time from the `EXP
 
 ## Languages
 
-The app ships full translations for six languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), Korean (한국어), and Traditional Chinese (繁體中文). A driver picks their language in Account, and the choice applies immediately, persists across launches, and syncs to their server profile so emails and SMS use the same language. A white-label brand can narrow the offered set to any subset of the six; see [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling).
+The app ships full translations for five languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), and Traditional Chinese (繁體中文). A driver picks their language in Account, and the choice applies immediately, persists across launches, and syncs to their server profile so emails and SMS use the same language. A white-label brand can narrow the offered set to any subset of the six; see [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling).
 
 ## The guides
 

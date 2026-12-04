@@ -40,7 +40,7 @@ The detail page shows:
 - **Items**: the lines of the invoice, then the **Net** amount, the tax, and the **Total**
 - For a credit note, the invoice it credits and the **Reason**. A credited invoice names the credit note that cancels it.
 
-Tap **Download PDF** to save the invoice as a PDF. It is the same PDF you received by email.
+Tap **Download PDF** to save the invoice as a PDF. It is the same PDF you received by email. When the invoice has an e-invoice, tap **Download E-Invoice** to save it. See [E-Invoices](https://www.evtivity.com/docs/portal/account#e-invoices).
 
 ## How You Receive a Member Invoice
 

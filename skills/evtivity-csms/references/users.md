@@ -28,7 +28,7 @@ The role decides which access a user can have:
 | Role | Access | Permissions you can select |
 |------|--------|----------------------------|
 | Admin, Operator, Viewer, and custom roles | **All sites** or **Sites** | Every permission |
-| Fleet Manager | **Fleets** only | Only the seven fleet user permissions (see [Fleet Users](#fleet-users)) |
+| Fleet Manager | **Fleets** only | Only the fleet user permissions (see [Fleet Users](#fleet-users)) |
 
 Fleets access is only for the Fleet Manager role, and the Fleet Manager role takes no other access. The **Fleet Manager** role is offered only while **Enable Fleet** is on. A user who already has it keeps it.
 
@@ -73,7 +73,8 @@ EVtivity uses 84 granular permissions in `resource:action` format. Actions are e
 | drivers | Driver list, detail, and driver tokens |
 | fleets | Fleet management |
 | fleetCards | RFID cards a fleet owns |
-| fleetBilling | Manage Fleet Billing Profile: a fleet user edits its fleet billing profile |
+| fleetBilling | Manage Fleet Billing Profile: a fleet user edits its fleet billing profile and usage limits |
+| fleetMembers | Manage Fleet Members: a fleet user invites and removes its fleet's members |
 | reservations | Reservation management |
 | support | Support case management |
 | payments | Payments and invoices |
@@ -204,7 +205,7 @@ These features span every site and need all-site access:
 - Creating sites
 - Importing, attaching, confirming, deactivating, reactivating, and deleting SIMs, and SIMs without a confirmed attachment to a station of the user's sites
 
-A site-restricted user keeps the **Payment** (site configurations only), **API Keys**, **Firmware Campaign**, **Station Configurations**, **Smart Charging**, and **Conformance** tabs. With the permission to read system settings, the **Payment** tab also shows three company-wide settings read-only: **Low Credit Notice Threshold**, **Payment Terms (days)**, and **Monthly Fleet Invoice Day**. A notice says that only users with access to all sites can change them.
+A site-restricted user keeps the **Payment** (site configurations only), **API Keys**, **Firmware Campaign**, **Station Configurations**, **Smart Charging**, and **Conformance** tabs. With the permission to read system settings, the **Payment** tab also shows the **Prepaid Cards** and **Invoices** sub-tabs read-only and opens on Prepaid Cards. They hold the company-wide **Low Credit Notice Threshold**, **Payment Terms (days)**, **Monthly Fleet Invoice Day**, and **Attach the PDF to Driver Invoice Emails**. A notice says that only users with access to all sites can change them.
 
 The dashboard hides these controls from a site-restricted user. A page opened by its address shows **Access to every site required** or returns to an allowed page. The API answers these requests as if the item does not exist (404). Users with the read permission can still view pricing groups, tariffs, holidays, and notification templates.
 
@@ -252,8 +253,9 @@ The **Fleet Manager** role holds every permission a fleet user can have:
 | `fleets:read` | View the assigned fleets |
 | `sessions:read` | View the sessions billed to the fleet |
 | `payments:read` | View session costs, fleet invoices, and the credit limit |
-| `fleetCards:read`, `fleetCards:write` | View and manage the fleet's RFID cards |
-| `fleetBilling:write` | Manage Fleet Billing Profile: edit the fleet's invoice contacts, company name and address, VAT ID or tax number, and invoice language |
+| `fleetCards:read`, `fleetCards:write` | View and manage the fleet's RFID cards, their usage limits and where they charge |
+| `fleetMembers:read`, `fleetMembers:write` | Manage Fleet Members: view the fleet's invitations, invite drivers and remove members |
+| `fleetBilling:write` | Manage Fleet Billing Profile: edit the fleet's invoice contacts, company name and address, VAT ID or tax number, invoice language, and the fleet's usage limits |
 | `settings.apiKeys:read`, `settings.apiKeys:write` | View, create, and revoke its own API keys |
 
 A fleet user cannot hold any other permission. The **Permissions** tab offers only these, and the CSMS refuses any other with `FLEET_USER_PERMISSION_NOT_ALLOWED`. Remove `payments:read` to hide costs and invoices from a fleet user.
@@ -271,8 +273,8 @@ The sidebar shows only **Dashboard**, **Fleets** and **Settings**. A fleet user 
 - **Details** - the fleet name and description. The fleet cannot be edited or deleted.
 - **Sessions** - the sessions billed to the fleet account, at every site. Clicking a session shows its details, with the label of the fleet RFID card it used. Costs show only with `payments:read`.
 - **Vehicles** - the fleet's vehicles, without their VIN.
-- **Drivers** - the names of the fleet members, without contact details.
-- **Billing** - with `payments:read`, the preview of the next fleet invoice, the fleet invoices and their credit notes, and the credit limit. No billing setting can be changed. The exception: with `fleetBilling:write`, the billing profile can be edited: the invoice contacts, company name and address, VAT ID or tax number, and invoice language.
+- **Drivers** - the names of the fleet members, without contact details. With `fleetMembers:write`, the user invites drivers, revokes invitations and removes members (see [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver)).
+- **Billing** - with `payments:read`, the preview of the next fleet invoice, the fleet invoices and their credit notes, and the credit limit. No billing setting can be changed. The exception: with `fleetBilling:write`, the billing profile can be edited: the invoice contacts, company name and address, VAT ID or tax number, and invoice language, and so can the [usage limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
 - **RFID Cards** - the fleet's RFID cards. See [RFID Cards](https://www.evtivity.com/docs/csms/fleets#rfid-cards).
 
 **Settings** shows only the **API Keys** tab. A fleet user has no AI assistant or AI support: its **Profile** shows no **Chatbot AI** or **Support AI** tab, and the API does not offer it the personal AI settings.

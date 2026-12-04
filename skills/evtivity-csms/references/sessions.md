@@ -97,6 +97,18 @@ See [Adyen captures and refunds](https://www.evtivity.com/docs/integrations/adye
 
 Lists the [automatic insights](https://www.evtivity.com/docs/csms/ai-insights#ai-insights-tab) about the session, newest first, such as a failed session or a stuck session with a suggested stop. Click a row to open the insight. The light bulb button above the assistant button opens this tab and pulses while an insight is open or its action waits for a decision.
 
+## Sessions Lost When a Station Reboots
+
+A station that reboots can lose a running transaction without reporting its end. The CSMS ends such a session itself:
+
+1. The station boots and then reports the connector of an open session as Available.
+2. For 2 minutes after that report, the station sends nothing for the session: no transaction event and no meter value. The CSMS checks every minute, so the end can follow up to 1 minute later.
+3. The CSMS ends the session with the stopped reason `PowerLoss` at its last meter reading. The session becomes completed and is billed from its tariff, and the driver receives a session receipt.
+
+The station's own data wins. A stop the station sends during the wait (StopTransaction in OCPP 1.6, a TransactionEvent `Ended` in OCPP 2.1) ends the session the normal way, with the station's final meter reading and reason. A meter value or transaction event during the wait keeps the session open for the station to end, and so does an OCPP 1.6 status of Charging, SuspendedEV or SuspendedEVSE on the connector. A stop that arrives after the CSMS ended the session is recorded but does not bill the session again.
+
+The check starts only after a boot, and only for the connector of the session. A report that another connector of the same EVSE is Available does not end the session.
+
 ## Billing a Session the CSMS Could Not End
 
 The CSMS ends some sessions itself, for example when a new transaction starts on the same EVSE or the station no longer knows the transaction. When ending such a session fails 5 times, the CSMS gives up and sends operators a session end failed alert. The session gets the status faulted and the stopped reason `EndRequestFailed`. Its cost is set to 0 and any pre-authorization hold is cancelled, so the driver is not charged. The **Details** tab of the session shows a **Billing** card with the **Not Billed** badge.

@@ -85,6 +85,7 @@ Account > RFID Cards > **Add RFID Card**, enter the printed number (alphanumeric
 - Activity tab: pick the month, switch Cost, Energy or Distance, tap a session for its receipt. Monthly statement: `/activity/statement?month=YYYY-MM`. Report Issue on a receipt opens a support case with the session attached.
 - API: `GET /v1/portal/sessions?month=YYYY-MM`, `GET /v1/portal/sessions/monthly-summary?month=YYYY-MM`, `GET /v1/portal/sessions/monthly-statement?month=YYYY-MM`, `GET /v1/portal/sessions/{id}`.
 - Invoices (Account > Invoices): the driver's invoices and credit notes, including member invoices a fleet addresses to the driver, each with a PDF. API: `GET /v1/portal/invoices`, `GET /v1/portal/invoices/{id}`, `GET /v1/portal/invoices/{id}/pdf`.
+- E-invoices: Personal Info > E-Invoices > **Send me e-invoices** applies to invoices issued afterwards; the driver needs a billing country. An invoice with one shows **Download E-Invoice**, a ZUGFeRD / Factur-X PDF.
 
 ## Workflow 8: vehicles, favorites and station watches (`references/vehicles.md`, `references/favorites.md`, `references/station-watches.md`)
 
@@ -97,6 +98,10 @@ Account > RFID Cards > **Add RFID Card**, enter the printed number (alphanumeric
 1. Best path: Activity > session > **Report Issue**, so the session is attached. Otherwise `/support` > **New Case**.
 2. Pick a category, enter Subject and Description, **Submit Case**. The case gets a number such as CASE-00001.
 3. Reply in the thread with **Send**. Drivers never see internal operator notes.
+
+## Fleet invitations (`references/fleet-invitations.md`)
+
+A fleet invites a driver by email. The driver accepts or declines in the portal, or creates the driver account from the invitation email first.
 
 ## Account (`references/account.md`)
 

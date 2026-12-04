@@ -166,7 +166,7 @@ Some charging hardware is one OCPP station spread over several physical charger 
 
 A unit is a grouping in the CSMS only. The station keeps one OCPP connection, and sessions, OCPP commands, configuration, firmware updates, load management, QR codes and billing stay with the station and its EVSE numbers.
 
-Load management can still hold each unit to its own budget: see [Station Unit Budgets](https://www.evtivity.com/docs/csms/load-management#station-unit-budgets).
+Load management can still hold each unit under its own fuse rating: see [Station Unit Budgets](https://www.evtivity.com/docs/csms/load-management#station-unit-budgets). A station with unit fuse ratings that is balanced per EVSE takes EVSE Default Limits only: see [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods#which-methods-are-offered).
 
 Units are chosen per station. Check **This station has multiple physical units** on the **Create Station** page, or later in the station's **Details** edit form, and save. While it is unchecked, the **EVSE & Connectors** tab shows no unit controls and the station looks as it always has. You can uncheck it only while the station has no units: delete its units first.
 

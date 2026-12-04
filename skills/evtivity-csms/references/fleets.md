@@ -37,7 +37,7 @@ A member whose data was erased shows as **Erased Driver** in the session details
 
 ### Stations
 
-Add or remove stations associated with the fleet. This is informational grouping rather than access control.
+Add or remove stations associated with the fleet. The list does not limit who charges there. It decides where a fleet RFID card set to **This Fleet's Stations** may charge (see [Where an RFID Card Charges](#where-an-rfid-card-charges)).
 
 ![Fleet stations](https://www.evtivity.com/screenshots/csms/fleet-stations-tab.png)
 
@@ -66,6 +66,29 @@ To add drivers:
 To remove a driver, click the remove icon next to their name.
 
 ![Fleet drivers](https://www.evtivity.com/screenshots/csms/fleet-drivers-tab.png)
+
+#### Invite a Driver
+
+An invitation lets a driver join the fleet with their own consent, also a driver who has no account yet.
+
+1. On the **Drivers** tab, click **Invite Driver**.
+2. Enter the driver's email address.
+3. Click **Send Invitation**.
+
+A driver with a portal account gets an email and sees the invitation on the portal's **Fleet Invitations** page, where they accept or decline it. Anyone else gets an email with a link to create an account and join the fleet. The link works also while portal self-registration is off. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
+
+The **Invitations** card lists each invitation with its status (**Pending**, **Accepted**, **Declined**, **Revoked** or **Expired**), **Invited By**, **Sent** and **Expires**. **Revoke** closes a pending invitation, and its link stops working.
+
+- An invitation expires after 7 days.
+- Sending to an address with a pending invitation that is a day or more old replaces it.
+- At most 5 invitations per address and fleet go out per 24 hours (revoked and declined ones count), at most 20 per user per hour and 100 per fleet per 24 hours. Past these the CSMS answers `FLEET_INVITATION_RATE_LIMITED` with the limit reached, its size and the seconds until it frees (`details`, and the `Retry-After` header), and the Invite Driver dialog names the limit and the time you can send again. Each limit is deployment configuration (`FLEET_INVITATION_ADDRESS_DAILY_LIMIT`, `FLEET_INVITATION_USER_HOURLY_LIMIT`, `FLEET_INVITATION_FLEET_DAILY_LIMIT`, see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables)). The numbers here are the defaults.
+- The CSMS answers the same for every address, so nobody learns from the reply whether a driver account exists. An inactive or erased driver gets no email.
+- The sender receives a notice when the driver accepts or declines, or when the invitation expires.
+- A driver joins only while the sender may still manage the fleet's members. Otherwise the invitation is revoked when the driver tries to join.
+
+Operators invite and remove members with `fleets:write`. An operator with access to specific sites can invite only to a fleet without a pricing group and without charge on account. [Fleet users](https://www.evtivity.com/docs/csms/users#fleet-users) need the **Manage Fleet Members** permission (`fleetMembers:write`): they see **Invite Driver**, the **Invitations** card and **Remove** for their fleets. Drivers cannot leave a fleet themselves.
+
+Invitations need **Enable Fleet** on. While it is off, the CSMS refuses them with `FLEET_DISABLED`.
 
 ### Pricing
 
@@ -99,7 +122,7 @@ Drivers see a fleet card in the portal and the mobile app as managed by the flee
 
 **Import CSV** (with `fleetCards:write`) adds many cards at once. Click **Download Template** for the columns: `idToken`, `tokenType` (`ISO14443` when empty; a fleet user's file takes only `ISO14443` or `ISO15693`), an optional `label`, and an optional `memberEmail` of an active member of the fleet. Only operators give imported cards to members by email: the template a fleet user downloads has no `memberEmail` column, and a fleet user's file that holds one is refused whole. A fleet user gives the cards to members on this tab after the import. A file holds at most 2,000 cards and 512 KB. Each row is checked like a single card; the result lists the cards added and each refused row with its line, field, and reason. A refused row adds nothing.
 
-Roaming partners get every fleet RFID card. A card a member holds is listed to them like the member's own RFID cards. A card no member holds is listed to them as not valid, so a card taken back from its member stops working at partner stations.
+Fleet RFID cards never charge on roaming partner networks. Partners get every fleet RFID card as not valid, whether a member holds it or not. A card moved out of its fleet is listed to them as valid again.
 
 **History** on a card's row lists the card's changes while it belonged to the fleet: added, given to a member or taken back, renamed, monthly limit changed, turned off and on, and deactivated, each with its date and who made it. A fleet user sees the names of the fleet's own fleet users; every other person shows as **Operator**. Card values, earlier values, and notes never show.
 
@@ -114,6 +137,41 @@ A fleet without RFID cards shows how to start, with **Import CSV** and **Add RFI
 - When the limit refuses a card given to a member, or stops its session, the member gets the notice "This RFID card reached its monthly spending limit" by email, SMS or push, once per card and month (again after the limit is changed and reached). A card with no member notifies nobody: only the station screen shows it. Drivers can turn the notice off with their other RFID card notifications.
 - The month starts at midnight in the company time zone.
 - A card moved out of its fleet loses its limit. Only a card of a fleet has one.
+
+#### Card Usage Limits
+
+The add and edit dialogs also set three usage limits per card. Leave a field empty for no limit.
+
+| Field | Values | What it limits |
+|---|---|---|
+| **Daily Session Limit** | 1 to 1,000 | Sessions the card may start in one calendar day |
+| **Sessions at Once Limit** | 1 to 100 | Sessions the card may run at the same time |
+| **Monthly Energy Limit (kWh)** | 1 to 1,000,000 | Energy the card may charge in one calendar month |
+
+Each limit counts every session of the card, whoever charges with it. A start past a limit is refused (see [How a Limit Refuses a Start](#how-a-limit-refuses-a-start)). A session stops when the month's energy of the card reaches its energy limit, and it is billed up to the stop. A card moved out of its fleet loses its limits.
+
+#### Where an RFID Card Charges
+
+**Where This RFID Card Charges** in the add and edit dialogs decides where the card may start charging on your network:
+
+| Option | The card charges at |
+|---|---|
+| **Whole Network** (default) | Every station |
+| **This Fleet's Stations** | The stations on the fleet's **Stations** tab |
+| **Chosen Sites** | The stations of the sites you check, at least 1 and up to 100 |
+
+A start at any other station is refused: OCPP 2.1 stations get `NotAtThisLocation`, OCPP 1.6 stations get `Blocked`. The local authorization list of such a station lists the card as blocked. A session that still starts there, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the station message for the card's charge area.
+
+A fleet user picks only sites that hold the fleet's stations. The **Charges At** column of the **RFID Cards** tab shows each card's choice. A card moved out of its fleet charges on the whole network again.
+
+A member who starts charging in the portal or the mobile app, billed to the fleet account, follows the choice of their own fleet RFID cards of that fleet:
+
+- A usable card (active, not expired) set to **Whole Network** lets the member start anywhere.
+- Otherwise the member may start where any of their usable cards may charge.
+- When none of their cards is usable, the member may start only where every card may charge.
+- A member without a fleet RFID card of the fleet may start anywhere.
+
+The portal and the mobile app refuse a start elsewhere with `FLEET_CHARGE_SCOPE_NOT_ALLOWED`.
 
 ### Fleet Managers
 
@@ -210,12 +268,35 @@ The **Billing Profile** card on the **Billing** tab sets who the fleet invoice g
 - **Payment terms (days)**: the days from issue to the due date. Leave it empty to use the payment terms in **Settings** > **Payment**.
 - **Invoice date**: **Day the invoice is issued** (the default) or **Last day of the billed month**. With the last day of the billed month, a fleet invoice or member invoice issued after the month end is dated on that day and numbered in that month (for example `INV-202610-...` for October), and its due date counts from that day. An invoice of the current month is dated today.
 - **Automatic monthly invoice**: the monthly run invoices the fleet for the previous month and emails the invoice to the billing contacts. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run). It needs at least one billing contact. Without one the CSMS answers `FLEET_BILLING_CONTACT_REQUIRED`.
+- **E-Invoice Format**: **Automatic (country rules)** (the default) makes an e-invoice when the law of your company's country requires one for this fleet. Choose a format to send one with every fleet invoice. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing).
+- **Buyer Reference**: the reference the fleet asks you to quote in the e-invoice, for example the Leitweg-ID of a German public buyer. When it is empty, the e-invoice quotes the fleet ID.
+- **Endpoint Scheme** and **Endpoint ID**: the fleet's Peppol participant ID, needed for Peppol BIS and PINT e-invoices. Enter both or neither.
+- **Reverse Charge**: the fleet's own invoices carry no VAT and state that the fleet owes it. Every line is billed at 0% on its net. It needs the VAT ID. See [Reverse Charge](https://www.evtivity.com/docs/csms/e-invoicing#reverse-charge).
+
+The VAT ID must match the format of its country prefix, for example `DE` and 9 digits. The check covers the EU member states (Greece as `EL`), `GB` and `XI`, and the Australian ABN. Other prefixes pass a general format check.
 
 ![Fleet billing profile](https://www.evtivity.com/screenshots/csms/fleet-billing-profile.png)
 
 Changing the profile needs the `fleets:write` permission. Every change is recorded in the fleet history with the fields that changed.
 
-A [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) with the **Manage Fleet Billing Profile** permission (`fleetBilling:write`) edits the billing contacts, the legal name and address, the VAT ID or tax ID, and the invoice language of its own fleets. The payment terms, the invoice date and automatic monthly invoicing stay with operators. The VAT ID is printed on the invoice: a new one applies to invoices issued after the change, and invoices already issued keep theirs. Every change of the VAT ID notifies the operators who manage fleet billing (users with access to every site who hold `payments:write` or `fleetBilling:write`), and every change shows in the fleet history under the name of the user who made it. Billing contacts are not verified before invoices are sent to them, whoever adds them.
+A [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) with the **Manage Fleet Billing Profile** permission (`fleetBilling:write`) edits the billing contacts, the legal name and address, the VAT ID or tax ID, the invoice language, the e-invoice format, the buyer reference, and the e-invoice endpoint of its own fleets. The payment terms, the invoice date, automatic monthly invoicing, and reverse charge stay with operators. The VAT ID is printed on the invoice: a new one applies to invoices issued after the change, and invoices already issued keep theirs. Every change of the VAT ID notifies the operators who manage fleet billing (users with access to every site who hold `payments:write` or `fleetBilling:write`), and every change shows in the fleet history under the name of the user who made it. Billing contacts are not verified before invoices are sent to them, whoever adds them.
+
+### Invoice Template and Discount
+
+The **Billing Profile** card also sets the look of the fleet's invoices and an optional discount.
+
+- **Invoice Template**: the [invoice template](https://www.evtivity.com/docs/csms/settings#invoice-templates) of the fleet invoices, the fleet's member invoices, and their credit notes. **Default Template** uses the default template. The field shows to users with the `settings.invoiceTemplates:read` permission. An archived template cannot be picked.
+- **Invoice Discount**: a discount on every line of the fleet's and its members' account invoices, applied when the invoice is issued.
+  - **No Discount** (the default).
+  - **Percent of Each Line**: a **Percent** from 0.01 to 100 with at most two decimals. Each line gets that share of its net amount off, rounded to the cent.
+  - **Fixed Amount per Session**: an **Amount per Session (Net)** above 0. It is split over the lines of each session by their net amount and never exceeds the session's net.
+  - **Discount Label**: printed under each discounted line, 1 to 100 characters. Required with a discount.
+
+The form shows an example of the discount. Tax is calculated on the discounted amount, and the totals and the tax summary add up the discounted lines. The PDF prints a discount row with the label and the amount under each discounted line, and a **Discounts** row in the totals. The invoice pages of the CSMS and the portal show the same amounts.
+
+An issued invoice keeps its template and its discount. A changed or removed rule applies to invoices issued after the change. A credit note reverses the discounted amounts exactly. The credit limit counts sessions at their full cost. Revenue counts the discounted amount once the invoice is paid. Card-paid driver invoices never get a discount.
+
+Only operators set the template and the discount: they need `fleets:write`, `payments:write`, and access to all sites. A fleet user cannot change them. A discount cannot be set while services of an earlier release are still connected (`FLEET_BILLING_OLD_PODS_CONNECTED`). Removing a discount is always allowed. Every change is recorded in the fleet history.
 
 ### Which Fleet Bills a Driver
 
@@ -312,19 +393,69 @@ The session ends with the stopped reason `AccountCreditLimit` and is billed to t
 
 Once per month each, the fleet receives `fleet.CreditLimitWarning` when the open amount reaches the warning percent and `fleet.CreditLimitReached` when it reaches the limit. Both go to the fleet's billing contacts. The reached notice also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. Both also go out while a session charges, when its cost raises the open amount to the warning percent or the limit.
 
+### Usage Limits
+
+Usage limits cap how much the fleet account is used. They count the fleet's account sessions only: sessions paid by credit card do not count, because the fleet does not pay them.
+
+To set them:
+
+1. Open the fleet and select the **Billing** tab.
+2. In the **Usage Limits** card, click **Edit**.
+3. Enter the limits you want. Leave a field empty for no limit.
+4. Click **Save**.
+
+| Field | Values | What it limits |
+|---|---|---|
+| **Daily Session Limit** | 1 to 100,000 | Account sessions the fleet's drivers may start in one calendar day |
+| **Sessions at Once Limit** | 1 to 10,000 | Account sessions of the fleet running at the same time |
+| **Monthly Energy Limit (kWh)** | 1 to 100,000,000 | Energy of the fleet's account sessions in one calendar month |
+| **Monthly Spending Limit** | Up to 20,000,000 in the company currency | The cost of all account sessions of the fleet together in one calendar month |
+| **Monthly Spending Limit per Member** | Up to 1,000,000 in the company currency | The cost of each member's account sessions in one calendar month |
+| **Usage Alert At (%)** | 1 to 99, default 80 | When the fleet managers get a warning |
+
+The card shows each limit with its use, for example "3 of 10 used today", "2 of 5 running now" or "1,200 of 2,000 used this month". The day and the month start at midnight in the company time zone.
+
+Operators edit the limits with `fleets:write` and `payments:write`. [Fleet users](https://www.evtivity.com/docs/csms/users#fleet-users) edit them with `fleetBilling:write`. The two spending limits show and can be changed only with `payments:read`.
+
+Example: a fleet sets **Monthly Spending Limit** to 2,000.00 and **Monthly Spending Limit per Member** to 150.00. A member who has spent 140.00 this month starts a session. The session's cost ceiling is 10.00, what the member has left, so the session stops at 10.00 even though the fleet has 1,860.00 left.
+
+#### How a Limit Refuses a Start
+
+The fleet's usage limits and the [card usage limits](#card-usage-limits) refuse a start the same way:
+
+| Limit reached | OCPP 2.1 answer | OCPP 1.6 answer |
+|---|---|---|
+| Daily session limit | `NotAtThisTime` | `Blocked` |
+| Sessions at once limit | `ConcurrentTx` | `ConcurrentTx` |
+| Energy or spending limit | `NoCredit` | `Blocked` |
+
+- The portal and the mobile app refuse the start with `FLEET_USAGE_LIMIT_REACHED`.
+- A session that still starts, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the **Usage Limit Reached** station message. A refused start never counts toward the daily limit.
+- A running session's cost ceiling is never more than what the spending limits leave. It stops at the ceiling as described in [While Charging](#while-charging).
+- A running session stops when the month's energy reaches an energy limit, and it is billed up to the stop. The energy can pass the limit by what each running session charges between two meter readings.
+
+#### Usage Alerts
+
+The fleet's fleet users with `payments:read` and every active operator with `fleets:write` receive:
+
+- `fleet.UsageLimitWarning` when the use of an energy or spending limit of the fleet, a member or a fleet RFID card reaches **Usage Alert At (%)**.
+- `fleet.UsageLimitReached` when a limit is reached. The daily and sessions at once limits send only this alert.
+
+Each alert goes out once per limit and period. No alert goes out while **Enable Fleet** is off.
+
 ### Fleet Invoice
 
 The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `payments:read` permission to see it and `payments:write` to issue, send and correct it.
 
 1. Open the fleet and select the **Billing** tab.
-2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice.
+2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice. For a fleet with an invoice discount, the amounts are before the discount. The invoice applies the discount when it is issued.
 3. Click **Generate Invoice** and confirm.
 
 ![Unbilled sessions of the fleet](https://www.evtivity.com/screenshots/csms/fleet-billing-unbilled.png)
 
 The invoice bills every account session of the fleet that ended before the end of the month and is on no invoice yet, including older ones. A session that ends later goes on the next invoice. Sessions in another currency than the company currency, sessions without a final cost and sessions that cost nothing are left off and listed. Sessions paid by card are never on it.
 
-The invoice is issued at once, with no draft. It lists the sessions grouped by driver with a subtotal for each driver, and the tax of each session as it was charged. A session's idle fee shows as its own line under the session, with the idle minutes billed (for example "Idle fee, 25 min"); the session line shows the rest of the amount. It carries the bill-to block and the language of the billing profile, and is due after the profile's payment terms. Each month has one invoice per fleet: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a month with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`.
+The invoice is issued at once, with no draft. It lists the sessions grouped by driver with a subtotal for each driver, and the tax of each session as it was charged. A fleet with reverse charge gets every line at 0% on its net instead. A session's idle fee shows as its own line under the session, with the idle minutes billed (for example "Idle fee, 25 min"); the session line shows the rest of the amount. It carries the bill-to block and the language of the billing profile, and is due after the profile's payment terms. Each month has one invoice per fleet: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a month with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`.
 
 The CSMS emails the invoice once, with the PDF attached, to the billing contacts (`invoice.FleetInvoice`). The PDF shows each driver's name and the stations, no other personal data. The **Fleet Invoices** card lists the fleet's invoices and credit notes. From there you download the PDF, **Send** the invoice again, **Mark Paid** when the fleet paid, or **Issue Credit Note** to correct it. A send without a billing contact is refused with `FLEET_BILLING_CONTACT_REQUIRED`.
 
@@ -338,7 +469,7 @@ A credit note cancels the whole invoice and is emailed to the billing contacts (
 
 ### Monthly Run
 
-The monthly run invoices every fleet with **Automatic monthly invoice** checked for the previous calendar month. From the **Monthly Fleet Invoice Day** (**Settings** > **Payment** > **General**, 1 to 28, default 1, in the system time zone) to the end of the month, it checks every hour and issues the invoice of each such fleet that has no invoice for that month yet. The invoice is the same as one from **Generate Invoice**, and it is emailed to the billing contacts. A month with nothing to bill issues nothing. A fleet that no longer charges on account still gets its unbilled sessions invoiced. Each month gets its own invoice, which bills only the sessions that ended in that month. If the run missed a month, for example because the worker was down for the whole window, it bills the oldest missed month first and the next month on a later run.
+The monthly run invoices every fleet with **Automatic monthly invoice** checked for the previous calendar month. From the **Monthly Fleet Invoice Day** (**Settings** > **Payment** > **Invoices**, 1 to 28, default 1, in the system time zone) to the end of the month, it checks every hour and issues the invoice of each such fleet that has no invoice for that month yet. The invoice is the same as one from **Generate Invoice**, and it is emailed to the billing contacts. A month with nothing to bill issues nothing. A fleet that no longer charges on account still gets its unbilled sessions invoiced. Each month gets its own invoice, which bills only the sessions that ended in that month. If the run missed a month, for example because the worker was down for the whole window, it bills the oldest missed month first and the next month on a later run.
 
 The run never issues a second invoice for a month, and it does not bill a month whose invoice was credited. After a credit note, generate the corrected invoice on the **Billing** tab.
 
@@ -427,5 +558,7 @@ The CSMS also refuses to delete a fleet that still owns RFID cards and answers `
 Drivers receive `fleet.AccountBillingChanged` when their billing changes: when the fleet turns charge on account on or off, when it changes who receives the invoices, when they opt out or back in, and when they join or leave a fleet that bills on account. The session receipt of an account session names the fleet and says that no card was charged. For a session invoiced to the driver, it says that the session is invoiced to the driver monthly via the fleet.
 
 The fleet's fleet users with `payments:read` receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit, and `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
+
+The sender of a fleet invitation receives `fleet.InvitationAccepted`, `fleet.InvitationDeclined` or `fleet.InvitationExpired`. A driver with a portal account receives `fleet.InvitationExistingDriver` with a link to the portal's **Fleet Invitations** page. Anyone else receives `fleet.InvitationNewDriver` with a link to create an account and join. See [Usage Alerts](#usage-alerts) for the usage limit alerts.
 
 A new fleet user, and a fleet user an operator sends **Resend Invite** to, receives `operator.FleetManagerInvite` instead of the operator account email. It is a security template: changing it needs the `settings.system:write` permission.

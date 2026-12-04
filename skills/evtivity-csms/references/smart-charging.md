@@ -132,13 +132,25 @@ On the station detail page, the **Charging Profiles** tab provides:
 - **Clear All Profiles**: Remove every profile the CSMS may clear from the station. External constraints and local generation profiles stay on the station.
 - **Push Charging Profile**: Push a single template to this specific station.
 
+## Grid Control Commands
+
+An energy management system or a grid operator integration can steer OCPP 2.1 stations through the OCPP command routes of the API. It needs an API key with `stations:write` and `smartCharging:write`.
+
+| Route | What it does |
+|---|---|
+| `POST /v1/ocpp/commands/v21/UpdateDynamicSchedule` | Changes periods of a `Dynamic` charging profile on the station in place, without sending the whole profile again |
+| `POST /v1/ocpp/commands/v21/SetDERControl`, `GetDERControl`, `ClearDERControl` | Sets, reads and clears distributed energy resource (DER) controls |
+| `POST /v1/ocpp/commands/v21/AFRRSignal` | Sends an automatic frequency restoration reserve (aFRR) signal |
+
+These messages exist only in OCPP 2.1. For an OCPP 2.0.1 or 1.6 station the API answers 400 `OCPP_VERSION_MISMATCH` and sends nothing. Load management does not read them back, so they do not change the limits it sends (see [Energy Management Systems](https://www.evtivity.com/docs/csms/load-management#energy-management-systems)). The request and response fields are in the API reference.
+
 ## EV Charging Needs and Variable Monitors
 
 On the station detail page of an OCPP 2.1 station, the **Charging Needs and Monitors** tab shows what EVs ask for over ISO 15118 and the variable monitors set on the station. OCPP 1.6 stations do not show the tab.
 
 ### EV Charging Needs
 
-When an EV sends its charging needs during a session, the CSMS computes a charging schedule and sends it to the station as a transaction profile for that session, when the ISO 15118 smart charging setting is on and the EV asks for scheduled control. The limit is the lowest of what the EV accepts, the connector maximum and the free capacity of the site power limit. With a departure time and an energy amount, it is also capped at the rate that delivers that energy by the departure time. Without an active session, or for dynamic control, the CSMS sends no schedule and the station uses its default profile.
+When an EV sends its charging needs during a session, the CSMS computes a charging schedule and sends it to the station as a transaction profile for that session, when **Send Profiles from Charging Needs** is on and the EV asks for scheduled control. The setting is on the **ISO 15118 Charging Profiles** card on the Smart Charging tab of [Settings](https://www.evtivity.com/docs/csms/settings#smart-charging). When the EV reports no maximum power, the schedule assumes **Default EV Maximum Power (W)** of that card (default 22000 W). The limit is the lowest of what the EV accepts, the connector maximum and the free capacity of the site power limit. With a departure time and an energy amount, it is also capped at the rate that delivers that energy by the departure time. Without an active session, or for dynamic control, the CSMS sends no schedule and the station uses its default profile.
 
 The **Charging Needs and Monitors** card shows, per EVSE: the energy transfer, control mode, requested energy, departure time and the **CSMS Limit** sent, or **No Profile Sent**. The needs end with the session.
 

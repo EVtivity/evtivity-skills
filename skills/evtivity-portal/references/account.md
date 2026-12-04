@@ -40,7 +40,7 @@ The Personal Info page holds your profile and display settings.
    - **First name** and **Last name**
    - **Email** (shown only: ask the operator to change it)
    - **Phone** (used for SMS notifications and MFA)
-   - **Language** (English, Deutsch, Español, 한국어, 简体中文, or 繁體中文)
+   - **Language** (English, Deutsch, Español, 简体中文, or 繁體中文)
    - **Timezone** (affects how timestamps are displayed)
    - **Theme** (Default, Soft, or High Contrast, see [Themes](https://www.evtivity.com/docs/csms/profile#themes))
    - **Mode** (Light or Dark)
@@ -65,6 +65,15 @@ The **Billing Address** section on the Personal Info page holds the address prin
 3. Tap **Save** in the section.
 
 When your fleet invoices your sessions to you and you have no billing address yet, the section shows "Your fleet invoices your sessions to you. Add your billing address so it appears on your invoices." Without an address, your invoices show your name and email. The operator can also edit the address, and the mobile app shows the same one.
+
+### E-Invoices
+
+The **E-Invoices** section on the Personal Info page sends you each invoice also as an e-invoice: a PDF with the invoice data inside, which accounting software can read (ZUGFeRD / Factur-X).
+
+1. Tap **Personal Info**.
+2. In **E-Invoices**, check **Send me e-invoices**. The setting saves at once.
+
+It applies to invoices issued from now on, your own invoices and the invoices your fleet addresses to you. Download the e-invoice with **Download E-Invoice** on the invoice page. Your invoice email does not change. The e-invoice needs your billing address with its country. See [Billing Address](#billing-address).
 
 ### Show prices
 
@@ -111,6 +120,10 @@ A checkbox with a lock is **Required by your operator**. It stays checked, and t
 Language, timezone, theme, mode, and distance unit live under **Personal Info**, not here.
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
+
+## Fleet Invitations
+
+While you have open fleet invitations, tap **Fleet Invitations** to accept or decline them. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
 
 ## Invoices
 

@@ -64,6 +64,8 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Firmware campaigns, signed firmware | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
 | Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
 | Panels, circuits, power allocation | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
+| How power is shared, paused and resumed | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
+| Which charging profile carries the limit, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
@@ -75,6 +77,11 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Charge by plugging in (vehicle id) | `references/autocharge.md` | Settings > Integrations & Features > Autocharge, Site > Details | `settings.integrations:write`, site `sites:write` |
 | Fleets and bulk reservations | `references/fleets.md` | Fleets > fleet | `fleets:write`, `reservations:write` |
 | Pricing groups, tariffs, holidays | `references/pricing.md` | Pricing | `pricing:write` |
+| Invoice and credit note PDF templates | `references/invoice-templates.md` | Settings > Payment > Invoices > Manage Templates | `settings.invoiceTemplates:write`, all sites |
+| Invoice number patterns, resets, overlaps | `references/invoice-numbering.md` | Template > Invoice Numbering | `settings.invoiceTemplates:write` |
+| Line table columns, description, custom text | `references/invoice-line-table.md` | Template > Line Table Columns | `settings.invoiceTemplates:write` |
+| Per-country invoice rules, checklist | `references/invoice-rules.md` | Template > Invoice Rules | `settings.invoiceTemplates:write` |
+| E-invoices (ZUGFeRD, XRechnung, Peppol BIS, PINT), reverse charge | `references/e-invoicing.md` | Fleet > Billing, Invoice > E-Invoice | `fleets:write` + `payments:write`, download `payments:read` |
 | Reservations and fees | `references/reservations.md` | Reservations | `reservations:write` |
 | OCPI partners, locations, CDRs | `references/roaming.md` | Roaming | `roaming:write` |
 | Plug and Charge and Mutual TLS PKI | `references/certificates.md` | Certificates | `certificates:write` |
@@ -148,6 +155,15 @@ Confirm: the Maintenance History columns Taken Offline, Re-asserted and Restored
 - The Authorize Log tab explains rejected cards (blocked, expired, concurrent_tx, no_credit).
 - Fleets > Create Fleet, then add drivers and a pricing group. A driver in several fleets gets the oldest membership's pricing. Bulk Reservations reserve one connector per station. Failed slots do not roll back the rest.
 - Local auth list: add and remove tokens (database only), then push. Every push sends the full list. Deactivated tokens go as `Blocked`.
+
+### Invoice templates and e-invoices (`references/invoice-templates.md`, `references/invoice-rules.md`, `references/e-invoicing.md`)
+
+- Set the company country first (Settings > Company, a picker that stores the ISO code). It picks the invoice rules profile and the e-invoice obligation.
+- A template save or an invoice issue that misses a Required rules item is refused (`409 INVOICE_RULES_MISSING` at issue, with the missing items). Read the template's Invoice Rules checklist, fix the Missing items, save, then issue again.
+- Number patterns of different templates must not overlap (`409 INVOICE_NUMBER_PATTERN_OVERLAP` at save). Same pattern, reset and start number share one counter. `409 INVOICE_NUMBER_TAKEN` or `INVOICE_NUMBERING_INVALID` at issue: fix the template's pattern; no invoice and no number are used.
+- A 0% line without the exemption note still issues and raises an alert; the save refuses the empty note while an active tariff bills at 0%.
+- E-invoices come from the issued invoice. A Missing e-invoice (`422 EINVOICE_DATA_INCOMPLETE`) lists the missing data; data fixed later does not change an issued invoice, so credit and reissue. EVtivity never delivers through Peppol or a national platform.
+- Reverse charge on a fleet needs its VAT ID (`400 FLEET_REVERSE_CHARGE_NEEDS_VAT_ID`) and bills every line at 0% on its net.
 
 ### Pricing groups and tariffs (`references/pricing.md`)
 
