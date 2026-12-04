@@ -163,7 +163,7 @@ Confirm: the Maintenance History columns Taken Offline, Re-asserted and Restored
 - Number patterns of different templates must not overlap (`409 INVOICE_NUMBER_PATTERN_OVERLAP` at save). Same pattern, reset and start number share one counter. `409 INVOICE_NUMBER_TAKEN` or `INVOICE_NUMBERING_INVALID` at issue: fix the template's pattern; no invoice and no number are used.
 - A 0% line without the exemption note still issues and raises an alert; the save refuses the empty note while an active tariff bills at 0%.
 - E-invoices come from the issued invoice. A Missing e-invoice (`422 EINVOICE_DATA_INCOMPLETE`) lists the missing data; data fixed later does not change an issued invoice, so credit and reissue. EVtivity never delivers through Peppol or a national platform.
-- Reverse charge on a fleet needs its VAT ID (`400 FLEET_REVERSE_CHARGE_NEEDS_VAT_ID`) and bills every line at 0% on its net.
+- Reverse charge on a fleet needs its VAT ID (`400 FLEET_REVERSE_CHARGE_NEEDS_VAT_ID`) and bills every line at 0% on its net, only when the fleet's billing country differs from the company country (same or unknown country: billed with VAT). While it is on, only an operator with `fleets:write` and `payments:write` changes the billing country or VAT ID; a fleet user's change gets `409 FLEET_REVERSE_CHARGE_LOCKED`.
 
 ### Pricing groups and tariffs (`references/pricing.md`)
 
