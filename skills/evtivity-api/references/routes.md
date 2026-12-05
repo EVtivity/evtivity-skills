@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.15 (https://github.com/EVtivity/evtivity-csms, commit 527e0a060a81) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -18,7 +18,7 @@ A `write` permission includes `read` for the same resource.
 | SIMs | 18 | `references/routes-sims.md` |
 | Sessions | 10 | `references/routes-sessions.md` |
 | Users | 64 | `references/routes-users.md` |
-| Drivers | 33 | `references/routes-drivers.md` |
+| Drivers | 34 | `references/routes-drivers.md` |
 | Pricing | 19 | `references/routes-pricing.md` |
 | OCPP 2.1 Commands | 57 | `references/routes-ocpp-2-1-commands.md` |
 | OCPP 1.6 Commands | 27 | `references/routes-ocpp-1-6-commands.md` |
@@ -27,7 +27,7 @@ A `write` permission includes `read` for the same resource.
 | Fleets | 60 | `references/routes-fleets.md` |
 | Tokens | 12 | `references/routes-tokens.md` |
 | Dashboard | 22 | `references/routes-dashboard.md` |
-| Settings | 53 | `references/routes-settings.md` |
+| Settings | 66 | `references/routes-settings.md` |
 | Documentation | 1 | `references/routes-documentation.md` |
 | Payments | 40 | `references/routes-payments.md` |
 | Events | 1 | `references/routes-events.md` |
@@ -35,8 +35,8 @@ A `write` permission includes `read` for the same resource.
 | Notifications | 15 | `references/routes-notifications.md` |
 | Reservations | 9 | `references/routes-reservations.md` |
 | Maintenance | 11 | `references/routes-maintenance.md` |
-| Portal Auth | 20 | `references/routes-portal-auth.md` |
-| Portal Driver | 35 | `references/routes-portal-driver.md` |
+| Portal Auth | 21 | `references/routes-portal-auth.md` |
+| Portal Driver | 40 | `references/routes-portal-driver.md` |
 | Portal Payments | 9 | `references/routes-portal-payments.md` |
 | Portal Sessions | 8 | `references/routes-portal-sessions.md` |
 | Portal Chargers | 19 | `references/routes-portal-chargers.md` |

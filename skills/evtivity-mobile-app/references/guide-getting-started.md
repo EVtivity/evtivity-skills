@@ -2,11 +2,11 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/getting-started. D
 
 # Getting Started
 
-Create an account, sign in, recover your password, and secure the app with MFA and biometrics.
+Create an account, sign in, answer the legal documents, recover your password, and secure the app with MFA and biometrics.
 
 ## Overview
 
-Before you can charge, you need an account with your charging operator. You can create one in the app, then sign in. This page covers sign-up, sign-in, password recovery, multi-factor authentication, and unlocking the app with Face ID or a fingerprint.
+Before you can charge, you need an account with your charging operator. You can create one in the app, then sign in. This page covers sign-up, sign-in, the legal documents, password recovery, multi-factor authentication, and unlocking the app with Face ID or a fingerprint.
 
 ![Create account screen](https://www.evtivity.com/screenshots/mobile/register.png)
 
@@ -14,8 +14,9 @@ Before you can charge, you need an account with your charging operator. You can 
 
 1. Open the app and tap **Create One** on the sign-in screen.
 2. Enter your first name, last name, email, and a password.
-3. Tap **Create Account**.
-4. Check your inbox for a verification email and confirm your address.
+3. Check "I accept the **Terms of Service**" and "I have read the **Privacy Policy**". Each box shows only while your operator asks for that answer. Tap a document name to open it in your browser.
+4. Tap **Create Account**.
+5. Check your inbox for a verification email and confirm your address.
 
 > **Note:**
 >
@@ -30,6 +31,20 @@ Before you can charge, you need an account with your charging operator. You can 
 3. If your account uses multi-factor authentication, enter the one-time code on the next screen.
 
 If your details are wrong, the app shows an error and you can try again. Tap the eye icon in the password field to check what you typed.
+
+## Review the legal documents
+
+After you sign in, and each time you open the app, the app checks whether you owe an answer to the Terms of Service or the Privacy Policy. This happens at your first sign-in when your operator created your account, and when the operator publishes a version you must accept or acknowledge again. The app then shows only **Review the Legal Documents**.
+
+![Review the Legal Documents screen](https://www.evtivity.com/screenshots/mobile/legal-step.png)
+
+1. Read each document. The screen shows its text and version.
+2. Check "I accept the Terms of Service." or "I have read the Privacy Policy." under it.
+3. Tap **Continue**.
+
+Charging with your RFID card is not affected while you owe an answer. When the documents cannot be checked, the app stays on this screen with **Retry**.
+
+You do not have to accept. Under **Do Not Want to Accept?** you can use **Download My Data** or **Delete Account**, or tap **Sign Out**. See [Your data and account](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings#your-data-and-account).
 
 ## Recover your password
 

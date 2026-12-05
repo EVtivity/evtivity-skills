@@ -120,6 +120,20 @@ Assign a driver-specific pricing group. Driver-level pricing takes the highest p
 
 ![Driver pricing](https://www.evtivity.com/screenshots/csms/driver-pricing-tab.png)
 
+### Legal
+
+The **Legal** tab shows the driver's answers to the [legal documents](https://www.evtivity.com/docs/csms/legal-documents). It shows to users with the `legalDocuments:read` permission who can open the driver page.
+
+**Legal Documents** lists each document with its **Current Version**, the driver's **Last Answer** (for example "Accepted version 2 on 2026-12-05 09:30") and its **Status**:
+
+- **Up to Date**: the driver answered the current version, or an earlier version that still counts because the later versions were minor changes.
+- **Owed**: the driver must answer before they can use the portal or the app again. Charging with an RFID card continues.
+- **Not Required**: drivers only see this document.
+
+**Acceptance History** lists every answer, newest first: **Time**, **Document**, **Version**, **Answer** (**Accepted** or **Acknowledged**), **Where** (**Registration**, **Driver Portal** or **Mobile App**), **IP Address** and **User Agent**. The IP address and user agent show only to users with access to every site. Other users see n/a. Records never change.
+
+![Driver Legal tab](https://www.evtivity.com/screenshots/csms/driver-legal-tab.png)
+
 ### Driver Portal Access
 
 Drivers you create in the CSMS have no portal password. The **Driver Portal Access** card on the Details view shows whether the driver can sign in to the portal:
@@ -176,6 +190,10 @@ To honor a request to erase personal data (GDPR right to erasure), open the driv
 The erasure removes the driver's name, email, phone, billing address, password, MFA, notification preferences, vehicles and saved payment methods (detached from the payment provider), and deactivates the tokens. The driver can no longer sign in. Sessions, payments, invoices and credit notes stay for accounting with the details they were issued with, and earlier audit entries are kept. The page then shows **Erased Driver**, and the driver can no longer be edited.
 
 A driver with an active charging session cannot be erased until the session ends.
+
+Drivers can also delete their own account in the portal or the mobile app. It runs the same erasure, with the driver named as the actor in the driver history. See [Your Data and Account](https://www.evtivity.com/docs/portal/your-data).
+
+The driver's legal document answers stay after an erasure as evidence, without the IP address and user agent.
 
 ## Email Uniqueness
 

@@ -1,6 +1,6 @@
 # EVtivity API routes: Drivers
 
-Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.15 (https://github.com/EVtivity/evtivity-csms, commit 527e0a060a81) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -42,4 +42,5 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/drivers/{id}/pnc-contracts` | drivers:read | List the Plug and Charge contracts of a driver |
 | POST | `/v1/drivers/{id}/pnc-contracts` | drivers:write | Create a Plug and Charge contract for a driver |
 | POST | `/v1/drivers/{id}/pnc-contracts/{contractId}/revoke` | drivers:write | Revoke a Plug and Charge contract |
+| GET | `/v1/drivers/{id}/legal-acceptances` | legalDocuments:read | A driver's legal document acceptances |
 | GET | `/v1/drivers/{id}/neighbors` | drivers:read | Get previous and next entity IDs in default list order |

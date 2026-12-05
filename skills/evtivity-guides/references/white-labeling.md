@@ -26,7 +26,7 @@ White labeling for your own network is single-tenant and falls under the free pa
 | Invoices and credit notes | Logo, footer, style, accent color, font, labels, texts, letterhead | Settings &rarr; Company Info (PDF branding) and Settings &rarr; Payment &rarr; Invoices &rarr; Invoice Templates |
 | SMS notifications | Sender ID, brand prefix in body | Settings &rarr; Notification &rarr; Twilio SMS |
 | Station displays | Per-state text on the EVSE screen | Settings &rarr; Integrations & Features &rarr; Messages |
-| Legal pages | Privacy Policy, Terms of Service per language | Settings &rarr; Content |
+| Legal pages | Privacy Policy, Terms of Service per language | Settings &rarr; Legal Documents |
 | Analytics | Your own Google Analytics IDs | Settings &rarr; Marketing |
 | Domain | Portal URL, API URL, OCPP endpoint | DNS + Helm `gatewayAPI.routes` |
 
@@ -154,16 +154,18 @@ When Twilio is not configured, SMS notifications fall back to log output (no dri
 
 ## 5. Legal Content per Language
 
-Settings &rarr; Content:
+Settings &rarr; Legal Documents:
 
-Two pages drivers can reach from the portal:
+Two documents drivers read in the portal and the mobile app:
 
 - Privacy Policy
 - Terms of Service
 
-Each is a WYSIWYG-edited rich-text page per language. The portal automatically serves the page matching the driver's selected locale, and serves the built-in default text for that language when none is saved. Supported languages: English, German, Spanish, Simplified Chinese, Traditional Chinese.
+Each document is published as a version, with its text per language. The portal and the app show the text in the driver's language, and the English text for a language without its own text. Until you publish the first version, the portal shows the built-in template. Supported languages: English, German, Spanish, Simplified Chinese, Traditional Chinese.
 
-Have your legal team draft these before launch. The portal's footer links to them, and most regulators require both for paid charging.
+For each document, choose whether drivers must accept it, acknowledge it, or only see it. Drivers answer at registration and again when you publish a version that asks them. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
+
+Have your legal team draft these before launch and replace every bracketed placeholder of the template. The portal's footer links to them, and most regulators require both for paid charging.
 
 ## 6. Station Display Messages
 

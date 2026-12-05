@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.15 (https://github.com/EVtivity/evtivity-csms, commit 527e0a060a81) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -91,6 +91,9 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DRIVER_CREATE_FAILED` | 500 | Failed to create driver |
 | `DRIVER_ERASED` | 409 | The driver was erased |
 | `DRIVER_HAS_ACTIVE_SESSION` | 409 | The driver has an active charging session |
+| `DRIVER_HAS_OPEN_PAYMENT_HOLD` | 409 | A payment is still open. Try again once it is settled. |
+| `DRIVER_HAS_UNPAID_BALANCE` | 409 | You have an unpaid invoice. Pay it before you delete your account. |
+| `DRIVER_HAS_UNSETTLED_CHARGES` | 409 | Some of your charges are not settled yet. Delete your account once they are paid. |
 | `DRIVER_INACTIVE` | 409 | Driver is inactive |
 | `DRIVER_NOT_FLEET_MEMBER` | 409 | The driver is no longer a member of the fleet |
 | `DRIVER_NOT_FOUND` | 400, 404 | Driver not found |
@@ -189,6 +192,14 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_TEMPLATE_ARCHIVED` | 409 | The invoice template is archived. Restore it before you change it. |
 | `INVOICE_TEMPLATE_IN_USE` | 409 | The invoice template is the default, a system template, or assigned to a fleet or driver, so it cannot be archived. |
 | `INVOICE_TEMPLATE_NOT_FOUND` | 404 | Invoice template not found |
+| `LEGAL_ACCEPTANCE_REQUIRED` | 400, 403 | Accept or acknowledge the legal documents to continue. |
+| `LEGAL_ACCEPTANCE_UNAVAILABLE` | 503 | The legal documents cannot be checked right now. Try again shortly. |
+| `LEGAL_DOCUMENT_ARCHIVED` |  | The legal document is archived. Bring it back before changing it. |
+| `LEGAL_DOCUMENT_DRAFT_CHANGED` |  | Another user changed this draft after you opened it. Reload the draft, then make your changes again. |
+| `LEGAL_DOCUMENT_LIMIT` | 400 | At most 20 legal documents can be active. Archive one first. |
+| `LEGAL_DOCUMENT_NOT_FOUND` | 404 | Legal document not found. |
+| `LEGAL_DOCUMENT_SYSTEM` | 400 | The Terms of Service and the Privacy Policy cannot be archived or renamed. |
+| `LEGAL_DOCUMENT_VERSION_STALE` | 409 | A newer version of the document was published. Read it and answer again. |
 | `LIMIT_CHECK_CONFIRMATION_REQUIRED` |  | Confirm sending without a full profile check. |
 | `LIMIT_CHECK_METHOD_NOT_PASSED` |  | This Charging Limit Check did not pass that method. |
 | `LIMIT_CHECK_NOT_FOUND` |  | Charging limit check not found. |
@@ -242,7 +253,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `NOT_BLOCKED` | 409 | Station is not blocked |
 | `NOT_CHARGING` | 400 | Session is not currently charging |
 | `NOT_DRAFT` |  | Only draft campaigns can be updated |
-| `NOT_FOUND` |  | Not found |
+| `NOT_FOUND` | 404 | Not found |
 | `NOT_IMPLEMENTED` | 501 | Remote start on partner networks requires the OCPI Commands module |
 | `NOT_PENDING` | 409 | Station is not pending approval |
 | `NOT_SUPPORTED` | 400 | Not supported for OCPP 1.6 |

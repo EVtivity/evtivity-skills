@@ -1,6 +1,6 @@
 # EVtivity API routes: CSS Management
 
-Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.15 (https://github.com/EVtivity/evtivity-csms, commit 527e0a060a81) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

@@ -14,7 +14,7 @@ The Users page manages operator accounts that access the CSMS dashboard. Each us
 
 | Role | Default Access |
 |------|----------------|
-| Admin | All 84 permissions. Full access to every page and setting. |
+| Admin | All 90 permissions. Full access to every page and setting. |
 | Operator | Operational subset. No settings access, no user write permissions. |
 | Viewer | Read-only access. |
 | Fleet Manager | The permissions of a fleet user: view fleets, sessions, and payments, manage fleet RFID cards, and manage its own API keys. See [Fleet Users](#fleet-users). |
@@ -56,11 +56,11 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 
 ## Permissions
 
-EVtivity uses 84 granular permissions in `resource:action` format. Actions are either `read` or `write`. Write permission implies read for the same resource.
+EVtivity uses 90 granular permissions in `resource:action` format. Actions are either `read` or `write`. Write permission implies read for the same resource.
 
-### Page Permissions (60)
+### Page Permissions (66)
 
-30 resources with read and write:
+33 resources with read and write:
 
 | Resource | Controls Access To |
 |----------|--------------------|
@@ -96,10 +96,11 @@ EVtivity uses 84 granular permissions in `resource:action` format. Actions are e
 | aiInsights | AI insights and their suggested actions |
 | aiUsage | AI usage and cost |
 | aiMcp | The MCP server for AI clients |
+| legalDocuments | The Terms of Service and Privacy Policy versions and the drivers' acceptance records (read), publishing a version and changing the driver requirement (write) |
 
-### Settings Permissions (22)
+### Settings Permissions (24)
 
-11 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`).
+12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`).
 
 ## Customize Permissions
 
@@ -190,7 +191,7 @@ Drivers, tokens, fleets, vendors, and roles are company-wide records. Every user
 
 These features span every site and need all-site access:
 
-- System settings: the **Company Info**, **Marketing**, **Content**, **Notification**, **Sustainability**, **Integrations & Features**, **Security**, **AI**, and **History** tabs of [Settings](https://www.evtivity.com/docs/csms/settings), and every change to a system setting
+- System settings: the **Company Info**, **Marketing**, **Legal Documents**, **Notification**, **Sustainability**, **Integrations & Features**, **Security**, **AI**, and **History** tabs of [Settings](https://www.evtivity.com/docs/csms/settings), and every change to a system setting
 - The **System Information** dialog and the response cache flush
 - Payment provider settings (provider, Stripe, and Adyen) and payment reconciliation
 - Plug and Charge settings and trust store changes: provider settings, the local CA, CA certificate upload and delete, and the root certificate refresh

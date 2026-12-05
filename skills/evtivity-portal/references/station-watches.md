@@ -15,16 +15,16 @@ Station Watch notifies you when a station frees up. When all of a station's conn
 To watch a station:
 
 1. Open the Station Detail page for any charging station.
-2. If no connector is currently available, a **Notify me when free** button appears above Report Issue.
-3. Tap **Notify me when free**. The button changes to **Remove From Watching** to confirm. Tap it again to stop watching.
+2. If no connector is currently available, a **Notify Me When Free** button appears above Report Issue.
+3. Tap **Notify Me When Free**. The button changes to **Remove From Watching** to confirm. Tap it again to stop watching.
 
-The **Notify me when free** button is shown only when the station has no available connector. If a connector is already free, the button is hidden because there is nothing to wait for and you can start charging right away.
+The **Notify Me When Free** button is shown only when the station has no available connector. If a connector is already free, the button is hidden because there is nothing to wait for and you can start charging right away.
 
 When the station detail page shows one unit of a station (a separate charger box the operator set up), the watch covers that unit: the button shows when the unit has no available connector, and you are notified only when a connector of that unit becomes free. The notification and the Watching card name the station and the unit.
 
 ## Getting Notified
 
-When a connector at a watched station becomes available, you receive a notification. Delivery follows your notification preferences, the same ones used for every other driver alert. The watch is one-shot: it clears itself the moment it notifies you. If the station fills up again, open it and tap **Notify me when free** to start a new watch.
+When a connector at a watched station becomes available, you receive a notification. Delivery follows your notification preferences, the same ones used for every other driver alert. The watch is one-shot: it clears itself the moment it notifies you. If the station fills up again, open it and tap **Notify Me When Free** to start a new watch.
 
 ## Watching Page
 

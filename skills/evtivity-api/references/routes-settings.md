@@ -1,6 +1,6 @@
 # EVtivity API routes: Settings
 
-Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.15 (https://github.com/EVtivity/evtivity-csms, commit 527e0a060a81) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -58,6 +58,19 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/auth/sso/callback` | public | SAML SSO assertion callback |
 | GET | `/v1/carbon/factors` | sustainability:read | List carbon intensity factors |
 | GET | `/v1/carbon/factors/{regionCode}` | sustainability:read | Get a carbon intensity factor by region code |
+| GET | `/v1/legal-documents` | legalDocuments:read | List the legal documents |
+| POST | `/v1/legal-documents` | legalDocuments:write | Add a legal document |
+| GET | `/v1/legal-documents/{key}` | legalDocuments:read | Get a legal document |
+| PATCH | `/v1/legal-documents/{key}` | legalDocuments:write | Update a legal document |
+| GET | `/v1/legal-documents/{key}/versions` | legalDocuments:read | List the versions of a legal document |
+| POST | `/v1/legal-documents/{key}/versions` | legalDocuments:write | Publish a version of a legal document |
+| GET | `/v1/legal-documents/{key}/versions/{number}` | legalDocuments:read | Get a version of a legal document |
+| GET | `/v1/legal-documents/{key}/publish-impact` | legalDocuments:read | Count the drivers a legal document change would ask |
+| PUT | `/v1/legal-documents/{key}/draft` | legalDocuments:write | Save the draft of a legal document |
+| DELETE | `/v1/legal-documents/{key}/draft` | legalDocuments:write | Discard the draft of a legal document |
+| PUT | `/v1/legal-documents/order` | legalDocuments:write | Reorder the legal documents |
+| POST | `/v1/legal-documents/{key}/archive` | legalDocuments:write | Archive a legal document |
+| POST | `/v1/legal-documents/{key}/unarchive` | legalDocuments:write | Bring back an archived legal document |
 | GET | `/v1/station-message-templates` | settings.integrations:read | List all station message templates |
 | PUT | `/v1/station-message-templates/{state}` | settings.integrations:write | Upsert a station message template body |
 | DELETE | `/v1/station-message-templates/{state}` | settings.integrations:write | Reset a station message template to its seed default |

@@ -124,6 +124,12 @@ With Stripe, guest checkout has no verification step: a card that requires 3D Se
 
 When the operator runs the test payment provider, the checkout shows "Test mode, no real money. Pick a test card." and a **Test card** list instead of card fields. See [Test Payment Provider](https://www.evtivity.com/docs/integrations/test-payment-provider).
 
+## Legal Documents
+
+When your charging provider asks drivers to accept the Terms of Service or acknowledge the Privacy Policy, the **Guest Checkout** page shows one unchecked checkbox: "I accept the Terms of Service and have read the Privacy Policy linked below." The links below it open both documents.
+
+Check the box before you tap **Start Charging**. Without it, the page says "Accept the legal documents to start charging." The versions you accepted are recorded with the guest session.
+
 ## Session Tracking
 
 After starting, you are redirected to a session tracking page at `/guest-session/:sessionToken`.

@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/csms/invoice-line-table. Do not edi
 
 # Invoice Line Table
 
-Choose the columns of the invoice line table, their order, widths, alignment and number formats, what the Description column prints, and a custom text column.
+Choose the columns of the invoice line table, their order, widths, alignment, text style and number formats, what the Description column prints, and a custom text column.
 
 On this page you set up the line table of an invoice template: which columns print, how wide they are, how their values look, and what each line describes.
 
@@ -39,21 +39,48 @@ To change the columns:
 
 ## Column Format
 
+Open **Format** on a column to change how it prints.
+
+![Column Format section](https://www.evtivity.com/screenshots/csms/invoice-template-column-format.png)
+
 | Setting | Values | Default |
 |---|---|---|
 | **Width** | **Auto**, or a weight from 1 to 10 (**Narrower**, **Wider**, **Auto Width**) | Auto |
 | **Alignment** | **Left**, **Center**, **Right** | Left for text, right for numbers and amounts |
-| **Bold** | Checked or cleared | Cleared |
+| **Bold** | Prints the column's cells in bold | Cleared |
+| **Italic** | Prints the column's cells in italics. Chinese invoices print them upright, because the Chinese font has no italics. | Cleared |
+| **Underline** | Underlines the text of the column's cells | Cleared |
 | **Text Size** | **Normal** or **Small** | Normal |
 | **Decimal Places** | **Standard**, or 0 to 4 (number columns) | Standard |
 | **Show the Unit** | Prints the currency symbol, the percent sign, or kWh with the value (number columns) | On for amounts and the tax rate |
-| **Caption** | The column caption per invoice language | The template label of the column |
+| **Caption** | The column caption in the language of the editor's **Invoice Language** picker | The template label of the column |
 
-How widths work: **Auto** keeps the standard width. A weight shares the table width by proportion: a column of 4 is twice as wide as a column of 2. Once one column has a weight, each **Auto** column counts with its standard weight.
+**Bold**, **Italic** and **Underline** apply to the cells. The header row keeps the style of the template.
 
-Example: Description 6, Quantity 2, Amount 2. The Description column gets 6 / 10 of the width, the other two 2 / 10 each.
+### How Widths Work
 
-The save is refused when a column becomes too narrow: under about 8 mm for most columns, and about 32 mm for Description and Custom Text. Give that column a larger width or the others a smaller one.
+An **Auto** column is as wide as the wider of its caption and its widest value on the invoice. EVtivity measures every value of every line in the font and style the column prints it in, before it draws the first page. Every page of an invoice has the same columns.
+
+A weight shares the room the **Auto** columns leave, by proportion: a column of 4 is twice as wide as a column of 2.
+
+When no column has a weight, the room left goes to the Description column, else to the Custom Text column, else to every column by its width. The table always spans the page.
+
+When the columns do not fit the page, the text columns (Description and Custom Text) get narrower first and their text wraps, down to about 32 mm. When that is not enough, every **Auto** column gets narrower in proportion, down to about 8 mm, and its text wraps. Captions do not wrap while the table fits.
+
+The width stepper starts from **Auto**: **Narrower** sets 4 and **Wider** sets 6. **Auto Width** sets the column back to **Auto**.
+
+Example: Description 6, Quantity 2, Amount 2, and Tax Rate on **Auto**. The Tax Rate column takes the width of its caption or its widest value, whichever is wider. Description gets 6 / 10 of the room left, Quantity and Amount 2 / 10 each.
+
+### Column Too Narrow
+
+A column with a weight must stay at least about 8 mm wide, and Description and Custom Text at least about 32 mm. EVtivity checks the widths on rendered invoices, with the measured widths:
+
+- In the live preview: as soon as the preview renders, the editor lists a column that is too narrow on the shown invoice under **The Live Preview Found Problems a Save Refuses**, for example "The Quantity column is too narrow at this width."
+- When you save: EVtivity renders the sample driver invoice in every invoice language. A column that is too narrow in any of them refuses the save, with the same reason under **Fix These Before Saving**.
+
+Give that column a larger width or the other columns a smaller one.
+
+### Decimal Places
 
 Amounts never print fewer decimal places than the currency uses. With 0 decimal places on a EUR amount column, the column still prints 2. The Totals and the Tax Summary keep the amount format of the template.
 
@@ -75,8 +102,8 @@ The Custom Text column prints your own text in each line, with the facts of the 
 
 1. Check **Print** for **Custom Text** in **Line Table Columns**.
 2. Open **Format** and type the **Cell Text**. Use **Insert Variable** for a fact, for example `Ref. {{transactionId}}`.
-3. Enter the **Caption** in each invoice language. It is "Reference" by default.
-4. Save the template.
+3. Enter the **Caption**. It is "Reference" by default. The field shows the language of the **Invoice Language** picker at the top of the editor. Pick each invoice language in turn and enter its caption. See [Invoice Language](https://www.evtivity.com/docs/csms/invoice-templates#invoice-language).
+4. Save the template. A language without a caption refuses the save, and the picker marks that language with its problem count.
 
 Variables: Transaction ID, Site, Station, Unit, EVSE, Connector, Energy (kWh), Tariff, Driver, RFID Card, Start Date, Start Time, End Date, and End Time. A line without the fact prints the variable empty. A variable that does not exist refuses the save.
 

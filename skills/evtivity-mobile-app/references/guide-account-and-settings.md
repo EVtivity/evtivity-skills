@@ -2,11 +2,11 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/account-and-settin
 
 # Account and Settings
 
-Manage your profile, security, notification channels, language, units, and legal information.
+Manage your profile, security, notification channels, language, units, legal information, and your data.
 
 ## Overview
 
-The Account tab is the hub for everything about you: your profile, security, payment methods, RFID cards, vehicles, favorites, support, and app information. It shows your avatar, name, email, and the date you joined.
+The Account tab is the hub for everything about you: your profile, security, payment methods, RFID cards, vehicles, favorites, support, legal documents, your data, and app information. It shows your avatar, name, email, and the date you joined.
 
 ![Account hub](https://www.evtivity.com/screenshots/mobile/account.png)
 
@@ -61,6 +61,23 @@ The app shows email and SMS only when the operator has set them up. A row with a
 These choices control delivery. The bell in the header always keeps an in-app copy. See [Support](https://www.evtivity.com/docs/mobile-app/guide/support) for the notification inbox.
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
+
+## Legal information
+
+![Legal Information screen](https://www.evtivity.com/screenshots/mobile/legal-information.png)
+
+Tap **Legal Information** to read the Terms of Service and the Privacy Policy at any time. For each document the screen shows the current version and its date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
+
+## Your data and account
+
+![Your Data and Account screen](https://www.evtivity.com/screenshots/mobile/account-data.png)
+
+Tap **Your Data and Account** to download your data or delete your account. Both also show on the **Review the Legal Documents** screen, so you can use them without accepting.
+
+- **Download My Data** - saves a copy of your data as a JSON file and opens the share sheet, so you can save or send it. The app deletes the file from your phone when the share sheet closes. It holds the same data as the portal download. You can download it 3 times in 10 minutes. See [Download My Data](https://www.evtivity.com/docs/portal/your-data#download-my-data).
+- **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. An account that the app cannot confirm because it uses only a passkey shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out after the deletion.
+
+A charging session in progress, an open payment or an unpaid invoice stops the deletion, and the app says which one. See [Delete Account](https://www.evtivity.com/docs/portal/your-data#delete-account) for what is removed and what is kept.
 
 ## About
 

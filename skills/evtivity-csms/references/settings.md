@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/csms/settings. Do not edit.
 
 # Settings
 
-Configure company info, marketing, content, notifications, sustainability, payments, integrations, security, API keys, firmware, station configurations, smart charging, AI, data retention, and system.
+Configure company info, marketing, legal documents, notifications, sustainability, payments, integrations, security, API keys, firmware, station configurations, smart charging, AI, data retention, and system.
 
 ## Overview
 
@@ -170,21 +170,11 @@ Google Analytics tracking configuration.
 - **Portal GTAG Measurement ID** - Google Analytics measurement ID for the driver portal (e.g., `G-XXXXXXXXXX`).
 - **CSMS GTAG Measurement ID** - Google Analytics measurement ID for the operator dashboard.
 
-## Content
+## Legal Documents
 
-**Permission:** `settings.system:read` / `settings.system:write`
+**Permission:** `legalDocuments:read` / `legalDocuments:write`, and access to all sites.
 
-Manage the legal content displayed in the driver portal. Content is edited per language using a WYSIWYG editor.
-
-**Language** selector - choose between English, German, Spanish, Simplified Chinese, and Traditional Chinese (5 languages). Each language has independent content. The privacy policy and terms pages show the version for the language the visitor selected.
-
-### Privacy Policy
-
-Rich text editor for the portal's privacy policy page.
-
-### Terms of Service
-
-Rich text editor for the portal's terms of service page.
+The **Legal Documents** tab holds the **Terms of Service** and the **Privacy Policy** that drivers see in the portal and the app. You publish each document as a version, choose whether drivers must accept or acknowledge it, and see how many drivers accepted each version. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
 
 ## Notification
 

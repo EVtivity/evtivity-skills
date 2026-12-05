@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/portal/account. Do not edit.
 
 # Account Settings
 
-Manage your avatar, personal info, security, notification preferences, and favorites.
+Manage your avatar, personal info, security, notification preferences, favorites, legal documents, and your data.
 
 ## Overview
 
@@ -128,6 +128,14 @@ While you have open fleet invitations, tap **Fleet Invitations** to accept or de
 ## Invoices
 
 Tap **Invoices** to see your invoices and credit notes and download them as PDFs. See [Invoices](https://www.evtivity.com/docs/portal/invoices).
+
+## Legal Information
+
+Tap **Legal Information** to read the current Terms of Service and Privacy Policy and see your answer to each. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#legal-information).
+
+## Your Data and Account
+
+Tap **Your Data and Account** to download a copy of your data or delete your account. See [Your Data and Account](https://www.evtivity.com/docs/portal/your-data).
 
 ## Favorites
 

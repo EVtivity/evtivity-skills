@@ -39,6 +39,7 @@
     "csms/invoice-numbering",
     "csms/invoice-rules",
     "csms/invoice-templates",
+    "csms/legal-documents",
     "csms/load-management-limit-methods",
     "csms/load-management-sharing",
     "csms/load-management",
@@ -149,6 +150,7 @@
     "portal/fleet-invitations",
     "portal/guest-charging",
     "portal/invoices",
+    "portal/legal-documents",
     "portal/location-detail",
     "portal/payment-methods",
     "portal/registration",
@@ -156,7 +158,8 @@
     "portal/sessions",
     "portal/station-watches",
     "portal/support-cases",
-    "portal/vehicles"
+    "portal/vehicles",
+    "portal/your-data"
   ],
   "evtivity-simulator": [
     "simulator/actions",

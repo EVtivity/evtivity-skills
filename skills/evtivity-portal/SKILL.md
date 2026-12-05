@@ -4,8 +4,8 @@ description: "Use the EVtivity driver portal web app and its API: driver registr
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.14"
-  evtivity-commit: "8e42f7c35163b7138c01f6a669d7d534f6eed474"
+  evtivity-release: "v0.1.53-beta.15"
+  evtivity-commit: "527e0a060a81ac245bb468202f7ae0a868fa1312"
   evtivity-docs-section: portal
 ---
 
@@ -105,6 +105,14 @@ Account > RFID Cards > **Add RFID Card**, enter the printed number (alphanumeric
 ## Account (`references/account.md`)
 
 Personal Info (Edit Avatar: Create with Random, or Upload a JPEG, PNG or WebP under 1 MB; name, email, phone, language, timezone, theme, distance unit, Show prices), Security, Notification preferences, the notification bell, sign out.
+
+## Legal documents (`references/legal-documents.md`)
+
+The Terms of Service, the Privacy Policy and any document the operator added. Each is set to Show Only, Acknowledge or Accept in the CSMS; while one set to Acknowledge or Accept has a version the driver has not answered, the portal and app show the acceptance step and block other driver actions (RFID charging continues). Registration and guest checkout show the checkboxes. Legal Information in the account menu lists every document.
+
+## Your data and account (`references/your-data.md`)
+
+Download My Data (the driver's own records as JSON, 3 exports in 10 minutes, an email notice each time) and Delete Account (a fresh proof; refused while charging, with an open payment, an unpaid invoice or unsettled charges; prepaid credit is lost). Both stay available on the acceptance step.
 
 ## References
 

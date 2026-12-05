@@ -4,8 +4,8 @@ description: "Operate the EVtivity operator dashboard: sites, stations, sessions
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.14"
-  evtivity-commit: "8e42f7c35163b7138c01f6a669d7d534f6eed474"
+  evtivity-release: "v0.1.53-beta.15"
+  evtivity-commit: "527e0a060a81ac245bb468202f7ae0a868fa1312"
   evtivity-docs-section: csms
 ---
 
@@ -73,6 +73,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Planned maintenance windows | `references/maintenance.md` | Site > Maintenance | `maintenance:write` |
 | Session status, cost, refunds, Bill session | `references/sessions.md` | Sessions > session | `sessions:read`, refunds `payments:write`, Bill session `sessions:write` + `payments:write` |
 | Driver accounts, invite, invoices, avatar | `references/drivers.md` | Drivers > driver | `drivers:write` |
+| Terms, privacy and own legal documents, versions, driver answers | `references/legal-documents.md` | Settings > Legal Documents, Drivers > driver > Legal | `legalDocuments:write` |
 | RFID cards and app tokens | `references/tokens.md` | Tokens | `drivers:write` |
 | Charge by plugging in (vehicle id) | `references/autocharge.md` | Settings > Integrations & Features > Autocharge, Site > Details | `settings.integrations:write`, site `sites:write` |
 | Fleets and bulk reservations | `references/fleets.md` | Fleets > fleet | `fleets:write`, `reservations:write` |

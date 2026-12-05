@@ -17,7 +17,8 @@ The EVtivity Portal requires a driver account for authenticated charging, sessio
    - **Password**. By default it needs at least 12 characters, an uppercase letter, a lowercase letter, and a number. Your charging provider can change these rules. The form lists the rules in effect under the field and checks them as you type.
    - **Phone (optional)** (used for SMS notifications and MFA)
    - **Avatar (optional)**: tap **Edit Avatar** to create a generated avatar. Uploading a photo is possible after you sign in, from [Account > Personal Info](https://www.evtivity.com/docs/portal/account#avatar).
-3. Tap **Create Account**.
+3. Check "I accept the **Terms of Service**" and "I have read the **Privacy Policy**". Each box shows only while your charging provider asks for that answer. The document names open the documents in a new tab. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents).
+4. Tap **Create Account**.
 
 ![Registration form](https://www.evtivity.com/screenshots/portal/register.png)
 
@@ -64,6 +65,8 @@ If the email does not arrive, tap **Resend verification email** on the **Verify 
 ![Login screen](https://www.evtivity.com/screenshots/portal/login.png)
 
 If MFA is enabled on your account, you will be prompted for a verification code after entering your credentials. See the MFA section below.
+
+When you owe an answer to the Terms of Service or the Privacy Policy, the portal shows **Review the Legal Documents** after sign-in. This includes your first sign-in after accepting an invitation. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#review-the-legal-documents).
 
 ## Forgot Password
 
