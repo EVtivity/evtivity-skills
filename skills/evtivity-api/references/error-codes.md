@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.13 (https://github.com/EVtivity/evtivity-csms, commit 252fc868180f) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -103,6 +103,8 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DUPLICATE_PARTNER` | 409 | Partner with this country code and party ID already exists |
 | `DUPLICATE_SITE_NAME` |  | A site with this name already exists |
 | `DUPLICATE_STATION_ID` | 409 | Station ID already exists |
+| `EINVOICE_DATA_INCOMPLETE` | 422 | The e-invoice could not be created because required data is missing, for example the country code, address or VAT ID of the seller or recipient. The PDF invoice is not affected. |
+| `EINVOICE_NOT_AVAILABLE` | 404 | This invoice has no e-invoice in that format. |
 | `ELECTRICITY_RATE_NOT_FOUND` | 404 | Electricity rate not found |
 | `EMAID_PREFIX_NOT_CONFIGURED` | 409 | Set the eMAID country code and provider ID first |
 | `EMAIL_NOT_CONFIGURED` | 400 | Email provider not configured |
@@ -141,6 +143,8 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `FLEET_RESERVATION_ALREADY_CANCELLED` | 400 | Fleet reservation is already cancelled |
 | `FLEET_RESERVATION_CREATE_FAILED` | 400 | Failed to create fleet reservation |
 | `FLEET_RESERVATION_NOT_FOUND` | 404 | Fleet reservation not found |
+| `FLEET_REVERSE_CHARGE_LOCKED` | 409 | Reverse charge is on for this fleet, so only an operator can change its billing country or VAT ID. |
+| `FLEET_REVERSE_CHARGE_NEEDS_VAT_ID` | 400 | Reverse charge needs the fleet's VAT ID. Enter the VAT ID, then turn reverse charge on. |
 | `FLEET_USAGE_LIMIT_REACHED` | 402 | A usage limit of the fleet your charging is billed to is reached. |
 | `FLEET_USER_NO_FLEETS` |  | No fleets are assigned to you. Contact your operator. |
 | `FLEET_USER_PERMISSION_NOT_ALLOWED` | 400 | A fleet user cannot hold this permission |
@@ -178,6 +182,10 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_NO_DRIVER` | 400 | This invoice has no driver to send to |
 | `INVOICE_NO_DRIVER_EMAIL` | 400 | The driver of this invoice has no email address |
 | `INVOICE_NO_SESSIONS` | 400 | No uninvoiced sessions in the selected date range |
+| `INVOICE_NUMBERING_INVALID` |  | The number pattern of the invoice template is no longer valid, so no invoice was issued. Open the template and save it with a valid number pattern. |
+| `INVOICE_NUMBER_PATTERN_OVERLAP` | 409 | The number pattern could issue a number that another series or template issues. Choose another pattern. |
+| `INVOICE_NUMBER_TAKEN` |  | The invoice number is already issued, so no invoice was created. Check the number patterns of your invoice templates. |
+| `INVOICE_RULES_MISSING` |  | The invoice template misses what the invoice rules of its country require, so no invoice was issued. Open the template and check its rules list. |
 | `INVOICE_TEMPLATE_ARCHIVED` | 409 | The invoice template is archived. Restore it before you change it. |
 | `INVOICE_TEMPLATE_IN_USE` | 409 | The invoice template is the default, a system template, or assigned to a fleet or driver, so it cannot be archived. |
 | `INVOICE_TEMPLATE_NOT_FOUND` | 404 | Invoice template not found |

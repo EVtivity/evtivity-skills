@@ -4,8 +4,8 @@ description: "Operate the EVtivity operator dashboard: sites, stations, sessions
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.13"
-  evtivity-commit: "252fc868180ffd7c4bf811b1aff26de8a6b3ef43"
+  evtivity-release: "v0.1.53-beta.14"
+  evtivity-commit: "8e42f7c35163b7138c01f6a669d7d534f6eed474"
   evtivity-docs-section: csms
 ---
 
@@ -77,6 +77,11 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Charge by plugging in (vehicle id) | `references/autocharge.md` | Settings > Integrations & Features > Autocharge, Site > Details | `settings.integrations:write`, site `sites:write` |
 | Fleets and bulk reservations | `references/fleets.md` | Fleets > fleet | `fleets:write`, `reservations:write` |
 | Pricing groups, tariffs, holidays | `references/pricing.md` | Pricing | `pricing:write` |
+| Invoice templates, letterhead, preview, assignment | `references/invoice-templates.md` | Settings > Payment > Invoices > Invoice Templates | `settings.invoiceTemplates:write` |
+| Invoice and credit note number patterns | `references/invoice-numbering.md` | Invoice template > Invoice Numbering | `settings.invoiceTemplates:write` |
+| Line table columns, Description, custom column | `references/invoice-line-table.md` | Invoice template > Line Table Columns | `settings.invoiceTemplates:write` |
+| Per-country invoice rules, checklist, exemption note | `references/invoice-rules.md` | Invoice template, Settings > Company (country) | `settings.invoiceTemplates:write` |
+| E-invoices, fleet format, Peppol endpoint, reverse charge | `references/e-invoicing.md` | Fleets > fleet > Billing Profile, invoice page | `fleets:write`, download `payments:read` |
 | Reservations and fees | `references/reservations.md` | Reservations | `reservations:write` |
 | OCPI partners, locations, CDRs | `references/roaming.md` | Roaming | `roaming:write` |
 | Plug and Charge and Mutual TLS PKI | `references/certificates.md` | Certificates | `certificates:write` |

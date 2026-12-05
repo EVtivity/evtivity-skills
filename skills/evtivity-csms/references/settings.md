@@ -74,7 +74,7 @@ Uploading a new image replaces the current one.
 - **Contact Email** - general contact email for the company.
 - **Support Email** - displayed in support communications.
 - **Support Phone** - displayed in support communications and email footers.
-- **Street Address, City, State / Province, ZIP / Postal Code, Country** - company address used in email footers and in the "From" block of invoices. Enter **Country** as a two-letter ISO code, for example `US`. The Adyen card forms need it.
+- **Street Address, City, State / Province, ZIP / Postal Code, Country** - company address used in email footers and in the "From" block of invoices. Pick **Country** from the list, which shows each country by its name in your interface language. EVtivity stores it as the two-letter ISO code, for example `US`. A stored value that is not a known country shows a message to pick the country from the list. The Adyen card forms, the [invoice rules](https://www.evtivity.com/docs/csms/invoice-rules), and [e-invoicing](https://www.evtivity.com/docs/csms/e-invoicing) use it.
 - **Driver Portal URL** - the public URL of the driver portal (e.g., `https://portal.example.com`). Used for QR code links and email links, and shown as a link on the operator login page.
 
 ### Tax calculation method
@@ -116,13 +116,14 @@ The **Invoice Seller Details** section sets what invoices print as the seller, i
 - **Tax Number Label** - the label printed before the tax number, up to 40 characters, for example `EIN`. It prints exactly as you type it, in every invoice language. When empty, the invoice prints the template label in the invoice language: "Tax ID" on an English invoice, "Steuernummer" on a German one.
 - **Company registration number** - for example your trade register entry.
 - **Invoice contact email** and **Invoice contact phone** - contact details for questions about an invoice.
+- **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** - your Peppol registration: the four-digit EAS code, for example `0088` (GLN), `9930` (German VAT ID), or `0151` (Australian ABN), and your ID in that scheme. Peppol BIS and PINT e-invoices need them. Enter both or neither. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing#peppol-endpoints).
 
 Examples:
 
 - A US company enters its EIN `12-3456789` in **Tax Number** and `EIN` in **Tax Number Label**, and leaves **VAT ID** empty. Its invoices print "EIN: 12-3456789".
 - A German company enters its USt-IdNr. `DE123456789` in **VAT ID** and its Steuernummer `12/345/67890` in **Tax Number**, and leaves both labels empty. A German invoice prints "USt-IdNr.: DE123456789" and "Steuernummer: 12/345/67890", an English one "VAT ID" and "Tax ID".
 
-Each field is one line of text. An empty field is left off the invoice. A new installation starts with every field empty. Changing these settings needs `settings.system:write` and access to all sites. Settings `company.vatId`, `company.vatIdLabel`, `company.taxNumber`, `company.taxNumberLabel`, `company.registrationNumber`, `company.invoiceEmail` and `company.invoicePhone`.
+Each field is one line of text. An empty field is left off the invoice. A new installation starts with every field empty. Changing these settings needs `settings.system:write` and access to all sites. Settings `company.vatId`, `company.vatIdLabel`, `company.taxNumber`, `company.taxNumberLabel`, `company.registrationNumber`, `company.invoiceEmail`, `company.invoicePhone`, `company.einvoiceEndpointScheme` and `company.einvoiceEndpointId`.
 
 Every invoice keeps the seller details it was issued with. A change applies to invoices issued after it. Under **Missing Invoice Content** the section lists what German invoice rules (section 14 UStG) need and the settings still lack, for example neither a VAT ID nor a tax number. It is a warning only: invoices are still issued. The invoice detail page shows the same list for an issued invoice.
 
@@ -298,59 +299,7 @@ Below it, the **Invoice Templates** card has **Manage Templates**, which opens t
 
 **Permission:** `settings.invoiceTemplates:read` / `settings.invoiceTemplates:write`, and access to all sites.
 
-Invoice templates shape the invoice and credit note PDFs: style, colors, font, number format, body blocks, table columns, labels and texts per language, and an optional letterhead. EVtivity still computes every amount, tax and number. Open them from **Settings** > **Payment** > **Invoices** > **Invoice Templates** > **Manage Templates**, or open the Invoices sub-tab directly at `/settings?tab=payment&sub=invoices`.
-
-The list shows each template with its style, revision, status, and when it was updated. Two system templates come with every installation: **Standard** (Classic style) and **Modern** (Modern style). Standard is the default until you make another template the default. Check **Show Archived** to list archived templates too.
-
-Every invoice uses the template assigned to its fleet or driver, else the default template. A fleet invoice, the fleet's member invoices, and their credit notes use the fleet's template. A driver invoice uses the driver's template. See [Fleets](https://www.evtivity.com/docs/csms/fleets#invoice-template-and-discount) and [Drivers](https://www.evtivity.com/docs/csms/drivers#invoice-template). An issued invoice keeps the template revision, seller details, bank details, logo, and footer it was issued with, so its PDF never changes.
-
-#### Create a Template
-
-1. Click **New Template**.
-2. Enter a **Name** and pick a template in **Start From**, for example Standard or Modern. The new template copies its current settings.
-3. Click **New Template**. The template page opens on the **Editor** tab.
-
-#### Edit a Template
-
-The editor shows the form on the left and the **Live Preview** on the right. On a narrow screen, switch between the **Edit** and **Preview** tabs. Each save adds a new revision. The page shows the current revision number. Invoices already issued keep their revision.
-
-- **Style** - **Classic** (the standard layout) or **Modern** (an accent bar at the top, the title and table headers in the accent color, and a lighter table).
-- **Accent Color** - the color of the Modern style title, table headers, and the bar at the top. Invoice emails also use it. The Modern style refuses a color with less than 4.5:1 contrast on white, because its captions would be hard to read. Every label and caption needs text.
-- **Font** - **Helvetica** or **Noto Sans**. Noto Sans also prints Latin Extended, Greek, and Cyrillic letters. Chinese invoices always use Noto Sans CJK.
-- **Number Format** - **As the Invoice Language**, `1.234,56`, `1,234.56`, `1 234,56`, or `1'234.56`. It sets the separators of amounts, kWh, quantities, and tax rates. The currency symbol and its place follow the invoice language. The form shows an example amount.
-- **Logo Position** - **Left** or **Right**, for the Modern style. The Classic style always draws the logo on the left. The logo itself is the PDF logo of [PDF branding](#pdf-branding).
-- **Address Window** - **Standard**, **DIN 5008 Form A**, or **DIN 5008 Form B**. The DIN 5008 forms place the address in the window of a German window envelope. Their positions are the commonly published values and are not yet verified against the standard. Check a printed invoice in a window envelope before you use them.
-- **Small Invoices up to 250 EUR** - leaves the recipient and the seller tax numbers off EUR invoices of at most 250 EUR gross, as section 33 UStDV allows. Off by default.
-- **Seller Details on the Letterhead** - check it when the letterhead already prints the company name, address, and tax numbers. The invoice then leaves its seller block out. It needs a letterhead.
-- **Body Blocks** - the order of the blocks under the header: Intro Text, Line Table, Tax Summary, Totals, Credit Note Reference, Payment Details, Payment QR Code, and Closing Text. Show or hide a block and use **Move Up** and **Move Down**. The Line Table, Tax Summary, Totals, Payment Details, and Credit Note Reference are required by section 14 UStG and always print. The header (logo, title, invoice number, seller, recipient, dates) is always printed.
-- **Line Table Columns** - 4 to 10 columns in order, for example date, start and end time, site, station, EVSE, RFID card, driver, energy, price per kWh, tax, gross, transaction, or tariff. The description, quantity, tax rate, and amount are always printed.
-- **Labels** - the wording printed on the invoice, per **Invoice Language** (English, German, Spanish, Chinese (Simplified), Chinese (Traditional)). The editor starts in the language of the CSMS interface and follows it when you switch the interface language, until you pick an invoice language yourself. Each field shows the standard wording as its placeholder. **Reset to Default** puts it back.
-- **Texts** - the **Intro Text**, **Closing Text**, and **Footer Text** per language, with bold, italic, and lists, and **Insert Variable** for the customer name, invoice number, issue date, service period, billed month, due date, total, company name, or fleet name. An empty footer text prints the PDF footer of [PDF branding](#pdf-branding). The **Exemption Note for 0% Tax** prints under the tax summary when a line has a 0% tax rate.
-
-A save that hides a required block, removes a required column, uses a variable that does not exist, or leaves the seller details to a missing letterhead is refused, with the reason under **Fix These Before Saving**. Warnings under **Please Check** do not block the save. While an active tariff bills at 0% tax or has no tax rate, one warning names every invoice language whose exemption note is empty, for example "Some active tariffs charge 0% tax, and the exemption note for 0% tax is empty in: German, Spanish." Without such a tariff, the editor shows no exemption note warning.
-
-The seller and recipient addresses print in the postal order of their country: the street, then the city line, then the country. The US and Canada print "City, ST ZIP" on one line, for example "San Francisco, CA 94105". Australia prints "City STATE ZIP". Other countries print "ZIP City", with the state on its own line.
-
-#### Letterhead
-
-A letterhead is one PDF of one or two A4 pages, at most 2 MB, printed under the invoice. Page 1 lies under the first invoice page. Page 2, else page 1, lies under the following pages.
-
-1. Click **Upload Letterhead** and choose the PDF.
-2. EVtivity checks the file and stores a clean copy. A file that is encrypted, has more than two pages, has a page that is not A4, or holds forms, links, scripts, or attachments is refused with the reason.
-3. Set **Space Above the Content (mm)** and **Space Below the Content (mm)** (0 to 100) to keep the letterhead's own header and footer free.
-4. Save the template.
-
-Uploading a letterhead needs file storage. Configure it in [Storage](#storage). **Remove Letterhead** takes it off the template.
-
-#### Live Preview
-
-The live preview shows the exact PDF the server renders for the unsaved template, with the real page breaks, fonts, letterhead, and QR code. It updates shortly after each change. **Preview With** picks a sample invoice (driver, fleet, member, credit note, small invoice, or 40 lines) or a **Real Invoice** by its invoice number. A real invoice needs the `payments:read` permission. **Download Test PDF** saves the shown PDF. The preview shows up to 10 pages. A preview is never stored and changes nothing.
-
-#### Default, Archive, and History
-
-- **Make Default** makes the template the default of every invoice without an assigned template.
-- **Archive** hides the template from new assignments. Issued invoices keep it. The default template, the system templates, and a template that a fleet or driver uses cannot be archived. The page shows how many fleets and drivers use it. **Restore** brings an archived template back.
-- The **History** tab lists who created the template, saved each revision, changed the default, archived, or restored it.
+Invoice templates shape the invoice and credit note PDFs, set the invoice and credit note number patterns, and are checked against the invoice rules of your country. Open them from **Settings** > **Payment** > **Invoices** > **Invoice Templates** > **Manage Templates**. See [Invoice Templates](https://www.evtivity.com/docs/csms/invoice-templates), [Invoice Numbering](https://www.evtivity.com/docs/csms/invoice-numbering), [Line Table](https://www.evtivity.com/docs/csms/invoice-line-table), [Invoice Rules](https://www.evtivity.com/docs/csms/invoice-rules), and [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing).
 
 ### Stripe
 

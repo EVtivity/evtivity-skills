@@ -4,8 +4,8 @@ description: "Configure EVtivity: environment variables, secrets such as JWT_SEC
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.13"
-  evtivity-commit: "252fc868180ffd7c4bf811b1aff26de8a6b3ef43"
+  evtivity-release: "v0.1.53-beta.14"
+  evtivity-commit: "8e42f7c35163b7138c01f6a669d7d534f6eed474"
   evtivity-docs-section: configuration
 ---
 

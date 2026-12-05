@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Invoices
 
-Generated from EVtivity CSMS v0.1.53-beta.13 (https://github.com/EVtivity/evtivity-csms, commit 252fc868180f) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -13,3 +13,4 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/portal/invoices` | driver | List the driver's invoices |
 | GET | `/v1/portal/invoices/{id}` | driver | Get one of the driver invoices |
 | GET | `/v1/portal/invoices/{id}/pdf` | driver | Download one of the driver invoices as a PDF |
+| GET | `/v1/portal/invoices/{id}/einvoice` | driver | Download the e-invoice of one of the driver invoices |

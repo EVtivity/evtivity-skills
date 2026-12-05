@@ -1,6 +1,6 @@
 # EVtivity API routes: Invoices
 
-Generated from EVtivity CSMS v0.1.53-beta.13 (https://github.com/EVtivity/evtivity-csms, commit 252fc868180f) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.14 (https://github.com/EVtivity/evtivity-csms, commit 8e42f7c35163) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -20,6 +20,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/invoices/{id}/send` | payments:write | Email an invoice to its driver or fleet |
 | GET | `/v1/invoices/print-logo` | payments:read | Get the logo of the printed invoice |
 | GET | `/v1/invoices/{id}/pdf` | payments:read | Download an invoice as a PDF |
+| GET | `/v1/invoices/{id}/einvoice` | payments:read | Download the e-invoice of an invoice |
 | GET | `/v1/invoices/{id}/download` | payments:read | Download an invoice as JSON |
 | GET | `/v1/invoice-templates` | settings.invoiceTemplates:read | List invoice templates |
 | POST | `/v1/invoice-templates` | settings.invoiceTemplates:write | Create an invoice template from another template |
@@ -28,6 +29,7 @@ A `write` permission includes `read` for the same resource.
 | PUT | `/v1/invoice-templates/{id}/default` | settings.invoiceTemplates:write | Make an invoice template the default |
 | POST | `/v1/invoice-templates/{id}/archive` | settings.invoiceTemplates:write | Archive an invoice template |
 | POST | `/v1/invoice-templates/{id}/restore` | settings.invoiceTemplates:write | Restore an archived invoice template |
+| POST | `/v1/invoice-templates/numbering-check` | settings.invoiceTemplates:read | Check the invoice numbering of a template |
 | POST | `/v1/invoice-templates/preview-pdf` | settings.invoiceTemplates:read | Render a template document as a PDF preview |
 | POST | `/v1/invoice-templates/letterheads/upload-url` | settings.invoiceTemplates:write | Get an upload URL for an invoice letterhead PDF |
 | POST | `/v1/invoice-templates/letterheads/confirm` | settings.invoiceTemplates:write | Check and store an uploaded invoice letterhead |
