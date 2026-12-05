@@ -24,7 +24,7 @@ An operator with the permission can also set or remove your avatar in the CSMS.
 
 ![Personal info screen](https://www.evtivity.com/screenshots/mobile/personal.png)
 
-Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. When your account uses two-factor authentication, the app tells you to change the phone number in the driver portal, where you confirm the change. Below that, set your preferences:
+Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. When your account uses two-factor authentication, the app tells you to change the phone number in the driver portal, where you confirm the change. Below that, set your preferences: Your phone number is formatted the same way: a number without a country code takes the code of the operator's country.
 
 - **Language** - the app updates immediately when you change it.
 - **Theme** - **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile#themes). The app follows the light or dark setting of your phone.
@@ -54,7 +54,7 @@ Tap **Security** to protect your account. Here you can:
 
 ![Notification settings](https://www.evtivity.com/screenshots/mobile/notification-preferences.png)
 
-Tap **Notifications** to choose which notifications you get on each channel: **Email**, **SMS** and **Push**. The screen lists the notifications in groups, with one checkbox per notification and channel. The top row, **All Notifications**, turns every notification of a channel on or off.
+Tap **Notifications** to choose which notifications you get on each channel: **Email**, **SMS** and **Push**. The screen lists the notifications in groups, with one switch per notification and channel. The top row, **All Notifications**, turns every notification of a channel on or off.
 
 The app shows email and SMS only when the operator has set them up. A row with a lock is **Required by your operator** and is always sent on that channel. Account and security messages, such as password resets and sign-in codes, are always sent. See [How It Decides](https://www.evtivity.com/docs/csms/notifications#how-it-decides).
 

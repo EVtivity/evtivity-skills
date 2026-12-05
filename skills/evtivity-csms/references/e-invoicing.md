@@ -2,18 +2,15 @@ Generated from https://www.evtivity.com/docs/csms/e-invoicing. Do not edit.
 
 # E-Invoicing
 
-Structured EN 16931 e-invoices (ZUGFeRD, Factur-X, XRechnung, Peppol BIS, PINT) made from issued invoices, sent by email and offered for download.
+Structured EN 16931 e-invoices (ZUGFeRD, Factur-X, XRechnung, Peppol BIS, PINT) in one default format, made from issued invoices, sent by email and offered for download.
 
-On this page you set up e-invoices for fleets and drivers, learn which format each invoice gets, and fix an e-invoice that could not be made.
+On this page you choose the default e-invoice format, set up the seller and fleets, and fix an e-invoice that could not be made.
 
 ## Overview
 
 An e-invoice is an invoice in a structured format that accounting software reads without typing, following the European standard EN 16931. EVtivity makes it from the issued invoice or credit note, so it states the same amounts as the PDF.
 
-An invoice gets an e-invoice when:
-
-- the law of your company's country requires one for the invoice (reason **Required by law**), or
-- the fleet chose a format, or the driver opted in (reason **Requested by the customer**).
+You choose one **Default E-Invoice Format** for your company. Every invoice and credit note issued while it is set gets an e-invoice in that format: fleet invoices, member invoices, and driver invoices. The default is **None**: invoices are issued without an e-invoice. Neither fleets nor drivers choose a format.
 
 EVtivity sends the e-invoice by email and offers it for download in the CSMS and the driver portal. Delivery through a Peppol network, a national platform, or a clearance system is up to you, through your own provider.
 
@@ -21,7 +18,7 @@ EVtivity sends the e-invoice by email and offers it for download in the CSMS and
 
 | Format | File | Use |
 |---|---|---|
-| ZUGFeRD / Factur-X (PDF) | A PDF/A-3 with the XML inside (ZUGFeRD 2.5, Factur-X 1.09, EN 16931 profile) | Germany and France business invoices, driver opt-in |
+| ZUGFeRD / Factur-X (PDF) | A PDF/A-3 with the XML inside (ZUGFeRD 2.5, Factur-X 1.09, EN 16931 profile) | Germany and France business invoices |
 | XRechnung (CII XML) | XML file (XRechnung 3.0, CII syntax) | German public buyers and buyers who ask for XRechnung |
 | XRechnung (UBL XML) | XML file (XRechnung 3.0, UBL syntax) | The same, in the UBL syntax |
 | Peppol BIS Billing 3.0 (UBL XML) | XML file | Peppol countries, for example Belgium, Norway, and Slovakia |
@@ -31,11 +28,20 @@ EVtivity sends the e-invoice by email and offers it for download in the CSMS and
 
 Peppol BIS and the PINT formats name both parties by their Peppol endpoint (see [Peppol Endpoints](#peppol-endpoints)). XRechnung and ZUGFeRD name them by email.
 
-## Which Invoices Get an E-Invoice
+## Choose the Default Format
 
-### Required by Law
+1. Go to **Settings** > **Payment** > **Invoices**.
+2. In the **Invoices** card, pick the **Default E-Invoice Format**, or **None**.
+3. Save.
 
-EVtivity makes an e-invoice without a choice when your company country has a domestic business-to-business obligation and a format EVtivity makes. It applies to fleet invoices whose fleet has its billing country in your country, or no billing country, from the start date in your country's time zone:
+- The format applies to invoices and credit notes issued after the change. Each invoice keeps the format it was issued with, so a later change never changes its file, its emails, or its downloads.
+- A credit note gets the same format as the invoice it credits.
+- With **None**, no invoice gets an e-invoice, also where the law requires one (see the table below).
+- Changing the setting needs `settings.system:write` and access to all sites. Setting `invoice.einvoiceDefaultFormat`.
+
+### Country Obligations
+
+Choose the format your country and your customers need. These countries require an e-invoice for domestic business invoices from the date shown:
 
 | Company country | Format | From |
 |---|---|---|
@@ -49,26 +55,20 @@ EVtivity makes an e-invoice without a choice when your company country has a dom
 | United Kingdom | Peppol BIS | 2029-04-01 |
 | Netherlands | Peppol BIS | 2030-07-01 |
 
-Germany applies from 2027-01-01 to every issuer. A German invoice of at most EUR 250 gross gets no e-invoice by law.
+Germany applies from 2027-01-01 to every issuer. A German invoice of at most EUR 250 gross needs no e-invoice by law.
 
 In Belgium, France, Norway, Slovakia, and Singapore the law also requires delivery through a network or platform. EVtivity makes the file. Your customer's access point or approved platform delivers it. Mandate dates change often. EVtivity reviews them with each release.
 
-Driver invoices and member invoices go to consumers. The law never requires an e-invoice for them in EVtivity.
-
-### Requested by the Customer
-
-- A fleet with a chosen **E-Invoice Format** gets that format on every fleet invoice. A chosen format also replaces the format the law picks.
-- A driver who opted in gets a ZUGFeRD / Factur-X PDF on each driver invoice and member invoice. See [Driver Opt-In](#driver-opt-in).
-
-A credit note gets the same format as the invoice it credits.
+Driver invoices and member invoices go to consumers, so the law does not require an e-invoice for them. With a default format set, they get one too.
 
 ## Set Up the Seller
 
 1. Go to **Settings** > **Company**.
-2. Pick the **Country** from the list. EVtivity stores it as the two-letter ISO code.
-3. In **Invoice Seller Details**, enter the **VAT ID** with its country prefix (for example `DE123456789`) or the **Tax Number**, and the **Invoice contact email** or **Invoice contact phone**. XRechnung needs the email or the phone.
-4. For Peppol BIS and PINT, enter the **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** of your Peppol registration.
-5. Save.
+2. Pick the **Country** from the list. EVtivity stores it as the two-letter ISO code. Save.
+3. Go to **Settings** > **Payment** > **Invoices**.
+4. In **Invoice Seller Details**, enter the **VAT ID** with its country prefix (for example `DE123456789`) or the **Tax Number**, and the **Invoice contact email** or **Invoice contact phone**. XRechnung needs the email or the phone.
+5. For Peppol BIS and PINT, enter the **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** of your Peppol registration.
+6. Save.
 
 Every e-invoice uses the seller details the invoice was issued with. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details).
 
@@ -77,12 +77,11 @@ Every e-invoice uses the seller details the invoice was issued with. See [Invoic
 1. Open the fleet and go to the **Billing** tab.
 2. Click **Edit** on the **Billing Profile** card.
 3. Enter the billing country, address, and **VAT ID or tax ID**.
-4. In **E-Invoice Format**, keep **Automatic (country rules)** or choose a format.
-5. In **Buyer Reference**, enter the reference the fleet asks you to quote, for example the Leitweg-ID of a German public buyer. When it is empty, the e-invoice quotes the fleet ID.
-6. For Peppol BIS and PINT, enter the fleet's **Endpoint Scheme** and **Endpoint ID**.
-7. Save.
+4. In **Buyer Reference**, enter the reference the fleet asks you to quote, for example the Leitweg-ID of a German public buyer. When it is empty, the e-invoice quotes the fleet ID.
+5. For Peppol BIS and PINT, enter the fleet's **Endpoint Scheme** and **Endpoint ID**.
+6. Save.
 
-The format and buyer reference apply to fleet invoices issued after the change. A fleet manager with the **Manage Fleet Billing Profile** permission can also set the format, buyer reference, and endpoint of its fleets. Reverse charge stays with operators.
+The buyer reference and endpoint apply to fleet invoices issued after the change. The format is the default format. A fleet manager with the **Manage Fleet Billing Profile** permission can also set the buyer reference and endpoint of its fleets. Reverse charge stays with operators.
 
 ## Peppol Endpoints
 
@@ -108,23 +107,17 @@ The session costs and the fleet credit limit do not change. Revenue reports coun
 
 The fleet VAT ID must match the format of its country prefix: the EU member states (Greece as `EL`), `GB` and `XI`, and the Australian ABN. Other prefixes pass a general format check. EVtivity does not check the VAT ID online.
 
-## Driver Opt-In
+## Driver and Member Invoices
 
-Drivers turn e-invoices on themselves in the driver portal, under **Personal Info** > **E-Invoices** > **Send me e-invoices**. See [Account](https://www.evtivity.com/docs/portal/account#e-invoices).
-
-- It applies to invoices issued after the change, driver invoices and member invoices.
-- The format is ZUGFeRD / Factur-X: a PDF any reader opens, with the invoice data inside.
-- The driver downloads it with **Download E-Invoice** on the invoice page. The driver invoice email does not change.
-- The driver needs a billing country. Without one, the e-invoice is not made.
-
-Operators cannot change a driver's choice.
+Driver invoices and member invoices get the default format like fleet invoices. The e-invoice names the driver by email and needs the driver's billing country. Without one, the e-invoice is not made. Peppol BIS and PINT need an endpoint that drivers do not have, so choose ZUGFeRD / Factur-X or XRechnung when you invoice drivers.
 
 ## Email and Download
 
-- The fleet invoice and credit note email carries the ZUGFeRD PDF in place of the plain PDF, so the fleet gets one PDF. For the XML formats (XRechnung, Peppol BIS, and PINT), the email carries the plain PDF and the XML file.
+- Every invoice and credit note email (fleet, member, and driver) carries the e-invoice. A ZUGFeRD PDF replaces the plain PDF, so the recipient gets one PDF. For the XML formats (XRechnung, Peppol BIS, and PINT), the email carries the plain PDF and the XML file. A driver invoice email carries the XML file alone while **Attach the PDF to Driver Invoice Emails** is off.
 - When the e-invoice cannot be made, the email carries the plain PDF.
-- In the CSMS, the **E-Invoice** card on the invoice page shows the format, the reason, and **Ready** or **Missing**. **Download E-Invoice** downloads it. **Download As** downloads any format for any issued invoice, also an invoice issued before e-invoicing. A format made this way is not stored and not sent.
+- In the CSMS, the **E-Invoice** card on the invoice page shows the format, the reason, and **Ready** or **Missing**. **Download E-Invoice** downloads it. An invoice without an e-invoice offers no download.
 - In the driver portal, **Download E-Invoice** appears on an invoice with an e-invoice.
+- **Print** on the CSMS invoice page prints the invoice PDF, the same file **Download** saves.
 
 The first e-invoice of an invoice is stored, so every download returns the same file.
 
@@ -159,13 +152,13 @@ Fix: the PDF invoice is not affected. An e-invoice that failed for another reaso
 
 ### Download E-Invoice answers EINVOICE_NOT_AVAILABLE
 
-Cause: the invoice has no e-invoice, or it is a draft.
-Fix: use **Download As** and pick a format.
+Cause: the invoice has no e-invoice, because no default format was set when it was issued, or it is a draft.
+Fix: set the **Default E-Invoice Format**. It applies to invoices issued after the change. An issued invoice keeps its decision: credit it and issue a new one when the customer needs an e-invoice.
 
 ### A fleet invoice has no e-invoice
 
-Cause: the fleet uses **Automatic (country rules)** and the law does not require one for this invoice, for example a German invoice of EUR 250 gross or less, or a fleet in another country.
-Fix: choose an **E-Invoice Format** on the fleet's billing profile. It applies to invoices issued after the change.
+Cause: the **Default E-Invoice Format** was **None** when the invoice was issued.
+Fix: choose a **Default E-Invoice Format** in **Settings** > **Payment** > **Invoices**. It applies to invoices issued after the change.
 
 ## Next Steps
 

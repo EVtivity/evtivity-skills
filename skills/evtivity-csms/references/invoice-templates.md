@@ -39,6 +39,8 @@ The template pages cover these topics:
 
 The editor shows the form on the left and the **Live Preview** on the right. On a narrow screen, switch between the **Edit** and **Preview** tabs. Each save adds a new revision. The page shows the current revision number. Invoices already issued keep their revision.
 
+Every section below **Invoice Language** starts closed. Click the title of a section to open it, and click it again to close it. A closed section shows how many problems and warnings it holds in the picked language, so nothing stays hidden.
+
 ### Invoice Language
 
 The **Invoice Language** picker at the top of the editor sets the language you edit: English, German, Spanish, Chinese (Simplified), or Chinese (Traditional). The labels, texts, column captions, and the live preview all show this language. The live preview header has the same picker, and both change together.
@@ -60,7 +62,14 @@ Problems and warnings show per language. The editor lists the ones of the picked
   Helvetica prints Western European letters only. Every other font also prints Latin Extended, Greek, and Cyrillic letters. Merriweather has no Greek letters, so Greek text prints in Noto Sans. Chinese invoices always use Noto Sans CJK. Every font has regular, bold, italic, and bold italic faces, and all fonts are open source (SIL Open Font License), except Helvetica, a standard PDF font.
 - **Number Format** - **As the Invoice Language**, `1.234,56`, `1,234.56`, `1 234,56`, or `1'234.56`. It sets the separators of amounts, kWh, quantities, and tax rates. The currency symbol and its place follow the invoice language. The form shows an example amount.
 - **Logo Position** - **Left** or **Right**, for the Modern style. The Classic style always draws the logo on the left. The logo itself is the PDF logo of [PDF branding](https://www.evtivity.com/docs/csms/settings#pdf-branding).
-- **Address Window** - **Standard**, **DIN 5008 Form A**, or **DIN 5008 Form B**. The DIN 5008 forms place the address in the window of a German window envelope. Their positions are the commonly published values and are not yet verified against the standard. Check a printed invoice in a window envelope before you use them.
+- **Address Window** - **Standard**, **DIN 5008 Form A**, or **DIN 5008 Form B**. A DIN 5008 form lays out the first page for a German window envelope:
+  - The letterhead takes the top 27 mm (Form A) or 45 mm (Form B). The logo is scaled down to fit it.
+  - The address field is 85 by 45 mm, 20 mm from the left edge, at 27 to 72 mm (Form A) or 45 to 90 mm (Form B) from the top. Its top line holds a small sender line with the company name and address, and the recipient address sits below it.
+  - The information block right of the address field, 125 mm from the left edge, holds the seller details, the invoice or credit note number, and the status, dates, and service period.
+  - The title and the body start below the address field.
+
+  Later pages keep the standard layout.
+- **Print Fold Marks** - shown for a DIN 5008 form. Check it to print the two fold marks (Form A at 87 and 192 mm, Form B at 105 and 210 mm from the top) and the hole mark (148.5 mm) on the left edge of the first page. Leave it unchecked when your paper already carries them. Off by default.
 - **Small Invoices up to 250 EUR** - leaves the recipient and the seller tax numbers off EUR invoices of at most 250 EUR gross, as section 33 UStDV allows. Off by default.
 - **Seller Details on the Letterhead** - check it when the letterhead already prints the company name, address, and tax numbers. The invoice then leaves its seller block out. It needs a letterhead.
 
@@ -100,7 +109,7 @@ The seller and recipient addresses print in the postal order of their country: t
 
 ### Save the Template
 
-Click **Save**. A save that the template cannot pass is refused, with each reason under **Fix These Before Saving**: a missing item the invoice rules require, an invalid number pattern, a column that is too narrow, a variable that does not exist, an empty label, or seller details left to a missing letterhead. Warnings under **Please Check** do not block the save. When a refused save names another language, pick it in [Invoice Language](#invoice-language) to see its reasons.
+Click **Save**. A save that the template cannot pass is refused, with each reason under **Fix These Before Saving**: a missing item the invoice rules require, an invalid number pattern, a column that is too narrow, a variable that does not exist, an empty label, or seller details left to a missing letterhead. Warnings under **Please Check** do not block the save. When a refused save names another language, pick it in [Invoice Language](#invoice-language) to see its reasons. A refused save opens every section that holds one of its reasons.
 
 ## Letterhead
 

@@ -71,7 +71,7 @@ Monthly invoices for the driver's charging sessions. Click **Generate Invoice** 
 
 ![Driver invoices](https://www.evtivity.com/screenshots/csms/driver-invoices-tab.png)
 
-Click an invoice number to open the detail page, which shows the billed driver, line items linked to their sessions, and totals. From there you can print, download, or resend the invoice, mark it paid, or issue a credit note. Only a draft invoice can be voided.
+Click an invoice number to open the detail page, which shows the billed driver, line items linked to their sessions, and totals. From there you can print, download, or resend the invoice, mark it paid, or issue a credit note. Only a draft invoice can be voided. **Print** prints the invoice PDF, the same file **Download** saves.
 
 ![Invoice detail](https://www.evtivity.com/screenshots/csms/invoice-detail.png)
 

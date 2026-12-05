@@ -29,8 +29,8 @@ Open **Settings** > **Legal Documents**. The tab shows the **Documents** list. C
 ### Add a Document
 
 1. Click **Add Document**.
-2. Enter **Name (English)**. The names in the other languages are optional. Drivers who read in a language without a name see the English name.
-3. Check the **Key**. It follows the English name until you edit it. The key is the address of the public page `/legal/<key>` in the driver portal, and it never changes after you save. Use 2 to 48 lower-case letters and digits, starting with a letter, with single hyphens or underscores between words.
+2. Enter the name in the language of your dashboard, for example **Name (English)**. It is required. Add the names in the other languages later with **Rename**. Drivers who read in a language without a name see the English name, else the first name entered, else the key.
+3. Check the **Key**. It is required. It follows the name until you edit it. A name without Latin letters, such as a Chinese name, suggests `document-1` (the next free number). The key is the address of the public page `/legal/<key>` in the driver portal, and it never changes after you save. Use 2 to 48 lower-case letters and digits, starting with a letter, with single hyphens or underscores between words.
 4. Click **Add Document**.
 
 The new document starts at **Show Only** and comes last in the list. Drivers do not see it until you publish its first version.
@@ -41,7 +41,7 @@ At most 20 documents can be active, the two built-in documents included. At the 
 
 ### Rename, Reorder and Archive
 
-- **Rename**: open a document you added and click **Rename**. You change the names, never the key.
+- **Rename**: open a document you added and click **Rename**. You set the name in every language, never the key. At least one language keeps a name.
 - **Move Up** and **Move Down**: change the order drivers see.
 - **Archive**: drivers no longer see the document and are not asked to accept or acknowledge it. Its versions and the drivers' answers are kept. An archived document is read-only: you cannot edit its draft, publish a version, rename it or change its requirement.
 

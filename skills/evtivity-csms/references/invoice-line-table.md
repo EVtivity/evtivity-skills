@@ -31,7 +31,7 @@ A table has 2 to 10 columns. You can add any of these, in any order:
 
 To change the columns:
 
-1. Open the template and go to **Line Table Columns**.
+1. Open the template and click **Line Table Columns** to open the section.
 2. Check **Print** for each column you want and clear it for the others.
 3. Use **Move Up** and **Move Down** to set the order.
 4. Open **Format** on a column to change its width, alignment, text, and number format.
@@ -100,7 +100,7 @@ The default is Item, then Site and Station, with ` · ` as the separator. On an 
 
 The Custom Text column prints your own text in each line, with the facts of the line filled in.
 
-1. Check **Print** for **Custom Text** in **Line Table Columns**.
+1. Open **Line Table Columns** and check **Print** for **Custom Text**.
 2. Open **Format** and type the **Cell Text**. Use **Insert Variable** for a fact, for example `Ref. {{transactionId}}`.
 3. Enter the **Caption**. It is "Reference" by default. The field shows the language of the **Invoice Language** picker at the top of the editor. Pick each invoice language in turn and enter its caption. See [Invoice Language](https://www.evtivity.com/docs/csms/invoice-templates#invoice-language).
 4. Save the template. A language without a caption refuses the save, and the picker marks that language with its problem count.

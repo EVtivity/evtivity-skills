@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.16 (https://github.com/EVtivity/evtivity-csms, commit 028a99f47270) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53-beta.17 (https://github.com/EVtivity/evtivity-csms, commit 7c49add79de4) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -107,7 +107,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DUPLICATE_SITE_NAME` |  | A site with this name already exists |
 | `DUPLICATE_STATION_ID` | 409 | Station ID already exists |
 | `EINVOICE_DATA_INCOMPLETE` | 422 | The e-invoice could not be created because required data is missing, for example the country code, address or VAT ID of the seller or recipient. The PDF invoice is not affected. |
-| `EINVOICE_NOT_AVAILABLE` | 404 | This invoice has no e-invoice in that format. |
+| `EINVOICE_NOT_AVAILABLE` | 404 | This invoice has no e-invoice. |
 | `ELECTRICITY_RATE_NOT_FOUND` | 404 | Electricity rate not found |
 | `EMAID_PREFIX_NOT_CONFIGURED` | 409 | Set the eMAID country code and provider ID first |
 | `EMAIL_NOT_CONFIGURED` | 400 | Email provider not configured |

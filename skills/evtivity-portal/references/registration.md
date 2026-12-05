@@ -24,7 +24,7 @@ The EVtivity Portal requires a driver account for authenticated charging, sessio
 
 The portal then asks you to check your inbox. Open the verification link, then sign in. If the email address already has an account, the portal shows the same message and the email tells you that someone tried to register with your address, with links to sign in and to reset your password. Nothing on the existing account changes.
 
-A phone number can be used for at most three new accounts in 24 hours.
+A phone number without a country code takes the code of the operator's country, and the field shows the number with its country code once you leave it, for example +49 30 1234567. An invalid number is named under the field before anything is sent. A phone number can be used for at most three new accounts in 24 hours.
 
 If the operator has turned off **Allow Driver Sign-Up** in Settings > Integrations & Features > Driver Sign-Up (`portal.registrationEnabled`), the login screen shows no **Create One** link, opening `/register` takes you to the login screen, and the API refuses a registration with `PORTAL_REGISTRATION_DISABLED`. The mobile app behaves the same. In that case, the operator creates your account and sends you an invitation. See [Accept an Invitation](#accept-an-invitation).
 

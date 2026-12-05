@@ -5,8 +5,8 @@ license: MIT
 compatibility: API examples use curl and jq against a running EVtivity API (default http://localhost:7102 with Docker Compose). Command-line conformance runs need a CSMS source checkout with Node.js.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.16"
-  evtivity-commit: "028a99f47270f915aa43207831344800684fceca"
+  evtivity-release: "v0.1.53-beta.17"
+  evtivity-commit: "7c49add79de43e0c9e1ea4f26db7f0e01f6c5a59"
   evtivity-docs-section: conformance
 ---
 

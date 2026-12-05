@@ -1,6 +1,6 @@
 # EVtivity API routes: AI Insights
 
-Generated from EVtivity CSMS v0.1.53-beta.16 (https://github.com/EVtivity/evtivity-csms, commit 028a99f47270) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.17 (https://github.com/EVtivity/evtivity-csms, commit 7c49add79de4) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

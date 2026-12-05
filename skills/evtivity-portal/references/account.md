@@ -66,15 +66,6 @@ The **Billing Address** section on the Personal Info page holds the address prin
 
 When your fleet invoices your sessions to you and you have no billing address yet, the section shows "Your fleet invoices your sessions to you. Add your billing address so it appears on your invoices." Without an address, your invoices show your name and email. The operator can also edit the address, and the mobile app shows the same one.
 
-### E-Invoices
-
-The **E-Invoices** section on the Personal Info page sends you each invoice also as an e-invoice: a PDF with the invoice data inside, which accounting software can read (ZUGFeRD / Factur-X).
-
-1. Tap **Personal Info**.
-2. In **E-Invoices**, check **Send me e-invoices**. The setting saves at once.
-
-It applies to invoices issued from now on, your own invoices and the invoices your fleet addresses to you. Download the e-invoice with **Download E-Invoice** on the invoice page. Your invoice email does not change. The e-invoice needs your billing address with its country. See [Billing Address](#billing-address).
-
 ### Show prices
 
 **Show prices** sets how the Portal shows charger prices and session costs:

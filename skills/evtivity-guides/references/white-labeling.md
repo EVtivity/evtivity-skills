@@ -108,7 +108,7 @@ Invoice and credit note PDFs carry your brand in two places:
 - **PDF branding** (Settings &rarr; Company Info): the logo and the footer of every PDF. See [PDF branding](https://www.evtivity.com/docs/csms/settings#pdf-branding).
 - **Invoice templates** (Settings &rarr; Payment &rarr; Invoices &rarr; Invoice Templates): the Classic or Modern style, the accent color, the font, the number format, the order of the body blocks, the line table columns, the labels and texts in each invoice language, and an optional PDF letterhead under every page. Make your template the default, or assign templates per fleet or driver. The live preview shows the exact PDF while you edit. See [Invoice Templates](https://www.evtivity.com/docs/csms/settings#invoice-templates).
 
-Set the seller details (VAT ID, tax number, registration number, invoice contact) and the bank details in [Settings](https://www.evtivity.com/docs/csms/settings#invoice-seller-details) too. Each invoice keeps the branding it was issued with, so set them before you issue the first invoices.
+Set the seller details (VAT ID, tax number, registration number, invoice contact) and the bank details under Settings > Payment > Invoices too. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details). Each invoice keeps the branding it was issued with, so set them before you issue the first invoices.
 
 ## 3. Email Notifications
 

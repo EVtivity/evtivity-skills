@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Driver
 
-Generated from EVtivity CSMS v0.1.53-beta.16 (https://github.com/EVtivity/evtivity-csms, commit 028a99f47270) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.17 (https://github.com/EVtivity/evtivity-csms, commit 7c49add79de4) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -18,7 +18,6 @@ A `write` permission includes `read` for the same resource.
 | PATCH | `/v1/portal/driver/profile` | driver | Update the authenticated driver profile |
 | POST | `/v1/portal/driver/phone-verification` | driver | Send a code to confirm a new phone number |
 | PATCH | `/v1/portal/driver/billing-address` | driver | Update the authenticated driver billing address |
-| PATCH | `/v1/portal/driver/einvoice` | driver | Opt in to or out of e-invoices |
 | PATCH | `/v1/portal/driver/password` | driver | Change the authenticated driver password |
 | GET | `/v1/portal/driver/mfa` | driver | Get current MFA status |
 | DELETE | `/v1/portal/driver/mfa` | driver | Disable MFA |
