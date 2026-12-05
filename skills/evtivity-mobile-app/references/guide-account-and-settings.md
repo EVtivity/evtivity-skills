@@ -66,7 +66,7 @@ While your operator has fleet management turned off, the notifications about fle
 
 ![Legal Information screen](https://www.evtivity.com/screenshots/mobile/legal-information.png)
 
-Tap **Legal Information** to read the Terms of Service and the Privacy Policy at any time. For each document the screen shows the current version and its date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
+Tap **Legal Information** to read the legal documents of your operator at any time, in the operator's order. For each document the screen shows the current version and its date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
 
 ## Your data and account
 
@@ -74,10 +74,10 @@ Tap **Legal Information** to read the Terms of Service and the Privacy Policy at
 
 Tap **Your Data and Account** to download your data or delete your account. Both also show on the **Review the Legal Documents** screen, so you can use them without accepting.
 
-- **Download My Data** - saves a copy of your data as a JSON file and opens the share sheet, so you can save or send it. The app deletes the file from your phone when the share sheet closes. It holds the same data as the portal download. You can download it 3 times in 10 minutes. See [Download My Data](https://www.evtivity.com/docs/portal/your-data#download-my-data).
+- **Download My Data** - saves a copy of your data as a JSON file and opens the share sheet, so you can save or send it. The app deletes the file from your phone when the share sheet closes. It holds the same data as the portal download, with RFID card values masked to their last 4 characters. You can download it 3 times in 10 minutes. Every download sends you a security notice by email. See [Download My Data](https://www.evtivity.com/docs/portal/your-data#download-my-data).
 - **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. An account that the app cannot confirm because it uses only a passkey shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out after the deletion.
 
-A charging session in progress, an open payment or an unpaid invoice stops the deletion, and the app says which one. See [Delete Account](https://www.evtivity.com/docs/portal/your-data#delete-account) for what is removed and what is kept.
+A charging session in progress, an open payment, an unpaid invoice or charges that are not settled yet stop the deletion, and the app says which one. When your RFID cards hold prepaid credit, the dialog warns that it is lost and not refunded. Open reservations are cancelled without a fee. See [Delete Account](https://www.evtivity.com/docs/portal/your-data#delete-account) for what is removed and what is kept.
 
 ## About
 

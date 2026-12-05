@@ -2,13 +2,13 @@ Generated from https://www.evtivity.com/docs/portal/legal-documents. Do not edit
 
 # Legal Documents
 
-Accept or acknowledge the Terms of Service and the Privacy Policy after sign-in, and read them at any time in Legal Information.
+Accept or acknowledge the legal documents of your charging provider after sign-in, and read them at any time in Legal Information.
 
 On this page you answer the legal documents of your charging provider and find them again later.
 
 ## Overview
 
-Your charging provider publishes two legal documents: the **Terms of Service** and the **Privacy Policy**. For each one, the provider decides whether you must accept it, acknowledge that you have read it, or only see it. When the provider publishes a new version that needs your answer, the portal asks you again.
+Your charging provider publishes legal documents: the **Terms of Service**, the **Privacy Policy**, and any other documents the provider adds, for example charging rules. For each one, the provider decides whether you must accept it, acknowledge that you have read it, or only see it. The portal lists the documents in the provider's order. When the provider publishes a new version that needs your answer, the portal asks you again.
 
 You answer each document once per version. The provider keeps a record of each answer with the version, the time, and your device's IP address and browser.
 
@@ -16,8 +16,8 @@ You answer each document once per version. The provider keeps a record of each a
 
 The registration form shows one unchecked checkbox for each document you must answer:
 
-- "I accept the **Terms of Service**"
-- "I have read the **Privacy Policy**"
+- A document you must accept: "I accept the ...", for example "I accept the **Terms of Service**".
+- A document you must acknowledge: "I have read the ...", for example "I have read the **Privacy Policy**".
 
 Each document name is a link that opens the document in a new tab. You must check every box to create the account. See [Create an Account](https://www.evtivity.com/docs/portal/registration#create-an-account).
 
@@ -28,13 +28,14 @@ After you sign in, the portal shows **Review the Legal Documents** while you owe
 - At your first sign-in, when your account was created by your charging provider or through a fleet invitation.
 - When the provider publishes a version that you must accept or acknowledge again.
 - When the provider starts asking for an answer to a document that drivers only saw before.
+- When the provider changes a document from acknowledge to accept and you had only acknowledged it. An acknowledgment does not count as acceptance.
 
 ![Review the Legal Documents step](https://www.evtivity.com/screenshots/portal/legal-acceptance-step.png)
 
 The step shows the text and version of each document you owe. To continue:
 
 1. Read each document.
-2. Check "I accept the Terms of Service." or "I have read the Privacy Policy." under it.
+2. Check the box under it: "I accept the ..." for a document you must accept, or "I have read the ..." for a document you must acknowledge.
 3. Tap **Continue**.
 
 The portal opens once every document is answered. When a newer version was published while you were reading, the step says "A newer version of the document was published. Read it and answer again." and shows the newer version.
@@ -65,9 +66,9 @@ For each document the page shows:
 - Your answer, for example "You accepted version 2 on 2026-12-05", or **Not answered**.
 - **Read the full text**, which shows the whole document below it.
 
-A document without text in your language shows the English text. While your provider has published no document, the page says "No legal documents are published yet."
+The page lists every document that has a published version, in the provider's order. A document without text in your language shows the English text. While your provider has published no document, the page says "No legal documents are published yet."
 
-The **Terms of Service** and **Privacy Policy** links on the sign-in page show the current versions to everyone, also before you sign in.
+The **Terms of Service** and **Privacy Policy** links on the sign-in page show the current versions to everyone, also before you sign in. Every other document has its own public page at `/legal/<key>`, which the checkboxes link to. A document the provider has withdrawn shows "Legal document not found."
 
 ## Next Steps
 

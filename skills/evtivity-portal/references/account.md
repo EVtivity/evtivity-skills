@@ -131,7 +131,7 @@ Tap **Invoices** to see your invoices and credit notes and download them as PDFs
 
 ## Legal Information
 
-Tap **Legal Information** to read the current Terms of Service and Privacy Policy and see your answer to each. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#legal-information).
+Tap **Legal Information** to read the current legal documents of your charging provider and see your answer to each. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#legal-information).
 
 ## Your Data and Account
 

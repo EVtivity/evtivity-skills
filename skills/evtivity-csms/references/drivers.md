@@ -124,13 +124,13 @@ Assign a driver-specific pricing group. Driver-level pricing takes the highest p
 
 The **Legal** tab shows the driver's answers to the [legal documents](https://www.evtivity.com/docs/csms/legal-documents). It shows to users with the `legalDocuments:read` permission who can open the driver page.
 
-**Legal Documents** lists each document with its **Current Version**, the driver's **Last Answer** (for example "Accepted version 2 on 2026-12-05 09:30") and its **Status**:
+**Legal Documents** lists each active document, in the order drivers see them, with its **Current Version**, the driver's **Last Answer** (for example "Accepted version 2 on 2026-12-05 09:30") and its **Status**:
 
 - **Up to Date**: the driver answered the current version, or an earlier version that still counts because the later versions were minor changes.
-- **Owed**: the driver must answer before they can use the portal or the app again. Charging with an RFID card continues.
-- **Not Required**: drivers only see this document.
+- **Owed**: the driver must answer before they can use the portal or the app again. Charging with an RFID card continues. A document set to **Accept It** is owed while the driver only acknowledged it.
+- **Not Required**: drivers only see this document, or it has no published version yet. **Current Version** then shows **Not published**.
 
-**Acceptance History** lists every answer, newest first: **Time**, **Document**, **Version**, **Answer** (**Accepted** or **Acknowledged**), **Where** (**Registration**, **Driver Portal** or **Mobile App**), **IP Address** and **User Agent**. The IP address and user agent show only to users with access to every site. Other users see n/a. Records never change.
+**Acceptance History** lists every answer, newest first: **Time**, **Document**, **Version**, **Answer** (**Accepted** or **Acknowledged**), **Where** (**Registration**, **Driver Portal** or **Mobile App**), **IP Address** and **User Agent**. The IP address and user agent show only to users with access to every site. Other users see n/a. Answers to an archived document stay in the history with an **Archived** badge. Records never change.
 
 ![Driver Legal tab](https://www.evtivity.com/screenshots/csms/driver-legal-tab.png)
 

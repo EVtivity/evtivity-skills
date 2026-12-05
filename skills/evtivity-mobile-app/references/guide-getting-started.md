@@ -14,7 +14,7 @@ Before you can charge, you need an account with your charging operator. You can 
 
 1. Open the app and tap **Create One** on the sign-in screen.
 2. Enter your first name, last name, email, and a password.
-3. Check "I accept the **Terms of Service**" and "I have read the **Privacy Policy**". Each box shows only while your operator asks for that answer. Tap a document name to open it in your browser.
+3. Check the legal document boxes: one box for each document your operator asks you to answer, in the operator's order. A document you must accept reads "I accept the ...", for example "I accept the **Terms of Service**". A document you must acknowledge reads "I have read the ...", for example "I have read the **Privacy Policy**". Tap a document name to open it in your browser. Without such documents, no box shows.
 4. Tap **Create Account**.
 5. Check your inbox for a verification email and confirm your address.
 
@@ -34,12 +34,12 @@ If your details are wrong, the app shows an error and you can try again. Tap the
 
 ## Review the legal documents
 
-After you sign in, and each time you open the app, the app checks whether you owe an answer to the Terms of Service or the Privacy Policy. This happens at your first sign-in when your operator created your account, and when the operator publishes a version you must accept or acknowledge again. The app then shows only **Review the Legal Documents**.
+After you sign in, and each time you open the app, the app checks whether you owe an answer to a legal document of your operator: the Terms of Service, the Privacy Policy, or another document the operator added. This happens at your first sign-in when your operator created your account, when the operator publishes a version you must accept or acknowledge again, when the operator starts asking for an answer to a document, and when a document you only acknowledged must now be accepted. The app then shows only **Review the Legal Documents**.
 
 ![Review the Legal Documents screen](https://www.evtivity.com/screenshots/mobile/legal-step.png)
 
 1. Read each document. The screen shows its text and version.
-2. Check "I accept the Terms of Service." or "I have read the Privacy Policy." under it.
+2. Check the box under it: "I accept the ..." for a document you must accept, or "I have read the ..." for a document you must acknowledge.
 3. Tap **Continue**.
 
 Charging with your RFID card is not affected while you owe an answer. When the documents cannot be checked, the app stays on this screen with **Retry**.

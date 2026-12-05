@@ -174,7 +174,7 @@ Google Analytics tracking configuration.
 
 **Permission:** `legalDocuments:read` / `legalDocuments:write`, and access to all sites.
 
-The **Legal Documents** tab holds the **Terms of Service** and the **Privacy Policy** that drivers see in the portal and the app. You publish each document as a version, choose whether drivers must accept or acknowledge it, and see how many drivers accepted each version. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
+The **Legal Documents** tab holds the legal documents that drivers see in the portal and the app: the **Terms of Service**, the **Privacy Policy** and up to 18 documents you add. You add, rename, reorder and archive documents, publish each document as a version, choose whether drivers must accept or acknowledge it, and see how many drivers accepted each version. Every document starts at **Show Only**, so drivers are not asked until you change it. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
 
 ## Notification
 

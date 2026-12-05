@@ -96,7 +96,7 @@ EVtivity uses 90 granular permissions in `resource:action` format. Actions are e
 | aiInsights | AI insights and their suggested actions |
 | aiUsage | AI usage and cost |
 | aiMcp | The MCP server for AI clients |
-| legalDocuments | The Terms of Service and Privacy Policy versions and the drivers' acceptance records (read), publishing a version and changing the driver requirement (write) |
+| legalDocuments | The legal documents, their versions and the drivers' acceptance records (read), adding, renaming, reordering and archiving documents, publishing a version and changing the driver requirement (write) |
 
 ### Settings Permissions (24)
 

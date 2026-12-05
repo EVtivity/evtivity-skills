@@ -18,7 +18,7 @@ Tap **Download My Data**. The portal saves a JSON file named `driver-data-<date>
 
 - Your account: name, email, phone, language and other profile settings. It never holds your password or MFA secrets.
 - Your vehicles.
-- Your RFID cards.
+- Your RFID cards. Each card value is masked to its last 4 characters.
 - Your charging sessions, with the station and site.
 - Your invoices and credit notes.
 - Your saved payment methods: the provider, card brand and last four digits.
@@ -26,16 +26,18 @@ Tap **Download My Data**. The portal saves a JSON file named `driver-data-<date>
 - Your answers to the legal documents.
 - Your support cases and their messages.
 
-Each list holds the newest entries, up to 10,000 sessions, 10,000 invoices, 1,000 support cases and 20,000 support messages. The file marks a list that was cut at its limit.
+Each list holds the newest entries, up to 10,000 sessions, 10,000 invoices, 1,000 support cases and 20,000 support messages, with at most 8 MiB of support message text. The file marks a list that was cut at its limit.
 
 You can download your data 3 times in 10 minutes.
+
+Every download sends you a security notice by email with the time, and also by text message while you sign in with text message codes.
 
 ## Delete Account
 
 Deleting your account removes your personal data. It cannot be undone. Download your data first if you want a copy.
 
 1. Tap **Delete Account**.
-2. Read **Delete Your Account?**. It lists what is removed and what is kept.
+2. Read **Delete Your Account?**. It lists what is removed and what is kept. When your RFID cards hold prepaid credit, the dialog warns: "Your RFID cards hold ... of prepaid credit. It is lost when you delete your account and is not refunded."
 3. Under **Confirm With**, pick how you confirm that it is you, and enter the password or code. See [Confirm It Is You](#confirm-it-is-you).
 4. Tap **Delete My Account**.
 
@@ -57,6 +59,9 @@ The dialog shows "Your account cannot be deleted right now:" with the reason:
 - "A charging session is in progress. Stop it first."
 - "A payment is still open. Try again once it is settled."
 - "You have an unpaid invoice. Pay it first."
+- "Some charges are not settled yet. Wait until they are paid." This covers sessions billed to your fleet membership that are not invoiced yet, a payment that failed, and a session whose final payment could not be taken.
+
+The reasons are checked before your proof is used, so a one-time code is not used up by a refused deletion.
 
 ### What Is Removed and What Is Kept
 
@@ -66,7 +71,7 @@ Removed:
 - Your password, MFA methods, passkeys and recovery codes.
 - Your vehicles, saved payment methods, avatar and notification preferences.
 
-Your RFID cards stop working, and you are signed out on every device, the mobile app included.
+Your RFID cards stop working, and you are signed out on every device, the mobile app included. Your open reservations are cancelled without a fee. Prepaid credit on your RFID cards is lost and is not refunded.
 
 Kept without your personal data, as the law requires: your charging sessions, invoices, credit notes and payment records. Your answers to the legal documents are kept as evidence, without the IP address and browser.
 

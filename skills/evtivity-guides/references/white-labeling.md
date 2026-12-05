@@ -156,14 +156,14 @@ When Twilio is not configured, SMS notifications fall back to log output (no dri
 
 Settings &rarr; Legal Documents:
 
-Two documents drivers read in the portal and the mobile app:
+Two built-in documents drivers read in the portal and the mobile app:
 
 - Privacy Policy
 - Terms of Service
 
-Each document is published as a version, with its text per language. The portal and the app show the text in the driver's language, and the English text for a language without its own text. Until you publish the first version, the portal shows the built-in template. Supported languages: English, German, Spanish, Simplified Chinese, Traditional Chinese.
+You can add up to 18 more, for example charging rules. Each document is published as a version, with its text per language. The portal and the app show the text in the driver's language, and the English text for a language without its own text. Until you publish the first version, the portal shows the built-in template. Supported languages: English, German, Spanish, Simplified Chinese, Traditional Chinese.
 
-For each document, choose whether drivers must accept it, acknowledge it, or only see it. Drivers answer at registration and again when you publish a version that asks them. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
+For each document, choose whether drivers must accept it, acknowledge it, or only see it. Every document starts at **Show Only**. Drivers answer at registration and again when you publish a version that asks them. See [Legal Documents](https://www.evtivity.com/docs/csms/legal-documents).
 
 Have your legal team draft these before launch and replace every bracketed placeholder of the template. The portal's footer links to them, and most regulators require both for paid charging.
 

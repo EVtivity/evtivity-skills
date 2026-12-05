@@ -126,9 +126,13 @@ When the operator runs the test payment provider, the checkout shows "Test mode,
 
 ## Legal Documents
 
-When your charging provider asks drivers to accept the Terms of Service or acknowledge the Privacy Policy, the **Guest Checkout** page shows one unchecked checkbox: "I accept the Terms of Service and have read the Privacy Policy linked below." The links below it open both documents.
+When your charging provider asks drivers to accept or acknowledge legal documents, the guest start shows one unchecked checkbox that covers every document you must answer. The checkbox shows on the **Guest Checkout** page before you pay, and on the charger page before a free start. Its text depends on the documents:
 
-Check the box before you tap **Start Charging**. Without it, the page says "Accept the legal documents to start charging." The versions you accepted are recorded with the guest session.
+- Only documents to accept: "I accept the legal documents linked below."
+- Only documents to read: "I have read the legal documents linked below."
+- Both: "I accept the documents to accept and have read the documents to read, linked below." The links are listed under **To Accept:** and **To Read:**.
+
+Each link opens the document. Check the box before you tap **Start Charging**. Without it, the page says "Accept the legal documents to start charging." The versions you accepted are recorded with the guest session. When the provider publishes a new version while the page is open, the checkbox clears and shows the new version.
 
 ## Session Tracking
 
