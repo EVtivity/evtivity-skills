@@ -63,7 +63,7 @@ A document shows, from top to bottom:
 - **Draft**, the editor for the next version.
 - **Versions**, every published version.
 
-Click **All Documents** to return to the list.
+Each document opens on its own page. Click **Back** to return to the list.
 
 ## Driver Requirement
 

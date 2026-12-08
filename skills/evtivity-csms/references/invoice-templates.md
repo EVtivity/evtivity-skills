@@ -19,7 +19,7 @@ Every invoice uses the template assigned to its fleet or driver, else the defaul
 The template pages cover these topics:
 
 - [Invoice Numbering](https://www.evtivity.com/docs/csms/invoice-numbering) - the number patterns, counter resets, and how numbers stay unique.
-- [Line Table](https://www.evtivity.com/docs/csms/invoice-line-table) - the columns, their widths and formats, the description, and a custom text column.
+- [Line Table](https://www.evtivity.com/docs/csms/invoice-line-table) - the columns, their widths and formats, the description, and up to five custom text columns.
 - [Invoice Rules](https://www.evtivity.com/docs/csms/invoice-rules) - the per-country rules every template and every issued invoice is checked against.
 - [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing) - structured e-invoices made from issued invoices.
 

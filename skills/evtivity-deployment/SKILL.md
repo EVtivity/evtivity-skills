@@ -5,8 +5,8 @@ license: MIT
 compatibility: Docker Compose targets need Docker with Compose v2. Kubernetes targets need kubectl, Helm 3, Kubernetes 1.27+ and a Gateway API implementation (Istio or Envoy Gateway), plus minikube and optionally istioctl for local clusters. AWS needs Node.js with npm, the AWS CLI and the AWS CDK, run against your own account.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.18"
-  evtivity-commit: "0f4074d88005472ed70c7d3337d704485f329392"
+  evtivity-release: "v0.1.53-beta.19"
+  evtivity-commit: "ff522f80f3dde1c9b2d5e632365204289d745307"
   evtivity-docs-section: deployment
 ---
 
