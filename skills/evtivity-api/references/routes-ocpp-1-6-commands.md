@@ -1,6 +1,6 @@
 # EVtivity API routes: OCPP 1.6 Commands
 
-Generated from EVtivity CSMS v0.1.53-beta.17 (https://github.com/EVtivity/evtivity-csms, commit 7c49add79de4) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.18 (https://github.com/EVtivity/evtivity-csms, commit 0f4074d88005) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
