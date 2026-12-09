@@ -88,6 +88,7 @@ The API endpoint is documented under [Tokens in the API Reference](https://www.e
 
 - **The same card on a free-vend site:** sites with `free_vend_enabled` accept any token, registered or not. The session won't attribute to a driver because there's no token-to-driver link &mdash; that's the trade-off of free vend.
 - **Mixed OCPP 1.6 and 2.1 fleets:** the registration is identical. OCPP 1.6 stations send the value as `idTag`, 2.1 sends it as `idToken` with a type. The CSMS normalizes both. Use `RFID`/`ISO14443` as the type for physical cards in either case.
+- **One card, several vehicles:** a card runs one session at a time by default, so a tap while it already charges returns `ConcurrentTx`. Raise the limit for every card or for one card, see [Sessions at Once](https://www.evtivity.com/docs/csms/tokens#sessions-at-once).
 - **Inactive tokens:** flipping a token to inactive returns `Blocked` on the next tap, which most stations treat as a refused authorization (the LED stays red and no session starts). Use this for lost-card revocation rather than deleting the row, so historic sessions retain the link.
 - **Bringing a card from another network:** the card itself doesn't care which network it's used on &mdash; the UID is the UID. Capture it on an EVtivity station and register as above.
 

@@ -140,7 +140,7 @@ A fleet without RFID cards shows how to start, with **Import CSV** and **Add RFI
 
 #### Card Usage Limits
 
-The add and edit dialogs also set three usage limits per card. Leave a field empty for no limit.
+The add and edit dialogs also set three usage limits per card. Leave **Daily Session Limit** or **Monthly Energy Limit (kWh)** empty for no limit. Leave **Sessions at Once Limit** empty to use the company setting, **Sessions at Once per RFID Card** in [Settings](https://www.evtivity.com/docs/csms/settings#rfid-cards) (default 1).
 
 | Field | Values | What it limits |
 |---|---|---|
@@ -148,7 +148,7 @@ The add and edit dialogs also set three usage limits per card. Leave a field emp
 | **Sessions at Once Limit** | 1 to 100 | Sessions the card may run at the same time |
 | **Monthly Energy Limit (kWh)** | 1 to 1,000,000 | Energy the card may charge in one calendar month |
 
-Each limit counts every session of the card, whoever charges with it. A start past a limit is refused (see [How a Limit Refuses a Start](#how-a-limit-refuses-a-start)). A session stops when the month's energy of the card reaches its energy limit, and it is billed up to the stop. A card moved out of its fleet loses its limits.
+Each limit counts every session of the card, whoever charges with it. A start past a limit is refused (see [How a Limit Refuses a Start](#how-a-limit-refuses-a-start)). A session stops when the month's energy of the card reaches its energy limit, and it is billed up to the stop. A card moved out of its fleet loses its daily and energy limits and keeps its sessions at once value.
 
 #### Where an RFID Card Charges
 

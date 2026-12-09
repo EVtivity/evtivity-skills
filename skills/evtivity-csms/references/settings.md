@@ -446,9 +446,10 @@ Support cases feature toggle.
 
 ### RFID Cards
 
-Whether drivers manage their own RFID cards.
+Whether drivers manage their own RFID cards, and how many sessions one card may run at the same time.
 
 - **Drivers Manage Their RFID Cards** - lets drivers add, rename, deactivate, reactivate and remove their own RFID cards in the portal and the mobile app. The setting is on by default. While it is off, drivers only see their cards, with a note to contact you, also to block a lost card, and you manage the cards on the [Tokens](https://www.evtivity.com/docs/csms/tokens) page. Existing cards keep working either way.
+- **Sessions at Once per RFID Card** - in the **Sessions at Once** card, how many charging sessions one RFID card may run at the same time, a whole number from 1 to 100 (default 1). It applies to every card without a value of its own. A value set on a card replaces it for that card (see [Sessions at Once](https://www.evtivity.com/docs/csms/tokens#sessions-at-once)). A prepaid card always runs one session at a time. Changing it needs `settings.system:write` and access to every site.
 
 ### Fleet
 

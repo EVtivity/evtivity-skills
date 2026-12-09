@@ -38,7 +38,8 @@ Drivers who add an RFID card in the portal or the mobile app choose from ISO1444
 4. Choose the **Token Type**.
 5. Optionally enter a **Label**, at most 100 characters, such as "Pool RFID card, fleet 3". The driver sees the label in the portal and the app and can change it. A token moved to another driver loses its label, except a fleet RFID card.
 6. Optionally select the **Driver** to assign the token to.
-7. Click **Create**.
+7. Optionally enter **Sessions at Once**, how many charging sessions the card may run at the same time. Leave it empty to use the company setting. See [Sessions at Once](#sessions-at-once).
+8. Click **Create**.
 
 ![Create token](https://www.evtivity.com/screenshots/csms/tokens-create.png)
 
@@ -52,7 +53,7 @@ Click any token in the list to view its detail page.
 
 The detail page has four tabs:
 
-- **Details** - token value, type, assigned driver, creation date, and active status. Edit and Delete actions live here. The page header shows the label under the token value; edit it here.
+- **Details** - token value, type, assigned driver, **Sessions at Once**, creation date, and active status. Edit and Delete actions live here. The page header shows the label under the token value; edit it here.
 - **Sessions** - charging sessions whose OCPP Authorize matched this specific token (filtered by `charging_sessions.token_id`, not driver id).
 - **History** - paginated `token_audit_log` showing every lifecycle event (created, updated, activated, deactivated, revoked, deleted, imported) with the actor name (operator or driver, linked to their detail page) and free-text notes.
 - **Authorize Log** - paginated `authorize_attempts` filtered to this token, including the matched outcome (accepted / blocked / expired / concurrent_tx / no_credit / db_error). Useful for forensic triage when a driver reports a swipe was rejected.
@@ -84,6 +85,21 @@ When a driver is deactivated, the driver's tokens are deactivated. While the dri
 
 Under **Settings** > **Integrations & Features** > **RFID Cards**, turn off **Drivers Manage Their RFID Cards** to manage every driver card yourself. Drivers then see their cards in the portal and the mobile app but cannot add, rename, deactivate, reactivate or remove one. Deactivate a lost card for the driver on this page.
 
+## Sessions at Once
+
+An RFID card runs one charging session at a time unless you allow more. To let one card charge several vehicles at the same time, for example a pool card shared by a team, raise the limit:
+
+- For every card: set **Sessions at Once per RFID Card** under **Settings** > **Integrations & Features** > **RFID Cards** (default 1). See [RFID Cards](https://www.evtivity.com/docs/csms/settings#rfid-cards).
+- For one card: set **Sessions at Once** when you create the token, or on the **Details** tab with **Edit**. The card's value replaces the company setting. Leave it empty to use the company setting.
+
+Enter a whole number from 1 to 100. The **Details** tab shows the card's value, or, when the card has none, the company setting with its value, such as **Company setting (2)**. Changing it needs `drivers:write`, and also `fleetCards:write` for a fleet RFID card. Drivers cannot change it in the portal or the mobile app.
+
+- A prepaid card always runs one session at a time. Its **Details** tab shows **1 (prepaid card)**.
+- An Autocharge vehicle runs one session at a time.
+- A start past the limit is refused with `ConcurrentTx`, and the Authorize Log records the outcome `concurrent_tx`.
+- A station that starts a session from its local authorization list or while offline is not checked against the limit. On OCPP 2.1 a postpaid card can therefore run more sessions than its value when it is authorized at several stations before they start, or when a station starts it from its local list.
+- Every session is billed as before: to the card's driver, or to the fleet account for a fleet RFID card.
+
 ## Fleet RFID Cards
 
 A token can belong to a fleet. Pick the **Fleet** when you create a token, or on the **Details** tab with **Edit**. The field shows while **Enable Fleet** is on and you can read fleets. The Tokens list and the token list of a driver show a **Fleet** column linked to the fleet.
@@ -104,8 +120,8 @@ When a driver taps an RFID card or authenticates through the app:
 
 1. The station sends an OCPP Authorize request with the token value.
 2. The CSMS looks up the token in the `driver_tokens` table.
-3. If found, active and not expired, and its driver is active, the CSMS checks for an existing active session referencing the same token. If one exists at any station, the response is `ConcurrentTx` and the attempt is recorded with outcome `concurrent_tx`. This prevents a single card from starting two sessions simultaneously.
-4. If found, active, and not concurrent, the CSMS returns Accepted.
+3. If found, active and not expired, and its driver is active, the CSMS counts the active sessions of the same token at every station. When the card already runs as many sessions as its [sessions at once](#sessions-at-once) limit allows (one by default), the response is `ConcurrentTx` and the attempt is recorded with outcome `concurrent_tx`.
+4. If found, active, and below its sessions at once limit, the CSMS returns Accepted.
 5. If not found locally, the CSMS checks OCPI external tokens from roaming partners.
 6. If the station's site has free vend enabled, any token is accepted regardless of lookup result.
 
