@@ -5,8 +5,8 @@ license: MIT
 compatibility: Per the docs, needs the latest Node.js LTS, Git, npx expo and npx eas-cli, Android Studio with JDK 17 for Android, macOS with Xcode for iOS, a development build (not Expo Go), and a running EVtivity CSMS API reachable from the device.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.19"
-  evtivity-commit: "ff522f80f3dde1c9b2d5e632365204289d745307"
+  evtivity-release: "v0.1.53-beta.20"
+  evtivity-commit: "8eaae2590963df216607ce7bf70f6450b1fdabe8"
   evtivity-docs-section: mobile-app
 ---
 

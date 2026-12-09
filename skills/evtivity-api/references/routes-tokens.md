@@ -1,6 +1,6 @@
 # EVtivity API routes: Tokens
 
-Generated from EVtivity CSMS v0.1.53-beta.19 (https://github.com/EVtivity/evtivity-csms, commit ff522f80f3dd) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53-beta.20 (https://github.com/EVtivity/evtivity-csms, commit 8eaae2590963) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

@@ -4,8 +4,8 @@ description: "Use the EVtivity driver portal web app and its API: driver registr
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.19"
-  evtivity-commit: "ff522f80f3dde1c9b2d5e632365204289d745307"
+  evtivity-release: "v0.1.53-beta.20"
+  evtivity-commit: "8eaae2590963df216607ce7bf70f6450b1fdabe8"
   evtivity-docs-section: portal
 ---
 
