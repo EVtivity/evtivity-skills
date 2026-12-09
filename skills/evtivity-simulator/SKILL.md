@@ -5,8 +5,8 @@ license: MIT
 compatibility: Needs a running EVtivity CSMS with the simulator service (Docker Compose service "simulator"), curl and jq for the API examples.
 metadata:
   evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53-beta.20"
-  evtivity-commit: "8eaae2590963df216607ce7bf70f6450b1fdabe8"
+  evtivity-release: "v0.1.53-beta.21"
+  evtivity-commit: "631810731fde69d0ce5bcd6a1049e2aba96624d2"
   evtivity-docs-section: simulator
 ---
 
