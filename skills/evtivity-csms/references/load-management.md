@@ -4,6 +4,8 @@ Generated from https://www.evtivity.com/docs/csms/load-management. Do not edit.
 
 Distribute available power across charging stations within the limits of the site's transformers, panels and circuits, with battery and solar supply and an automatic 10-second control loop.
 
+Start with [How Load Management Works](https://www.evtivity.com/docs/csms/load-management-how-it-works) for a plain overview of the limits it protects, the loop it runs and the rules it follows.
+
 ## Overview
 
 Load management prevents electrical infrastructure overload by dynamically distributing available power across charging stations at a site. It models your physical electrical hierarchy (transformers, panels, circuits, unmanaged loads, batteries and solar) and runs a 10-second control loop that sends each station its limit as an OCPP charging profile. The station's [limit method](https://www.evtivity.com/docs/csms/load-management-limit-methods) decides which profile carries it.
@@ -304,7 +306,7 @@ The **Load Management** card of such a site shows **Tariff Current Limits Not En
 A tariff can carry a **Load Management Priority** (1 to 10, default 5). See [Pricing](https://www.evtivity.com/docs/csms/pricing#load-management-priority). It ranks sessions under the **Priority Based** strategy only:
 
 - Across the stations of one circuit, sessions rank by the station **Priority** first, then by the tariff priority. A higher rank gets power first, up to what its station, EVSE and tariff allow. Lower-ranked sessions drop toward their 6 A floor first.
-- Panel and transformer cuts stay proportional above the floors. Tariff priority ranks sessions within one circuit only.
+- Lowered limits at a panel or transformer stay proportional above the floors. Tariff priority ranks sessions within one circuit only.
 - A station whose charging sessions have different tariff priorities is balanced per EVSE, so each car gets the share of its rank. On EVSE Default Limits the station keeps its EVSE defaults, filled rank by rank.
 - When the floors do not fit, the lowest rank pauses first. See [When Cars Do Not Fit: Pausing](https://www.evtivity.com/docs/csms/load-management-sharing#when-cars-do-not-fit-pausing).
 
@@ -406,7 +408,7 @@ When enabled, the system runs a 10-second polling cycle for each site:
 
 Load management also recalculates within seconds after a session starts or ends, a station connects or a connector status changes.
 
-Each cycle sends every lowered limit first and the raised limits only after the lowered ones are accepted, so the stations together never hold more than the capacity while the limits change. When a cut is not accepted within 5 seconds, the raises wait for the next cycle.
+Each cycle sends every lowered limit first and the raised limits only after the lowered ones are accepted, so the stations together never hold more than the capacity while the limits change. When a lowered limit is not accepted within 5 seconds, the raises wait for the next cycle.
 
 A station that refuses its limit, does not answer, or does not support smart charging counts at its full rating until it accepts one. After a refusal load management waits 30 seconds, doubling up to 5 minutes, before it sends the limit again. When such stations alone put a circuit, panel, transformer or unit fuse over its limit, the tab shows an alert and the site's operators are notified. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-sharing#the-over-limit-alert).
 

@@ -40,6 +40,7 @@
     "csms/invoice-rules",
     "csms/invoice-templates",
     "csms/legal-documents",
+    "csms/load-management-how-it-works",
     "csms/load-management-limit-methods",
     "csms/load-management-sharing",
     "csms/load-management",

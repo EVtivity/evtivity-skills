@@ -4,6 +4,8 @@ Generated from https://www.evtivity.com/docs/csms/load-management-sharing. Do no
 
 The rules load management follows to share power, pause and resume cars, hold idle charging points at 0 A and stay within every breaker, fuse and transformer limit.
 
+Start with [How Load Management Works](https://www.evtivity.com/docs/csms/load-management-how-it-works) for a plain overview of the limits it protects, the loop it runs and the rules it follows.
+
 This page explains how load management decides the limit of each car, and why a car can be paused, resumed or stopped. The same rules apply to every strategy and every [limit method](https://www.evtivity.com/docs/csms/load-management-limit-methods).
 
 Load management checks every circuit, panel, transformer and unit fuse of the site. This page calls each of them a limit point. It recalculates every 10 seconds, and within seconds after a session starts or ends.
@@ -86,7 +88,7 @@ A station that holds a charging profile set outside load management counts at it
 
 ### The Over Limit Alert
 
-Sometimes stations that do not answer put a limit point over its limit on their own, with no other station left to cut. Load management then records the breach and alerts at once:
+Sometimes stations that do not answer put a limit point over its limit on their own, with no other station left whose limit can be lowered. Load management then records the breach and alerts at once:
 
 - The **Load Management** tab shows **Over Limit From Stations Load Management Cannot Control** at the top of **Electrical Infrastructure**, with each station.
 - The operators of the site receive the **Charging Station Not Load Managed** system event (`loadManagement.StationHeldCharging`).
