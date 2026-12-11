@@ -146,6 +146,19 @@ Pick the range: **Last 24 Hours**, **Last 7 Days** (the default) or **Last 30 Da
 
 The card needs the `securityEvents:read` permission, which operators have by default and viewers do not. A station's events count from the time the CSMS received them, and a site-restricted user sees a station's events only from the time it stands at one of their sites.
 
+## Load Management
+
+The **Load Management** card shows, for every site of yours with load management on, whether the station limits are in force, what load management waits for and what needs action. It uses the [station limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status) and its three colors: green for a limit in force, yellow for waiting with nothing wrong yet, red for needs action.
+
+![Load Management card](https://www.evtivity.com/screenshots/csms/dashboard-load-management.png)
+
+- **Verdict**: a line in the color of the worst state. Red names how many sites need attention, with the red and yellow station counts. Yellow names how many stations are waiting. Green reads "All sites run within their limits".
+- **Totals**: the stations by color as three counts (**Green**, **Yellow**, **Red**) with a bar, the number of load-managed stations and sites, and the total draw of the total capacity. Click a count to show only the sites with stations of that color. Click it again to show all sites.
+- **Sites, Worst First**: a slider of site cards, the sites over capacity or with red stations first. Each card has a top edge in its color, the site name linked to its **Load Management** tab, a label (**N Red**, **N Waiting**, **Over Capacity** or **All in Force**), the draw of the capacity with the percent free and a power bar, one square per station in its color, and up to 3 issues, each with the station linked to its pane and its state. Move through the cards with the arrow buttons, a swipe or the left and right arrow keys.
+- **Needs Action**: a table of the red stations, most severe first: **Station** (linked to its pane), **Site**, **Problem** (the first sentence of its state) and **Open Station**, 10 rows a page.
+
+The card reads the status that each load management cycle stores after it sends its limits, so it can lag the **Load Management** tab by one cycle, about 10 seconds. A site not checked yet says so. It needs the `loadManagement:read` permission. It shows by default while one of your sites has load management on. Otherwise it is hidden, and you can show it in [customize mode](#customize-the-live-dashboard).
+
 ## Site Layout
 
 The **Site Layout** card shows the 3D [layout](https://www.evtivity.com/docs/csms/sites#layout) of one site, read only, above the Site Map. It opens on a view in front of the chargers, at about eye height. Drag to look around, scroll or pinch to zoom toward the pointer, double-click or double-tap a charger to glide in to it, and click **Reset View** to return to the front view. **Full Screen** fills the screen with the view, with its labels, popups, summary chip and station list; press Escape or click **Exit Full Screen** to return (on an iPhone the view fills the browser window instead). Click a station for its details, with **Open Station**. The card has no editing: click **Open Site Layout** to change the layout on the site's Layout tab.

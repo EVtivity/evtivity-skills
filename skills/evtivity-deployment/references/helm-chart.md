@@ -407,7 +407,7 @@ monitoring:
 Components:
 
 - **Prometheus** - scrapes API metrics port (9091)
-- **Grafana** - provisions Prometheus and Loki datasources with three pre-built dashboards (system metrics, business metrics, logs). The system metrics dashboard shows connected stations per OCPP server. See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
+- **Grafana** - provisions Prometheus and Loki datasources with three pre-built dashboards (system metrics, business metrics, logs). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
 - **Loki** - log aggregation (sub-toggled under monitoring)
 - **Alloy** - ships container logs to Loki (sub-toggled under monitoring)
 

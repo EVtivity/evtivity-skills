@@ -64,7 +64,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Firmware campaigns, signed firmware | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
 | Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
 | How load management works, an overview | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
-| Panels, circuits, power allocation | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
+| Panels, circuits, power allocation, station limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
 | Sharing, pausing and resuming charging, idle points | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
 | Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |

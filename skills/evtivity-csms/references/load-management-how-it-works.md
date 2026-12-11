@@ -43,6 +43,8 @@ Assume the worst when unsure.
 - **Refusals are retried.** A charger that refuses a limit gets it again, after 30 seconds, then longer each time, and is counted high meanwhile. See [Stations That Do Not Answer](https://www.evtivity.com/docs/csms/load-management-sharing#stations-that-do-not-answer).
 - **Everything is resent every 5 minutes**, so a lost message or a rebooted charger never keeps a stale limit. See [Control Loop](https://www.evtivity.com/docs/csms/load-management#control-loop).
 
+Each station shows which of these waits it is in as its [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
+
 ### Fairness
 
 Share what is left.

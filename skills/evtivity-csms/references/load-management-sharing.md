@@ -72,7 +72,7 @@ An idle EVSE or an idle station gets 0 A (0 W), on every limit method. No curren
 
 ## How a Charging Point Counts
 
-Each charging point counts at the higher of its limit and its latest meter reading. After a station accepts a lower limit, the charging point keeps counting at its earlier limit until a new reading shows the car follows. A session the station reported ended counts 0.
+Each charging point counts at the higher of its limit and its latest meter reading. After a station accepts a lower limit, the charging point keeps counting at its earlier limit until a new reading shows the car follows. Meanwhile the station shows **Waiting for Reading**, and a station beside it whose higher limit waits for that reading shows **Waiting for** that station, for example **Waiting for CS-0042**. A session the station reported ended counts 0. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
 
 Example: an EVSE held at 16 A gets a new limit of 10 A. The station accepts it, but the next reading shows 14 A. The EVSE counts at 14 A until a reading shows 10 A or less. This protects the limit points from firmware that accepts a limit and keeps the old one, and from cars that climb back.
 
@@ -82,16 +82,28 @@ A limit in watts (W) bounds the total power only. A single-phase car may draw al
 
 A station whose limit is not in force counts at its full rating until it answers. Not in force means offline, refused, timed out, not answered, rebooted or unknown. The rating is the highest connector rating of each EVSE, added up. An EVSE without a rating counts at the continuous capacity of its circuit, so enter every circuit at the rating of the real branch breaker.
 
-After a refusal or a timeout, load management waits before it sends the limit again: 30 seconds, doubling up to 5 minutes. The station shows the **Limit Refused, Retrying** badge, and **Reserved** while power is kept for it.
+After a refusal or a timeout, load management waits before it sends the limit again: 30 seconds, doubling up to 5 minutes. The station shows **Limit Refused, Retrying** or **No Reply, Retrying** as its limit status, and **Offline, Power Kept** while it is offline. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
 
 A station that holds a charging profile set outside load management counts at its full rating too, as long as the CSMS knows of that profile.
 
 ### The Over Limit Alert
 
-Sometimes stations that do not answer put a limit point over its limit on their own, with no other station left whose limit can be lowered. Load management then records the breach and alerts at once:
+Sometimes stations whose limits are not in force may put a limit point over its limit on their own, with no other station left whose limit can be lowered. Load management counts each such limit at its full rating, records the breach and alerts at once:
 
-- The **Load Management** tab shows **Over Limit From Stations Load Management Cannot Control** at the top of **Electrical Infrastructure**, with each station.
+- The **Load Management** tab shows **Charging Limits Not Confirmed** at the top of **Electrical Infrastructure**. It lists each station with each limit that is not in force and the reason. The stations show **Over Limit** while the measured draw of the limit point is above its limit, else **May Exceed Limit**.
 - The operators of the site receive the **Charging Station Not Load Managed** system event (`loadManagement.StationHeldCharging`).
+
+The reasons in the alert:
+
+| Reason | Meaning |
+|---|---|
+| **No Reply, Retrying** | The station did not answer the limit, or the removal of an earlier limit, in time. |
+| **Limit Refused, Retrying** | The station refused the limit. |
+| **Session Stop Refused** | The station did not stop a session that kept charging while paused. |
+| **Other Limit Found** | The station holds a charging profile set outside load management. |
+| **Car Above Its Limit** | The car draws more than the limit the station accepted. |
+| **Limit Not Sent Yet** | Load management has not sent the limit yet. |
+| The station rebooted, its limit was cleared, or settings changed. | A limit of the station was reset. |
 
 Reduce charging at the named stations, for example by stopping a session, and check why the station does not answer its limit.
 
