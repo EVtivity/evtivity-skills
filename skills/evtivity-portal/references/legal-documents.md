@@ -42,7 +42,7 @@ The portal opens once every document is answered. When a newer version was publi
 
 When your email address is not verified yet, this step comes first: you can read and answer the documents before you verify. After you tap **Continue**, the portal shows **Verify Your Email**. See [Verify Your Email](https://www.evtivity.com/docs/portal/registration#verify-your-email).
 
-While you owe an answer, the portal and the mobile app show only this step. Charging with your RFID card is not affected. Sessions you start with an RFID card at a station still start and stop as before.
+While you owe an answer, the portal and the mobile app show only this step. Charging with your RFID card is not affected. Sessions you start with an RFID card at a station still start and stop as before. A session you already started can still be stopped, and a reservation cancelled, while you owe an answer.
 
 When a new version is published while you are signed in, the step shows at your next action in the portal.
 

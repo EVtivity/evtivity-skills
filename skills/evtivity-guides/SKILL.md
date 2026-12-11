@@ -141,7 +141,7 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 
 ## 7. Notifications (`references/notifications.md`)
 
-1. Channels first: SMTP and Twilio (Settings > Notification). Test with `POST /v1/notifications/test` (`channel` `email` or `sms`, `recipient`).
+1. Channels first: SMTP and Twilio (Settings > Notification). The mail server saves only through `PUT /v1/settings/smtp`; a new host or port needs a signed-in user who confirms the sign-in and enters the password again (an API key gets 403 `SESSION_REQUIRED`). Test with `POST /v1/notifications/test` (`channel` `email` or `sms`, `recipient`); a failed email test answers 500 `EMAIL_SEND_FAILED`, and the API log holds the mail server's error.
 2. OCPP events (email or webhook, every event off until configured, `ocpp.MessageLog` only for short investigations): `PUT /v1/ocpp-event-settings` with `eventType`, `channel`, `recipient`. Private-network webhook hosts must be allowed in Settings.
 3. Driver events: turn a type on or off with `PUT /v1/driver-event-settings` (`eventType`, `isEnabled`). The four access-critical types refuse `false` with 400 `NOTIFICATION_EVENT_REQUIRED`. System events are always on and have no setting.
 4. Templates for driver and system events (email and SMS): `PUT /v1/notification-templates` (`eventType`, `channel`, `language`, `subject`, `bodyHtml`). Languages: `en`, `de`, `es`, `zh`, `zh-TW`, with English fallback.
@@ -160,7 +160,7 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 - Create a user (`users:write`): `POST /v1/users` with `email`, `roleId` (`GET /v1/roles`), optional `hasAllSiteAccess` or `siteIds`. The API sends an invitation email with a setup link. Resend: `POST /v1/users/{id}/resend-invite`.
 - Live permission catalog: `GET /v1/permissions` returns `{ resource, kind, labelKey, permissions }` per group. Customize: `PUT /v1/users/{id}/permissions` with the full list. Users cannot edit their own permissions. Confirm changes with the user.
 - Site access is default-deny: set `hasAllSiteAccess` or `siteIds` (`PATCH /v1/users/{id}`).
-- Audit (`audit:read`): `GET /v1/audit/{entityType}/{entityId}` for one entity, `GET /v1/audit?entityType=station&actor=api_key&from=...&to=...` across entities. Retention: `audit.retentionDays` in Settings > Data Retention (default 1095, 0 disables pruning).
+- Audit (`audit:read`, plus each resource's own read permission for its history, such as `sessions:read`): `GET /v1/audit/{entityType}/{entityId}` for one entity, `GET /v1/audit?entityType=station&actor=api_key&from=...&to=...` across entities. Retention: `audit.retentionDays` in Settings > Data Retention (default 1095, 0 disables pruning).
 
 ## 10. White labeling and portal setup (`references/white-labeling.md`, `references/portal-setup.md`)
 

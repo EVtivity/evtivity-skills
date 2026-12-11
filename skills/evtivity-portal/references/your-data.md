@@ -28,7 +28,7 @@ Tap **Download My Data**. The portal saves a JSON file named `driver-data-<date>
 
 Each list holds the newest entries, up to 10,000 sessions, 10,000 invoices, 1,000 support cases and 20,000 support messages, with at most 8 MiB of support message text. The file marks a list that was cut at its limit.
 
-You can download your data 3 times in 10 minutes.
+You can download your data 3 times in 10 minutes. A web client that downloads the file with the portal sign-in cookie must send a POST request, because a GET request with the cookie is refused.
 
 Every download sends you a security notice by email with the time, and also by text message while you sign in with text message codes.
 

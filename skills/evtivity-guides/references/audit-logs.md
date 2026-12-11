@@ -26,7 +26,7 @@ Every audit table uses the same shape. Tokens, reservations, and pricing (split 
 - **Per-entity History tab.** Open any Site, Station, Driver, Fleet, User, Support Case, Roaming Partner, Smart Charging Template, Config Template, Firmware Campaign, or Invoice Template detail page. Click the History tab to see every change ever made to that entity, newest first.
 - **Global Audit Log page.** From the operator dashboard nav, choose Audit Log. Filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
 
-Both views require the `audit:read` permission. Admins receive it by default; operators do too.
+Both views require the `audit:read` permission. Admins receive it by default; operators do too. The history of a resource shows only to users who also hold that resource's read permission, for example `sessions:read` for session history and `pricing:read` for tariff and pricing group history. This covers sessions, reservations, tariffs, pricing groups, holidays and pricing assignments, support cases, roaming partners, certificates, smart charging and configuration templates, firmware campaigns, maintenance events, AI insights and proposals, notification and station message templates and SIMs. History rows of the automatic site simulation leave out the chosen driver for users without `drivers:read`.
 
 Entity types, actions, and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action without a label shows its code in words.
 
@@ -93,7 +93,7 @@ Audit rows older than 1095 days (`audit.retentionDays`) are deleted by a daily j
 
 ## API access
 
-Two endpoints under `/v1/audit`. Both require the `audit:read` permission.
+Two endpoints under `/v1/audit`. Both require the `audit:read` permission, and each entity's history also needs its own read permission (see above).
 
 - `GET /v1/audit/{entityType}/{entityId}` &mdash; paginated history for one entity.
 - `GET /v1/audit` &mdash; cross-entity search with filters: `entityType`, `entityId`, `action`, `actor`, `actorUserId`, `actorDriverId`, `from`, `to`.

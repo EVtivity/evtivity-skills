@@ -149,6 +149,10 @@ SMTP email server configuration.
 - **From Address** - sender email address for outgoing emails (e.g., `noreply@example.com`).
 - **Send to** input + **Send Test** button - sends a test email to the address you type. Defaults to the From Address on first load; edit it to send the test to any inbox you control. The button is disabled until SMTP is saved and the Send to field has a value.
 
+A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again and to enter the **Password** again. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`.
+
+When the test email fails, the card shows "Failed to send test notification." and the API answers `500 EMAIL_SEND_FAILED` without the mail server's reply. The API log holds the error.
+
 When SMTP is not configured, email notifications fall back to the log channel.
 
 ### Twilio SMS
