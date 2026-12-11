@@ -49,7 +49,7 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 
 ![Create user](https://www.evtivity.com/screenshots/csms/users-create.png)
 
-4. Set **Access** (see below): **All sites**, **Sites** with at least one site, or **Fleets** for a [fleet user](#fleet-users). With **Sites** and no site checked, **Create** shows "At least one site must be selected". **Access** stays disabled until you pick a role, because the role decides which access the user can have.
+4. Set **Access** (see below): **All sites**, **Sites** with at least one site, or **Fleets** for a [fleet user](#fleet-users). With **Sites** and no site added, **Create** shows "At least one site must be selected". **Access** stays disabled until you pick a role, because the role decides which access the user can have.
 
 ![Site access required](https://www.evtivity.com/screenshots/csms/users-create-site-required.png)
 5. Click **Create**. The role's default permissions are copied to the new user. EVtivity emails the user an invitation with a link to set a password. The link expires after 24 hours.
@@ -160,7 +160,7 @@ A user with **Sites** access needs at least one site. The create form and the us
 ### Configure Site Access
 
 1. On the user create or detail page, find the **Access** field.
-2. Choose **All sites** for unrestricted access, or **Sites** and check the sites the user may see.
+2. Choose **All sites** for unrestricted access, or **Sites** and add the sites the user may see: search for a site to add it, and remove a site with the remove button next to its name.
 3. Save.
 
 The **Access** column of the Users list shows **All sites**, the number of sites, or the number of fleets of each user.

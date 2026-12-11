@@ -50,6 +50,8 @@ After registration, the system sends a verification email to the address you pro
 
 You cannot start authenticated charging sessions until your email is verified.
 
+When you sign in before you verify and owe an answer to a legal document, the portal first shows **Review the Legal Documents**, then **Verify Your Email**. See [Review the Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#review-the-legal-documents).
+
 The verification link is sent by email only, never by SMS.
 
 If the email does not arrive, tap **Resend verification email** on the **Verify Your Email** screen. Each request sends a new link and replaces the previous one. You can request one email a minute and five emails in 24 hours, the first one included. Over the limit, the screen explains the limit and keeps the button disabled until you can request again.

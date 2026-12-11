@@ -512,6 +512,8 @@ Saving these settings, a state template, or the company name, support phone, cur
 
 The Messages tab also includes a per-state template editor. Each state has a template per language, chosen with **Template Language** (defaults to the display language). Each of the eight state templates is a Handlebars body with a click-to-insert variable picker filtered by state (e.g., `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}` show up only for Charging, Suspended, and Discharging). A live preview renders the compiled template with sample values in the company currency, the price display, and the chosen language. Save persists to the `station_message_templates` table. Reset reverts that language's template to the default. Templates accept only variables, comments, and `{{#if}}` / `{{#unless}}` blocks on one variable with an optional `{{else}}`. Save refuses a template that uses any other Handlebars feature.
 
+Below the eight state templates, the list holds the messages a station shows once when the CSMS refuses or stops a session, each with a template per language: **Payment Failed**, **Payment Required**, **Guest Unauthorized**, **Unauthorized**, **Prepaid Credit Used Up**, **Fleet Credit Limit Reached**, **Card Monthly Limit Reached**, **RFID Card Not Allowed Here** (a fleet RFID card used at a station outside its charge area), **Usage Limit Reached** (a session a fleet usage limit stopped), and the payment terminal prompts **Payment Terminal: Present Card**, **Payment Terminal: Result** and **Payment Terminal: Receipt**. Every install has the default text of each in the five display languages.
+
 OCPP 1.6 stations have no native equivalent. They receive the Idle screen (Available, Occupied, Reserved) as a vendor `DataTransfer`.
 
 Below the templates, the **Maintenance Message** card holds **Default Message**, the message station screens show during a site maintenance window that has no message of its own (at most 2000 characters). It can use the placeholders `{{companyName}}`, `{{siteName}}`, `{{endTime}}`, `{{durationMinutes}}`, and `{{reason}}`. Setting `maintenance.defaultMessageTemplate`. See [Maintenance](https://www.evtivity.com/docs/csms/maintenance).
@@ -1088,7 +1090,7 @@ The tab starts with a warning: chaos mode and large networks need large storage.
 | **Operational Logs** | **Connector Status History** | `logs.portStatus.retentionDays` | 30 | 0 to 3,650 |
 | **Operational Logs** | **Station Connection Log** | `logs.connection.retentionDays` | 90 | 0 to 3,650 |
 | **Operational Logs** | **Sent Notifications** | `logs.notifications.retentionDays` | 90 | 0 to 3,650 |
-| **Operational Logs** | **Load Management Allocations** | `logs.loadAllocation.retentionDays` | 90 | 0 to 3,650 |
+| **Operational Logs** | **Load Allocation Log** | `logs.loadAllocation.retentionDays` | 90 | 0 to 3,650 |
 | **Security and Audit** | **Audit History** | `audit.retentionDays` | 1,095 | 0 to 3,650 |
 | **Security and Audit** | **Sign-In Records** | `logs.loginAudit.retentionDays` | 90 | 0 to 3,650 |
 | **Security and Audit** | **Station Security Events** | `logs.securityEvents.retentionDays` | 365 | 0 to 3,650 |

@@ -29,8 +29,8 @@ The API also adds one SIM without a station with `POST /v1/sims`.
 | Action | Needs |
 |---|---|
 | See the list and a SIM page, **Export CSV**, **Refresh** | `sims:read` |
-| Edit the label, notes and IMSI, **Reset Network**, **Detach SIM** | `sims:write` |
-| **Import CSV**, **Download Template**, **Delete SIM**, **Deactivate SIM**, **Reactivate SIM** | `sims:write` and access to every site |
+| **Edit**, **Reset Network**, **Detach SIM** | `sims:write` |
+| **Import CSV**, **Download Template**, **Delete**, **Deactivate**, **Reactivate** | `sims:write` and access to every site |
 | **Attach to Station**, **Confirm SIM** | `sims:write`, `stations:write` and access to every site |
 | The **History** tab | `audit:read` |
 
@@ -53,7 +53,7 @@ Each row shows:
 | **ICCID** | The SIM's ICCID |
 | **Label** | Your own name for the SIM |
 | **Provider** | The SIM provider that knows the SIM. Empty until a **Refresh** looks it up |
-| **CSMS Status** | **Active** or **Inactive**, set in the CSMS with **Deactivate SIM** and **Reactivate SIM** |
+| **CSMS Status** | **Active** or **Inactive**, set in the CSMS with **Deactivate** and **Reactivate** |
 | **Provider Status** | The state the SIM provider reported at the last **Refresh**, such as **Active** or **Suspended**. **Not fetched** before the first Refresh |
 | **Station** | The station the SIM is attached to, or **Not attached** |
 | **Confirmed** | Whether the attachment is confirmed |
@@ -100,15 +100,16 @@ The header shows the label, or the ICCID when the SIM has no label, with **Prev*
 
 - The ICCID, IMSI, provider, **Provider SIM ID** and when the SIM was added.
 - **CSMS Status** with who deactivated the SIM and when.
-- **Provider Status**: what the provider reported at the last **Refresh**, the same card as on a station's **Connectivity** tab ([Station Connectivity](https://www.evtivity.com/docs/csms/station-connectivity#from-the-provider)).
+- **Deactivate** or **Reactivate**, **Edit** and **Delete** in the card header. **Edit** opens the **Edit SIM** dialog for the label, notes and IMSI.
+
+### Provider Data
+
+![SIM Provider Data tab](https://www.evtivity.com/screenshots/csms/sim-detail-provider-data.png)
+
 - **Refresh** with the period select and **Custom Range**. A Refresh on the SIM page reads the SIM provider only and sends nothing to a station. A user with access to every site can refresh any SIM, attached or not, confirmed or not. Each SIM can be refreshed 6 times a minute.
+- **From the Provider**: what the provider reported at the last **Refresh**, the same card as on a station's **Connectivity** tab ([Station Connectivity](https://www.evtivity.com/docs/csms/station-connectivity#from-the-provider)). While no SIM provider is known for the SIM, the card says so. When no enabled provider knows the SIM, **Look Up Again** looks it up once more.
 - **Reset Network**, when the provider supports it. The provider ends the SIM's data session and the device reconnects to the cellular network. One reset per SIM a minute, counted together with the station **Connectivity** tab.
-- **Edit SIM** for the label, notes and IMSI.
-- **Deactivate SIM** or **Reactivate SIM**, and **Delete SIM**.
-
-### Sessions
-
-The SIM's timeline of data sessions and SIM alerts with the strip of fetched days, as described under [Timeline](https://www.evtivity.com/docs/csms/station-connectivity#timeline). It has no OCPP connects and disconnects, because the SIM may have been in several stations.
+- **Timeline**: the SIM's data sessions and SIM alerts with the strip of fetched days, as described under [Timeline](https://www.evtivity.com/docs/csms/station-connectivity#timeline). It has no OCPP connects and disconnects, because the SIM may have been in several stations.
 
 ### Attachments
 
@@ -129,7 +130,7 @@ The SIM's timeline of data sessions and SIM alerts with the strip of fetched day
 | **The station reported another ICCID** | The station booted with another SIM |
 | **Another SIM was entered on the station** | A user entered another ICCID on the station |
 | **Moved to another station** | A user with access to every site entered this ICCID on another station while this attachment was unconfirmed and reported by the station |
-| **The SIM was deactivated** | A user clicked **Deactivate SIM** |
+| **The SIM was deactivated** | A user clicked **Deactivate** |
 
 ## Attach, confirm and detach
 
@@ -147,13 +148,13 @@ When an attachment ends for any reason, the station's **Connectivity** tab shows
 
 ## Deactivate and reactivate
 
-**Deactivate SIM** marks the SIM **Inactive** in the CSMS, for example for a SIM taken out of service. It ends the SIM's attachment to its station, keeps the SIM and its data, and calls no SIM provider: the SIM keeps its state at the provider. While a SIM is inactive it cannot be attached, refreshed or reset (`409 SIM_INACTIVE`), and an ICCID entered on a station for it attaches nothing.
+**Deactivate** on the **Details** tab opens the **Deactivate SIM** dialog. It marks the SIM **Inactive** in the CSMS, for example for a SIM taken out of service. It ends the SIM's attachment to its station, keeps the SIM and its data, and calls no SIM provider: the SIM keeps its state at the provider. While a SIM is inactive it cannot be attached, refreshed or reset (`409 SIM_INACTIVE`), and an ICCID entered on a station for it attaches nothing.
 
-**Reactivate SIM** makes the SIM **Active** again. It attaches the SIM to no station and calls no SIM provider.
+**Reactivate** opens the **Reactivate SIM** dialog and makes the SIM **Active** again. It attaches the SIM to no station and calls no SIM provider.
 
 ## Delete
 
-**Delete SIM** deletes the SIM with its attachment history and its stored sessions, alerts and fetched days. It cannot be undone. Detach the SIM first: a SIM with an attachment cannot be deleted (`409 SIM_ATTACHED`). The audit log keeps a record of the deleted SIM.
+**Delete** on the **Details** tab opens the **Delete SIM** dialog. It deletes the SIM with its attachment history and its stored sessions, alerts and fetched days. It cannot be undone. Detach the SIM first: a SIM with an attachment cannot be deleted (`409 SIM_ATTACHED`). The audit log keeps a record of the deleted SIM.
 
 ## History
 

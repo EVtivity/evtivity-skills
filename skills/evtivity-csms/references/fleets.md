@@ -158,9 +158,9 @@ Each limit counts every session of the card, whoever charges with it. A start pa
 |---|---|
 | **Whole Network** (default) | Every station |
 | **This Fleet's Stations** | The stations on the fleet's **Stations** tab |
-| **Chosen Sites** | The stations of the sites you check, at least 1 and up to 100 |
+| **Chosen Sites** | The stations of the sites you add, at least 1 and up to 100. Search for a site to add it, and remove a site with the remove button next to its name |
 
-A start at any other station is refused: OCPP 2.1 stations get `NotAtThisLocation`, OCPP 1.6 stations get `Blocked`. The local authorization list of such a station lists the card as blocked. A session that still starts there, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the station message for the card's charge area.
+A start at any other station is refused: OCPP 2.1 stations get `NotAtThisLocation`, OCPP 1.6 stations get `Blocked`. The local authorization list of such a station lists the card as blocked. A session that still starts there, for example while the station is offline, is stopped right after it begins. It ends faulted, costs nothing and shows the **RFID Card Not Allowed Here** station message, which you edit with the station messages in [Settings](https://www.evtivity.com/docs/csms/settings#messages).
 
 A fleet user picks only sites that hold the fleet's stations. The **Charges At** column of the **RFID Cards** tab shows each card's choice. A card moved out of its fleet charges on the whole network again.
 

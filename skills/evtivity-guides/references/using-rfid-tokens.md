@@ -38,8 +38,8 @@ Two paths, depending on who owns the card.
 1. In the CSMS, go to **Drivers** and open the driver who should own the card.
 2. Switch to the **Tokens** tab and click **Create Token**.
 3. Fill in the fields:
-   - **ID Token:** the value you captured in Step 1.
-   - **Token Type:** `ISO14443` (the default, the standard for the common MIFARE-family cards).
+   - **Token:** the value you captured in Step 1.
+   - **Type:** `ISO14443` (the default, the standard for the common MIFARE-family cards).
 4. Click **Create**.
 
 The driver and the card are now linked. Every session that starts with this card bills to that driver and shows up in their session history.

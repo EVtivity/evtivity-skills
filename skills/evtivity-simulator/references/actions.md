@@ -170,6 +170,8 @@ Brings an offline station back online.
 | 1.6 | BootNotification + `StatusNotification(<last reported>)`; offline-queued StartTransaction / StopTransaction / MeterValues replayed | restored to last reported value |
 | 2.1 | BootNotification + `StatusNotification(<last reported>)` | restored to last reported value |
 
+On a simulator that is turned off, **Come Online** turns it on and starts it. The station history records the change. A station with security profile 3 needs a client certificate, on its station record or in the simulator deployment. Without one, the CSMS refuses the action with `409 SIMULATOR_CLIENT_CERTIFICATE_REQUIRED` and the simulator stays off.
+
 #### Reboot Station
 
 Re-issues BootNotification and re-reports connector status. Lighter than `Reset` (does not stop active transactions or pass through Unavailable).

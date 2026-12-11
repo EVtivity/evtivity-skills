@@ -78,7 +78,7 @@ Each station in the campaign progresses through these statuses:
 
 The campaign detail page shows a summary of station statuses and a per-station breakdown. Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
 
-When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. Cancel the campaign to stop waiting for it.
+When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). Cancel the campaign to stop waiting for it.
 
 Cancelling cannot stop an update a station already received, because OCPP has no firmware cancel. Updates still queued for an offline station are dropped: they are never sent, and their stations show Failed.
 
@@ -94,8 +94,20 @@ Some updates end before the station downloads anything. The station row shows **
 | `CommandFailed` | The station answered the command with an error, or the CSMS could not send it. |
 | `QueueExpired` | The station went offline before the command reached it and stayed offline until the queued command expired. |
 | `AcceptedCanceled` | A newer firmware update replaced this one on the station, so this one never finishes. |
+| `CommandTimeout` | The station did not answer the update command and sent no firmware status report for 10 minutes while it was online. |
 
 The campaign completes once every other station has finished.
+
+### Updates a Station Never Answers
+
+A station that does not answer the update command within 30 seconds may still have accepted it. The CSMS waits for a firmware status report before it ends the update:
+
+- The 10 minutes count from the latest of three times: the unanswered command, the retrieve time of the update (the **Retrieve Date/Time** of an update sent from the **OCPP Commands** tab), and the station's last connection.
+- The wait runs only while the station is online. An offline station keeps the update open until it reconnects, then waits 10 minutes more.
+- The CSMS checks every 5 minutes, so the update ends between 10 and 15 minutes after the wait starts.
+- A status report that arrives within the wait keeps the update going. A report that arrives after the update ended does not reopen it.
+
+The same applies to an update you send to one station from the **OCPP Commands** tab, for OCPP 1.6 and OCPP 2.1 stations. In a campaign, the station shows **Failed** with `CommandTimeout`, so the campaign can complete.
 
 ## Download Retries and Install Time
 

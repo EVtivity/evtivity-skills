@@ -34,8 +34,8 @@ Drivers who add an RFID card in the portal or the mobile app choose from ISO1444
 
 1. Navigate to **Tokens** in the sidebar.
 2. Click **Create Token**.
-3. Enter the **Token Value**. For an RFID card, this is the card UID.
-4. Choose the **Token Type**.
+3. Enter the **Token**. For an RFID card, this is the card UID.
+4. Choose the **Type**.
 5. Optionally enter a **Label**, at most 100 characters, such as "Pool RFID card, fleet 3". The driver sees the label in the portal and the app and can change it. A token moved to another driver loses its label, except a fleet RFID card.
 6. Optionally select the **Driver** to assign the token to.
 7. Optionally enter **Sessions at Once**, how many charging sessions the card may run at the same time. Leave it empty to use the company setting. See [Sessions at Once](#sessions-at-once).

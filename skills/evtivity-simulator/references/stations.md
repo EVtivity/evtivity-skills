@@ -24,6 +24,8 @@ There are two paths. Both result in the same paired-row state.
 
 In the CSMS dashboard, open any station detail page, click **Edit** on the **Details** tab, check **Simulator station**, and click **Save**. The PATCH on `/v1/stations/:id` creates a `css_stations` row (or re-enables an existing one) with sensible defaults pulled from the `charging_stations` row. The simulator connects within five seconds.
 
+When the station is a real station, **Save** first opens **Use This Station for the Simulator?**. The simulator then connects with the station ID and a new password, so the real station can no longer connect, and the simulator test driver's RFID cards are accepted at the station. Click **Mark as Simulator** to go ahead. Do this only for a station that is not in service.
+
 Unchecking **Simulator station** sets `enabled = false` on the `css_stations` row. The SimulatorManager reaps the running simulator on its next sync cycle. The `css_stations` row is preserved so a re-enable keeps the previous targetUrl, password, and certs.
 
 ### Create directly via the simulator API

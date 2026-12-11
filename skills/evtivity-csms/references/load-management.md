@@ -297,6 +297,8 @@ A tariff can carry a **Max Current (A)** per phase (6 to 500 A, AC only). See [P
 
 A tariff with a current limit lists the sites where load management is off, because the limit does not apply there.
 
+The **Load Management** card of such a site shows **Tariff Current Limits Not Enforced** with the tariffs whose limit does not apply there. It also names the stations whose AC sessions carry a tariff current limit that load management does not apply.
+
 ## Tariff Load Priority
 
 A tariff can carry a **Load Management Priority** (1 to 10, default 5). See [Pricing](https://www.evtivity.com/docs/csms/pricing#load-management-priority). It ranks sessions under the **Priority Based** strategy only:
@@ -430,7 +432,7 @@ The **Allocation Chart** shows the limits sent over the last 6 hours, 24 hours o
 
 Each tab of the Load Management tab shows part of the status:
 
-- **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. A station shows its badges (**Active Session**, **Reserved**, **Limit Refused, Retrying**), its limit settings, the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
+- **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. The arrows after the item name (**Previous item** and **Next item**) move through the items of the same kind under the same parent, in tree order. For a station, that is every station on the circuits of its panel. The arrows are disabled at the first and last item. A station shows its badges (**Active Session**, **Reserved**, **Limit Refused, Retrying**), its limit settings, the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
   - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
   - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
   - **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity, with the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.

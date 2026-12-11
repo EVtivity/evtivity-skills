@@ -51,6 +51,7 @@ Start at the first symptom that matches.
 - A session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert): this is a field problem, not a stack failure. Bill it with the evtivity-csms skill (Bill session), or see evtivity-guides field troubleshooting.
 - Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: go to D.
 - A driver does not get a notification (v0.1.51 and later): go to J.
+- A firmware campaign stays Active, or a station shows Pending for a long time: go to K.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
 ### A. Migrate container failed
@@ -179,6 +180,16 @@ From v0.1.51 three settings decide each channel, in this order:
 Confirm: in Notifications > History, a row with `smtp_not_configured` or `twilio_not_configured` means the channel is not set up (Settings > Notifications); no row at all means a setting above stopped it. Account and security messages (password reset, sign-in codes) are always sent.
 
 Detail: evtivity-csms (Notifications), evtivity-portal (Notification Preferences).
+
+### K. A firmware campaign stays Active
+
+A campaign completes when every target station is Installed or Failed. Open the campaign detail page and check the stations still Pending:
+
+- The station is offline: it gets the update when it connects. A station that never connects keeps the campaign Active. Cancel the campaign to stop waiting for it.
+- The station is online and never answered the update command: from v0.1.53 the update fails with `CommandTimeout` after 10 minutes online without a firmware status report (the check runs every 5 minutes). The same applies to an update sent from the station's OCPP Commands tab, on OCPP 1.6 and 2.1.
+- The station reports a status: follow its progress. Installed and Failed are final.
+
+Detail: evtivity-csms (Firmware Updates).
 
 ## 3. After the fix
 
