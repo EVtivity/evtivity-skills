@@ -1,6 +1,6 @@
 # EVtivity API routes: Fleets
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -60,12 +60,12 @@ A `write` permission includes `read` for the same resource.
 | PATCH | `/v1/departures/{id}` | fleets:write | Update a departure |
 | POST | `/v1/departures/{id}/cancel` | fleets:write | Cancel a departure |
 | POST | `/v1/fleets/{id}/departures/import` | fleets:write | Import departures from CSV |
-| GET | `/v1/fleets/{id}/billing/unbilled` | payments:read | Preview the fleet invoice of a period |
-| GET | `/v1/fleets/{id}/invoices` | payments:read | List a fleet's invoices and credit notes |
-| POST | `/v1/fleets/{id}/invoices` | payments:write | Generate the fleet invoice of a period |
-| POST | `/v1/fleets/{id}/member-invoices` | payments:write | Generate one driver's member invoice of a period |
+| GET | `/v1/fleets/{id}/billing/unbilled` | invoices:read | Preview the fleet invoice of a period |
+| GET | `/v1/fleets/{id}/invoices` | invoices:read | List a fleet's invoices and credit notes |
+| POST | `/v1/fleets/{id}/invoices` | invoices:write | Generate the fleet invoice of a period |
+| POST | `/v1/fleets/{id}/member-invoices` | invoices:write | Generate one driver's member invoice of a period |
 | POST | `/v1/fleets/{id}/billing-recipient` | payments:write | Move drivers' unbilled sessions between the fleet invoice and member invoices |
-| POST | `/v1/fleets/{id}/member-invoices/batch` | payments:write | Generate the member invoices of a period for every driver |
+| POST | `/v1/fleets/{id}/member-invoices/batch` | invoices:write | Generate the member invoices of a period for every driver |
 | GET | `/v1/fleets/{fleetId}/reservations` | reservations:read | List fleet reservations |
 | POST | `/v1/fleets/{fleetId}/reservations` | reservations:write | Create bulk reservations for a fleet |
 | DELETE | `/v1/fleet-reservations/{id}` | reservations:write | Cancel all reservations in a fleet reservation |

@@ -3,9 +3,9 @@ name: evtivity-csms
 description: "Operate the EVtivity operator dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing groups and tariffs, reservations, smart charging, load management, roaming, invoices and finance, reports, users, roles, settings. Use for daily dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53"
-  evtivity-commit: "dacc2a0422e2f3448a0206f92c52b578d5d4485b"
+  evtivity-version: "0.1.54"
+  evtivity-release: "v0.1.54-beta.1"
+  evtivity-commit: "5ef50280e10ad971df32c6a8c030cee28e761813"
   evtivity-docs-section: csms
 ---
 

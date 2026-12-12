@@ -1,6 +1,6 @@
 # EVtivity API routes: Payments
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -11,8 +11,8 @@ A `write` permission includes `read` for the same resource.
 | Method | Path | Permission | Summary |
 |---|---|---|---|
 | GET | `/v1/sites/{id}/payment-config` | payments:read | Get payment configuration for a site |
-| PUT | `/v1/sites/{id}/payment-config` | payments:write | Create or update payment configuration for a site |
-| DELETE | `/v1/sites/{id}/payment-config` | payments:write | Delete payment configuration for a site |
+| PUT | `/v1/sites/{id}/payment-config` |  | Create or update payment configuration for a site |
+| DELETE | `/v1/sites/{id}/payment-config` |  | Delete payment configuration for a site |
 | GET | `/v1/settings/stripe` | settings.payment:read | Get system Stripe settings |
 | PUT | `/v1/settings/stripe` | settings.payment:write | Update system Stripe settings |
 | POST | `/v1/settings/stripe/test` | settings.payment:write | Test Stripe API connection |
@@ -44,9 +44,9 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/settings/adyen/webhook` | settings.payment:read | Get the Adyen webhook |
 | POST | `/v1/settings/adyen/webhook` | settings.payment:write | Create the Adyen webhook |
 | GET | `/v1/sites/{id}/payout-account` | payments:read | Get the payout account of a site |
-| POST | `/v1/sites/{id}/payout-account` | payments:write | Create the Stripe payout account of a site |
-| POST | `/v1/sites/{id}/payout-account/refresh` | payments:write | Read the payout account status from Stripe |
-| POST | `/v1/sites/{id}/payout-account/invite` | payments:write | Create the onboarding link of a site payout account |
+| POST | `/v1/sites/{id}/payout-account` |  | Create the Stripe payout account of a site |
+| POST | `/v1/sites/{id}/payout-account/refresh` |  | Read the payout account status from Stripe |
+| POST | `/v1/sites/{id}/payout-account/invite` |  | Create the onboarding link of a site payout account |
 | GET | `/v1/settings/payments` | settings.payment:read | Get payment settings |
 | PUT | `/v1/settings/payments` | settings.payment:write | Update payment settings |
-| POST | `/v1/ad-hoc-payments` | payments:write | Start a transaction for an authorized ad hoc payment |
+| POST | `/v1/ad-hoc-payments` |  | Start a transaction for an authorized ad hoc payment |

@@ -1,6 +1,6 @@
 # EVtivity API routes: Drivers
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -19,8 +19,8 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/drivers/{id}/billing-address` | drivers:read | Get the driver billing address |
 | PATCH | `/v1/drivers/{id}/billing-address` | drivers:write | Update the driver billing address |
 | GET | `/v1/drivers/defaults` | drivers:read | Get the preferences new drivers start with |
-| GET | `/v1/drivers/{id}/tokens` | drivers:read | List tokens for a driver |
-| POST | `/v1/drivers/{id}/tokens` | drivers:write | Create a token for a driver |
+| GET | `/v1/drivers/{id}/tokens` | tokens:read | List tokens for a driver |
+| POST | `/v1/drivers/{id}/tokens` | tokens:write | Create a token for a driver |
 | GET | `/v1/drivers/{id}/vehicles` | drivers:read | List vehicles for a driver |
 | POST | `/v1/drivers/{id}/vehicles` | drivers:write | Create a vehicle for a driver |
 | GET | `/v1/drivers/{id}/vehicles/{vehicleId}` | drivers:read | Get a single vehicle for a driver |

@@ -10,7 +10,7 @@ For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/g
 
 ## Prerequisites
 
-- Node.js 24 or later
+- Node.js 26 or later
 - Docker Desktop (for PostgreSQL and Redis)
 
 ## 1. Clone and install

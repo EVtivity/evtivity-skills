@@ -3,9 +3,9 @@ name: evtivity-configuration
 description: "Configure EVtivity: environment variables, secrets such as JWT_SECRET, operator and driver auth, roles, MFA, reCAPTCHA, database, migrations, seed, data retention, Redis users, OCPP ports, TLS, security profiles and data plans for cellular stations. Use to change a setting or harden an install. Not for a blocked sign-in (evtivity-troubleshoot)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.53"
-  evtivity-release: "v0.1.53"
-  evtivity-commit: "dacc2a0422e2f3448a0206f92c52b578d5d4485b"
+  evtivity-version: "0.1.54"
+  evtivity-release: "v0.1.54-beta.1"
+  evtivity-commit: "5ef50280e10ad971df32c6a8c030cee28e761813"
   evtivity-docs-section: configuration
 ---
 

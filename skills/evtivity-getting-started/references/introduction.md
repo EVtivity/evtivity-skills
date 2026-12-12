@@ -36,7 +36,7 @@ All packages use the `@evtivity/*` namespace, ESM modules, and strict TypeScript
 
 | Layer      | Technology                                    |
 |------------|-----------------------------------------------|
-| Runtime    | Node.js 24, TypeScript          |
+| Runtime    | Node.js 26, TypeScript          |
 | API        | Fastify                                       |
 | ORM        | Drizzle ORM                                   |
 | Database   | PostgreSQL 17                                 |

@@ -1,6 +1,6 @@
 # EVtivity API routes: Tokens
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -10,15 +10,15 @@ A `write` permission includes `read` for the same resource.
 
 | Method | Path | Permission | Summary |
 |---|---|---|---|
-| GET | `/v1/tokens/filter-options` | drivers:read | Get distinct token types for filtering |
-| GET | `/v1/tokens` | drivers:read | List all tokens with pagination |
-| POST | `/v1/tokens` | drivers:write | Create a new token |
-| GET | `/v1/tokens/export` | drivers:read | Export tokens as CSV |
-| POST | `/v1/tokens/import` | drivers:write | Import tokens from parsed CSV rows |
-| POST | `/v1/tokens/bulk-active` | drivers:write | Bulk activate or deactivate tokens |
-| GET | `/v1/tokens/{id}/sessions` | drivers:read | List charging sessions authorized by this token |
-| GET | `/v1/tokens/{id}` | drivers:read | Get a token by ID |
-| PATCH | `/v1/tokens/{id}` | drivers:write | Update a token by ID |
-| DELETE | `/v1/tokens/{id}` | drivers:write | Delete a token by ID |
-| GET | `/v1/authorize-attempts` | drivers:read | List Authorize attempts (success and failure) for forensic triage |
-| GET | `/v1/tokens/{id}/neighbors` | drivers:read | Get previous and next entity IDs in default list order |
+| GET | `/v1/tokens/filter-options` | tokens:read | Get distinct token types for filtering |
+| GET | `/v1/tokens` | tokens:read | List all tokens with pagination |
+| POST | `/v1/tokens` | tokens:write | Create a new token |
+| GET | `/v1/tokens/export` | tokens:read | Export tokens as CSV |
+| POST | `/v1/tokens/import` | tokens:write | Import tokens from parsed CSV rows |
+| POST | `/v1/tokens/bulk-active` | tokens:write | Bulk activate or deactivate tokens |
+| GET | `/v1/tokens/{id}/sessions` | tokens:read | List charging sessions authorized by this token |
+| GET | `/v1/tokens/{id}` | tokens:read | Get a token by ID |
+| PATCH | `/v1/tokens/{id}` | tokens:write | Update a token by ID |
+| DELETE | `/v1/tokens/{id}` | tokens:write | Delete a token by ID |
+| GET | `/v1/authorize-attempts` | tokens:read | List Authorize attempts (success and failure) for forensic triage |
+| GET | `/v1/tokens/{id}/neighbors` | tokens:read | Get previous and next entity IDs in default list order |

@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -122,6 +122,8 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `EVSE_NOT_FOUND` | 404 | EVSE not found on this station |
 | `EVSE_RESERVED` | 409 | The EVSE has an active or upcoming reservation. Cancel it before retiring the EVSE. |
 | `FAVORITE_NOT_FOUND` | 404 | Favorite not found |
+| `FINANCE_ROLE_ALL_SITES_REQUIRED` | 400 | A Finance Manager has access to every site |
+| `FINANCE_ROLE_PERMISSION_NOT_ALLOWED` | 400 | A Finance Manager cannot hold this permission |
 | `FLEET_ACCOUNT_BILLING_OFF` | 409 | The fleet does not bill on account |
 | `FLEET_BILLING_CONTACT_REQUIRED` | 400 | The fleet needs at least one billing contact for automatic invoicing and invoice emails. |
 | `FLEET_BILLING_OLD_PODS_CONNECTED` | 409 | A process of an older release is still connected. Finish the upgrade, then change the fleet billing. |
@@ -181,6 +183,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_LETTERHEAD_TOO_LARGE` | 400 | The letterhead PDF is larger than 2 MB. |
 | `INVOICE_NOT_FOUND` | 404 | Invoice not found |
 | `INVOICE_NOT_ISSUED` | 409 | The invoice must be issued for this action |
+| `INVOICE_NOT_PAYABLE` | 409 | This invoice cannot take a payment |
 | `INVOICE_NOT_VOIDABLE` | 409 | Only a draft invoice can be voided. Correct an issued invoice with a credit note |
 | `INVOICE_NO_DRIVER` | 400 | This invoice has no driver to send to |
 | `INVOICE_NO_DRIVER_EMAIL` | 400 | The driver of this invoice has no email address |
@@ -188,6 +191,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_NUMBERING_INVALID` |  | The number pattern of the invoice template is no longer valid, so no invoice was issued. Open the template and save it with a valid number pattern. |
 | `INVOICE_NUMBER_PATTERN_OVERLAP` | 409 | The number pattern could issue a number that another series or template issues. Choose another pattern. |
 | `INVOICE_NUMBER_TAKEN` |  | The invoice number is already issued, so no invoice was created. Check the number patterns of your invoice templates. |
+| `INVOICE_PAYMENT_EXCEEDS_OUTSTANDING` | 409 | The payment is more than the invoice still owes |
 | `INVOICE_RULES_MISSING` |  | The invoice template misses what the invoice rules of its country require, so no invoice was issued. Open the template and check its rules list. |
 | `INVOICE_TEMPLATE_ARCHIVED` | 409 | The invoice template is archived. Restore it before you change it. |
 | `INVOICE_TEMPLATE_IN_USE` | 409 | The invoice template is the default, a system template, or assigned to a fleet or driver, so it cannot be archived. |
@@ -281,7 +285,12 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PASSKEY_NOT_FOUND` | 404 | Passkey or security key not found. |
 | `PASSWORD_REQUIRED` | 400 | Password required when upgrading to Basic Auth or TLS + Basic Auth |
 | `PAYLOAD_TOO_LARGE` |  | The request is too large |
+| `PAYMENT_ALLOCATION_ALREADY_RELEASED` | 409 | The allocation was already released |
+| `PAYMENT_ALLOCATION_EXCEEDS_REMAINDER` | 409 | The allocations are more than the payment has left |
+| `PAYMENT_ALLOCATION_EXISTS` | 409 | The payment is already allocated to this invoice |
+| `PAYMENT_ALREADY_REVERSED` | 409 | The payment was already reversed |
 | `PAYMENT_CONFIG_NOT_FOUND` | 404 | No payment config for this site |
+| `PAYMENT_CURRENCY_MISMATCH` | 400 | The payment and the invoice are in different currencies |
 | `PAYMENT_FAILED` | 400 | Payment failed |
 | `PAYMENT_METHOD_IN_USE` |  | Payment method is in use by an active charging session |
 | `PAYMENT_METHOD_NOT_FOUND` | 404 | Payment method not found |
@@ -295,6 +304,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_PROVIDER_PERMISSION_MISSING` | 400 | The payment provider credential lacks a required permission |
 | `PAYMENT_PROVIDER_UPGRADE_PENDING` | 409 | A process older than v0.1.38 is still connected. Finish the upgrade, then select Adyen. |
 | `PAYMENT_RECORD_NOT_RECOVERABLE` | 409 | Payment record is not in a recoverable state |
+| `PAYMENT_REFUND_EXCEEDS_REMAINDER` | 409 | The refund is more than the payment has left |
 | `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this charger changed. The payment form was reloaded. Please pay again. |
 | `PAYMENT_TERMINAL_BUSY` | 409 | The payment terminal already has a payment in progress |
 | `PAYMENT_TERMINAL_DEVICE_TAKEN` | 409 | This device is already registered as a payment terminal |
@@ -332,6 +342,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PRIVATE_URL` | 400 | Version URL must not point to a private or internal address |
 | `PROFILE_ID_ALLOC_FAILED` |  | Could not allocate a free profileId |
 | `PROFILE_ID_IN_USE` | 409 | profileId ... is already used by another template |
+| `PROVIDER_PAYMENT_LOCKED` | 409 | A payment captured by a payment provider cannot be allocated, released, reversed or refunded by hand |
 | `PROVIDER_TEST_FAILED` |  | Provider returned ... |
 | `PUSH_NOT_FOUND` | 404 | Push not found |
 | `PUSH_REJECTED` | 502 | Station rejected push: ... |
@@ -340,6 +351,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `RECAPTCHA_FAILED` | 403 | reCAPTCHA verification failed |
 | `RECAPTCHA_REQUIRED` | 400 | reCAPTCHA token is required |
 | `RECAPTCHA_SECRET_REQUIRED` | 400 | A reCAPTCHA secret key is required to enable reCAPTCHA |
+| `RECEIVED_PAYMENT_NOT_FOUND` | 404 | Received payment not found |
 | `REFUND_EXCEEDS_REMAINING` | 400, 409 | Refund amount exceeds remaining ... |
 | `REFUND_TOP_UP_UNKNOWN` | 409 | This payment includes a top-up charge with no recorded payment id. Refund the top-up in the payment provider's dashboard. |
 | `REGION_NOT_FOUND` | 404 | Region not found |

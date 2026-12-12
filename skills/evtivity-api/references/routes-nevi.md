@@ -1,6 +1,6 @@
 # EVtivity API routes: NEVI
 
-Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -10,9 +10,9 @@ A `write` permission includes `read` for the same resource.
 
 | Method | Path | Permission | Summary |
 |---|---|---|---|
-| GET | `/v1/nevi/station-data` | reports:read | List NEVI station data for all stations |
-| PUT | `/v1/nevi/station-data/{stationId}` | reports:write | Create or update NEVI data for a station |
-| GET | `/v1/nevi/excluded-downtime` | reports:read | List excluded downtime records |
-| POST | `/v1/nevi/excluded-downtime` | reports:write | Create an excluded downtime record |
-| PATCH | `/v1/nevi/excluded-downtime/{id}` | reports:write | Update an excluded downtime record |
-| DELETE | `/v1/nevi/excluded-downtime/{id}` | reports:write | Delete an excluded downtime record |
+| GET | `/v1/nevi/station-data` |  | List NEVI station data for all stations |
+| PUT | `/v1/nevi/station-data/{stationId}` |  | Create or update NEVI data for a station |
+| GET | `/v1/nevi/excluded-downtime` |  | List excluded downtime records |
+| POST | `/v1/nevi/excluded-downtime` |  | Create an excluded downtime record |
+| PATCH | `/v1/nevi/excluded-downtime/{id}` |  | Update an excluded downtime record |
+| DELETE | `/v1/nevi/excluded-downtime/{id}` |  | Delete an excluded downtime record |

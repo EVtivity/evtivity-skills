@@ -8,7 +8,7 @@ Manage driver authentication tokens including RFID cards and app-based tokens.
 
 Tokens are authentication credentials that identify drivers when they start a charging session. A driver can have multiple tokens. The CSMS validates tokens during the OCPP Authorize flow before allowing a session to begin.
 
-The Tokens page needs the `tokens:read` permission. Adding, editing, importing, and deactivating tokens need `tokens:write`. Driver names and email addresses on tokens show only with `drivers:read`, and linking a token to a driver also needs `drivers:write`.
+The Tokens page needs the `tokens:read` permission. Adding, editing, importing, and deactivating tokens need `tokens:write`. Driver names and email addresses on tokens show only with `drivers:read`, and linking a token to a driver, or changing the value or type of a token linked to a driver, also needs `drivers:write`.
 
 ![Tokens list](https://www.evtivity.com/screenshots/csms/tokens-list.png)
 
