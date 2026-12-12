@@ -135,3 +135,5 @@ The Mutual TLS profile uses client certificates for station authentication. Thes
 Mutual TLS certificate management uses the same `SignCertificate` flow with `ChargingStationCertificate` type. This path is always available and does not require the PnC toggle.
 
 On the station detail page, Mutual TLS stations show a Security Profile badge and hide the password field. Certificate management is done through the Certificates tab.
+
+For the TLS versions and cipher suites the TLS port accepts, see [TLS Versions and Cipher Suites](https://www.evtivity.com/docs/configuration/ocpp-settings#tls-versions-and-cipher-suites).

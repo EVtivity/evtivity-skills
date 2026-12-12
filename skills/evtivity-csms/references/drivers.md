@@ -49,6 +49,8 @@ View the driver's saved payment methods (credit/debit cards stored by the paymen
 
 Operators can also add a card for a driver with **Create Payment Method**, set the default with **Set as default**, and delete a card. The card form is the active provider's. When the card issuer asks for 3D Secure with Adyen, the issuer's page opens, and the browser returns to the dashboard's `/payments/return` page, which saves the card and goes back to the driver.
 
+These actions need `payments:write`. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) cannot change a driver's cards, even with `payments:write`.
+
 ![Driver payment methods](https://www.evtivity.com/screenshots/csms/driver-payment-methods-tab.png)
 
 ### Vehicles

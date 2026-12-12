@@ -111,7 +111,7 @@ The Historical and Trend views do not show the finance cards.
 
 ## Finance Manager Role
 
-**Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no access to charging stations or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, driver or fleet memberships, settings, or user accounts and permissions.
+**Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no access to charging stations or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, drivers' saved credit cards, driver or fleet memberships, settings, or user accounts and permissions.
 
 The role always covers every site, because invoices and payments span the whole network. See [Users](https://www.evtivity.com/docs/csms/users#finance-manager) to create a Finance Manager and for its permissions.
 

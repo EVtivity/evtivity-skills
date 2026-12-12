@@ -60,6 +60,30 @@ OCPP_TLS_KEY=/path/to/server.key
 OCPP_TLS_CA=/path/to/ca.crt
 ```
 
+### TLS Versions and Cipher Suites
+
+The TLS port accepts TLS 1.2 and TLS 1.3 only. A station that offers TLS 1.1 or older cannot connect. The policy is set in code, so a Node.js default or a `NODE_OPTIONS` flag cannot widen it.
+
+The server offers these cipher suites, in this order of preference (OpenSSL names):
+
+| TLS version | Server certificate | Cipher suite |
+|---|---|---|
+| 1.3 | Any | `TLS_AES_256_GCM_SHA384` |
+| 1.3 | Any | `TLS_CHACHA20_POLY1305_SHA256` |
+| 1.3 | Any | `TLS_AES_128_GCM_SHA256` |
+| 1.2 | ECDSA | `ECDHE-ECDSA-AES128-GCM-SHA256` (OCPP required) |
+| 1.2 | ECDSA | `ECDHE-ECDSA-AES256-GCM-SHA384` (OCPP required) |
+| 1.2 | ECDSA | `ECDHE-ECDSA-CHACHA20-POLY1305` |
+| 1.2 | RSA | `ECDHE-RSA-AES128-GCM-SHA256` |
+| 1.2 | RSA | `ECDHE-RSA-AES256-GCM-SHA384` |
+| 1.2 | RSA | `ECDHE-RSA-CHACHA20-POLY1305` |
+| 1.2 | RSA | `AES128-GCM-SHA256` (OCPP required) |
+| 1.2 | RSA | `AES256-GCM-SHA384` (OCPP required) |
+
+The four suites marked OCPP required are the ones OCPP 2.0.1, OCPP 2.1 and the OCPP 1.6 security whitepaper require a CSMS to support. Their IANA names are `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256`, `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`, `TLS_RSA_WITH_AES_128_GCM_SHA256` and `TLS_RSA_WITH_AES_256_GCM_SHA384`. The server offers no CBC, CCM, ARIA or Camellia suite.
+
+The server certificate decides which TLS 1.2 suites a station can use. With an ECDSA certificate, a TLS 1.2 station must support an ECDSA suite. With an RSA certificate, it must support an RSA suite. Check which pair your stations support before you choose the certificate type.
+
 ## Connection Limits
 
 | Variable | Default | Description |

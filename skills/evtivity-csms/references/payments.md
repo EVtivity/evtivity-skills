@@ -17,6 +17,7 @@ Open it from **Payments** in the sidebar.
 - The page needs the `payments:read` permission and access to every site.
 - Recording, refunding and reversing a payment need `payments:write`.
 - Assigning and releasing money also need `invoices:read`.
+- Naming a payer needs `drivers:read` for a driver or `fleets:read` for a fleet.
 
 The [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager-role) role holds all of these.
 
@@ -81,9 +82,9 @@ Credit card payments show their provider status: **Pending**, **Pre-authorized**
 Use this when money arrived outside EVtivity, for one or several invoices or for none yet.
 
 1. Click **Record Payment** on the Payments page.
-2. In the **Payment** card, enter the **Amount**. The **Currency** shows the company currency. Change it when the money arrived in another currency.
+2. In the **Payment** card, enter the **Amount**. The **Currency** shows the company currency. Change it when the money arrived in another currency. The list holds the company currency and the currencies EVtivity supports.
 3. Enter the **Payment Date**, pick the **Payment Method** and enter the **Reference**, such as the bank transfer reference. **Note** is optional.
-4. Optional: pick the **Payer Type** (**Driver** or **Fleet**) and search for the payer.
+4. Optional: pick the **Payer Type** (**Driver** or **Fleet**) and search for the payer. **Driver** shows only with `drivers:read`, and **Fleet** only with `fleets:read`.
 5. Optional: in **Assign to Invoices**, click **Add Invoice**, search for an invoice by number or recipient, and enter the amount for it. Repeat for each invoice the payment pays.
 6. Click **Record Payment**.
 
@@ -97,9 +98,13 @@ Rules for the form:
 - The amount for an invoice cannot be more than the invoice still owes.
 - The assigned amounts together cannot be more than the payment.
 - The payment date cannot be in the future.
+- The currency is the company currency or one EVtivity supports.
+- An invoice billed to another driver or fleet than the payer needs your confirmation. See [Assign Money to Another Payer's Invoice](#assign-money-to-another-payers-invoice).
 - The reference holds at most 200 characters and the note at most 500.
 
 Money you do not assign stays on the payment as money to assign. Clicking **Record Payment** twice, or retrying after a lost connection, records the payment once.
+
+Through the API, each request carries a `requestId`. Sending the same `requestId` again with the same data returns the first payment. Sending it with a different amount, currency, date, method, reference, note, payer or allocations is refused with `PAYMENT_REQUEST_ID_REUSED`. Create a new `requestId` for each new payment.
 
 ### Worked example: one transfer for two invoices
 
@@ -131,6 +136,28 @@ Use this for money to assign, for example an overpayment or a payment recorded b
 4. Click **Assign to Invoice**.
 
 The amount cannot be more than the invoice still owes or more than the payment has left. A payment can hold one active allocation per invoice.
+
+## Assign Money to Another Payer's Invoice
+
+When a payment names a payer, its money normally goes to that payer's invoices. The CSMS asks you to confirm before it assigns the money to an invoice billed to another driver or fleet. This keeps one payer's money off another payer's invoice by mistake.
+
+1. On the **Record Payment** page or in the **Assign to Invoice** dialog, pick the invoice and enter the amount.
+2. Click **Record Payment** or **Assign to Invoice**. The CSMS shows "The invoice is billed to another payer than the payment. Confirm the allocation to another payer".
+3. Check that the invoice is the right one.
+4. Select **Assign to an invoice of another payer**.
+5. Click **Record Payment** or **Assign to Invoice** again.
+
+The money is assigned. The audit log records that you confirmed another payer.
+
+The CSMS does not ask when the payment names no payer, or when the invoice is billed to neither a driver nor a fleet. Through the API, send `confirmOtherPayer: true` with the request. Without it, the API refuses the allocation with `PAYMENT_PAYER_MISMATCH`.
+
+### Worked example: a driver pays the fleet invoice
+
+A driver of a fleet sends 120.00 EUR by bank transfer to pay the fleet's invoice C.
+
+1. Record a payment of 120.00 with payer type **Driver** and that driver.
+2. Add invoice C with 120.00 and click **Record Payment**. Invoice C is billed to the fleet, not the driver, so the CSMS asks for the confirmation.
+3. Select **Assign to an invoice of another payer** and click **Record Payment** again. Invoice C moves to **Paid**.
 
 ## Release an Allocation
 
@@ -186,6 +213,9 @@ When an invoice paid by card is credited, its card money shows as **Held for Re-
 | `PAYMENT_REFUND_EXCEEDS_REMAINDER` | The refund is more than the payment has left to assign | Release an allocation first, or refund less |
 | `INVOICE_NOT_PAYABLE` | The invoice is a draft, void, credited or a credit note | Pick an issued invoice |
 | `PAYMENT_CURRENCY_MISMATCH` | The payment and the invoice are in different currencies | Record the payment in the invoice currency |
+| `PAYMENT_CURRENCY_UNSUPPORTED` | The currency is neither the company currency nor a supported currency | Pick the company currency or a supported currency |
+| `PAYMENT_PAYER_MISMATCH` | The invoice is billed to another driver or fleet than the payer of the payment | Check the invoice, then confirm the other payer (`confirmOtherPayer: true` through the API) |
+| `PAYMENT_REQUEST_ID_REUSED` | The `requestId` was already used for a payment with different data | Create a new `requestId` for the new payment |
 | `PAYMENT_ALLOCATION_EXISTS` | The payment is already assigned to this invoice | Release the allocation first, then assign the new amount |
 | `PAYMENT_ALLOCATION_ALREADY_RELEASED` | The allocation was already released | Reload the payment |
 | `PAYMENT_ALREADY_REVERSED` | The payment was already reversed | Reload the payment |
