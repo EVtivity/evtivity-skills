@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.53-beta.22 (https://github.com/EVtivity/evtivity-csms, commit ce4bfc01e9b6) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -73,7 +73,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `CONNECTOR_OCCUPIED` | 409 | Cannot delete EVSE with occupied connectors |
 | `CONNECTOR_RESERVED` | 403 | Connector is reserved for another driver |
 | `CREATE_FAILED` | 500 | Failed to create circuit |
-| `CSRF_INVALID` |  | Invalid CSRF token |
+| `CSRF_INVALID` | 403 | Invalid CSRF token |
 | `CSR_NOT_FOUND` | 404 | Pending CSR not found |
 | `CSS_ACTION_REJECTED` | 400 | Charging Station Simulator rejected the action |
 | `CSS_ACTION_TIMEOUT` | 504 | Simulator did not respond within 5s |

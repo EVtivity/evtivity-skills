@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.53-beta.22 (https://github.com/EVtivity/evtivity-csms, commit ce4bfc01e9b6) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -26,8 +26,8 @@ A `write` permission includes `read` for the same resource.
 | Transactions | 3 | `references/routes-transactions.md` |
 | Fleets | 60 | `references/routes-fleets.md` |
 | Tokens | 12 | `references/routes-tokens.md` |
-| Dashboard | 22 | `references/routes-dashboard.md` |
-| Settings | 66 | `references/routes-settings.md` |
+| Dashboard | 23 | `references/routes-dashboard.md` |
+| Settings | 67 | `references/routes-settings.md` |
 | Documentation | 1 | `references/routes-documentation.md` |
 | Payments | 40 | `references/routes-payments.md` |
 | Events | 1 | `references/routes-events.md` |
@@ -36,7 +36,7 @@ A `write` permission includes `read` for the same resource.
 | Reservations | 9 | `references/routes-reservations.md` |
 | Maintenance | 11 | `references/routes-maintenance.md` |
 | Portal Auth | 21 | `references/routes-portal-auth.md` |
-| Portal Driver | 39 | `references/routes-portal-driver.md` |
+| Portal Driver | 40 | `references/routes-portal-driver.md` |
 | Portal Payments | 9 | `references/routes-portal-payments.md` |
 | Portal Sessions | 8 | `references/routes-portal-sessions.md` |
 | Portal Chargers | 19 | `references/routes-portal-chargers.md` |

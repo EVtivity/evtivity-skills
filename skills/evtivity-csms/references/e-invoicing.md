@@ -55,7 +55,7 @@ Choose the format your country and your customers need. These countries require 
 | United Kingdom | Peppol BIS | 2029-04-01 |
 | Netherlands | Peppol BIS | 2030-07-01 |
 
-Germany applies from 2027-01-01 to every issuer. A German invoice of at most EUR 250 gross needs no e-invoice by law.
+In Germany, every business must be able to receive e-invoices since 2025-01-01. Issuing them is required from 2027-01-01 for issuers whose turnover in the previous year was above EUR 800,000, and from 2028-01-01 for every issuer (§ 27 (38) UStG). Until then, an issuer at or below EUR 800,000 may keep sending paper or PDF invoices. EVtivity cannot know your turnover, so it issues German e-invoices from 2027-01-01 for every issuer. Issuing them earlier than required is allowed. A German invoice of at most EUR 250 gross needs no e-invoice by law.
 
 In Belgium, France, Norway, Slovakia, and Singapore the law also requires delivery through a network or platform. EVtivity makes the file. Your customer's access point or approved platform delivers it. Mandate dates change often. EVtivity reviews them with each release.
 

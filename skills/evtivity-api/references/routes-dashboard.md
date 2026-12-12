@@ -1,6 +1,6 @@
 # EVtivity API routes: Dashboard
 
-Generated from EVtivity CSMS v0.1.53-beta.22 (https://github.com/EVtivity/evtivity-csms, commit ce4bfc01e9b6) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.53 (https://github.com/EVtivity/evtivity-csms, commit dacc2a0422e2) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -32,3 +32,4 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/dashboard/snapshots` | dashboard:read | Get historical dashboard snapshot for a date |
 | GET | `/v1/dashboard/carbon-stats` | dashboard:read | Get carbon impact statistics |
 | GET | `/v1/dashboard/security-events` | securityEvents:read | Get station security events by severity and by station |
+| GET | `/v1/dashboard/load-management` | loadManagement:read | Load management health of the sites of the user |
