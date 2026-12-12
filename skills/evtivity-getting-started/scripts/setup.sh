@@ -143,11 +143,11 @@ command -v git >/dev/null 2>&1 || missing+=("git")
 command -v curl >/dev/null 2>&1 || missing+=("curl")
 if command -v node >/dev/null 2>&1; then
   node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
-  if [ "$node_major" -lt 24 ]; then
-    missing+=("Node.js 24 or later (found $(node --version)); the database seed runs on the host")
+  if [ "$node_major" -lt 26 ]; then
+    missing+=("Node.js 26 or later (found $(node --version)); the database seed runs on the host")
   fi
 else
-  missing+=("Node.js 24 or later with npm (https://nodejs.org); the database seed runs on the host")
+  missing+=("Node.js 26 or later with npm (https://nodejs.org); the database seed runs on the host")
 fi
 command -v npm >/dev/null 2>&1 || missing+=("npm (ships with Node.js)")
 if [ "${#missing[@]}" -gt 0 ]; then

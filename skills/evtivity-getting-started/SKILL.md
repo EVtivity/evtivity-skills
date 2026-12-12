@@ -2,7 +2,7 @@
 name: evtivity-getting-started
 description: "Install and run EVtivity CSMS locally with Docker: one setup script stands up the stack, checks health and prints the URLs, ports and demo sign-in. Use to install, stand up, start, try or demo EVtivity on a laptop or one machine, or to learn the code layout. Not for production deploys (evtivity-deployment) or failures (evtivity-troubleshoot)."
 license: MIT
-compatibility: The setup script needs bash, git, curl, Docker with Docker Compose v2 and Node.js 24 or later with npm (the database seed runs on the host). Linux, macOS, or WSL on Windows.
+compatibility: The setup script needs bash, git, curl, Docker with Docker Compose v2 and Node.js 26 or later with npm (the database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
   evtivity-version: "0.1.53"
   evtivity-release: "v0.1.53"
@@ -32,7 +32,7 @@ Which path to take:
    bash scripts/setup.sh --check
    ```
 
-   It checks Docker (daemon running, Compose v2), git, curl, Node.js 24 or later with npm, and that ports 5433, 6379, 7100 to 7104 and 8443 are free.
+   It checks Docker (daemon running, Compose v2), git, curl, Node.js 26 or later with npm, and that ports 5433, 6379, 7100 to 7104 and 8443 are free.
 
 2. Ask the user:
    - Where to put the CSMS checkout. Default: `evtivity-csms` next to the evtivity-skills clone, else `./evtivity-csms`.

@@ -8,7 +8,7 @@
 #   <tag>     CSMS release tag (default: metadata evtivity-release of the skills)
 #   <commit>  the tag's commit (default: metadata evtivity-commit of the skills)
 # Env: EVTIVITY_CSMS_REPO (default: https://github.com/EVtivity/evtivity-csms.git)
-# Needs git, Node.js 24 or later and npm. Installs the CSMS dependencies with
+# Needs git, Node.js 26 or later and npm. Installs the CSMS dependencies with
 # `npm ci --ignore-scripts` and builds only the packages the spec generator imports.
 set -euo pipefail
 
