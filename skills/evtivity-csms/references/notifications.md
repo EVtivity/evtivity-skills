@@ -103,7 +103,7 @@ The **Fleet Invitations** events go to the sender of an invitation when the driv
 
 The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleets#fleet-invoice).
 
-`fleet.InvoiceRunFailed` goes to every active operator with the `payments:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run).
+`fleet.InvoiceRunFailed` goes to every active operator with the `invoices:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run).
 
 The **Session End Failed** alert, in the **Session Alerts** group, goes to every active operator with the `sessions:write` permission and access to the session's site when the CSMS gives up ending a session after repeated failed end requests. It names the session and the station, so you can search the session ID on the Sessions page and bill the session. See [Billing a Session the CSMS Could Not End](https://www.evtivity.com/docs/csms/sessions#billing-a-session-the-csms-could-not-end). Each operator receives it in their language and time zone, and the SMS opt-out on their Profile page applies.
 

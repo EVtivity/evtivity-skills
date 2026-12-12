@@ -782,7 +782,7 @@ SAML-based Single Sign-On for operator accounts.
 - **IdP Certificate (X.509 PEM)** - PEM-encoded X.509 certificate from the identity provider (stored encrypted).
 - **ACS Callback URL** - read-only Assertion Consumer Service URL. Copy button provided for IdP configuration.
 - **Auto-Provision Users** - toggle to automatically create operator accounts on first SSO login.
-- **Default Role for New Users** - role assigned to auto-provisioned users (shown when auto-provision is enabled).
+- **Default Role for New Users** - role assigned to auto-provisioned users (shown when auto-provision is enabled). The **Fleet Manager** and **Finance Manager** roles are not offered.
 - **Attribute Mapping** - map IdP SAML attributes to user fields:
   - Email attribute name (default `email`)
   - First name attribute name (default `firstName`)

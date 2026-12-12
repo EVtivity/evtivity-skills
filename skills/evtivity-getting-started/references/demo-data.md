@@ -47,6 +47,7 @@ The demo is created only in an empty inventory. The built-in Main Office site an
 | Admin | CSMS dashboard | `admin@evtivity.local` | `admin123` |
 | Driver | Driver portal and mobile app | `driver@evtivity.local` | `driver123` |
 | Fleet manager of Northwind Logistics | CSMS dashboard | `fleet@evtivity.local` | `fleet123` |
+| Finance Manager | CSMS dashboard | `finance@evtivity.local` | `finance123` |
 
 `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` replace the admin defaults. The demo also creates 9 operator users (6 of them limited to a few sites) and 150 fictional drivers with `example.com` addresses. Every demo driver gets a generated avatar.
 
@@ -140,6 +141,7 @@ The Parkhaus Lindenhof station `EM4-MASTER-01` is one master with seven extender
 
 - Northwind Logistics charges on account to the fleet. It has fleet invoices, a credit note, a credit limit of 5,000.00 in the company currency, a pool RFID card no member holds and a member card. Its history holds 0 to 3 account sessions a day over the last 30 days, kept at or below 70 percent of the credit limit.
 - Contoso Engineering invoices each member. It has member invoices, a credit note and unbilled member sessions.
+- Fabrikam Logistics shows each payment state on the [Finance](https://www.evtivity.com/docs/csms/finance) pages. It has five fleet invoices with 14-day payment terms. One bank transfer paid two of them. One invoice is partly paid and 1 to 30 days past due, and one is unpaid and 31 to 60 days past due. One overpayment paid the newest invoice and left 50.00 in the company currency to assign.
 
 See [Fleets](https://www.evtivity.com/docs/csms/fleets).
 
@@ -171,7 +173,7 @@ Plug and Charge, the Hologram SIM provider, route-aware charging, station units 
 
 ## Running the Seed Again
 
-`npm run db:seed` never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards and the missing days of the Northwind history.
+`npm run db:seed` never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments.
 
 To add the feature examples to an existing demo install, run:
 

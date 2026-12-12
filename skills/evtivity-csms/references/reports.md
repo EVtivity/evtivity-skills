@@ -2,19 +2,19 @@ Generated from https://www.evtivity.com/docs/csms/reports. Do not edit.
 
 # Reports
 
-Generate financial, energy, and sustainability reports, with carbon footprint tracking and revenue split by tax.
+Generate financial, energy, and sustainability reports and finance exports of invoices and payments, with carbon footprint tracking and revenue split by tax.
 
 ## Overview
 
 The Reports page generates financial, energy, and compliance reports, schedules recurring sends, and lists past runs. It also includes a sustainability report that tracks the environmental impact of your charging network.
 
-Reports require admin-level access.
+The Reports page needs the `reports:read` permission. Generating, scheduling, and deleting reports need `reports:write`. Some report types need another permission on top, as noted below.
 
 ![Reports page](https://www.evtivity.com/screenshots/csms/reports.png)
 
 ## Report Types
 
-The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site or station. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, Tariff Usage, and NEVI Compliance.
+The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site or station. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, Tariff Usage, and NEVI Compliance, and the [finance exports](#finance-exports): Invoices, Outstanding Invoices, Invoice Revenue, Invoice Tax, Invoice PDFs, Received Payments, and Refunds.
 
 ![Reports History tab](https://www.evtivity.com/screenshots/csms/reports-history-tab.png)
 
@@ -76,6 +76,35 @@ One row per session, with **Cost (incl. tax)** (the final cost, or the running c
 ### Tariff Usage report
 
 One row per pricing group and tariff, for the sessions that started in the period: **Sessions**, **Energy (kWh)**, **Charging Time (h)**, **Charged (incl. tax)**, and **Currency**. A session that switched tariffs during charging counts in each tariff it used, with the energy, time, and amount of its part on that tariff. A reservation fee counts in the session's first tariff. **Charged** counts ended sessions only, before refunds, and each currency has its own rows. Sessions without a tariff show as **No Tariff**. Generating the report needs the Pricing read permission, and the **Charged** and **Currency** columns need the Payments read permission.
+
+## Finance Exports
+
+The finance exports give your accounting staff the invoice and payment data of a period as plain lists to load into their accounting software. They follow the [Finance](https://www.evtivity.com/docs/csms/finance) pages. Pick them on the **Generate** tab like any other report type.
+
+| Report Type | Contents | Needs | Formats | Filters |
+|---|---|---|---|---|
+| Invoices | Every invoice and credit note with its payment state, paid and outstanding amounts, and payment method | `invoices:read` | CSV, XLSX | Period Applies To, Invoice Status, Recipient Type, Payment Method |
+| Outstanding Invoices | Invoices with money outstanding now, by due date, with the days past due | `invoices:read` | CSV, XLSX | Period Applies To, Recipient Type, Payment Method |
+| Invoice Revenue | Net, tax, and gross invoiced, credited, and received per month or billing period, with a total row | `invoices:read` | CSV, XLSX | Group By |
+| Invoice Tax | Net, tax, and gross per tax rate, credit notes subtracted, with a total row | `invoices:read` | CSV, XLSX | Period Applies To, Recipient Type |
+| Invoice PDFs | A ZIP of the PDFs of the issued invoices and credit notes the filters select | `invoices:read` | ZIP | Period Applies To, Invoice Status, Recipient Type, Payment Method |
+| Received Payments | Every recorded payment of the period with its assigned, unassigned, and refunded amounts and the invoices it pays | `payments:read` | CSV, XLSX | Payment Method |
+| Refunds | Credit card refunds and refunds recorded on payments, oldest first | `payments:read` | CSV, XLSX | Refund Source |
+
+Filters:
+
+- **Period Applies To** - **Issue Date** (default) matches invoices issued in the report period. **Billing Period** matches fleet and fleet member invoices whose billing period overlaps it.
+- **Group By** - **Month** or **Billing Period**. Without dates, Invoice Revenue covers the 12 months up to this month, and at most 60 months.
+- **Payment Method** - invoices with an assigned payment of that method, or payments of that method.
+- **Refund Source** - **Payment Provider** or **Recorded**.
+
+Rules:
+
+- Finance exports need access to every site. A user restricted to some sites does not see them.
+- The lists show each row in its own currency without totals. Invoice Revenue and Invoice Tax count the company currency only.
+- Invoice PDFs holds at most 2000 invoices and 100 MB of PDF data. Choose a shorter period when the filters select more. It cannot be scheduled, because the file is too large for email.
+- A [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager-role) sees only the finance exports. Station and session reports and NEVI Compliance are not offered to it.
+- The Invoices page **Export CSV** button queues an Invoices report with the page filters. See [Export the list](https://www.evtivity.com/docs/csms/invoices#export-the-list).
 
 ## Sustainability Report
 

@@ -6,7 +6,7 @@ Manage operator users with role-based access control, granular permissions, and 
 
 ## Overview
 
-The Users page manages operator accounts that access the CSMS dashboard. Each user has a role (admin, operator, viewer, or fleet manager), a set of granular permissions, and an access: every site, specific sites, or specific fleets.
+The Users page manages operator accounts that access the CSMS dashboard. Each user has a role (admin, operator, viewer, fleet manager, or finance manager), a set of granular permissions, and an access: every site, specific sites, or specific fleets.
 
 ![Users list](https://www.evtivity.com/screenshots/csms/users-list.png)
 
@@ -14,10 +14,11 @@ The Users page manages operator accounts that access the CSMS dashboard. Each us
 
 | Role | Default Access |
 |------|----------------|
-| Admin | All 90 permissions. Full access to every page and setting. |
+| Admin | All 96 permissions. Full access to every page and setting. |
 | Operator | Operational subset. No settings access, no user write permissions. |
 | Viewer | Read-only access. |
-| Fleet Manager | The permissions of a fleet user: view fleets, sessions, and payments, manage fleet RFID cards, and manage its own API keys. See [Fleet Users](#fleet-users). |
+| Fleet Manager | The permissions of a fleet user: view fleets, sessions, invoices, and payments, manage fleet RFID cards, and manage its own API keys. See [Fleet Users](#fleet-users). |
+| Finance Manager | Invoices, credit notes, payments, and reports, plus read access to sessions, drivers, fleets, fleet billing, and the audit log. See [Finance Manager](#finance-manager). |
 
 Roles provide default permission sets. After creating a user, you can customize their individual permissions.
 
@@ -29,6 +30,7 @@ The role decides which access a user can have:
 |------|--------|----------------------------|
 | Admin, Operator, Viewer, and custom roles | **All sites** or **Sites** | Every permission |
 | Fleet Manager | **Fleets** only | Only the fleet user permissions (see [Fleet Users](#fleet-users)) |
+| Finance Manager | **All sites** only | Only the finance permissions (see [Finance Manager](#finance-manager)) |
 
 Fleets access is only for the Fleet Manager role, and the Fleet Manager role takes no other access. The **Fleet Manager** role is offered only while **Enable Fleet** is on. A user who already has it keeps it.
 
@@ -44,7 +46,7 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 | Last Name | Required |
 | Email | Login email address (must be unique) |
 | Mobile | Phone number for SMS notifications (optional) |
-| Role | Admin, Operator, Viewer, or Fleet Manager |
+| Role | Admin, Operator, Viewer, Fleet Manager, or Finance Manager |
 | Avatar | Optional. **Edit Avatar** opens the avatar editor. The avatar is saved right after the user is created. |
 
 ![Create user](https://www.evtivity.com/screenshots/csms/users-create.png)
@@ -56,11 +58,11 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 
 ## Permissions
 
-EVtivity uses 90 granular permissions in `resource:action` format. Actions are either `read` or `write`. Write permission implies read for the same resource.
+EVtivity uses 96 granular permissions in `resource:action` format. Actions are either `read` or `write`. Write permission implies read for the same resource.
 
-### Page Permissions (66)
+### Page Permissions (72)
 
-33 resources with read and write:
+36 resources with read and write:
 
 | Resource | Controls Access To |
 |----------|--------------------|
@@ -70,14 +72,17 @@ EVtivity uses 90 granular permissions in `resource:action` format. Actions are e
 | paymentTerminals | Payment terminals and their payments |
 | sites | Site list and detail |
 | sessions | Session list and detail |
-| drivers | Driver list, detail, and driver tokens |
+| drivers | Driver list and detail. Driver names on RFID cards and linking a card to a driver also need it. |
+| tokens | Tokens: the RFID card list and detail, the driver **Tokens** and **Authorize Log** tabs (read), adding, editing, importing, and deactivating cards (write) |
 | fleets | Fleet management |
 | fleetCards | RFID cards a fleet owns |
 | fleetBilling | Manage Fleet Billing Profile: a fleet user edits its fleet billing profile and usage limits |
 | fleetMembers | Manage Fleet Members: a fleet user invites and removes its fleet's members |
 | reservations | Reservation management |
 | support | Support case management |
-| payments | Payments and invoices |
+| payments | The [Payments](https://www.evtivity.com/docs/csms/payments) page: recorded payments, credit card payments, and refunds (read), recording, assigning, refunding, and reversing payments, and Mark Paid (write) |
+| invoices | The [Invoices](https://www.evtivity.com/docs/csms/invoices) page, invoice detail, PDF, and the finance cards on the Dashboard (read), generating, resending, and voiding invoices (write) |
+| creditNotes | Issuing a credit note (write, together with `invoices:read`). The read permission controls nothing on its own. |
 | pricing | Pricing groups and tariffs |
 | roaming | OCPI roaming management |
 | smartCharging | Smart charging profiles |
@@ -195,7 +200,7 @@ These features span every site and need all-site access:
 - The **System Information** dialog and the response cache flush
 - Payment provider settings (provider, Stripe, and Adyen) and payment reconciliation
 - Plug and Charge settings and trust store changes: provider settings, the local CA, CA certificate upload and delete, and the root certificate refresh
-- Driver and fleet invoices
+- Driver and fleet invoices, the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages, the finance cards on the Dashboard, and the finance exports
 - Fleet billing and credit limits
 - Changes to pricing groups, tariffs, and holidays, pricing group assignments of drivers and fleets, and the pricing audit
 - Notification log, notification settings, notification templates, and test notifications
@@ -253,13 +258,14 @@ The **Fleet Manager** role holds every permission a fleet user can have:
 |------------|--------|
 | `fleets:read` | View the assigned fleets |
 | `sessions:read` | View the sessions billed to the fleet |
-| `payments:read` | View session costs, fleet invoices, and the credit limit |
+| `payments:read` | View session costs and the credit limit |
+| `invoices:read` | View fleet invoices, their credit notes, and the preview of the next fleet invoice |
 | `fleetCards:read`, `fleetCards:write` | View and manage the fleet's RFID cards, their usage limits and where they charge |
 | `fleetMembers:read`, `fleetMembers:write` | Manage Fleet Members: view the fleet's invitations, invite drivers and remove members |
 | `fleetBilling:write` | Manage Fleet Billing Profile: edit the fleet's invoice contacts, company name and address, VAT ID or tax number, invoice language, and the fleet's usage limits |
 | `settings.apiKeys:read`, `settings.apiKeys:write` | View, create, and revoke its own API keys |
 
-A fleet user cannot hold any other permission. The **Permissions** tab offers only these, and the CSMS refuses any other with `FLEET_USER_PERMISSION_NOT_ALLOWED`. Remove `payments:read` to hide costs and invoices from a fleet user.
+A fleet user cannot hold any other permission. The **Permissions** tab offers only these, and the CSMS refuses any other with `FLEET_USER_PERMISSION_NOT_ALLOWED`. Remove `payments:read` to hide costs and the credit limit from a fleet user, and `invoices:read` to hide its fleet invoices.
 
 The **Fleet Manager** role starts with every permission above except `fleetBilling:write`. Grant it on the user's **Permissions** tab to let the fleet manager edit its fleet's billing profile.
 
@@ -275,7 +281,7 @@ The sidebar shows only **Dashboard**, **Fleets** and **Settings**. A fleet user 
 - **Sessions** - the sessions billed to the fleet account, at every site. Clicking a session shows its details, with the label of the fleet RFID card it used. Costs show only with `payments:read`.
 - **Vehicles** - the fleet's vehicles, without their VIN.
 - **Drivers** - the names of the fleet members, without contact details. With `fleetMembers:write`, the user invites drivers, revokes invitations and removes members (see [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver)).
-- **Billing** - with `payments:read`, the preview of the next fleet invoice, the fleet invoices and their credit notes, and the credit limit. No billing setting can be changed. The exception: with `fleetBilling:write`, the billing profile can be edited: the invoice contacts, company name and address, VAT ID or tax number, and invoice language, and so can the [usage limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
+- **Billing** - with `invoices:read`, the preview of the next fleet invoice and the fleet invoices and their credit notes, and with `payments:read`, the credit limit. No billing setting can be changed. The exception: with `fleetBilling:write`, the billing profile can be edited: the invoice contacts, company name and address, VAT ID or tax number, and invoice language, and so can the [usage limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
 - **RFID Cards** - the fleet's RFID cards. See [RFID Cards](https://www.evtivity.com/docs/csms/fleets#rfid-cards).
 
 **Settings** shows only the **API Keys** tab. A fleet user has no AI assistant or AI support: its **Profile** shows no **Chatbot AI** or **Support AI** tab, and the API does not offer it the personal AI settings.
@@ -291,6 +297,48 @@ Fleet users see when and where their fleet's members charged. Inform your fleet 
 ### Fleet User API Keys
 
 A fleet user creates and revokes its own API keys under **Settings** > **API Keys**. Each key carries the fleet user's fleets and can hold only the permissions above, so a key reaches the same fleets and data as the fleet user and nothing more.
+
+## Finance Manager
+
+A Finance Manager is a CSMS user who works with invoices and payments, for example your accounting staff. It sees the finance pages and the records an invoice refers to, and nothing that controls charging. See [Finance](https://www.evtivity.com/docs/csms/finance) for what it does there.
+
+### Create a Finance Manager
+
+Only a user with access to all sites can give a user the **Finance Manager** role.
+
+1. Click **Create User** on the **Users** page, or open a user and click **Edit** on the **Details** tab.
+2. Choose the **Finance Manager** role. **Access** is set to **All sites** and cannot be changed. The form says "The Finance Manager role always has access to every site."
+3. Click **Create** or **Save**.
+
+The new user gets the role's default permissions and the invitation email.
+
+### Finance Manager permissions
+
+The **Finance Manager** role starts with these permissions, and a Finance Manager can hold no other:
+
+| Permission | Allows |
+|---|---|
+| `invoices:read`, `invoices:write` | View every invoice and credit note, the finance cards on the Dashboard, generate, resend, and void invoices |
+| `creditNotes:read`, `creditNotes:write` | Issue credit notes |
+| `payments:read`, `payments:write` | View every payment, record, assign, refund, and reverse payments, and mark invoices paid |
+| `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/reports#finance-exports) |
+| `sessions:read` | View the sessions an invoice bills |
+| `drivers:read` | View the driver an invoice belongs to |
+| `fleets:read`, `fleetBilling:read` | View fleets and their billing details |
+| `audit:read` | View the audit log |
+
+You can remove permissions on the user's **Permissions** tab. The tab offers only the permissions above, and the CSMS refuses any other with `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`. A site list for a Finance Manager is refused with `FINANCE_ROLE_ALL_SITES_REQUIRED`. API keys of a Finance Manager are limited to the same permissions.
+
+### What a Finance Manager cannot do
+
+- See or control charging stations or Station Units, or start or stop sessions.
+- See or change Load Management, smart charging, tariffs, or pricing groups.
+- See or change RFID cards, driver accounts, fleet RFID cards, or fleet members.
+- Change settings, site payment settings, or payout accounts.
+- See or change users, roles, or permissions.
+- Generate station or session reports or NEVI Compliance reports. The **Reports** page offers only the finance exports.
+
+SSO never creates a Finance Manager: the **Finance Manager** role is not offered as the default role of users SSO creates, and the CSMS refuses it there.
 
 ## API Keys
 

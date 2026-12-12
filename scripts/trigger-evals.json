@@ -7,6 +7,7 @@
     { "prompt": "The api container keeps restarting", "expect": "evtivity-troubleshoot", "terms": ["container", "restarting"] },
     { "prompt": "Sign-in is blocked by reCAPTCHA", "expect": "evtivity-troubleshoot", "terms": ["sign-in", "blocked"] },
     { "prompt": "Refund a payment for a session", "expect": "evtivity-integrations", "terms": ["refund", "payment"] },
+    { "prompt": "Show the overdue invoices on the finance dashboard", "expect": "evtivity-csms", "terms": ["invoices", "finance"] },
     { "prompt": "Set up Stripe payments", "expect": "evtivity-integrations", "terms": ["stripe"] },
     { "prompt": "Add a tariff to a pricing group", "expect": "evtivity-csms", "terms": ["tariff", "pricing"] },
     { "prompt": "Set up load management for a site", "expect": "evtivity-csms", "terms": ["load management", "site"] },

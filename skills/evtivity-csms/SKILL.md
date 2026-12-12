@@ -1,6 +1,6 @@
 ---
 name: evtivity-csms
-description: "Operate the EVtivity operator dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing groups and tariffs, reservations, smart charging, load management, roaming, reports, users, roles, settings. Use for daily operator tasks in the dashboard. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
+description: "Operate the EVtivity operator dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing groups and tariffs, reservations, smart charging, load management, roaming, invoices and finance, reports, users, roles, settings. Use for daily dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
 license: MIT
 metadata:
   evtivity-version: "0.1.53"
@@ -53,6 +53,9 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Task | Reference | Dashboard page | Permission |
 |---|---|---|---|
 | Network overview, revenue, layout (Customize) | `references/dashboard.md` | Dashboard | `dashboard:read` |
+| Payment states, Dashboard finance cards, Finance Manager | `references/finance.md` | Dashboard (Finance) | `invoices:read`, all sites |
+| Invoice list, Record Payment, Mark Paid, credit notes | `references/invoices.md` | Invoices | `invoices:read`, pay `payments:write`, credit `creditNotes:write` |
+| Record, assign, release, refund, reverse payments | `references/payments.md` | Payments | `payments:write`, assign also `invoices:read` |
 | Create and edit sites, rates, QR codes | `references/sites.md` | Sites > site | `sites:write` |
 | Register, approve, enable stations | `references/stations.md` | Stations > station | `stations:write` |
 | Station photos | `references/station-images.md` | Station > Images | `stations:write` |
@@ -75,7 +78,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Session status, cost, refunds, Bill session | `references/sessions.md` | Sessions > session | `sessions:read`, refunds `payments:write`, Bill session `sessions:write` + `payments:write` |
 | Driver accounts, invite, invoices, avatar | `references/drivers.md` | Drivers > driver | `drivers:write` |
 | Terms, privacy and own legal documents, versions, driver answers | `references/legal-documents.md` | Settings > Legal Documents, Drivers > driver > Legal | `legalDocuments:write` |
-| RFID cards and app tokens | `references/tokens.md` | Tokens | `drivers:write` |
+| RFID cards and app tokens | `references/tokens.md` | Tokens | `tokens:write`, link to a driver also `drivers:write` |
 | Charge by plugging in (vehicle id) | `references/autocharge.md` | Settings > Integrations & Features > Autocharge, Site > Details | `settings.integrations:write`, site `sites:write` |
 | Fleets and bulk reservations | `references/fleets.md` | Fleets > fleet | `fleets:write`, `reservations:write` |
 | Pricing groups, tariffs, holidays | `references/pricing.md` | Pricing | `pricing:write` |
@@ -83,12 +86,12 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Invoice and credit note number patterns | `references/invoice-numbering.md` | Invoice template > Invoice Numbering | `settings.invoiceTemplates:write` |
 | Line table columns, Description, custom column | `references/invoice-line-table.md` | Invoice template > Line Table Columns | `settings.invoiceTemplates:write` |
 | Per-country invoice rules, checklist, exemption note | `references/invoice-rules.md` | Invoice template, Settings > Company (country) | `settings.invoiceTemplates:write` |
-| E-invoices, fleet format, Peppol endpoint, reverse charge | `references/e-invoicing.md` | Fleets > fleet > Billing Profile, invoice page | `fleets:write`, download `payments:read` |
+| E-invoices, fleet format, Peppol endpoint, reverse charge | `references/e-invoicing.md` | Fleets > fleet > Billing Profile, invoice page | `fleets:write`, download `invoices:read` |
 | Reservations and fees | `references/reservations.md` | Reservations | `reservations:write` |
 | OCPI partners, locations, CDRs | `references/roaming.md` | Roaming | `roaming:write` |
 | Plug and Charge and Mutual TLS PKI | `references/certificates.md` | Certificates | `certificates:write` |
 | Notification templates and history | `references/notifications.md` | Notifications | `notifications:write` |
-| Financial, energy, sustainability reports | `references/reports.md` | Reports | `reports:read`, generate `reports:write` |
+| Financial, energy, sustainability reports, finance exports | `references/reports.md` | Reports | `reports:read`, generate `reports:write` |
 | NEVI uptime and excluded downtime | `references/nevi-compliance.md` | Reports | `reports:write` |
 | Driver support tickets | `references/support-cases.md` | Support Cases | `support:write` |
 | Operator users, roles, site access | `references/users.md` | Users | `users:write` |
@@ -101,7 +104,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Background AI workers | `references/ai-workers.md` | Settings > AI | `settings.ai:write` |
 | AI tokens and budgets | `references/ai-usage.md` | Settings > AI > Usage | `aiUsage:read` |
 
-Default roles: admin has all permissions, operator has operational read and write without settings or `users:write`, viewer is read only. `references/settings.md` is long: grep it for the tab or setting key.
+Default roles: admin has all permissions, operator has operational read and write without settings or `users:write`, viewer is read only, fleet_manager is a fleet user, finance_manager holds only invoices, credit notes, payments, reports and a few reads, always all sites (`references/users.md`). `references/settings.md` is long: grep it for the tab or setting key.
 
 ## Core workflows
 
@@ -194,6 +197,12 @@ Confirm: push history per station (Accepted, Rejected, Failed), the Load Mgmt po
 - New users see nothing until you grant **All sites** or specific sites under Site Access. Drivers, tokens, fleets, pricing, settings and roaming are not filtered by site access.
 - Settings tab permissions: Company Info, Marketing, Content, Sustainability `settings.system`; Notification `settings.notification`; Payment `settings.payment` (provider actions also `payments:write`); Integrations & Features `settings.integrations`; Security `settings.security`; API Keys `settings.apiKeys`.
 - Changing the company currency does not relabel past records. API keys show the token once. Revoking is permanent.
+
+### Invoices and payments (`references/finance.md`, `references/invoices.md`, `references/payments.md`)
+
+- An issued invoice never changes: correct it with **Issue Credit Note** (full credit only), which releases its payments.
+- Money moves only through recorded payments. A payment above what an invoice owes leaves money to assign; release an allocation to move money between invoices, record a refund for money paid back outside EVtivity, reverse a payment entered by mistake. Every change is permanent and audited, so confirm amounts with the user first.
+- Every ledger write takes a `requestId` (UUID): reuse the same id when you retry, so the money is recorded once. Payments of method `provider` (card captures) are refused by hand with `PROVIDER_PAYMENT_LOCKED`.
 
 ### Other pages (`references/more-workflows.md`)
 

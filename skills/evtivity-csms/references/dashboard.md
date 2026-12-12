@@ -10,6 +10,7 @@ The Dashboard is the main landing page of the CSMS. It provides a comprehensive 
 
 - The financial row, the **Revenue History** chart and the **Payment Breakdown** chart need the payments permission (`payments:read`).
 - The **Active Sessions** table needs the sessions permission (`sessions:read`).
+- The **Finance** cards need the invoices permission (`invoices:read`) and access to all sites. See [Finance](#finance).
 - The OCPP ping cards need access to all sites.
 
 ![Dashboard](https://www.evtivity.com/screenshots/csms/dashboard.png)
@@ -184,9 +185,13 @@ While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/set
 
 A fleet user sees the sessions billed to its fleets, at every site.
 
-Other users with the `fleets:read` permission get no fleet cards and no fleet search. Four fleet charts are part of the [customizable layout](#customize-the-live-dashboard): **Fleet Energy per Day**, **Fleet Sessions per Day**, **Fleet Cost per Day** (with `payments:read`) and **Latest Fleet Invoices** (the newest fleet invoices and credit notes, with `payments:read` and access to every site). They are hidden by default: show them with **Customize**. For these users each chart covers every fleet and has its own date range, like the other charts, and a user restricted to some sites sees only the sessions at those sites. A fleet user sees the four charts by default, for the fleet and date range picked above the cards. While **Enable Fleet** is off, no fleet card or chart shows.
+Other users with the `fleets:read` permission get no fleet cards and no fleet search. Four fleet charts are part of the [customizable layout](#customize-the-live-dashboard): **Fleet Energy per Day**, **Fleet Sessions per Day**, **Fleet Cost per Day** (with `payments:read`) and **Latest Fleet Invoices** (the newest fleet invoices and credit notes, with `payments:read`, `invoices:read` and access to every site). They are hidden by default: show them with **Customize**. For these users each chart covers every fleet and has its own date range, like the other charts, and a user restricted to some sites sees only the sessions at those sites. A fleet user sees the four charts by default, for the fleet and date range picked above the cards. While **Enable Fleet** is off, no fleet card or chart shows.
 
 A fleet user with `sessions:read` also sees the **Charging Sessions** card: the newest sessions billed to its fleets, 20 a page, for the fleet picked above the cards. Costs show only with `payments:read`. Click a session to see its details.
+
+## Finance
+
+Users with the `invoices:read` permission and access to all sites see the **Finance** block in Live mode: invoiced and received money for a date range, outstanding and overdue amounts, revenue by month, outstanding by age, overdue invoices, and payments to assign. Fleet users do not see it. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) sees only this block. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) for each card.
 
 ## Active Sessions
 

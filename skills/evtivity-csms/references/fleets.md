@@ -444,7 +444,7 @@ Each alert goes out once per limit and period. No alert goes out while **Enable 
 
 ### Fleet Invoice
 
-The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `payments:read` permission to see it and `payments:write` to issue, send and correct it.
+The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `invoices:read` permission to see it, `invoices:write` to issue and send it, and `creditNotes:write` to correct it with a credit note. Its payments are recorded on the [Payments](https://www.evtivity.com/docs/csms/payments) page.
 
 1. Open the fleet and select the **Billing** tab.
 2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice. For a fleet with an invoice discount, the amounts are before the discount. The invoice applies the discount when it is issued.
@@ -472,7 +472,7 @@ The monthly run invoices every fleet with **Automatic monthly invoice** checked 
 
 The run never issues a second invoice for a month, and it does not bill a month whose invoice was credited. After a credit note, generate the corrected invoice on the **Billing** tab.
 
-The run retries a failing fleet for about two and a half hours. Every active operator with the `payments:write` permission then receives one `fleet.InvoiceRunFailed` notice per month that lists the fleets it could not finish, each with its last error: **invoice issued, email not sent** (open the invoice and use **Send**) or **not invoiced** (generate the invoice on the **Billing** tab). A fleet that fails later in the month comes in a later notice. The run does not try that fleet and month again.
+The run retries a failing fleet for about two and a half hours. Every active operator with the `invoices:write` permission then receives one `fleet.InvoiceRunFailed` notice per month that lists the fleets it could not finish, each with its last error: **invoice issued, email not sent** (open the invoice and use **Send**) or **not invoiced** (generate the invoice on the **Billing** tab). A fleet that fails later in the month comes in a later notice. The run does not try that fleet and month again.
 
 When an issued fleet invoice passes its due date unpaid, the billing contacts receive one payment reminder with the PDF attached (`invoice.FleetOverdue`). A fleet without billing contacts gets the reminder once a contact is added. The invoice page shows when the reminder was sent.
 
@@ -497,7 +497,7 @@ The **Unbilled Sessions** card on the **Billing** tab shows a **Driver Invoices*
 - Click **Generate** on a row to issue the invoice of that driver and send it to the driver.
 - Click **Invoice All Members** to issue the invoices of every driver with unbilled sessions. The CSMS issues them in the background and sends each to its driver. The table updates as the invoices are issued.
 
-Issuing member invoices needs the `payments:write` permission. A member invoice bills every unbilled session of the driver that ended before the end of the month, including older ones. Each driver gets one invoice per fleet and month: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a driver with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`. A driver who left the fleet still gets their unbilled sessions invoiced.
+Issuing member invoices needs the `invoices:write` permission. A member invoice bills every unbilled session of the driver that ended before the end of the month, including older ones. Each driver gets one invoice per fleet and month: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a driver with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`. A driver who left the fleet still gets their unbilled sessions invoiced.
 
 #### Member Invoice Content
 
@@ -556,7 +556,7 @@ The CSMS also refuses to delete a fleet that still owns RFID cards and answers `
 
 Drivers receive `fleet.AccountBillingChanged` when their billing changes: when the fleet turns charge on account on or off, when it changes who receives the invoices, when they opt out or back in, and when they join or leave a fleet that bills on account. The session receipt of an account session names the fleet and says that no card was charged. For a session invoiced to the driver, it says that the session is invoiced to the driver monthly via the fleet.
 
-The fleet's fleet users with `payments:read` receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit, and `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
+The fleet's fleet users with `payments:read` receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit. Those with `invoices:read` receive `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
 
 The sender of a fleet invitation receives `fleet.InvitationAccepted`, `fleet.InvitationDeclined` or `fleet.InvitationExpired`. A driver with a portal account receives `fleet.InvitationExistingDriver` with a link to the portal's **Fleet Invitations** page. Anyone else receives `fleet.InvitationNewDriver` with a link to create an account and join. See [Usage Alerts](#usage-alerts) for the usage limit alerts.
 

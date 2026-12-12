@@ -80,7 +80,7 @@ curl -s "$EVTIVITY_API/v1/stations" -H "Authorization: Bearer $EVTIVITY_TOKEN"
 
 ## Permissions
 
-Permissions are `resource:action`, with `read` and `write`. `write` includes `read` for the same resource. Default roles: Admin (all), Operator (operations, no settings, `users:read`), Viewer (read only). `GET /v1/permissions` returns the live catalog. The route files list the exact permission per route.
+Permissions are `resource:action`, with `read` and `write`. `write` includes `read` for the same resource. Default roles: Admin (all), Operator (operations, no settings, `users:read`), Viewer (read only), Fleet Manager (fleet user permissions only), Finance Manager (invoices, credit notes, payments, reports and a few reads only, always all sites; a permission outside that list answers 400 `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`). `GET /v1/permissions` returns the live catalog. The route files list the exact permission per route.
 
 | Route group | Permission |
 |---|---|
@@ -88,15 +88,18 @@ Permissions are `resource:action`, with `read` and `write`. `write` includes `re
 | SIM inventory (import, attach and confirm also need access to every site) | `sims:read` / `sims:write` |
 | Sites | `sites:read` / `sites:write` |
 | Sessions, transactions, meter values | `sessions:read` / `sessions:write` |
-| Drivers and driver tokens (RFID) | `drivers:read` / `drivers:write` |
-| Fleets, reservations, pricing, payments and invoices | `fleets:*`, `reservations:*`, `pricing:*`, `payments:*` |
+| Drivers | `drivers:read` / `drivers:write` |
+| RFID cards and app tokens, Authorize Log (driver names on cards also need `drivers:read`, linking a card to a driver `drivers:write`) | `tokens:read` / `tokens:write` |
+| Fleets, reservations, pricing | `fleets:*`, `reservations:*`, `pricing:*` |
+| Invoices: list, PDF, generate, resend, void (credit note `creditNotes:write`, Mark Paid also `payments:write`) | `invoices:*` |
+| Payments: session card payments and refunds, recorded payments (tag Received Payments, assigning also `invoices:read`), finance figures (tag Finance, `invoices:read` or `payments:read`); all sites only | `payments:*` |
 | Reports, NEVI, sustainability, dashboard metrics | `reports:*`, `sustainability:*`, `dashboard:*` |
 | Load management, smart charging, maintenance | `loadManagement:*`, `smartCharging:*`, `maintenance:*` |
 | OCPI roaming, certificates and Plug and Charge, conformance runs | `roaming:*`, `certificates:*`, `conformance:*` |
 | Notifications, support cases, users and roles | `notifications:*`, `support:*`, `users:*` |
 | Audit log, access logs | `audit:*`, `logs:*` |
 | AI assistant, insights and their actions, usage, MCP | `aiAssistant:*`, `aiInsights:*`, `aiUsage:read`, `aiMcp:*` |
-| Settings tabs | `settings.system`, `settings.notification`, `settings.payment`, `settings.integrations`, `settings.security`, `settings.apiKeys`, `settings.firmware`, `settings.stationConfig`, `settings.smartCharging`, `settings.ai`, `settings.conformance` (each `:read` / `:write`) |
+| Settings tabs | `settings.system`, `settings.notification`, `settings.payment`, `settings.invoiceTemplates`, `settings.integrations`, `settings.security`, `settings.apiKeys`, `settings.firmware`, `settings.stationConfig`, `settings.smartCharging`, `settings.ai`, `settings.conformance` (each `:read` / `:write`) |
 
 `*` stands for `read` and `write`. Give a script's API key only the permissions it needs.
 
@@ -170,7 +173,7 @@ curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456/pricing-groups" -d
 curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456/active-tariff"
 ```
 
-Generate and download a report. Types: `revenue`, `energy`, `sessions`, `utilization`, `stationHealth`, `sustainability`, `driverActivity`, `nevi`. Formats: `csv`, `pdf`, `xlsx` (NEVI is always `xlsx`). `GET /v1/reports/types` lists each type's formats. Filters: `dateFrom`, `dateTo` and `siteId` (most types), `stationId` and `status` (some), `year` and `quarter` (NEVI, required, else 400 `VALIDATION_ERROR`). The worker generates reports, so a report stays `pending` until it runs:
+Generate and download a report. Types: `revenue`, `energy`, `sessions`, `utilization`, `stationHealth`, `sustainability`, `driverActivity`, `tariffUsage`, `nevi`, and the finance exports `invoices`, `outstandingInvoices`, `invoiceRevenue`, `invoiceTax`, `invoicePdfs`, `receivedPayments`, `refunds` (all sites only, `csv` or `xlsx`, `invoicePdfs` a `zip` of at most 2000 PDFs). Formats: `csv`, `pdf`, `xlsx` (NEVI is always `xlsx`). `GET /v1/reports/types` lists each type's formats. Filters: `dateFrom`, `dateTo` and `siteId` (most types), `stationId` and `status` (some), `year` and `quarter` (NEVI, required, else 400 `VALIDATION_ERROR`). The worker generates reports, so a report stays `pending` until it runs:
 
 ```bash
 REPORT=$(curl -s "${H[@]}" "$EVTIVITY_API/v1/reports/generate" \
@@ -179,7 +182,15 @@ curl -s "${H[@]}" "$EVTIVITY_API/v1/reports/$REPORT" | jq -r .status   # pending
 curl -s "${H[@]}" -o revenue.csv "$EVTIVITY_API/v1/reports/$REPORT/download"
 ```
 
-Dashboard numbers without a file: `GET /v1/dashboard/stats`, `GET /v1/dashboard/financial-stats`.
+Dashboard numbers without a file: `GET /v1/dashboard/stats`, `GET /v1/dashboard/financial-stats`. The invoice and payment figures of the Dashboard finance cards are the routes of the Finance tag (`invoices:read`, all sites).
+
+Record money that arrived outside EVtivity and assign it to invoices with the routes of the Received Payments tag (confirm with the user first: a payment is never deleted, only reversed). They need `payments:write`, plus `invoices:read` to assign. Every write takes a new UUID as `requestId`: reuse it on a retry, and a repeat returns the first result with 200 instead of recording the money twice. Money not assigned stays on the payment to assign later. 409 `INVOICE_PAYMENT_EXCEEDS_OUTSTANDING` or `PAYMENT_ALLOCATION_EXCEEDS_REMAINDER` means an amount is too high, 400 `PAYMENT_CURRENCY_MISMATCH` a currency other than the invoice's, 409 `PROVIDER_PAYMENT_LOCKED` a card payment that only the payment provider changes.
+
+List overdue invoices, oldest due date first:
+
+```bash
+curl -s "${H[@]}" "$EVTIVITY_API/v1/invoices?paymentState=overdue&sort=dueAt&order=asc" | jq '.data[] | {invoiceNumber, outstandingCents, dueAt}'
+```
 
 Bill a session the CSMS could not end (status `faulted`, stopped reason `EndRequestFailed`). Needs `sessions:write` and `payments:write`. It charges the driver's saved card or debits the prepaid balance, so confirm with the user first. 409 `SESSION_REBILL_NOT_ELIGIBLE`, `SESSION_REBILL_PAYMENT_PENDING` or `SESSION_REBILL_IN_PROGRESS` means it cannot be billed now:
 

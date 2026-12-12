@@ -31,7 +31,7 @@ Go to [http://localhost:7100](http://localhost:7100) and log in:
 - **Email**: `admin@evtivity.local`
 - **Password**: `admin123`
 
-With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`.
+With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`, and a Finance Manager signs in with `finance@evtivity.local` and `finance123`.
 
 ## 3. Open the driver portal
 

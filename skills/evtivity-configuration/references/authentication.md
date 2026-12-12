@@ -39,7 +39,7 @@ API keys provide programmatic access to the REST API.
 
 ## Role-Based Access Control
 
-EVtivity uses 66 granular permissions in `resource:action` format (e.g., `stations:write`, `sessions:read`): 44 page permissions and 22 settings permissions.
+EVtivity uses 96 granular permissions in `resource:action` format (e.g., `stations:write`, `sessions:read`): 72 page permissions and 24 settings permissions.
 
 Route middleware enforces permissions:
 
@@ -49,7 +49,7 @@ authorize('stations:write')
 
 Write permission implies read. A user with `stations:write` can also read station data.
 
-Each user holds any subset of the 66 permissions. The system ships with three roles (Admin, Operator, Viewer). A user's role sets their default permissions, and you can then customize the permissions of each user.
+Each user holds any subset of the 96 permissions. The system ships with five roles (Admin, Operator, Viewer, Fleet Manager, Finance Manager). A user's role sets their default permissions, and you can then customize the permissions of each user.
 
 ## Multi-Factor Authentication
 
