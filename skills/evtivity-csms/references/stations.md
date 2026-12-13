@@ -323,6 +323,8 @@ The tab offers only the commands the station's OCPP version defines. For an OCPP
 
 The **OCPP Message Log** shows all OCPP messages exchanged between the station and the CSMS, and the commands queued for it while it is offline. The **Type** column shows CALL, RESULT, or ERROR. The **Status** column shows **Processed** for a message exchanged with the station and **Queued** for a command that waits in the offline queue. Hover **Queued** to read "Sent when the station reconnects".
 
+RFID card values in the messages show as `[redacted]` without `tokens:read`, and costs, prices, and display message text without `sessions:read`. Station configuration values that can hold an RFID card value or price text are hidden the same way.
+
 ![OCPP message log with a queued command](https://www.evtivity.com/screenshots/csms/station-ocpp-log-queued.png)
 
 **Destructive commands require confirmation.** Reset, ChangeAvailability, and ClearCache each open a confirmation dialog before dispatching, since a misclick can wipe runtime state, disable a revenue-generating EVSE, or force every cached idToken to re-authorize.

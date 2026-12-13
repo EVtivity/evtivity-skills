@@ -113,7 +113,7 @@ The Historical and Trend views do not show the finance cards.
 
 ## Finance Manager Role
 
-**Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no access to charging stations or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, drivers' saved credit cards, driver or fleet memberships, settings, or user accounts and permissions.
+**Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no **Sites** or **Stations** pages and no access to station details or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, drivers' saved credit cards, driver or fleet memberships, settings, or user accounts and permissions.
 
 The role always covers every site, because invoices and payments span the whole network. See [Users](https://www.evtivity.com/docs/csms/users#finance-manager) to create a Finance Manager and for its permissions.
 
@@ -129,6 +129,8 @@ A Finance Manager sees these sidebar entries:
 | Payments | Every payment, with recording, assigning and refunds |
 | Reports | The finance exports only |
 | Audit | The audit trail, read only |
+
+The sidebar has no **Sites** or **Stations** entry. A Finance Manager can still pick a site or a station in the filters and pickers of these pages, for example the site filter on **Sessions**. The search shows basic information only: for a site, its ID, name, and full address, and for a station, its station ID, model, online status, and site name. The role holds `sites:search` and `stations:search` for this, not `sites:read` or `stations:read`. See [Site and Station Search](https://www.evtivity.com/docs/csms/users#site-and-station-search).
 
 ## Notes
 

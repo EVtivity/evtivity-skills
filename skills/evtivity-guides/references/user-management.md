@@ -8,7 +8,7 @@ Roles, permissions, site access control, and API keys in EVtivity CSMS.
 
 EVtivity has five built-in roles:
 
-- **Admin** - Full access to all 96 permissions. Can manage users, settings, and billing.
+- **Admin** - Full access to all 98 permissions. Can manage users, settings, and billing.
 - **Operator** - A subset of permissions scoped to day-to-day operations. Cannot modify system settings or manage other admins.
 - **Viewer** - Read-only access.
 - **Fleet Manager** - The permissions of a fleet user: view fleets, sessions, invoices, and payments, manage fleet RFID cards, and manage its own API keys. See [Fleet Users](https://www.evtivity.com/docs/csms/users#fleet-users).
@@ -16,7 +16,7 @@ EVtivity has five built-in roles:
 
 ## Permission Model
 
-Permissions follow the format `resource:action` where action is `read` or `write`. Write permission implies read.
+Permissions follow the format `resource:action` where action is `read` or `write`. The `sites` and `stations` resources also have `search`, for the site and station search of the pickers. Write permission implies read, and read implies search.
 
 ```bash
 stations:read     - View station list and details
@@ -25,7 +25,7 @@ sessions:read     - View session data
 sessions:write    - Stop sessions, export data
 ```
 
-The system has 96 total permissions across two categories:
+The system has 98 total permissions across two categories:
 
 - **36 page resources** - Stations, sessions, dashboard, tariffs, sites, drivers, tokens, invoices, credit notes, payments, reservations, support cases, reports, and more.
 - **12 settings tab resources** - System, notifications, payments, invoice templates, integrations, security, API keys, firmware, station configurations, and more.

@@ -80,7 +80,7 @@ curl -s "$EVTIVITY_API/v1/stations" -H "Authorization: Bearer $EVTIVITY_TOKEN"
 
 ## Permissions
 
-Permissions are `resource:action`, with `read` and `write`. `write` includes `read` for the same resource. Default roles: Admin (all), Operator (operations, no settings, `users:read`), Viewer (read only), Fleet Manager (fleet user permissions only), Finance Manager (invoices, credit notes, payments, reports and a few reads only, always all sites; a permission outside that list answers 400 `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`). `GET /v1/permissions` returns the live catalog. The route files list the exact permission per route.
+Permissions are `resource:action`, with `read` and `write`. `write` includes `read` for the same resource. `sites` and `stations` also have `search`, which `read` and `write` include: it opens only the site and station search of the pickers, with basic fields (site ID, name and address; station ID, model, online status and site name). The Finance Manager holds `sites:search` and `stations:search`, never `sites:read` or `stations:read`. Default roles: Admin (all), Operator (operations, no settings, `users:read`), Viewer (read only), Fleet Manager (fleet user permissions only), Finance Manager (invoices, credit notes, payments, reports and a few reads only, always all sites; a permission outside that list answers 400 `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`). `GET /v1/permissions` returns the live catalog. The route files list the exact permission per route.
 
 | Route group | Permission |
 |---|---|

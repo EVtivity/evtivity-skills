@@ -14,11 +14,11 @@ The Users page manages operator accounts that access the CSMS dashboard. Each us
 
 | Role | Default Access |
 |------|----------------|
-| Admin | All 96 permissions. Full access to every page and setting. |
+| Admin | All 98 permissions. Full access to every page and setting. |
 | Operator | Operational subset. No settings access, no user write permissions. |
 | Viewer | Read-only access. |
 | Fleet Manager | The permissions of a fleet user: view fleets, sessions, invoices, and payments, manage fleet RFID cards, and manage its own API keys. See [Fleet Users](#fleet-users). |
-| Finance Manager | Invoices, credit notes, payments, and reports, plus read access to sessions, drivers, fleets, fleet billing, and the audit log. See [Finance Manager](#finance-manager). |
+| Finance Manager | Invoices, credit notes, payments, and reports, plus read access to sessions, drivers, fleets, fleet billing, and the audit log, and the site and station search. See [Finance Manager](#finance-manager). |
 
 Roles provide default permission sets. After creating a user, you can customize their individual permissions.
 
@@ -58,11 +58,11 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 
 ## Permissions
 
-EVtivity uses 96 granular permissions in `resource:action` format. Actions are either `read` or `write`. Write permission implies read for the same resource.
+EVtivity uses 98 granular permissions in `resource:action` format. Actions are `read` or `write`. The `sites` and `stations` resources also have `search`. Write permission implies read for the same resource, and read or write implies search.
 
-### Page Permissions (72)
+### Page Permissions (74)
 
-36 resources with read and write:
+36 resources with read and write. Two of them, `sites` and `stations`, also have search:
 
 | Resource | Controls Access To |
 |----------|--------------------|
@@ -103,6 +103,19 @@ EVtivity uses 96 granular permissions in `resource:action` format. Actions are e
 | aiMcp | The MCP server for AI clients |
 | legalDocuments | The legal documents, their versions and the drivers' acceptance records (read), adding, renaming, reordering and archiving documents, publishing a version and changing the driver requirement (write) |
 
+### Site and Station Search
+
+`sites:search` and `stations:search` let a user find sites and stations in the search pickers of filters and forms, without the **Sites** or **Stations** page. In the permission editor, the **Sites** and **Stations** rows have a **Search** checkbox beside **Read** and **Write**. While the row's **Read** or **Write** is checked, **Search** shows checked and cannot be changed.
+
+A search returns basic information only:
+
+| Permission | A result shows |
+|---|---|
+| `sites:search` | The site's ID, name, and full address |
+| `stations:search` | The station ID, model, online status, and site name |
+
+A search permission opens no **Sites** or **Stations** page, tab, or link, and the sidebar does not show them. The search covers only the sites the user can access. Fleet users cannot hold it. Only the **Finance Manager** role starts with the search permissions. Other roles search through their `sites:read` and `stations:read`.
+
 ### Settings Permissions (24)
 
 12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`).
@@ -113,8 +126,7 @@ The CSMS shows each user only what its permissions allow:
 
 - A page you cannot read is not in the sidebar. Opened by its address, it shows **No Access** and a **Back to Dashboard** button. A company-wide page opened by a user restricted to some sites shows **Access to Every Site Required**.
 - A link to a page you cannot open shows as plain text, and a table row of such a record does not open.
-- A search picker (for example the site, station, driver or user search in a form or filter) lists records only when you can open its list page. Otherwise the picker and its field are hidden. Its results open in a list that floats above the dialog or card around it.
-- Controls that change data, such as **Edit** and **Delete**, are hidden when you lack the write permission.
+- A search picker (for example the site, station, driver or user search in a form or filter) lists records only when you can open its list page. A site or station picker also lists records when you hold `sites:search` or `stations:search`, with basic information only. Otherwise the picker and its field are hidden. Its results open in a list that floats above the dialog or card around it.
 - The **Sessions** tab of a station or a site needs `sessions:read`. The **Local Auth List** tab of a station needs `tokens:read` as well as `stations:read`.
 - Refreshing a connector status or a station's SIM data needs `stations:read`. It is refused to a role that cannot hold `stations:write`, and the CSMS hides these buttons from such a user.
 
@@ -336,6 +348,7 @@ The **Finance Manager** role starts with these permissions, and a Finance Manage
 | `creditNotes:read`, `creditNotes:write` | Issue credit notes |
 | `payments:read`, `payments:write` | View every payment, record, assign, refund, and reverse payments, and mark invoices paid |
 | `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/reports#finance-exports) |
+| `sites:search`, `stations:search` | Search sites and stations in filters and pickers, with basic information only. No **Sites** or **Stations** page. |
 | `sessions:read` | View the sessions an invoice bills |
 | `drivers:read` | View the driver an invoice belongs to |
 | `fleets:read`, `fleetBilling:read` | View fleets and their billing details |
@@ -345,7 +358,7 @@ You can remove permissions on the user's **Permissions** tab. The tab offers onl
 
 ### What a Finance Manager cannot do
 
-- See or control charging stations or Station Units, or start or stop sessions.
+- Open the **Sites** or **Stations** pages, see station details, or control charging stations or Station Units, or start or stop sessions.
 - See or change Load Management, smart charging, tariffs, or pricing groups.
 - See or change RFID cards, driver accounts, fleet RFID cards, or fleet members.
 - Add, delete, or set the default of a driver's saved credit cards, or pre-authorize a session through the API.
