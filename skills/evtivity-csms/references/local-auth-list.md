@@ -8,6 +8,8 @@ Manage offline authorization tokens stored on each charging station.
 
 Local authorization lists manage which driver tokens are stored on each station for offline authorization. When a station loses connectivity, it can still authorize drivers using its local list. Access this feature from the **Local Auth List** tab on the Station Detail page.
 
+Viewing the list needs `stations:read` and `tokens:read`, because the list shows RFID card values. Adding, removing and pushing entries needs `stations:write`.
+
 ![Local auth list tab](https://www.evtivity.com/screenshots/csms/station-local-auth-tab.png)
 
 ## How It Works

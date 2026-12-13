@@ -105,7 +105,9 @@ The block has its own **Date Range** (default the last 30 days). All amounts are
 | Overdue Invoices | The five invoices longest past their due date, with the days overdue and the amount outstanding | All periods |
 | Payments to Assign | Recorded payments that still hold money to assign, newest first, with the total. Needs `payments:read`. | All periods |
 
-Each card links to the matching filtered list on the Invoices or Payments page. For example, **Overdue** opens the invoices in payment state **Overdue**, and **Payments to Assign** opens the payments with money to assign. Click a row of **Overdue Invoices** to open the invoice, or a row of **Payments to Assign** to open the payment.
+Each stat card is one link to the matching filtered list on the Invoices or Payments page: click anywhere on the card. A small arrow in its corner marks the link. For example, **Overdue** opens the invoices in payment state **Overdue**, and **Payments to Assign** opens the payments with money to assign. Click a row of **Overdue Invoices** to open the invoice, or a row of **Payments to Assign** to open the payment.
+
+The stat cards keep their fixed place. **Revenue by Month**, **Outstanding by Age**, **Overdue Invoices** and **Payments to Assign** are panels of the Live layout: you can move or hide them with **Customize**, like the other panels. See [Customize the Live Dashboard](https://www.evtivity.com/docs/csms/dashboard#customize-the-live-dashboard).
 
 The Historical and Trend views do not show the finance cards.
 

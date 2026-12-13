@@ -12,11 +12,11 @@ Sessions represent individual charging transactions between a driver and a stati
 
 ## Session List
 
-The sessions list shows all charging sessions with filters for site, station, status, and electricity cost, and a search by session ID, transaction ID, station, or driver name. Each row displays the charging point on one line (site, station, unit, EVSE, and connector type, such as `Parkhaus Lindenhof / EM4-MASTER-01 / Box 3 / EVSE 5 / CCS2`), driver, status, energy delivered, duration, and cost.
+The sessions list shows all charging sessions with filters for site, station, status, and electricity cost, and a search by session ID, transaction ID, station ID, site name, driver name (first, last or full name) or email, or vehicle ID. Each row displays the charging point on one line (site, station, unit, EVSE, and connector type, such as `Parkhaus Lindenhof / EM4-MASTER-01 / Box 3 / EVSE 5 / CCS2`), driver, status, energy delivered, duration, and cost.
 
 Free vend sessions show a "Free Vend" label in the driver column instead of a driver name.
 
-The list keeps its filters and search in the page address, so a copied link, a reload, or the back button opens the same view.
+The search runs as you type, after a short pause, and matches any part of the text, `%` and `_` included. Screen readers announce the number of results. The list keeps its filters and search in the page address, so a copied link, a reload, or the back button opens the same view.
 
 A session belongs to the site where it happened, even after its station moves to another site. Site-restricted users of the new site do not see the sessions from before the move.
 

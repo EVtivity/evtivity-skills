@@ -107,6 +107,19 @@ EVtivity uses 96 granular permissions in `resource:action` format. Actions are e
 
 12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`).
 
+### What You See Without a Permission
+
+The CSMS shows each user only what its permissions allow:
+
+- A page you cannot read is not in the sidebar. Opened by its address, it shows **No Access** and a **Back to Dashboard** button. A company-wide page opened by a user restricted to some sites shows **Access to Every Site Required**.
+- A link to a page you cannot open shows as plain text, and a table row of such a record does not open.
+- A search picker (for example the site, station, driver or user search in a form or filter) lists records only when you can open its list page. Otherwise the picker and its field are hidden. Its results open in a list that floats above the dialog or card around it.
+- Controls that change data, such as **Edit** and **Delete**, are hidden when you lack the write permission.
+- The **Sessions** tab of a station or a site needs `sessions:read`. The **Local Auth List** tab of a station needs `tokens:read` as well as `stations:read`.
+- Refreshing a connector status or a station's SIM data needs `stations:read`. It is refused to a role that cannot hold `stations:write`, and the CSMS hides these buttons from such a user.
+
+The API checks the same permissions.
+
 ## Customize Permissions
 
 1. Open the user detail page.
@@ -213,7 +226,7 @@ These features span every site and need all-site access:
 
 A site-restricted user keeps the **Payment** (site configurations only), **API Keys**, **Firmware Campaign**, **Station Configurations**, **Smart Charging**, and **Conformance** tabs. With the permission to read system settings, the **Payment** tab also shows the **Prepaid Cards** and **Invoices** sub-tabs read-only and opens on Prepaid Cards. They hold the company-wide **Low Credit Notice Threshold**, **Payment Terms (days)**, **Monthly Fleet Invoice Day**, and **Attach the PDF to Driver Invoice Emails**. A notice says that only users with access to all sites can change them. The **Invoice Seller Details** and **Invoice Payment Information** cards of the Invoices sub-tab are hidden.
 
-The dashboard hides these controls from a site-restricted user. A page opened by its address shows **Access to every site required** or returns to an allowed page. The API answers these requests as if the item does not exist (404). Users with the read permission can still view pricing groups, tariffs, holidays, and notification templates.
+The dashboard hides these controls from a site-restricted user. A page opened by its address shows **Access to Every Site Required** or returns to an allowed page. The API answers these requests as if the item does not exist (404). Users with the read permission can still view pricing groups, tariffs, holidays, and notification templates.
 
 ### Reports
 

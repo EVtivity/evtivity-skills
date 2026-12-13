@@ -39,16 +39,18 @@ Live updates refresh the numbers as stations and sessions change. Today's number
 
 ### Customize the Live Dashboard
 
-Each user can arrange the charts of the Live dashboard. The stat cards stay in their fixed order and cannot be moved or hidden. The layout is saved on the server for your account, so it follows you to every browser.
+Each user can arrange the panels of the Live dashboard: the charts, lists and tables, **Active Insights**, **Load Management**, **Site Layout**, the fleet charts and the finance charts and tables. The stat cards stay in their fixed order and cannot be moved or hidden. This covers the charging stat rows, the financial row, the fleet cards and the **Finance** stat rows. The layout is saved on the server for your account, so it follows you to every browser.
 
-1. In Live mode, click the **Customize** button (the sliders icon next to the mode toggle). Every chart shows a drag handle and a hide button.
-2. Drag a chart by its handle to move it. With the keyboard, press Space or Enter on the handle, move it with the arrow keys, and press Space or Enter to drop it (Escape cancels).
-3. Click the hide button of a chart to hide it. Hidden charts are listed under **Hidden** in the bar above the dashboard. Click one there to show it again.
+1. In Live mode, click the **Customize** button (the sliders icon next to the mode toggle). Every panel shows a hide button. On a computer or tablet, every panel also shows a drag handle. On a phone, it shows up and down arrow buttons instead.
+2. Move a panel:
+   - Drag it by its handle. With the keyboard, press Space or Enter on the handle, move it with the arrow keys, and press Space or Enter to drop it (Escape cancels).
+   - On a phone, tap its up or down arrow to move it one place.
+3. Click the hide button of a panel to hide it. Hidden panels are listed under **Hidden** in the bar above the dashboard. Click one there to show it again. It moves to the top of the panels, right under the bar, so you see it at once.
 4. Click the button again (now a check icon, **Done**) to leave customize mode.
 
-**Reset Layout** in the customize bar removes your saved layout after a confirmation, and the Live dashboard returns to the default chart order with the default charts. When your layout cannot be saved, the dashboard shows an error and keeps the previous layout.
+**Reset Layout** in the customize bar removes your saved layout after a confirmation, and the Live dashboard returns to the default panel order with the default panels. When your layout cannot be saved, the dashboard shows an error and keeps the previous layout.
 
-The layout only orders and hides charts. It never shows a chart your permissions do not allow, and such charts are not offered in the **Hidden** list. Historical and Trend modes keep the default order and show all their charts, whatever you hide in Live mode.
+The layout only orders and hides panels. It never shows a panel your permissions do not allow, and such panels are not offered in the **Hidden** list. Historical and Trend modes keep the default order and show all their charts, whatever you hide in Live mode.
 
 ![Dashboard in customize mode](https://www.evtivity.com/screenshots/csms/dashboard-customize.png)
 
@@ -73,6 +75,8 @@ The dashboard displays three rows of stat cards.
 **Charging Units** shows when a station of your sites has [units](https://www.evtivity.com/docs/csms/stations#units), right after **Total Stations**. Without units, the dashboard shows no such card. It counts the physical chargers of the accepted stations. A station without [units](https://www.evtivity.com/docs/csms/stations#units) counts as one. A station with units counts each unit that has an EVSE in service, plus one when it has EVSEs in service without a unit. For example, one station with 8 boxes of 2 EVSEs shows **Total Stations** 1, **Charging Units** 8 and **Total Ports** 16.
 
 **OCPP and Infrastructure**: Connected stations, uptime percentage over the last 30 days, average ping latency, ping success rate. The ping cards show only to users with access to all sites.
+
+Every card in a Dashboard row has the height of the tallest card in that row, so the titles, values and notes line up.
 
 **Financials**: **Total Revenue (incl. tax)** and **Today's Revenue (incl. tax)**, transaction count, **Revenue/Session**, **Total Revenue (excl. tax)**, **Total Tax Collected**, total electricity cost, and **Total Profit**, each with a today value. This row shows only to users with the payments permission. On a phone, the financial cards scroll sideways, one group at a time. Electricity cost and profit are populated from the per-site electricity rate periods configured on each site's Electricity Rates tab. See [Sites](https://www.evtivity.com/docs/csms/sites) for how to configure rate periods.
 
@@ -170,11 +174,11 @@ The card updates live, like the Layout tab. It shows the same live power on the 
 
 Pick the site in the list at the top of the card. Your choice is saved with your dashboard layout and follows you to every browser. Until you pick one, the card shows the first of your sites that has stations. When the site you picked is deleted or you lose access to it, the card shows that site instead and says so. The list shows only the sites you can access.
 
-The card needs the `sites:read` permission. Like the other charts, you can move or hide it in [customize mode](#customize-the-live-dashboard). The 3D view renders only while the card is on screen and the browser tab shows. When the browser cannot show 3D (WebGL is not available), the card shows a note and the **Open Site Layout** link.
+The card needs the `sites:read` permission. Like the other panels, you can move or hide it in [customize mode](#customize-the-live-dashboard). The 3D view renders only while the card is on screen and the browser tab shows. When the browser cannot show 3D (WebGL is not available), the card shows a note and the **Open Site Layout** link.
 
 ## Fleets
 
-While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) sees the fleet cards on its Live dashboard. The **Fleet** search at the top picks one of its fleets. Clear it to see all of them. The **Date Range** next to it applies to every fleet card and chart.
+While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) sees the fleet cards on its Live dashboard. The fleet search in the **Fleets** section header picks one of its fleets. Clear it to see all of them. The date range next to it applies to every fleet card and chart. On a phone, the search and the date range stack under the heading.
 
 | Card | Shows |
 | --- | --- |
@@ -191,7 +195,13 @@ A fleet user with `sessions:read` also sees the **Charging Sessions** card: the 
 
 ## Finance
 
-Users with the `invoices:read` permission and access to all sites see the **Finance** block in Live mode: invoiced and received money for a date range, outstanding and overdue amounts, revenue by month, outstanding by age, overdue invoices, and payments to assign. Fleet users do not see it. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) sees only this block. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) for each card.
+Users with the `invoices:read` permission and access to all sites see the **Finance** block in Live mode. Fleet users do not see it.
+
+- The **Finance** section header holds its own date range for the stat cards.
+- The stat cards show invoiced and received money for the date range, and the outstanding and overdue amounts. Each card is one link: click anywhere on it to open the matching filtered list of invoices or payments. A small arrow in its corner marks the link.
+- The **Revenue by Month**, **Outstanding by Age**, **Overdue Invoices** and **Payments to Assign** panels show by default. Like the other panels, you can move or hide them in [customize mode](#customize-the-live-dashboard).
+
+A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) sees only this block. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) for each card.
 
 ## Active Sessions
 

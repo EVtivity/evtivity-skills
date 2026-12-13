@@ -98,7 +98,16 @@ Assign a pricing group to the fleet. Fleet-level pricing applies to all fleet dr
 
 ### Billing
 
-Turn charge on account on or off for the fleet, choose who receives its invoices, and set its billing profile. See the Charge on Account section below.
+The **Billing** tab groups the fleet's billing in four sub-tabs:
+
+| Sub-tab | Holds |
+| --- | --- |
+| **Billing Settings** | The **Billing** card (charge on account and **Invoice To**), the **Billing Profile** card and the **Credit Limit** card. It opens first. |
+| **Unbilled Sessions** | The sessions not invoiced yet for a month, **Generate Invoice**, and the member invoices. Needs `invoices:read`. |
+| **Invoices** | The **Fleet Invoices** card: the fleet's invoices and credit notes. Needs `invoices:read`. |
+| **Usage Limits** | The **Usage Limits** card. |
+
+The page address keeps the sub-tab, so a reload or a shared link opens the same one. Opening another fleet tab and coming back opens **Billing Settings**. The **Credit Limit** card shows the credit used against the limit as a bar. See [Charge on Account](#charge-on-account) for each card.
 
 ![Fleet billing tab](https://www.evtivity.com/screenshots/csms/fleet-billing-tab.png)
 
@@ -242,7 +251,7 @@ Charge on account lets the drivers of a fleet charge without a card. Their sessi
 
 ### Turn It On
 
-1. Open the fleet and select the **Billing** tab.
+1. Open the fleet, select the **Billing** tab and the **Billing Settings** sub-tab.
 2. Click the **Charge on Account** switch.
 3. Confirm the change.
 
@@ -260,7 +269,7 @@ The **Drivers** tab has a **Charge on Account** switch for each member. Turn it 
 
 ### Billing Profile
 
-The **Billing Profile** card on the **Billing** tab sets who the fleet invoice goes to and how it is issued. Click **Edit** to change it.
+The **Billing Profile** card on the **Billing Settings** sub-tab of the **Billing** tab sets who the fleet invoice goes to and how it is issued. Click **Edit** to change it.
 
 - **Billing contacts**: the email addresses that receive the fleet invoice, one per line, up to 10.
 - **Legal name**, address and **VAT ID or tax ID**: the bill-to block printed on the invoice. Without a legal name the invoice uses the fleet name.
@@ -361,7 +370,7 @@ The credit left is the limit minus the ended sessions that are not paid yet and 
 
 To set the limit:
 
-1. Open the fleet and select the **Billing** tab.
+1. Open the fleet, select the **Billing** tab and the **Billing Settings** sub-tab.
 2. In the **Credit Limit** card, click **Edit**.
 3. Enter the **Credit limit** in the company currency. Leave it empty for no limit.
 4. Enter **Warning at (%)**: the percent of the limit at which the fleet is warned, from 1 to 99 (default 80).
@@ -398,7 +407,7 @@ Usage limits cap how much the fleet account is used. They count the fleet's acco
 
 To set them:
 
-1. Open the fleet and select the **Billing** tab.
+1. Open the fleet, select the **Billing** tab and the **Usage Limits** sub-tab.
 2. In the **Usage Limits** card, click **Edit**.
 3. Enter the limits you want. Leave a field empty for no limit.
 4. Click **Save**.
@@ -446,9 +455,11 @@ Each alert goes out once per limit and period. No alert goes out while **Enable 
 
 The fleet invoice bills the fleet's account sessions of one calendar month in the system time zone. You need the `invoices:read` permission to see it, `invoices:write` to issue and send it, and `creditNotes:write` to correct it with a credit note. Its payments are recorded on the [Payments](https://www.evtivity.com/docs/csms/payments) page.
 
-1. Open the fleet and select the **Billing** tab.
+1. Open the fleet, select the **Billing** tab and the **Unbilled Sessions** sub-tab.
 2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice. For a fleet with an invoice discount, the amounts are before the discount. The invoice applies the discount when it is issued.
 3. Click **Generate Invoice** and confirm.
+
+On a phone, the **Month** field and **Generate Invoice** share one row, and the button shows only its icon.
 
 ![Unbilled sessions of the fleet](https://www.evtivity.com/screenshots/csms/fleet-billing-unbilled.png)
 
@@ -456,7 +467,7 @@ The invoice bills every account session of the fleet that ended before the end o
 
 The invoice is issued at once, with no draft. It lists the sessions grouped by driver with a subtotal for each driver, and the tax of each session as it was charged. A fleet with reverse charge gets every line at 0% on its net instead. A session's idle fee shows as its own line under the session, with the idle minutes billed (for example "Idle fee, 25 min"); the session line shows the rest of the amount. It carries the bill-to block and the language of the billing profile, and is due after the profile's payment terms. Each month has one invoice per fleet: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a month with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`.
 
-The CSMS emails the invoice once, with the PDF attached, to the billing contacts (`invoice.FleetInvoice`). The PDF shows each driver's name and the stations, no other personal data. The **Fleet Invoices** card lists the fleet's invoices and credit notes. From there you download the PDF, **Send** the invoice again, **Mark Paid** when the fleet paid, or **Issue Credit Note** to correct it. A send without a billing contact is refused with `FLEET_BILLING_CONTACT_REQUIRED`.
+The CSMS emails the invoice once, with the PDF attached, to the billing contacts (`invoice.FleetInvoice`). The PDF shows each driver's name and the stations, no other personal data. The **Fleet Invoices** card on the **Invoices** sub-tab lists the fleet's invoices and credit notes. From there you download the PDF, **Send** the invoice again, **Mark Paid** when the fleet paid, or **Issue Credit Note** to correct it. A send without a billing contact is refused with `FLEET_BILLING_CONTACT_REQUIRED`.
 
 ![Fleet invoices](https://www.evtivity.com/screenshots/csms/fleet-billing-invoices.png)
 
@@ -470,9 +481,9 @@ A credit note cancels the whole invoice and is emailed to the billing contacts (
 
 The monthly run invoices every fleet with **Automatic monthly invoice** checked for the previous calendar month. From the **Monthly Fleet Invoice Day** (**Settings** > **Payment** > **Invoices**, 1 to 28, default 1, in the system time zone) to the end of the month, it checks every hour and issues the invoice of each such fleet that has no invoice for that month yet. The invoice is the same as one from **Generate Invoice**, and it is emailed to the billing contacts. A month with nothing to bill issues nothing. A fleet that no longer charges on account still gets its unbilled sessions invoiced. Each month gets its own invoice, which bills only the sessions that ended in that month. If the run missed a month, for example because the worker was down for the whole window, it bills the oldest missed month first and the next month on a later run.
 
-The run never issues a second invoice for a month, and it does not bill a month whose invoice was credited. After a credit note, generate the corrected invoice on the **Billing** tab.
+The run never issues a second invoice for a month, and it does not bill a month whose invoice was credited. After a credit note, generate the corrected invoice on the **Unbilled Sessions** sub-tab of the **Billing** tab.
 
-The run retries a failing fleet for about two and a half hours. Every active operator with the `invoices:write` permission then receives one `fleet.InvoiceRunFailed` notice per month that lists the fleets it could not finish, each with its last error: **invoice issued, email not sent** (open the invoice and use **Send**) or **not invoiced** (generate the invoice on the **Billing** tab). A fleet that fails later in the month comes in a later notice. The run does not try that fleet and month again.
+The run retries a failing fleet for about two and a half hours. Every active operator with the `invoices:write` permission then receives one `fleet.InvoiceRunFailed` notice per month that lists the fleets it could not finish, each with its last error: **invoice issued, email not sent** (open the invoice and use **Send**) or **not invoiced** (generate the invoice on the **Unbilled Sessions** sub-tab of the **Billing** tab). A fleet that fails later in the month comes in a later notice. The run does not try that fleet and month again.
 
 When an issued fleet invoice passes its due date unpaid, the billing contacts receive one payment reminder with the PDF attached (`invoice.FleetOverdue`). A fleet without billing contacts gets the reminder once a contact is added. The invoice page shows when the reminder was sent.
 
@@ -482,7 +493,7 @@ A fleet that charges on account can invoice each member instead of the fleet. Ea
 
 To choose the recipient:
 
-1. Open the fleet and select the **Billing** tab.
+1. Open the fleet, select the **Billing** tab and the **Billing Settings** sub-tab.
 2. In **Invoice To**, select **Each Driver**, or **Fleet** to go back to one fleet invoice.
 3. Click **Change** to confirm.
 
@@ -492,7 +503,7 @@ Invoicing each driver cannot be turned on while services of an earlier release a
 
 #### Driver Invoices
 
-The **Unbilled Sessions** card on the **Billing** tab shows a **Driver Invoices** table for the **Month** you pick. It lists each driver with unbilled sessions billed to them on account: the driver, the number of sessions, the total, and the member invoice the month already has. A **No Email** badge marks a driver without an email address. A **No Address** badge marks a driver without a billing address (street and city).
+The **Unbilled Sessions** card on the **Unbilled Sessions** sub-tab of the **Billing** tab shows a **Driver Invoices** table for the **Month** you pick. It lists each driver with unbilled sessions billed to them on account: the driver, the number of sessions, the total, and the member invoice the month already has. A **No Email** badge marks a driver without an email address. A **No Address** badge marks a driver without a billing address (street and city).
 
 - Click **Generate** on a row to issue the invoice of that driver and send it to the driver.
 - Click **Invoice All Members** to issue the invoices of every driver with unbilled sessions. The CSMS issues them in the background and sends each to its driver. The table updates as the invoices are issued.
@@ -522,7 +533,7 @@ When an issued member invoice passes its due date unpaid, the driver receives on
 An unbilled session can move between the fleet invoice and the member invoice of its driver.
 
 - On the session page, **Bill to Driver** moves a session from the fleet invoice to the driver's member invoice, and **Bill to Fleet** moves it back.
-- In the invoice preview on the **Billing** tab, **Bill to Driver** on a driver row moves that driver's unbilled sessions of the month to the member invoice, and **Bill All to Drivers** moves every driver's. On the member rows, **Bill to Fleet** and **Bill All to Fleet** move them back to the fleet invoice.
+- In the invoice preview on the **Unbilled Sessions** sub-tab of the **Billing** tab, **Bill to Driver** on a driver row moves that driver's unbilled sessions of the month to the member invoice, and **Bill All to Drivers** moves every driver's. On the member rows, **Bill to Fleet** and **Bill All to Fleet** move them back to the fleet invoice.
 
 A session moves only while it is on no invoice, its driver is still a member of the fleet, and the fleet bills on account. A session of an issued invoice needs a credit note first: the credit note releases it. Each move is recorded in the session history. Moving sessions needs the `payments:write` permission and access to all sites.
 

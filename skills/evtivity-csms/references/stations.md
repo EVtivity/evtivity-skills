@@ -10,6 +10,8 @@ Stations represent physical charging hardware that communicates with the CSMS ov
 
 ![Stations list](https://www.evtivity.com/screenshots/csms/stations-list.png)
 
+The search matches any part of a station's station ID, internal ID, model, serial number, site name or vendor name. It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
+
 The list shows each station's connectors as icons. For a station with [units](#units), the icons are grouped by unit and the unit count, such as **8 Units**, shows under the model.
 
 ![Stations list with a station divided into units](https://www.evtivity.com/screenshots/csms/stations-list-units.png)
@@ -261,7 +263,7 @@ Station performance metrics including uptime percentage, utilization, total sess
 
 ### Sessions
 
-Paginated list of all charging sessions for this station. Filterable by status and date range.
+Paginated list of all charging sessions for this station. Filterable by status and date range. The tab shows to users with `sessions:read`.
 
 ![Station sessions tab](https://www.evtivity.com/screenshots/csms/station-sessions-tab.png)
 
@@ -448,7 +450,7 @@ View the active tariff resolved for this station, the pricing formula breakdown,
 
 ### Local Auth List
 
-Manage the station's local authorization list. Add driver tokens, remove entries, and push the curated list to the station via OCPP SendLocalList. Changes are database-only until you explicitly push. See [Tokens](https://www.evtivity.com/docs/csms/tokens) for token management.
+Manage the station's local authorization list. Add driver tokens, remove entries, and push the curated list to the station via OCPP SendLocalList. Changes are database-only until you explicitly push. The tab shows to users with `stations:read` and `tokens:read`. See [Tokens](https://www.evtivity.com/docs/csms/tokens) for token management.
 
 ![Station local auth list tab](https://www.evtivity.com/screenshots/csms/station-local-auth-tab.png)
 

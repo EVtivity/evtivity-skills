@@ -10,7 +10,7 @@ A fleet manager is a CSMS user who sees only the fleets assigned to them: when a
 
 - Turn on **Enable Fleet** (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)). While it is off, a fleet manager sees only a page saying fleet management is turned off.
 - [Create the fleet](https://www.evtivity.com/docs/csms/fleets#create-a-fleet) and add its members on the **Drivers** tab.
-- To bill the fleet for its charging, turn on [charge on account](https://www.evtivity.com/docs/csms/fleets#charge-on-account) on the **Billing** tab, fill in the billing profile, and set a [credit limit](https://www.evtivity.com/docs/csms/fleets#credit-limit) if you want one.
+- To bill the fleet for its charging, turn on [charge on account](https://www.evtivity.com/docs/csms/fleets#charge-on-account) on the **Billing Settings** sub-tab of the **Billing** tab, fill in the billing profile, and set a [credit limit](https://www.evtivity.com/docs/csms/fleets#credit-limit) if you want one.
 
 ## 1. Add the Fleet's RFID Cards
 
@@ -60,11 +60,11 @@ The **Sessions** tab lists the sessions billed to the fleet at every site. Filte
 
 ## 7. Download the First Invoice
 
-Fleet invoices show on the **Billing** tab once they are issued: each month by the monthly run when **Automatic monthly invoice** is on in the billing profile, or when an operator clicks **Generate Invoice**. The tab also shows the credit limit and the sessions not invoiced yet.
+Fleet invoices show on the **Invoices** sub-tab of the fleet's **Billing** tab once they are issued: each month by the monthly run when **Automatic monthly invoice** is on in the billing profile, or when an operator clicks **Generate Invoice**. The **Billing Settings** sub-tab shows the credit limit, and the **Unbilled Sessions** sub-tab shows the sessions not invoiced yet.
 
 ![Fleet Billing tab](https://www.evtivity.com/screenshots/csms/fleet-guide-billing.png)
 
-With the **Manage Fleet Billing Profile** permission (`fleetBilling:write`), which you grant on the user's **Permissions** tab, the fleet manager edits the fleet's billing profile on the same tab: invoice contacts, company name and address, VAT ID or tax number, and invoice language. You are notified when the VAT ID changes.
+With the **Manage Fleet Billing Profile** permission (`fleetBilling:write`), which you grant on the user's **Permissions** tab, the fleet manager edits the fleet's billing profile on the **Billing Settings** sub-tab: invoice contacts, company name and address, VAT ID or tax number, and invoice language. You are notified when the VAT ID changes.
 
 Click an invoice to open it and click **Download** for its PDF.
 
@@ -81,7 +81,7 @@ The driver accepts in the driver portal, or creates an account from the email li
 
 ## 9. Set Usage Limits
 
-With `fleetBilling:write`, the fleet manager sets the fleet's usage limits in the **Usage Limits** card of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
+With `fleetBilling:write`, the fleet manager sets the fleet's usage limits on the **Usage Limits** sub-tab of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleets#usage-limits).
 
 ## What a Fleet Manager Cannot Do
 

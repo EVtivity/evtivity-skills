@@ -18,7 +18,8 @@ Opening the tab fetches nothing: it shows what was stored by the last **Refresh*
 
 | Action | Needs |
 |---|---|
-| Open the tab, **Refresh**, **Look Up Again** | `stations:read` and access to the station's site |
+| Open the tab | `stations:read` and access to the station's site |
+| **Refresh**, **Look Up Again** | `stations:read` and access to the station's site. A role that cannot hold `stations:write` cannot use them, and the CSMS hides them from it. |
 | **Confirm SIM** | `stations:write` and access to every site |
 | **Reset Network**, **Detach SIM**, **Read Device Model**, editing the ICCID | `stations:write` and access to the station's site |
 | **View SIM** | `sims:read`, and a confirmed attachment or access to every site |

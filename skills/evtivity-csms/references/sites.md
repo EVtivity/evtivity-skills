@@ -10,6 +10,8 @@ A site represents a physical location (parking garage, office building, retail c
 
 ![Sites list](https://www.evtivity.com/screenshots/csms/sites-list.png)
 
+The search matches any part of a site's ID, name, address, city, state, postal code or country, or the **Location** the list shows (for example `Springs, NY`). It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
+
 ## Create a Site
 
 1. Navigate to **Sites** in the sidebar.
@@ -70,7 +72,7 @@ Site performance metrics including total stations, uptime percentage, utilizatio
 
 ### Sessions
 
-Paginated list of all charging sessions across stations at this site. Filterable by status and date range.
+Paginated list of all charging sessions across stations at this site. Filterable by status and date range. The tab shows to users with `sessions:read`.
 
 ![Site sessions tab](https://www.evtivity.com/screenshots/csms/site-sessions-tab.png)
 
