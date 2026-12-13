@@ -64,7 +64,7 @@ The detail page has the following tabs:
 - **Details** - station, EVSE, driver, token (linked to its detail page when bound), time range, current status, and the cancel action.
 - **Session** - the linked charging session when one exists (status `in_use` or `used`).
 - **History** - paginated `reservation_audit_log` with the action (see the table below), the actor name (operator or driver, linked to their detail page), and a field-by-field diff of `driverId`, `tokenId`, `evseId`, `expiresAt`, and `status`.
-- **OCPP Logs** - the OCPP ReserveNow / CancelReservation commands the CSMS dispatched for this reservation, with their results.
+- **OCPP Logs** - the OCPP ReserveNow / CancelReservation commands the CSMS dispatched for this reservation, with their results. RFID card values in the commands show as `[redacted]` without `tokens:read`, and costs, prices, and display message text without `sessions:read`.
 - **AI Insights** - the AI insights about the reservation, for users with the `aiInsights:read` permission while AI Insights are on.
 
 ## Audit Trail
