@@ -88,7 +88,22 @@ A fleet invoice totals 1,190.00 EUR (1,000.00 net plus 19% tax of 190.00). It is
 
 The Dashboard shows a **Finance** block in the Live view for the Finance Manager only: users who hold the `invoices:read` permission, have access to every site and have no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
 
-A Finance Manager with the `payments:read` permission also sees the financial row of the Dashboard above the block: revenue with and without tax, tax collected, transactions, revenue per session, electricity cost, profit and billed on account. See [Dashboard](https://www.evtivity.com/docs/csms/dashboard#stat-cards). That row counts session revenue. The **Finance** block counts invoices and payments, so no figure shows twice.
+A Finance Manager with the `payments:read` permission also sees twelve revenue cards above the **Invoiced** card, in two rows of six (they wrap on smaller screens). They follow the block's **Date Range** and count session revenue: charging sessions and reservation fees, less refunds, by the session start or fee charge. Admins and operators see the financial row of the Dashboard instead (see [Dashboard](https://www.evtivity.com/docs/csms/dashboard#stat-cards)). The other **Finance** cards count invoices and payments, so no figure shows twice.
+
+| Card | Shows |
+|---|---|
+| Revenue (incl. tax) | Session revenue in the period, tax included |
+| Revenue per Day (incl. tax) | That revenue divided by the number of days in the period |
+| Revenue/Session | Average revenue of a completed session in the period |
+| Transactions | Billed sessions and reservation fee charges in the period |
+| Revenue (excl. tax) | Session revenue in the period without tax |
+| Revenue per Day (excl. tax) | That revenue divided by the number of days |
+| Tax Collected | Tax included in the revenue of the period |
+| Tax per Day | That tax divided by the number of days |
+| Electricity Cost | Electricity cost of the sessions started in the period, from the site electricity rates |
+| Electricity Cost per Day | That cost divided by the number of days |
+| Profit | Revenue without tax minus the electricity cost. Sessions without an electricity cost, and unpaid account sessions until their invoice is paid, are left out. |
+| Profit per Day | That profit divided by the number of days |
 
 The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency and include tax. Invoices and payments in another currency are left out of the figures.
 
@@ -123,7 +138,7 @@ A Finance Manager sees these sidebar entries:
 
 | Entry | Access |
 |---|---|
-| Dashboard | The financial row and the finance cards |
+| Dashboard | The revenue cards and the finance cards |
 | Sessions | Read only, to see the sessions an invoice bills |
 | Drivers | Read only, to see who an invoice belongs to |
 | Fleets | Read only, the fleet billing details (while fleets are on) |
