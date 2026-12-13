@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -291,6 +291,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_ALREADY_REVERSED` | 409 | The payment was already reversed |
 | `PAYMENT_CONFIG_NOT_FOUND` | 404 | No payment config for this site |
 | `PAYMENT_CURRENCY_MISMATCH` | 400 | The payment and the invoice are in different currencies |
+| `PAYMENT_CURRENCY_UNSUPPORTED` | 400 | The currency is neither the company currency nor a supported currency |
 | `PAYMENT_FAILED` | 400 | Payment failed |
 | `PAYMENT_METHOD_IN_USE` |  | Payment method is in use by an active charging session |
 | `PAYMENT_METHOD_NOT_FOUND` | 404 | Payment method not found |
@@ -298,6 +299,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_NOT_CONFIGURED` | 400 | Payment not configured for this station |
 | `PAYMENT_NOT_FOUND` | 404 | No payment record for this session |
 | `PAYMENT_OPERATION_PENDING` | 409 | The payment has an operation waiting for the provider's confirmation. Try again later. |
+| `PAYMENT_PAYER_MISMATCH` | 409 | The invoice is billed to another payer than the payment. Confirm the allocation to another payer |
 | `PAYMENT_PREAUTH_FAILED` | 402 | Payment authorization declined |
 | `PAYMENT_PROVIDER_CONNECTION_FAILED` | 400 | Payment provider connection test failed |
 | `PAYMENT_PROVIDER_NOT_CONFIGURED` | 400, 409 | Payment provider is not configured |
@@ -305,6 +307,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_PROVIDER_UPGRADE_PENDING` | 409 | A process older than v0.1.38 is still connected. Finish the upgrade, then select Adyen. |
 | `PAYMENT_RECORD_NOT_RECOVERABLE` | 409 | Payment record is not in a recoverable state |
 | `PAYMENT_REFUND_EXCEEDS_REMAINDER` | 409 | The refund is more than the payment has left |
+| `PAYMENT_REQUEST_ID_REUSED` | 409 | The request ID was already used for another payment. Start a new payment |
 | `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this charger changed. The payment form was reloaded. Please pay again. |
 | `PAYMENT_TERMINAL_BUSY` | 409 | The payment terminal already has a payment in progress |
 | `PAYMENT_TERMINAL_DEVICE_TAKEN` | 409 | This device is already registered as a payment terminal |

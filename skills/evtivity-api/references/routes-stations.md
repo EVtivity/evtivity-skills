@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -10,6 +10,8 @@ A `write` permission includes `read` for the same resource.
 
 | Method | Path | Permission | Summary |
 |---|---|---|---|
+| GET | `/v1/lookups/stations` | stations:search | Search station names for a picker |
+| GET | `/v1/lookups/stations/{id}` | stations:search | Read the station ID of one station for a picker |
 | GET | `/v1/stations` | stations:read | List all stations |
 | POST | `/v1/stations` | stations:write | Create a new station |
 | GET | `/v1/stations/{id}` | stations:read | Get a station by ID |
@@ -22,7 +24,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/stations/{id}/evses` | stations:write | Add an EVSE with connectors to a station |
 | PATCH | `/v1/stations/{id}/evses/{evseId}` | stations:write | Update connectors on an EVSE |
 | DELETE | `/v1/stations/{id}/evses/{evseId}` | stations:write | Delete an EVSE and all its connectors |
-| POST | `/v1/stations/{id}/evses/{evseId}/refresh-status` | stations:read | Force the station to re-report this EVSE's connector status |
+| POST | `/v1/stations/{id}/evses/{evseId}/refresh-status` |  | Force the station to re-report this EVSE's connector status |
 | POST | `/v1/stations/{id}/evses/{evseId}/stop-active-session` |  | Force-stop the active charging session on this EVSE |
 | POST | `/v1/stations/{id}/evses/{evseId}/connectors` | stations:write | Add a connector to an EVSE |
 | DELETE | `/v1/stations/{id}/evses/{evseId}/connectors/{connectorId}` | stations:write | Delete a connector from an EVSE |
@@ -77,7 +79,7 @@ A `write` permission includes `read` for the same resource.
 | PUT | `/v1/stations/{id}/evses/{evseId}/unit` | stations:write | Move an EVSE into a unit |
 | GET | `/v1/stations/{id}/sim` | stations:read | Get a station's SIM |
 | GET | `/v1/stations/{id}/sim/timeline` | stations:read | Get a station's connectivity timeline |
-| POST | `/v1/stations/{id}/sim/refresh` | stations:read | Refresh a station's SIM data |
+| POST | `/v1/stations/{id}/sim/refresh` |  | Refresh a station's SIM data |
 | POST | `/v1/stations/{id}/sim/network-reset` | stations:write | Reset a station's SIM network |
 | POST | `/v1/stations/{id}/sim/attachment/confirm` | stations:write | Confirm a station's SIM attachment |
 | DELETE | `/v1/stations/{id}/sim/attachment` | stations:write | Detach a station's SIM |
