@@ -1,6 +1,6 @@
 # EVtivity API routes: Payments
 
-Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -22,13 +22,13 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/settings/stripe/payment-method-domain` | settings.payment:write | Register the portal domain with Stripe |
 | GET | `/v1/sites/payment-configs` | payments:read | List all site payment configurations |
 | GET | `/v1/drivers/{id}/payment-methods` | payments:read | List payment methods for a driver |
-| POST | `/v1/drivers/{id}/payment-methods` | payments:write | Save a payment method for a driver |
-| POST | `/v1/drivers/{id}/payment-methods/setup-intent` | payments:write | Create a Stripe setup intent for a driver |
-| POST | `/v1/drivers/{id}/payment-methods/setup/submit` | payments:write | Submit a card collected for a driver by the payment provider card UI |
-| POST | `/v1/drivers/{id}/payment-methods/setup/details` | payments:write | Continue a card setup for a driver after a client action |
-| DELETE | `/v1/drivers/{id}/payment-methods/{pmId}` | payments:write | Delete a payment method for a driver |
-| PATCH | `/v1/drivers/{id}/payment-methods/{pmId}/default` | payments:write | Set a payment method as default for a driver |
-| POST | `/v1/sessions/{id}/pre-authorize` | payments:write | Pre-authorize a payment for a charging session |
+| POST | `/v1/drivers/{id}/payment-methods` |  | Save a payment method for a driver |
+| POST | `/v1/drivers/{id}/payment-methods/setup-intent` |  | Create a Stripe setup intent for a driver |
+| POST | `/v1/drivers/{id}/payment-methods/setup/submit` |  | Submit a card collected for a driver by the payment provider card UI |
+| POST | `/v1/drivers/{id}/payment-methods/setup/details` |  | Continue a card setup for a driver after a client action |
+| DELETE | `/v1/drivers/{id}/payment-methods/{pmId}` |  | Delete a payment method for a driver |
+| PATCH | `/v1/drivers/{id}/payment-methods/{pmId}/default` |  | Set a payment method as default for a driver |
+| POST | `/v1/sessions/{id}/pre-authorize` |  | Pre-authorize a payment for a charging session |
 | POST | `/v1/sessions/{id}/capture` | payments:write | Capture a pre-authorized payment for a session |
 | POST | `/v1/sessions/{id}/refund` | payments:write | Refund a captured payment for a session |
 | GET | `/v1/reservations/{id}/fee-payments` | payments:read | List the fee payments of a reservation |

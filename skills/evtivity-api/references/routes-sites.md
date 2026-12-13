@@ -1,6 +1,6 @@
 # EVtivity API routes: Sites
 
-Generated from EVtivity CSMS v0.1.54-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 5ef50280e10a) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -43,6 +43,8 @@ A `write` permission includes `read` for the same resource.
 | PATCH | `/v1/sites/{id}/electricity-rates/{periodId}` | sites:write | Update an electricity rate period |
 | DELETE | `/v1/sites/{id}/electricity-rates/{periodId}` | sites:write | Delete an electricity rate period |
 | POST | `/v1/sites/{id}/electricity-cost/recalculate` | sites:write | Fill missing electricity costs from the site rates |
+| GET | `/v1/lookups/sites` | sites:search | Search site names for a picker |
+| GET | `/v1/lookups/sites/{id}` | sites:search | Read the name of one site for a picker |
 | GET | `/v1/sites/{id}/ocpp-messages` | stations:read | List the live OCPP messages of a site |
 | GET | `/v1/sites/{id}/simulation` | stations:read | Get the automatic simulation of a site |
 | POST | `/v1/sites/{id}/simulation` | stations:write | Start the automatic simulation of a site |
