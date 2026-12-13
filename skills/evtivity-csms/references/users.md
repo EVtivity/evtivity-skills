@@ -81,7 +81,7 @@ EVtivity uses 98 granular permissions in `resource:action` format. Actions are `
 | reservations | Reservation management |
 | support | Support case management |
 | payments | The [Payments](https://www.evtivity.com/docs/csms/payments) page: recorded payments, credit card payments, and refunds (read), recording, assigning, refunding, and reversing payments, and Mark Paid (write) |
-| invoices | The [Invoices](https://www.evtivity.com/docs/csms/invoices) page, invoice detail, PDF, and the finance cards on the Dashboard (read), generating, resending, and voiding invoices (write) |
+| invoices | The [Invoices](https://www.evtivity.com/docs/csms/invoices) page, invoice detail, PDF, and the finance cards on the Dashboard of a user without the dashboard permission (read), generating, resending, and voiding invoices (write) |
 | creditNotes | Issuing a credit note (write, together with `invoices:read`). The read permission controls nothing on its own. |
 | pricing | Pricing groups and tariffs |
 | roaming | OCPI roaming management |
@@ -344,7 +344,7 @@ The **Finance Manager** role starts with these permissions, and a Finance Manage
 
 | Permission | Allows |
 |---|---|
-| `invoices:read`, `invoices:write` | View every invoice and credit note, the finance cards on the Dashboard, generate, resend, and void invoices |
+| `invoices:read`, `invoices:write` | View every invoice and credit note, the finance cards on the Dashboard (without `dashboard:read`), generate, resend, and void invoices |
 | `creditNotes:read`, `creditNotes:write` | Issue credit notes |
 | `payments:read`, `payments:write` | View every payment, record, assign, refund, and reverse payments, and mark invoices paid |
 | `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/reports#finance-exports) |

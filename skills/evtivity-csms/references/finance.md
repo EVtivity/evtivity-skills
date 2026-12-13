@@ -10,7 +10,7 @@ This page explains how EVtivity tracks money owed and money received, and where 
 
 Finance in the CSMS covers four things:
 
-- **Dashboard** - the finance cards show what you invoiced and received in a period, what is still owed, and what is overdue. See [Finance Cards on the Dashboard](#finance-cards-on-the-dashboard).
+- **Dashboard** - for a Finance Manager, the finance cards show what you invoiced and received in a period, what is still owed, and what is overdue. See [Finance Cards on the Dashboard](#finance-cards-on-the-dashboard).
 - **Invoices** - one list of every driver, fleet and fleet member invoice and every credit note, with its payment state and the amount still owed. See [Invoices](https://www.evtivity.com/docs/csms/invoices).
 - **Payments** - every payment in one list: payments you record, credit card payments of sessions and reservations, and refunds. See [Payments](https://www.evtivity.com/docs/csms/payments).
 - **Reports** - finance exports as CSV, Excel or a ZIP of invoice PDFs. See [Finance Exports](https://www.evtivity.com/docs/csms/reports#finance-exports).
@@ -86,7 +86,9 @@ A fleet invoice totals 1,190.00 EUR (1,000.00 net plus 19% tax of 190.00). It is
 
 ## Finance Cards on the Dashboard
 
-The Dashboard shows a **Finance** block in the Live view. It shows to users who hold the `invoices:read` permission and have access to every site. Fleet users do not see it. For admins and operators it appears below the charging cards and charts. For a Finance Manager it is the whole Dashboard.
+The Dashboard shows a **Finance** block in the Live view for the Finance Manager only: users who hold the `invoices:read` permission, have access to every site and have no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
+
+A Finance Manager with the `payments:read` permission also sees the financial row of the Dashboard above the block: revenue with and without tax, tax collected, transactions, revenue per session, electricity cost, profit and billed on account. See [Dashboard](https://www.evtivity.com/docs/csms/dashboard#stat-cards). That row counts session revenue. The **Finance** block counts invoices and payments, so no figure shows twice.
 
 The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency and include tax. Invoices and payments in another currency are left out of the figures.
 
@@ -121,7 +123,7 @@ A Finance Manager sees these sidebar entries:
 
 | Entry | Access |
 |---|---|
-| Dashboard | The finance cards only |
+| Dashboard | The financial row and the finance cards |
 | Sessions | Read only, to see the sessions an invoice bills |
 | Drivers | Read only, to see who an invoice belongs to |
 | Fleets | Read only, the fleet billing details (while fleets are on) |
