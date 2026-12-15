@@ -228,7 +228,8 @@ docker compose logs --tail 200 api worker | grep -i -E 'payment|webhook|stripe|a
 | Session stopped `MissingPaymentMethod`, 400 `PAYMENT_METHOD_REQUIRED` | The saved credit card belongs to a provider no longer set up | The driver adds a new credit card, or restore the old keys (payment-providers) |
 | "Payment processing is not available at this time." | `payments.provider` is `none` | Select a provider (payment-providers) |
 | 500 `WEBHOOK_NOT_CONFIGURED` | Signing secrets or Adyen webhook credentials not stored | Create the webhook again (stripe, adyen) |
-| 400 or 401 `WEBHOOK_SIGNATURE_INVALID` or `WEBHOOK_SIGNATURE_MISSING` | Wrong secret, or an Adyen event for another merchant account or environment | Recreate the webhook in the same mode (webhooks) |
+| 400 `WEBHOOK_SIGNATURE_INVALID` or 400 or 401 `WEBHOOK_SIGNATURE_MISSING` | Wrong secret, a Stripe event of the other mode than the key, or an Adyen event for another merchant account or environment | Recreate the webhook in the same mode (webhooks) |
+| 401 `WEBHOOK_AUTH_INVALID` | Wrong Adyen Basic auth username or password | Enter the same credentials in Adyen and in EVtivity (adyen) |
 | Stripe deliveries fail after an upgrade from v0.1.37 or earlier | Endpoint still on the removed `/v1/webhooks/stripe` | Move it to `/v1/webhooks/payments/stripe` (stripe) |
 | 409 `PAYOUT_ACCOUNT_NOT_READY` | Payout account not `active` | Finish onboarding, refresh (stripe) |
 | 409 `PAYMENT_PROVIDER_UPGRADE_PENDING` | An older process is connected | Finish the upgrade, wait 10 minutes (adyen) |
