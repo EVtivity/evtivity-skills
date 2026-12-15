@@ -51,7 +51,7 @@ EVtivity edits eight templates in the operator dashboard but only six MessageSta
 | `faulted`     | ConnectorStatus -> Faulted                         | Faulted      | 9004             |
 | `unavailable` | ConnectorStatus -> Unavailable                     | Unavailable  | 9005             |
 
-Slots 9004 and 9005 are pushed once at boot and persist on the station. Slots 9001, 9002, and 9003 are pushed when a `TransactionEvent` arrives and cleared when the transaction ends. On OCPP 2.0.1 stations, slots 9002 and 9003 use the `Charging` MessageState.
+Slots 9004 and 9005 are pushed at every boot and persist on the station. Slots 9001, 9002, and 9003 are pushed when a `TransactionEvent` arrives and cleared when the transaction ends. On OCPP 2.0.1 stations, slots 9002 and 9003 use the `Charging` MessageState.
 
 ### The refresh pipeline
 
@@ -68,6 +68,8 @@ A change to a setting that shows on the screens (the station message settings, c
 
 Every push is hashed and compared against the last value stored for that slot. Identical content is skipped, so Available `<->` Occupied churn during a quiet day doesn't flood the station with redundant `SetDisplayMessage` calls.
 
+A slot counts as pushed only when the station answers `Accepted`. On OCPP 1.6, a `DataTransfer` answer of `UnknownVendorId` or `UnknownMessageId` also counts, since the station will never take it. A refusal, an error, a timeout or a closed connection records nothing, so the next trigger sends the slot again. While the station stays connected, the CSMS retries a failed push after 30 seconds, 2 minutes and 10 minutes, then waits for the next trigger. At every boot the CSMS forgets what the station showed and sends every slot again.
+
 ### The editor
 
 Operators edit templates in **Settings -> Integrations & Features -> Messages**. The page is a two-pane editor:
@@ -77,7 +79,7 @@ Operators edit templates in **Settings -> Integrations & Features -> Messages**.
 
 Each state has a template per language: English, German, Spanish, Simplified Chinese, and Traditional Chinese. Stations show the templates in their site's display language, else the company display language.
 
-Every default state template starts with `{{brandLine}}`: the brand line setting, or the company name when it is empty. Variables include `{{brandLine}}`, `{{companyName}}`, `{{stationOcppId}}`, `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}`, and `{{elapsedFormatted}}`, plus computed helpers like `{{pricingDisplay}}`, which renders the active tariff in compact (`€0.30/kWh + €0.02/min`) or standard (`Energy: €0.30/kWh | Time: €0.02/min | Session: €2.00`) format depending on `stationMessage.pricingFormat`. Amounts are formatted in the company currency and the display language before they reach the template, so the body just references the variable. `{{elapsedFormatted}}` is the charging time in the display language: `1h 5m` in English and `1 Std., 5 Min.` in German.
+Every default state template starts with `{{brandLine}}`: the brand line setting, or the company name when it is empty. The default templates do not show the station ID. Add `{{stationOcppId}}` to a template to show it. Variables include `{{brandLine}}`, `{{companyName}}`, `{{stationOcppId}}`, `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}`, and `{{elapsedFormatted}}`, plus computed helpers like `{{pricingDisplay}}`, which renders the active tariff in compact (`€0.30/kWh + €0.02/min`) or standard (`Energy: €0.30/kWh | Time: €0.02/min | Session: €2.00`) format depending on `stationMessage.pricingFormat`. Amounts are formatted in the company currency and the display language before they reach the template, so the body just references the variable. `{{elapsedFormatted}}` is the charging time in the display language: `1h 5m` in English and `1 Std., 5 Min.` in German.
 
 Templates accept a limited set of Handlebars features: variables such as `{{energyKwh}}`, comments, and `{{#if}}` and `{{#unless}}` blocks on a single variable with an optional `{{else}}`. Helpers with arguments, partials, other blocks such as `{{#each}}`, parent paths (`../`) and `@` variables are not allowed. Saving a template that uses anything else is refused with the reason, and the preview stays empty for it.
 

@@ -70,7 +70,7 @@ The daily `log-retention-prune` job deletes rows older than these settings. Each
 
 ## Where to Change Them
 
-Open **Settings > Data Retention** in the CSMS. The tab groups the settings into **Operational Logs**, **Security and Audit**, **Sign-In Sessions and Tokens**, **AI** and **SIM Data**, and shows the range and the default of each one. Click **Save** to store the changed values. The tab needs access to every site. Without the `settings.system:write` permission the fields are read-only. See [Settings](https://www.evtivity.com/docs/csms/settings#data-retention).
+Open **Settings > Data Retention** in the CSMS. The tab groups the settings into **Operational Logs**, **Security and Audit**, **Sign-In Sessions and Tokens**, **AI** and **SIM Data**, and shows the range and the default of each one. Click **Save** to store the changed values. The tab needs access to every site. Without the `settings.system:write` permission the fields are read-only. The **AI** fields also need `settings.ai:write`. See [Settings](https://www.evtivity.com/docs/csms/settings#data-retention).
 
 The API offers the same settings at `GET` and `PUT /v1/settings/data-retention`, with a body such as `{ "logs.ocppMessage.retentionDays": 14 }`. Each value is a whole number of days in its range. See the [API reference](https://www.evtivity.com/api-reference).
 

@@ -101,6 +101,8 @@ Permissions are `resource:action`, with `read` and `write`. `write` includes `re
 | AI assistant, insights and their actions, usage, MCP | `aiAssistant:*`, `aiInsights:*`, `aiUsage:read`, `aiMcp:*` |
 | Settings tabs | `settings.system`, `settings.notification`, `settings.payment`, `settings.invoiceTemplates`, `settings.integrations`, `settings.security`, `settings.apiKeys`, `settings.firmware`, `settings.stationConfig`, `settings.smartCharging`, `settings.ai`, `settings.conformance` (each `:read` / `:write`) |
 
+Some generic settings keys need a second permission. `PUT`, `PATCH` and `DELETE /v1/settings/{key}` of an AI key (`ai.*`, `chatbotAi.*`, `supportAi.*`, `opsAi.*`, `driverAi.*`, `aiInsights.*`, `aiWorkers.*`) also need `settings.ai:write`, and `vdv463.enabled` needs `settings.integrations:write` (403 `INSUFFICIENT_PERMISSIONS`). Without `settings.ai:read`, `GET /v1/settings` leaves out the AI provider API keys.
+
 `*` stands for `read` and `write`. Give a script's API key only the permissions it needs.
 
 ## OCPP commands

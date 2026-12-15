@@ -881,6 +881,8 @@ Below the card, the tab embeds the Smart Charging Templates page. Create chargin
 
 **Permission:** `settings.ai:read` / `settings.ai:write`
 
+Changing an AI setting needs `settings.ai:write`, `settings.system:write` and access to every site. Without them the fields are read-only and **Save** is hidden. The API refuses a change of any AI setting without `settings.ai:write` (`403 INSUFFICIENT_PERMISSIONS`) and returns the stored provider API keys only to users with `settings.ai:read`.
+
 Configures the [AI assistant](https://www.evtivity.com/docs/csms/ai-assistant), the support case AI draft, driver support, [automatic insights](https://www.evtivity.com/docs/csms/ai-insights), [background AI workers](https://www.evtivity.com/docs/csms/ai-workers), and the [MCP server](https://www.evtivity.com/docs/integrations/mcp-server). The tab has seven tabs, one per function, in this order: **Providers and Keys**, **Assistant**, **Support Drafts**, **Driver Support**, **Automatic Insights**, **MCP**, and **Usage and Limits**.
 
 Each tab has its own link: `/settings?tab=ai&sub=<id>`, where `<id>` is `providers`, `assistant`, `support`, `driver`, `insights`, `mcp`, or `usage`. An unknown id opens **Providers and Keys**. Each tab starts with a short description of what it does. Each card has its own **Save** button. Rarely used options, such as base URLs, system prompts, and MCP origins, sit under **Advanced Options**. Unsaved changes stay when you switch to another tab.
@@ -1000,7 +1002,7 @@ The **AI Insights Scope** card chooses which sites and stations automatic insigh
 - **All Sites** (default) - every site and station, including ones added later.
 - **Selected Sites** - only the sites you turn on in the site list. The list is searchable and scrolls inside the card. Expand a site to see its stations, and turn off single stations of a selected site. A station switch is disabled while its site is not selected. New sites start unselected, and new stations follow their site. Stations without a site are not analyzed in this mode.
 
-Click **Save** to apply the changes. Sites and stations you take out of the scope get no new insights or suggested actions, their open insights are dismissed, and their waiting actions expire. The detail page of each [station](https://www.evtivity.com/docs/csms/stations#details) and [site](https://www.evtivity.com/docs/csms/sites#details) shows whether insights run there and why. **Suppress** is offered only for sites and stations in the scope. Changing the scope needs access to every site and the `settings.system:write` permission. The API is `GET` and `PUT /v1/settings/ai/insights-scope`.
+Click **Save** to apply the changes. Sites and stations you take out of the scope get no new insights or suggested actions, their open insights are dismissed, and their waiting actions expire. The detail page of each [station](https://www.evtivity.com/docs/csms/stations#details) and [site](https://www.evtivity.com/docs/csms/sites#details) shows whether insights run there and why. **Suppress** is offered only for sites and stations in the scope. Changing the scope needs access to every site and the `settings.system:write` and `settings.ai:write` permissions. The API is `GET` and `PUT /v1/settings/ai/insights-scope`.
 
 ![AI Insights Scope card](https://www.evtivity.com/screenshots/csms/settings-ai-insights-scope.png)
 
@@ -1078,7 +1080,7 @@ The same users also get these alerts as system notifications by email and SMS: *
 
 **Permission:** `settings.system:read` / `settings.system:write` and access to every site.
 
-Sets how many days the CSMS keeps each kind of stored data. A prune job deletes older rows at its next run. Without `settings.system:write` the fields are read-only and **Save** is hidden. Changes appear on the **History** tab.
+Sets how many days the CSMS keeps each kind of stored data. A prune job deletes older rows at its next run. Without `settings.system:write` the fields are read-only and **Save** is hidden. The fields of the **AI** card also need `settings.ai:write`, else they are read-only. Changes appear on the **History** tab.
 
 The tab starts with a warning: chaos mode and large networks need large storage. Every OCPP message is a row in `ocpp_message_logs` and every meter reading a row in `meter_values`, so both tables grow with the number of connected stations.
 
