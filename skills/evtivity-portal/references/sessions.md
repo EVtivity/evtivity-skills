@@ -105,6 +105,6 @@ Null or missing values display as `--`.
 
 ## Notes
 
-- The Activity page loads up to 100 sessions per month.
+- The session list of a month pages at the list page size the operator sets (10 rows by default).
 - Distance calculations depend on having a vehicle registered with a known efficiency rating.
 - Session costs are stored in cents and shown in the currency the session was billed in.

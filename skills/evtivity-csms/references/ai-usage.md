@@ -57,7 +57,7 @@ Open **Settings > AI** and select the **Usage and Limits** tab. It starts with t
 
 - **Month**: a dropdown of the last 24 months. The **Period** shows the start and end of the month you pick.
 - **Company**: the company's tokens this month against its budget.
-- **Sites**: tokens per site against each site's budget, 10 sites per page.
+- **Sites**: tokens per site against each site's budget, paged at the [list page size](https://www.evtivity.com/docs/csms/settings#list-page-size).
 - **Assistant (not site-specific)**: the last row of the **Sites** list, tokens that belong to no site, such as assistant and Explain tokens.
 - **By surface**: tokens per surface (Assistant, Support drafts, Driver support, Insights, Insight translations, Background workers), split into input, cached input, cache writes, output, and reasoning tokens.
 - **Top users**: the users with the most tokens this month. Driver support tokens count in the company, site, and surface totals, but drivers are never listed or named here.

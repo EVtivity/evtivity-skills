@@ -1063,7 +1063,7 @@ The maximum attachment size also applies to [support case](https://www.evtivity.
 
 Token budgets count input plus output tokens. Daily budgets run on UTC days, monthly budgets on calendar months in the system timezone.
 
-Below the limits, the tab shows the AI tokens of the company, each site, each surface, and the top users for the month you pick in **Month**. The **Sites** list shows 10 sites per page. This part needs the `aiUsage:read` permission and access to every site. See [AI Usage and Budgets](https://www.evtivity.com/docs/csms/ai-usage#usage-and-limits-tab).
+Below the limits, the tab shows the AI tokens of the company, each site, each surface, and the top users for the month you pick in **Month**. The **Sites** list pages at the [list page size](#list-page-size). This part needs the `aiUsage:read` permission and access to every site. See [AI Usage and Budgets](https://www.evtivity.com/docs/csms/ai-usage#usage-and-limits-tab).
 
 ![Usage and limits tab](https://www.evtivity.com/screenshots/csms/settings-ai-usage.png)
 
@@ -1114,6 +1114,22 @@ A value of 0 keeps the data forever for the settings whose range starts at 0. Se
 **Permission:** `settings.system:read` / `settings.system:write` and access to every site.
 
 The **System** tab holds the settings of the CSMS installation itself.
+
+### List page size
+
+The **List Page Size** card sets how many rows each paged list shows per page, in the CSMS and in the driver portal. The size follows the width of the screen:
+
+| Field | Screen width | Default |
+|---|---|---|
+| **Desktop** | 1280 pixels and wider | 10 |
+| **Tablet** | 768 to 1279 pixels | 10 |
+| **Mobile** | Narrower than 768 pixels | 10 |
+
+Each value is a whole number from 5 to 100. Click **Save** to store the changed values. Every user and every driver gets the new size within a minute, without signing in again. When a window crosses a width boundary, the list keeps its first row on screen and shows the page that holds it.
+
+Example: with **Desktop** 25 and **Mobile** 10, a list of 60 sessions has 3 pages on a laptop 1440 pixels wide (60 / 25, rounded up) and 6 pages on a phone (60 / 10).
+
+Changing these settings needs `settings.system:write` and access to all sites.
 
 ### Update check
 
