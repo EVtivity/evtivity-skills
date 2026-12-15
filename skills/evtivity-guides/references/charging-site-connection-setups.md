@@ -38,7 +38,7 @@ An on-site gateway relays the stations' OCPP messages to the CSMS and makes no d
 
 ## 4. A Local Controller with OCPP Chargers
 
-A Local Controller relays OCPP messages and can also act on its own, for example to impose charge limits on its stations (section 8.3). The controller has its own station identity without EVSEs or connectors, and it opens a connection to the CSMS for each station behind it. Each charger appears in EVtivity as one station. A controller that registers with its own identity appears as one more station with no EVSEs.
+A Local Controller relays OCPP messages and can also act on its own, for example to impose charge limits on its stations (section 8.3). The controller has its own station identity without EVSEs or connectors, and it opens a connection to the CSMS for each station behind it. Each charger appears in EVtivity as one station. In EVtivity, you register the controller on the **Local Controllers** page. It is not counted as a station. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers).
 
 ![Three chargers connect over OCPP to a Local Controller, which relays OCPP to the CSMS and sends its own limits to the chargers. The CSMS sees 3 stations, plus the controller as a station without EVSEs.](https://www.evtivity.com/images/docs-connection-setup-4.png)
 

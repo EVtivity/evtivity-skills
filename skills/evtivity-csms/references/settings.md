@@ -387,6 +387,9 @@ The tab also has:
 
 - **Enable Station Units** - lets a station group its EVSEs into physical units, for example a master box and its extenders under one OCPP connection. Each station then has the **This station has multiple physical units** checkbox on its pages. The setting is off by default. While it is off, no station can use units and the checkbox is hidden. You can turn it off only while no station uses units. See [Units](https://www.evtivity.com/docs/csms/stations#units).
 
+- **Enable Local Controllers** - shows the **Local Controllers** page and lets stations connect through a registered Local Controller. Off by default. While it is off, the CSMS does no local controller work. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers).
+- **Local Controller CA** - shows while **Enable Local Controllers** is on, to users with access to every site. The CA and its controller domain suffix that sign controller server certificates automatically. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
+
 ![Station settings with Enable Station Units](https://www.evtivity.com/screenshots/csms/settings-station.png)
 
 ### Roaming

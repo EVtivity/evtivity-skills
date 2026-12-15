@@ -94,6 +94,7 @@ The **System Events** tab groups them:
 - **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.InvoiceRunFailed`
 - **Fleet Invitations**: `fleet.InvitationNewDriver`, `fleet.InvitationAccepted`, `fleet.InvitationDeclined`, `fleet.InvitationExpired`
 - **Load Management Alerts**: `loadManagement.StationHeldCharging`
+- **Local Controller Alerts**: `localController.Offline`, `localController.Online`, `localController.CertificateExpiring`, `localController.Unregistered`
 - **Fleet Invoices**: `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` (email only)
 - **AI**: `ai.ProposalDigest` (email only)
 
@@ -102,6 +103,8 @@ The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amou
 The **Fleet Invitations** events go to the sender of an invitation when the driver accepts, declines or lets it expire. `fleet.InvitationNewDriver` goes to an invited address without a driver account, with a link to create one. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver).
 
 **Charging Station Not Load Managed** (`loadManagement.StationHeldCharging`) goes to the site's operators when stations that do not answer their limit put a circuit, panel, transformer or unit fuse over its limit. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-sharing#the-over-limit-alert).
+
+The **Local Controller Alerts** go to every active user with the `stations:write` permission and access to the controller's site: when a Local Controller goes offline and comes back, when its server certificate nears expiry, and when an unregistered station reports itself as a controller. See [Email Notifications](https://www.evtivity.com/docs/csms/local-controller-offline#email-notifications).
 
 The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleets#fleet-invoice).
 

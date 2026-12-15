@@ -1,0 +1,65 @@
+Generated from https://www.evtivity.com/docs/csms/local-controllers. Do not edit.
+
+# Local Controllers
+
+Learn what an OCPP Local Controller does, when a site needs one, and how to turn the feature on in the CSMS.
+
+This page explains what a Local Controller is, when to use one and how to turn the feature on.
+
+## Overview
+
+A Local Controller is a site gateway between your charging stations and the CSMS. The stations connect to the controller, and the controller relays every OCPP message between each station and the CSMS unchanged. When the internet connection of the site fails, the controller keeps the site running:
+
+- Drivers still start sessions with their RFID cards, checked against the controller's Local Authorization List and Authorization Cache.
+- The controller keeps sharing power among its stations within the last budget the CSMS sent.
+- The controller stores the transaction messages of its stations and sends them to the CSMS when the connection is back, so every session is billed.
+
+The stations behind a controller are its **members**. The CSMS stays the single authority for them: it sees each member as an ordinary station, sends every command to it through the controller, and sets the limits of the members.
+
+The **Local Controllers** page lists your registered controllers. Open it from **Local Controllers** in the navigation, below **SIMs**. It needs `stations:read`.
+
+## When to Use a Local Controller
+
+Use a Local Controller when a site must keep charging and billing correctly through internet outages, for example:
+
+- A bus or truck depot where vehicles must charge overnight even when the uplink fails.
+- A parking garage with a weak cellular connection, where drivers start sessions with RFID cards.
+- A site whose panel is smaller than the sum of its stations, so power sharing must continue offline.
+
+A site with a reliable connection and no shared panel limit does not need one. Each station can connect to the CSMS directly.
+
+## How It Works
+
+| Term | Meaning |
+|---|---|
+| Local Controller | The gateway at the site. In the CSMS it has its own OCPP identity, its own connection and a DNS name stations reach it at. |
+| Member | A station that connects through the controller. A member belongs to the controller's site and uses security profile 2 or 3. |
+| Member list | The list of stations the controller admits. The CSMS sends it after every membership change and when the controller boots. |
+| Server certificate | The TLS certificate stations check when they connect to the controller. It names only the controller's DNS name and is valid for at most 90 days. |
+| Local Controller CA | Your certificate authority (CA) that signs the controller server certificates automatically. |
+| Delegated panel | A panel of the site's load management tree whose stations the controller manages. The CSMS sends the controller one power budget for that panel. |
+
+Example: a depot has one controller, `lc01.depot.example.com`, and 12 stations on one 200 A panel at 400 V three-phase. The 12 stations join the controller as members. You delegate the panel to the controller. The CSMS sends the controller one budget of at most 200 A x 230 V x 3 phases = 138 kW, and the controller divides it among the 12 stations. When the uplink fails, the controller keeps the stations within that budget, and the sessions reach the CSMS when it is back.
+
+A controller does not appear in the station lists, counts, maps, reports or roaming publications. Its own station page, with its connection, logs and commands, opens from the controller page.
+
+A controller holds at most 200 members.
+
+## Turn On Local Controllers
+
+Local Controllers are off by default. While the setting is off, the **Local Controllers** page leaves the navigation, every local controller action answers `400 LOCAL_CONTROLLER_DISABLED`, and the CSMS does no controller work: it sends no member lists, signs no controller certificates and sends no controller alerts. A station that reports itself as a local controller boots as an ordinary station. Registered controllers and their members stay stored.
+
+1. Open **Settings** and click the **Integrations & Features** tab.
+2. Click the **Station** tab.
+3. On the **Local Controllers** card, turn on **Enable Local Controllers**.
+
+After you turn it on, the **Local Controller CA** card appears below the switch, and **Local Controllers** shows in the navigation.
+
+## Next Steps
+
+1. [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates): set up the Local Controller CA.
+2. [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register): add the controller before it connects.
+3. [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members): connect stations through the controller.
+4. [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing): hand a panel to the controller.
+5. [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline): what you see while a site is cut off.
+6. [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware): update stations and the controller.

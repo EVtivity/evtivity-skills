@@ -15,6 +15,35 @@ Hand-written part of the evtivity-csms skill (not generated from the website). T
 - Plug and Charge: Settings > Integrations & Features > Plug & Charge, pick Hubject, Manual or Local, **Test Connection**. While off, Certificates is hidden (routes 403).
 - Reports > Generate: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity or NEVI Compliance as CSV, PDF or XLSX, or on a schedule. CO2 needs a carbon region per site. NEVI needs 97% uptime, is always XLSX, excluded downtime per station: `GET /v1/nevi/excluded-downtime`.
 
+## Maintenance windows (`references/maintenance.md`)
+
+1. Site > Maintenance > **Schedule maintenance**. Choose Now or Scheduled, the end time, stations, message, reason and the session policy.
+2. The worker sends ChangeAvailability(Inoperative), shows the message, cancels overlapping reservations without a fee, and with **Stop gracefully** stops sessions. At the end it restores the stations.
+
+```bash
+curl -s "$EVTIVITY_API/v1/sites/<siteId>/maintenance/events" "${auth[@]}" \
+  -d '{"eventType":"one_off","plannedStartAt":"2026-10-10T02:00:00Z","plannedEndAt":"2026-10-10T04:00:00Z","activeSessionPolicy":"ignore","reason":"Panel work"}'
+```
+
+Confirm: the Maintenance History columns Taken Offline, Re-asserted and Restored. Reservations in the window fail with `409 RESERVATION_DURING_MAINTENANCE`. For one station with no end time, use Disable Station.
+
+
+## Reservations (`references/reservations.md`)
+
+- Reservations > Create Reservation: station, EVSE, driver, start and expiry. A future start is `scheduled` and sent at start time. Otherwise ReserveNow goes out now.
+- Enablement is global (`reservation.enabled`), per site and per station. Any off returns `403 RESERVATION_DISABLED`. A driver reservation needs a default card (`400 PAYMENT_METHOD_REQUIRED`).
+- Window errors: `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG` (`reservation.maxHours`, default 3), `RESERVATION_CONFLICT`.
+- Operator cancels charge a fee only with **Charge cancellation fee** ticked, inside the window.
+
+
+## Local Controllers (`references/local-controllers.md` and the `local-controller-*` pages)
+
+- Off by default: Settings > Integrations & Features > Station > **Enable Local Controllers**. While off, every `/v1/local-controllers` route answers `400 LOCAL_CONTROLLER_DISABLED`.
+- Register the controller before it connects (`POST /v1/local-controllers`). A controller is left out of every station list. Its own station page opens from the controller page.
+- A member joins from the controller's Members tab or the station page (Connect Through Local Controller). It must be at the controller's site, on security profile 2 or 3. OCPP 1.6 and offline stations need the address entered by hand.
+- A delegated panel refuses Departure Aware and every manual limit on members and the controller (`400 CHARGING_PROFILE_LOAD_MANAGED`).
+- Held transaction messages: fix the cause first, then Retry Held Messages.
+
 ## Firmware and station configurations (`references/firmware-updates.md`, `references/station-configurations.md`)
 
 - Firmware: Settings > Firmware Campaign > Create (name, HTTPS firmware URL, version, optional signing certificate and signature, set both or neither). Start Campaign sends UpdateFirmware to online stations. A failed install marks the station faulted until the next install or **Enable Station**.

@@ -1,6 +1,6 @@
 ---
 name: evtivity-csms
-description: "Operate the EVtivity operator dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing groups and tariffs, reservations, smart charging, load management, roaming, invoices and finance, reports, users, roles, settings. Use for daily dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
+description: "Operate the EVtivity dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing and tariffs, reservations, smart charging, load management, local controllers, roaming, invoices, finance, reports, users, roles, settings. Use for dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
 license: MIT
 metadata:
   evtivity-version: "0.1.54"
@@ -72,6 +72,13 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
+| Local Controllers, what and when, the switch | `references/local-controllers.md` | Settings > Integrations & Features > Station | `settings.system:write` |
+| Local Controller CA, automatic signing, Replace Certificate, Install CA on Members | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
+| Register a controller, its tabs, functions, Clear Flag | `references/local-controller-register.md` | Local Controllers | `stations:write` (+ `certificates:write` with a CA) |
+| Members, Connect Through Local Controller, Connect Directly | `references/local-controller-members.md` | Controller > Members, Station | `stations:write`, `settings.stationConfig:write` |
+| Delegated panel, local power sharing | `references/local-controller-power-sharing.md` | Controller > Load Management | `loadManagement:write`, `stations:write` |
+| Controller offline, held messages, alerts | `references/local-controller-offline.md` | Controller > Details | `stations:write` |
+| Serve From Local Controller, Update Controller | `references/local-controller-firmware.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
 | Station screen messages | `references/display-messages.md` | Station > Display Messages | `stations:write` |
 | Planned maintenance windows | `references/maintenance.md` | Site > Maintenance | `maintenance:write` |
@@ -139,18 +146,6 @@ curl -s -X POST "$EVTIVITY_API/v1/stations/<id>/approve" "${auth[@]}"
 
 Confirm: `onboardingStatus` is `accepted` in `GET /v1/stations/<id>`.
 
-### Maintenance windows (`references/maintenance.md`)
-
-1. Site > Maintenance > **Schedule maintenance**. Choose Now or Scheduled, the end time, stations, message, reason and the session policy.
-2. The worker sends ChangeAvailability(Inoperative), shows the message, cancels overlapping reservations without a fee, and with **Stop gracefully** stops sessions. At the end it restores the stations.
-
-```bash
-curl -s "$EVTIVITY_API/v1/sites/<siteId>/maintenance/events" "${auth[@]}" \
-  -d '{"eventType":"one_off","plannedStartAt":"2026-10-10T02:00:00Z","plannedEndAt":"2026-10-10T04:00:00Z","activeSessionPolicy":"ignore","reason":"Panel work"}'
-```
-
-Confirm: the Maintenance History columns Taken Offline, Re-asserted and Restored. Reservations in the window fail with `409 RESERVATION_DURING_MAINTENANCE`. For one station with no end time, use Disable Station.
-
 ### Drivers, tokens and fleets (`references/drivers.md`, `references/tokens.md`, `references/fleets.md`, `references/local-auth-list.md`)
 
 - Drivers > Create Driver (name, email, phone, language). Emails are unique, case-insensitive (`409 DUPLICATE_EMAIL`).
@@ -177,13 +172,6 @@ Rules that trip agents:
 
 Confirm: the group Schedule tab, and the station Pricing tab or `GET /v1/stations/<id>/active-tariff`.
 
-### Reservations (`references/reservations.md`)
-
-- Reservations > Create Reservation: station, EVSE, driver, start and expiry. A future start is `scheduled` and sent at start time. Otherwise ReserveNow goes out now.
-- Enablement is global (`reservation.enabled`), per site and per station. Any off returns `403 RESERVATION_DISABLED`. A driver reservation needs a default card (`400 PAYMENT_METHOD_REQUIRED`).
-- Window errors: `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG` (`reservation.maxHours`, default 3), `RESERVATION_CONFLICT`.
-- Operator cancels charge a fee only with **Charge cancellation fee** ticked, inside the window.
-
 ### Smart charging and load management (`references/smart-charging.md`, `references/load-management-how-it-works.md`, `references/load-management.md`, `references/load-management-sharing.md`, `references/load-management-limit-methods.md`)
 
 - Smart charging: Settings > Smart Charging > Create. Pick a purpose, Absolute or Recurring, stack level, periods and a target filter. Check **Matching Stations**, then **Push to Stations**.
@@ -206,7 +194,7 @@ Confirm: push history per station (Accepted, Rejected, Failed), the Load Mgmt po
 
 ### Other pages (`references/more-workflows.md`)
 
-Notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read `references/more-workflows.md` for the steps and the rules that trip agents, then the page reference from the Router.
+Maintenance windows, reservations, Local Controllers, notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read `references/more-workflows.md` for the steps and the rules that trip agents, then the page reference from the Router.
 
 ## References
 

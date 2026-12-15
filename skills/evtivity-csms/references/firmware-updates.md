@@ -37,6 +37,8 @@ Firmware campaigns follow a draft-to-completion lifecycle:
 | Install Time | When the station installs the firmware. It downloads first and installs at this time. Must be in the future. Empty installs right after the download. |
 | Signing Certificate (PEM) | Firmware Signing certificate for a signed update. See [Signed Firmware Updates](#signed-firmware-updates). |
 | Firmware Signature (base64) | Signature of the firmware file. Set together with the signing certificate. |
+| Serve From Local Controller | Shown while **Enable Local Controllers** is on. Each Local Controller downloads the file once and serves it to its member stations. See [Serve Firmware From the Controller](https://www.evtivity.com/docs/csms/local-controller-firmware#serve-firmware-from-the-controller). |
+| Firmware MD5 Checksum | The MD5 of the whole firmware file, 32 hexadecimal characters. Required with **Serve From Local Controller**. |
 
 Leave both signing fields empty for an unsigned update. See [Download Retries and Install Time](#download-retries-and-install-time) for how each OCPP version receives these settings.
 

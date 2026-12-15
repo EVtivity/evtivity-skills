@@ -12,6 +12,8 @@ Viewing the list needs `stations:read` and `tokens:read`, because the list shows
 
 ![Local auth list tab](https://www.evtivity.com/screenshots/csms/station-local-auth-tab.png)
 
+A Local Controller has the same **Local Auth List** tab on its page. See [Local Auth List of the Controller](https://www.evtivity.com/docs/csms/local-controller-offline#local-auth-list-of-the-controller).
+
 ## How It Works
 
 1. **Add tokens**
