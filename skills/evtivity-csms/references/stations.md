@@ -405,7 +405,7 @@ View and manage OCPP charging profiles on the station. Refresh profiles from the
 
 ### QR Codes
 
-Generate and download QR codes for each EVSE on the station. QR codes link to the driver portal charging flow at `/charge/:stationId/:evseId`.
+Generate and download QR codes for each EVSE on the station. QR codes link to the driver portal charging flow at `/charge/:stationId/:evseId`. With guest charging on, each code shows its link with a copy button.
 
 ![Station QR codes tab](https://www.evtivity.com/screenshots/csms/station-qr-tab.png)
 
@@ -434,7 +434,7 @@ To enable dynamic QR codes:
 3. Enter **Password length**, from 6 to 32 characters (default 8).
 4. Select **Enable**.
 
-The CSMS sends the station its `WebPaymentsCtrlr` settings: a URL template that points to the portal, the TOTP version, the validity, the length, and a new random shared secret. The card turns **On** only when the station accepts every setting. Each code then opens `/qr/:stationId/:evseId/:password/v1` on the portal.
+The CSMS sends the station its `WebPaymentsCtrlr` settings: a URL template that points to the portal, the TOTP version, the validity, the length, and a new random shared secret. The card turns **On** only when the station accepts every setting. Each code then opens `/qr/:stationId/:evseId/:password/v1` on the portal. The card shows the URL template with a copy button.
 
 You can select **Enable** before a support check. When the station answers that it does not know `WebPaymentsCtrlr`, or its last report shows the component as not available, the CSMS shows that the station does not support dynamic QR codes and stores nothing.
 

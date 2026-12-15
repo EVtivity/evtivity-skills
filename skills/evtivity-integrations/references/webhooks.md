@@ -39,7 +39,7 @@ Payment providers send events to one endpoint per provider. Both answer 200 only
 |---|---|---|
 | 400 | `WEBHOOK_SIGNATURE_MISSING` | No signature (Stripe) |
 | 400 | `WEBHOOK_SIGNATURE_INVALID` | Wrong signature, or an Adyen event for another merchant account or environment |
-| 401 | `WEBHOOK_SIGNATURE_MISSING`, `WEBHOOK_SIGNATURE_INVALID` | Adyen Basic auth credentials missing or wrong |
+| 401 | `WEBHOOK_SIGNATURE_MISSING`, `WEBHOOK_AUTH_INVALID` | Adyen Basic auth credentials missing or wrong |
 | 500 | `WEBHOOK_NOT_CONFIGURED` | The secrets are not stored yet. The provider retries later. |
 
 Settings > Payment can create both webhooks in the provider for you. The URL must be public HTTPS. See [Stripe](https://www.evtivity.com/docs/integrations/stripe#2-webhooks) and [Adyen](https://www.evtivity.com/docs/integrations/adyen#5-webhook) for the setup, the events, and local testing.

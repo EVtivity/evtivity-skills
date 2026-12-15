@@ -240,7 +240,7 @@ On a Depot, the **Fleet Readiness** tab lists the departures of the fleet vehicl
 
 ### QR Codes
 
-Generate and download QR codes for all stations and EVSEs at this site. QR codes link to the driver portal charging flow.
+Generate and download QR codes for all stations and EVSEs at this site. QR codes link to the driver portal charging flow. With guest charging on, each code shows its link with a copy button.
 
 ![Site QR codes tab](https://www.evtivity.com/screenshots/csms/site-qr-codes-tab.png)
 

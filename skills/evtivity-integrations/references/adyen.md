@@ -124,7 +124,7 @@ Every request must carry the Basic auth username and password, and every event i
 | Answer | When |
 |---|---|
 | 200 `[accepted]` | Every event verified. Each event is processed once, and a repeated delivery is acknowledged and skipped. |
-| 401 `WEBHOOK_SIGNATURE_MISSING` or `WEBHOOK_SIGNATURE_INVALID` | Basic auth credentials missing or wrong |
+| 401 `WEBHOOK_SIGNATURE_MISSING` or `WEBHOOK_AUTH_INVALID` | Basic auth credentials missing or wrong |
 | 400 `WEBHOOK_SIGNATURE_INVALID` | An event has a wrong HMAC signature, or the merchant account or live flag does not match |
 | 500 `WEBHOOK_NOT_CONFIGURED` | No HMAC key, username, or password stored. Adyen retries later. |
 

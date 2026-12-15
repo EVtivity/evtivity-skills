@@ -97,7 +97,7 @@ A Finance Manager with the `payments:read` permission also sees seven revenue ca
 | Transactions | Billed sessions and reservation fee charges in the period |
 | Revenue (excl. tax) | Session revenue in the period without tax |
 | Tax Collected | Tax included in the revenue of the period |
-| Electricity Cost | Electricity cost of the sessions started in the period, from the site electricity rates |
+| Electricity Cost | Electricity cost of the billed sessions in the revenue, from the site electricity rates. A paid account session counts on its invoice payment date, with its revenue. |
 | Profit | Revenue without tax minus the electricity cost. Sessions without an electricity cost, and unpaid account sessions until their invoice is paid, are left out. |
 
 The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency and include tax. Invoices and payments in another currency are left out of the figures.

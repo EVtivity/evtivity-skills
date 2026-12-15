@@ -87,7 +87,7 @@ On Helm, set `appSettings.sensitive.stripeWebhookSecret` and `appSettings.sensit
 
 Other events are acknowledged and ignored.
 
-EVtivity checks the `Stripe-Signature` header of every request against the platform secret, then the Connect secret. Until a secret and the Stripe keys are set, the endpoint answers 500 `WEBHOOK_NOT_CONFIGURED`, so Stripe retries later. A missing signature answers 400 `WEBHOOK_SIGNATURE_MISSING`, a wrong one 400 `WEBHOOK_SIGNATURE_INVALID`. Each event ID is processed once, and a repeated delivery is acknowledged and skipped. Stripe retries a failed delivery for up to three days in live mode, and a few times over a few hours in a sandbox.
+EVtivity checks the `Stripe-Signature` header of every request against the platform secret, then the Connect secret. Until a secret and the Stripe keys are set, the endpoint answers 500 `WEBHOOK_NOT_CONFIGURED`, so Stripe retries later. A missing signature answers 400 `WEBHOOK_SIGNATURE_MISSING`, a wrong one 400 `WEBHOOK_SIGNATURE_INVALID`. Each event ID is processed once, and a repeated delivery is acknowledged and skipped. Stripe retries a failed delivery for up to three days in live mode, and a few times over a few hours in a sandbox. An event of the other mode than the secret key, such as a test event on a live key, answers 400 `WEBHOOK_SIGNATURE_INVALID`.
 
 ## 3. Local Testing
 
