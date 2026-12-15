@@ -40,6 +40,8 @@ The notification dispatcher redacts sensitive content before persisting it to th
 
 The redaction applies to both subject and body fields. Other operator emails and audit log entries are unaffected.
 
+Request bodies in the API, CSMS and Portal tabs are stored with passwords, secrets, API keys, HMAC keys, one-time and recovery codes, private keys and settings values replaced by `[REDACTED]`. A CSV upload keeps only its size and row count. The list applies the same redaction again when it shows an entry.
+
 ## Retention
 
 Access logs and worker job logs are kept for 30 days by default (`logs.access.retentionDays`, `logs.workerJob.retentionDays`). Change them in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) for every retention setting and the prune jobs.
