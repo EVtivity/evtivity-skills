@@ -36,7 +36,7 @@ The fleet manager receives an invitation email with a link to set the password. 
 
 ## 4. Sign In and the Dashboard
 
-After setting the password, the fleet manager signs in to the CSMS and lands on the **Dashboard**, which shows the fleet's sessions, energy, and, with the `payments:read` permission, cost and credit limit used. A fleet picker and a date range apply to every card and chart. The fleet cards and charts show only to fleet users. Admins and operators use the [Fleets](https://www.evtivity.com/docs/csms/fleets) pages.
+After setting the password, the fleet manager signs in to the CSMS and lands on the **Dashboard**, which shows the fleet's sessions, energy, and, with the `payments:read` permission, cost and credit limit used. A fleet picker and a date range apply to every card and chart.
 
 ![Fleet manager Dashboard](https://www.evtivity.com/screenshots/csms/fleet-guide-dashboard.png)
 

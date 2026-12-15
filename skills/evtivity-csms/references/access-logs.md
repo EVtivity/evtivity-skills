@@ -40,8 +40,6 @@ The notification dispatcher redacts sensitive content before persisting it to th
 
 The redaction applies to both subject and body fields. Other operator emails and audit log entries are unaffected.
 
-Request bodies in the API, CSMS and Portal tabs are stored with passwords, secrets, API keys, HMAC keys, one-time and recovery codes, private keys and settings values replaced by `[REDACTED]`. A CSV upload keeps only its size and row count. The list applies the same redaction again when it shows an entry.
-
 ## Retention
 
 Access logs and worker job logs are kept for 30 days by default (`logs.access.retentionDays`, `logs.workerJob.retentionDays`). Change them in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) for every retention setting and the prune jobs.
@@ -49,5 +47,3 @@ Access logs and worker job logs are kept for 30 days by default (`logs.access.re
 ## API Access
 
 `GET /v1/access-logs` returns the same data the CSMS, Portal, and API tabs render. `GET /v1/worker-logs` powers the Workers tab. Both require the `logs:read` permission and take optional `from` and `to` timestamps, both included. See the [API reference](https://www.evtivity.com/api-reference/access-logs) for query parameters.
-
-Every signed-in user, fleet users included, records its own sign-in and sign-out with `POST /v1/access-logs/me`. The body holds only `action`, `login` or `logout`, and the entry names the signed-in user. It needs no permission. `POST /v1/access-logs`, which records the CSMS actions, needs `logs:write`.

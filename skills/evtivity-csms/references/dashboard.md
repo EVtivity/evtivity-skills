@@ -39,7 +39,7 @@ Live updates refresh the numbers as stations and sessions change. Today's number
 
 ### Customize the Live Dashboard
 
-Each user can arrange the panels of the Live dashboard: the charts, lists and tables, **Active Insights**, **Load Management**, **Site Layout**, for a fleet user the fleet charts and, for a Finance Manager, the finance charts and tables. The stat cards stay in their fixed order and cannot be moved or hidden. This covers the charging stat rows, the financial row, the fleet cards and the **Finance** stat rows and revenue cards. The layout is saved on the server for your account, so it follows you to every browser.
+Each user can arrange the panels of the Live dashboard: the charts, lists and tables, **Active Insights**, **Load Management**, **Site Layout**, the fleet charts and, for a Finance Manager, the finance charts and tables. The stat cards stay in their fixed order and cannot be moved or hidden. This covers the charging stat rows, the financial row, the fleet cards and the **Finance** stat rows. The layout is saved on the server for your account, so it follows you to every browser.
 
 1. In Live mode, click the **Customize** button (the sliders icon next to the mode toggle). Every panel shows a hide button. On a computer or tablet, every panel also shows a drag handle. On a phone, it shows up and down arrow buttons instead.
 2. Move a panel:
@@ -78,7 +78,7 @@ The dashboard displays three rows of stat cards.
 
 Every card in a Dashboard row has the height of the tallest card in that row, so the titles, values and notes line up.
 
-**Financials**: **Total Revenue (incl. tax)** and **Today's Revenue (incl. tax)**, transaction count, **Revenue/Session**, **Total Revenue (excl. tax)**, **Total Tax Collected**, total electricity cost, and **Total Profit**, each with a today value. This row shows only to users with the payments permission. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) does not see it. It gets its own revenue cards in the [Finance](#finance) block. On a phone, the financial cards scroll sideways, one group at a time. Electricity cost and profit are populated from the per-site electricity rate periods configured on each site's Electricity Rates tab. See [Sites](https://www.evtivity.com/docs/csms/sites) for how to configure rate periods.
+**Financials**: **Total Revenue (incl. tax)** and **Today's Revenue (incl. tax)**, transaction count, **Revenue/Session**, **Total Revenue (excl. tax)**, **Total Tax Collected**, total electricity cost, and **Total Profit**, each with a today value. This row shows only to users with the payments permission. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) also sees it, above the **Finance** block, without the change against yesterday. On a phone, the financial cards scroll sideways, one group at a time. Electricity cost and profit are populated from the per-site electricity rate periods configured on each site's Electricity Rates tab. See [Sites](https://www.evtivity.com/docs/csms/sites) for how to configure rate periods.
 
 ### Card States
 
@@ -189,7 +189,7 @@ While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/set
 
 A fleet user sees the sessions billed to its fleets, at every site.
 
-Other users get no fleet cards, no fleet search and no fleet charts, even with the `fleets:read` permission. This includes admins, operators and the Finance Manager. They use the [Fleets](https://www.evtivity.com/docs/csms/fleets) pages, and a fleet chart in a layout saved earlier does not show. A fleet user sees four fleet charts by default, for the fleet and date range picked above the cards: **Fleet Energy per Day**, **Fleet Sessions per Day**, **Fleet Cost per Day** (with `payments:read`) and **Latest Fleet Invoices** (the newest fleet invoices and credit notes, with `payments:read` and `invoices:read`). Like the other panels, they can be moved or hidden in [customize mode](#customize-the-live-dashboard). While **Enable Fleet** is off, no fleet card or chart shows.
+Other users with the `fleets:read` permission get no fleet cards and no fleet search. Four fleet charts are part of the [customizable layout](#customize-the-live-dashboard): **Fleet Energy per Day**, **Fleet Sessions per Day**, **Fleet Cost per Day** (with `payments:read`) and **Latest Fleet Invoices** (the newest fleet invoices and credit notes, with `payments:read`, `invoices:read` and access to every site). They are hidden by default: show them with **Customize**. For these users each chart covers every fleet and has its own date range, like the other charts, and a user restricted to some sites sees only the sessions at those sites. A fleet user sees the four charts by default, for the fleet and date range picked above the cards. While **Enable Fleet** is off, no fleet card or chart shows.
 
 A fleet user with `sessions:read` also sees the **Charging Sessions** card: the newest sessions billed to its fleets, 20 a page, for the fleet picked above the cards. Costs show only with `payments:read`. Click a session to see its details.
 
@@ -198,11 +198,10 @@ A fleet user with `sessions:read` also sees the **Charging Sessions** card: the 
 The **Finance** block shows in Live mode to a [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager): a user with the `invoices:read` permission and access to all sites who has no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
 
 - The **Finance** section header holds its own date range for the stat cards.
-- With `payments:read`, seven revenue cards sit above the **Invoiced** card, in rows that wrap to the screen: revenue with and without tax, revenue per session, transactions, tax collected, electricity cost and profit, all totals for the date range.
 - The stat cards show invoiced and received money for the date range, and the outstanding and overdue amounts. Each card is one link: click anywhere on it to open the matching filtered list of invoices or payments. A small arrow in its corner marks the link.
 - The **Revenue by Month**, **Outstanding by Age**, **Overdue Invoices** and **Payments to Assign** panels show by default. Like the other panels, you can move or hide them in [customize mode](#customize-the-live-dashboard).
 
-A Finance Manager sees this block and no charging cards or charts. It never sees the financial row of admins and operators. No figure shows twice: the revenue cards count session revenue, and the other **Finance** cards count invoices and payments. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) for each card.
+A Finance Manager sees the financial row first, then this block, and no charging cards or charts. No figure shows twice: the financial row counts session revenue, and the **Finance** block counts invoices and payments. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) for each card.
 
 ## Active Sessions
 

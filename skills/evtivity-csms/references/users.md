@@ -118,14 +118,13 @@ A search permission opens no **Sites** or **Stations** page, tab, or link, and t
 
 ### Settings Permissions (24)
 
-12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`). Every AI setting, a site's monthly AI token budget included, also needs `settings.ai:write` to change, and the bus depot interface switch needs `settings.integrations:write`, in the CSMS and through the API.
+12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`).
 
 ### What You See Without a Permission
 
 The CSMS shows each user only what its permissions allow:
 
 - A page you cannot read is not in the sidebar. Opened by its address, it shows **No Access** and a **Back to Dashboard** button. A company-wide page opened by a user restricted to some sites shows **Access to Every Site Required**.
-- A button or control that creates, changes, deletes, uploads or sends a command shows only when you hold the permission its action needs. A user with read access only, such as a Viewer, a fleet user or a Finance Manager, sees the data without these controls.
 - A link to a page you cannot open shows as plain text, and a table row of such a record does not open.
 - A search picker (for example the site, station, driver or user search in a form or filter) lists records only when you can open its list page. A site or station picker also lists records when you hold `sites:search` or `stations:search`, with basic information only. Otherwise the picker and its field are hidden. Its results open in a list that floats above the dialog or card around it.
 - The **Sessions** tab of a station or a site needs `sessions:read`. The **Local Auth List** tab of a station needs `tokens:read` as well as `stations:read`.

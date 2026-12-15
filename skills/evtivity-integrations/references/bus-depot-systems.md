@@ -191,6 +191,5 @@ Every departure in the departure and charging plan replies carries `managedByDep
 |--------|-----------|
 | View depot systems and their identifiers | `settings.integrations:read` |
 | Create, change and delete depot systems | `settings.integrations:write` |
-| Turn the bus depot interface on or off | `settings.integrations:write` |
 
 Depot systems serve every site they name, so only users with access to every site see and manage them.

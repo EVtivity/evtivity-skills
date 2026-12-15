@@ -1,6 +1,6 @@
 # EVtivity API routes: Finance
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -11,7 +11,6 @@ A `write` permission includes `read` for the same resource.
 | Method | Path | Permission | Summary |
 |---|---|---|---|
 | GET | `/v1/finance/summary` | invoices:read | Finance summary |
-| GET | `/v1/finance/session-revenue` | payments:read | Session revenue of a period |
 | GET | `/v1/finance/revenue` | invoices:read | Finance revenue by month or billing period |
 | GET | `/v1/finance/outstanding-by-age` | invoices:read | Outstanding invoices by age |
 | GET | `/v1/finance/payments-to-assign` | payments:read | Received payments with money to assign |

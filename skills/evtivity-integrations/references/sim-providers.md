@@ -24,6 +24,8 @@ For the station side (Refresh, Confirm SIM, the timeline and the network reset),
 |---|---|
 | View the SIM Providers settings | `settings.integrations:read` and access to every site |
 | Save the settings, Test Connection | `settings.integrations:write` and access to every site |
+| See the stored API key | `settings.system:read` (other users see only that a key is stored) |
+| See the stored client secret | `settings.system:read` (other users see only that a secret is stored) |
 
 The settings apply to every site. A user with access to some sites only sees a note instead of the settings, and the API answers `404` to that user.
 
@@ -40,7 +42,7 @@ In the Hologram Dashboard, open the API page of your account settings and create
 3. Enter the **API Key**.
 4. Click **Save**.
 
-The CSMS stores the API key encrypted. No user can read it back: the field shows **Configured** when a key is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
+The CSMS stores the API key encrypted. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
 ### 3. Test the connection
 
@@ -51,7 +53,7 @@ Test Connection runs at most 6 times a minute. While Hologram asks the CSMS to s
 ### Hologram data
 
 - Hologram reports a data session only after it closes, up to 6 hours later. The newest hours show as **Pending** until then.
-- Hologram keeps three calendar months of data, so the CSMS fetches Hologram sessions up to 88 days back. A Refresh cannot fetch older periods.
+- Hologram keeps 90 days of data. A Refresh cannot fetch older periods.
 - A SIM alert (data limit reached, data warning, the SIM moved to another device, device model changed, first device) reaches the CSMS only with a Refresh.
 - When Hologram answers `429`, the CSMS calls Hologram again only after the wait it gives, at most one hour (60 seconds when it gives none).
 
@@ -70,7 +72,7 @@ In the 1NCE Portal, open **Account > Management API Access** and create an API c
 3. Enter the **Client Secret**.
 4. Click **Save**.
 
-The CSMS stores the client secret encrypted. No user can read it back: the field shows **Configured** when a secret is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
+The CSMS stores the client secret encrypted. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
 ### 3. Test the connection
 

@@ -22,7 +22,7 @@ Stripe is the production card payment provider of EVtivity. This page walks thro
 | **Webhook Signing Secret** | `stripe.webhookSecretEnc` | Signing secret (`whsec_...`) of the platform webhook endpoint. Stored encrypted. |
 | **Connect Webhook Signing Secret** | `stripe.connectWebhookSecretEnc` | Signing secret (`whsec_...`) of the Connect webhook endpoint. Stored encrypted. |
 
-The secret fields never show the stored value, to any user. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save. The default pre-auth amount and the platform fee are on the General tab (`payments.preAuthAmountCents`, `payments.platformFeePercent`) and apply to every provider. See [Payment Settings](https://www.evtivity.com/docs/integrations/payment-providers#payment-settings).
+The secret fields show the stored value, hidden until you click the eye icon. Edit a field to replace the value, or empty it to remove the value when you save. The default pre-auth amount and the platform fee are on the General tab (`payments.preAuthAmountCents`, `payments.platformFeePercent`) and apply to every provider. See [Payment Settings](https://www.evtivity.com/docs/integrations/payment-providers#payment-settings).
 
 On Helm, you can pass the secret key as `appSettings.sensitive.stripeSecretKey`. Enter the publishable key in the dashboard. There are no environment variables for Stripe credentials.
 
@@ -50,7 +50,7 @@ The URL must be public HTTPS. Stripe cannot reach `localhost` or a private netwo
 1. Save the Stripe keys first.
 2. Turn on Stripe Connect for your Stripe account ([Connect](https://dashboard.stripe.com/connect)). Stripe refuses the Connect endpoint without it, and EVtivity then creates neither endpoint. Without Connect, create the platform endpoint by hand instead.
 3. In Settings > Payment > Stripe, check the **Webhook Endpoint URL**. It shows the API URL of your deployment followed by `/v1/webhooks/payments/stripe`. Change the host if Stripe must reach the API through another address, such as a tunnel. The path must stay `/v1/webhooks/payments/stripe`, and the URL must start with `https://`.
-4. Click **Create Webhook**. EVtivity creates both endpoints in Stripe and stores both signing secrets. The signing secret fields on the Stripe tab then show **Configured**.
+4. Click **Create Webhook**. EVtivity creates both endpoints in Stripe and stores both signing secrets. The signing secret fields on the Stripe tab show them behind the eye icon.
 5. The card lists the endpoints with their scope, URL, events, API version, and state.
 
 EVtivity manages only the endpoints at the URL you enter (same host and path). If EVtivity endpoints already exist at that URL, EVtivity asks before it replaces them. Replacing creates two new endpoints with new signing secrets, then deletes the old ones at that URL, so events keep arriving during the change. Several EVtivity deployments, such as a test and a staging deployment, can share one Stripe account: the endpoints of another deployment, at another URL, are listed under **Other EVtivity deployments** and are never changed. If your deployment moves to a new URL, delete its old endpoints in the Stripe Dashboard.

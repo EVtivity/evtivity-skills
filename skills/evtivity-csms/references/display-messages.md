@@ -2,17 +2,17 @@ Generated from https://www.evtivity.com/docs/csms/display-messages. Do not edit.
 
 # Display Messages
 
-Push pricing info and custom text to station screens via OCPP 2.x.
+Push pricing info and custom text to station screens via OCPP 2.1.
 
 ## Overview
 
-Display messages push pricing information and custom text to station screens using the OCPP 2.x `SetDisplayMessage` command. Manage messages per station from the Station Detail page.
+Display messages push pricing information and custom text to station screens using the OCPP 2.1 `SetDisplayMessage` command. Manage messages per station from the Station Detail page.
 
 ![Display messages tab](https://www.evtivity.com/screenshots/csms/station-messages-tab.png)
 
 > **Note:**
 >
-> Display messages require OCPP 2.x. Stations running OCPP 1.6 do not support this feature.
+> Display messages require OCPP 2.1. Stations running OCPP 1.6 do not support this feature.
 
 ## Managing Messages
 
@@ -53,6 +53,6 @@ Each display message has a status that tracks its lifecycle:
 
 ## Automated Pricing Messages
 
-The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/guides/station-display-messages).
+The CSMS can push pricing and status messages to all connected OCPP 2.1 stations automatically (OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/guides/station-display-messages).
 
 When enabled, stations display current pricing information without manual operator intervention.

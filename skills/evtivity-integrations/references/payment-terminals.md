@@ -46,7 +46,7 @@ Configure the ID TECH account on the **Settings > Payment > Payment Terminals** 
 - Viewing the settings needs `settings.payment:read`, changing them `settings.payment:write`.
 - A change of the environment, the merchant ID or a credential asks you to confirm your sign-in again. An API key cannot change them (`403 SESSION_REQUIRED`).
 - Changing the environment clears the stored API key, API secret and webhook secret unless you enter new ones with the change.
-- No user sees the stored secrets, whatever their permissions. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save.
+- The stored secrets are shown only to users with `settings.system:read`. Other users see only that a value is stored.
 - Each such change sends a security notice to the users with access to every site who may change payment settings.
 - A connection test checks the saved values with the provider.
 

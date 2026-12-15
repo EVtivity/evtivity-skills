@@ -159,8 +159,6 @@ You can use your own provider and API key instead of the system settings.
 
 Your configuration applies only to you and takes priority over the system settings. An empty model uses the provider's default model. Click **Remove configuration** to go back to the system settings.
 
-When an administrator changes the company base URL of your provider in **Settings > AI > Providers and Keys**, your personal key for that provider is removed. Enter it again on this tab.
-
 The tab appears only while the assistant is turned on in Settings. When an administrator turns the assistant off in **Settings > AI > Assistant**, the AI button disappears and every assistant request is refused, including requests that use a personal configuration.
 
 ## Limits

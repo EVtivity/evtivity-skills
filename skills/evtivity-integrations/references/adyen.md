@@ -51,13 +51,13 @@ Open Settings > Payment > Adyen and fill in the fields:
 | **Live URL Prefix** | `adyen.liveUrlPrefix` | Shown when live. Customer Area > **Developers** > **API URLs** > **Prefix**, for example `1797a841fbb37ca7-AdyenDemo`. |
 | **Live Region** | `adyen.liveRegion` | Shown when live. `eu` (default), `us`, `au`, `nea`, or `in`, the region of your live account |
 | **Client Key** | `adyen.clientKey` | Client key from step 3 |
-| **API Key** | `adyen.apiKeyEnc` | API key from step 2. Stored encrypted. The field shows **Configured** when a key is stored. |
+| **API Key** | `adyen.apiKeyEnc` | API key from step 2. Stored encrypted. The field shows the stored key behind the eye icon. |
 | **HMAC Key** | `adyen.hmacKeyEnc` | Hex HMAC key of the webhook. Stored encrypted. Filled in for you by **Create Webhook**. |
 | **Webhook Username** | `adyen.webhookUsername` | Basic auth username of the webhook. Filled in for you by **Create Webhook**. |
 | **Webhook Password** | `adyen.webhookPasswordEnc` | Basic auth password of the webhook. Stored encrypted. Filled in for you by **Create Webhook**. |
 | **Authorization Adjustment** | `adyen.authorisationAdjustment` | Off by default. Raises the hold to the final cost instead of charging a second payment. Turn it on only after Adyen enables authorisation adjustment for your merchant category. See [Costs Above the Hold](#costs-above-the-hold). |
 
-The secret fields never show the stored value, to any user. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save. Click **Save**, then **Test connection**. The test calls Adyen Checkout with your API key and lists the roles of the credential. A warning appears when the webhook role is missing.
+The secret fields show the stored value, hidden until you click the eye icon. Edit a field to replace the value, or empty it to remove the value when you save. Click **Save**, then **Test connection**. The test calls Adyen Checkout with your API key and lists the roles of the credential. A warning appears when the webhook role is missing.
 
 Set the company country too. Adyen's card form does not start without a country, so open **Settings > Company Info** and enter **Country** as a two-letter ISO code (`company.country`), for example `NL` or `US`. Without it, adding a card in the portal shows "Card setup failed", and the guest charger page offers only **Sign In** and **Register**.
 

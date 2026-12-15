@@ -96,6 +96,21 @@ Assign a pricing group to the fleet. Fleet-level pricing applies to all fleet dr
 
 ![Fleet pricing](https://www.evtivity.com/screenshots/csms/fleet-pricing-tab.png)
 
+### Billing
+
+The **Billing** tab groups the fleet's billing in four sub-tabs:
+
+| Sub-tab | Holds |
+| --- | --- |
+| **Billing Settings** | The **Billing** card (charge on account and **Invoice To**), the **Billing Profile** card and the **Credit Limit** card. It opens first. |
+| **Unbilled Sessions** | The sessions not invoiced yet for a month, **Generate Invoice**, and the member invoices. Needs `invoices:read`. |
+| **Invoices** | The **Fleet Invoices** card: the fleet's invoices and credit notes. Needs `invoices:read`. |
+| **Usage Limits** | The **Usage Limits** card. |
+
+The page address keeps the sub-tab, so a reload or a shared link opens the same one. Opening another fleet tab and coming back opens **Billing Settings**. The **Credit Limit** card shows the credit used against the limit as a bar. See [Charge on Account](#charge-on-account) for each card.
+
+![Fleet billing tab](https://www.evtivity.com/screenshots/csms/fleet-billing-tab.png)
+
 ### RFID Cards
 
 The **RFID Cards** tab lists the RFID cards the fleet owns, with the card value, type, label, member, and status. It needs the `fleetCards:read` permission, and changes need `fleetCards:write`. Operators and the fleet's [fleet users](https://www.evtivity.com/docs/csms/users#fleet-users) use the same tab.
@@ -166,21 +181,6 @@ A member who starts charging in the portal or the mobile app, billed to the flee
 - A member without a fleet RFID card of the fleet may start anywhere.
 
 The portal and the mobile app refuse a start elsewhere with `FLEET_CHARGE_SCOPE_NOT_ALLOWED`.
-
-### Billing
-
-The **Billing** tab groups the fleet's billing in four sub-tabs:
-
-| Sub-tab | Holds |
-| --- | --- |
-| **Billing Settings** | The **Billing** card (charge on account and **Invoice To**), the **Billing Profile** card and the **Credit Limit** card. It opens first. |
-| **Unbilled Sessions** | The sessions not invoiced yet for a month, **Generate Invoice**, and the member invoices. Needs `invoices:read`. |
-| **Invoices** | The **Fleet Invoices** card: the fleet's invoices and credit notes. Needs `invoices:read`. |
-| **Usage Limits** | The **Usage Limits** card. |
-
-The page address keeps the sub-tab, so a reload or a shared link opens the same one. Opening another fleet tab and coming back opens **Billing Settings**. The **Credit Limit** card shows the credit used against the limit as a bar. See [Charge on Account](#charge-on-account) for each card.
-
-![Fleet billing tab](https://www.evtivity.com/screenshots/csms/fleet-billing-tab.png)
 
 ### Fleet Managers
 
@@ -461,8 +461,6 @@ The fleet invoice bills the fleet's account sessions of one calendar month in th
 
 On a phone, the **Month** field and **Generate Invoice** share one row, and the button shows only its icon.
 
-The card first says whether the month is invoiced: "November 2026 is invoiced" with a link to the invoice, "November 2026 is not invoiced yet." when sessions wait, or "Nothing to invoice for November 2026." when no session waits. Sessions listed for an invoiced month are not on that invoice and go on the next one. Stat cards show the month's **Sessions**, **Energy**, **Net**, **Tax** and **Total**. Click a column header of the driver table (**Driver**, **Sessions**, **Energy** or **Total**) to sort it.
-
 ![Unbilled sessions of the fleet](https://www.evtivity.com/screenshots/csms/fleet-billing-unbilled.png)
 
 The invoice bills every account session of the fleet that ended before the end of the month and is on no invoice yet, including older ones. A session that ends later goes on the next invoice. Sessions in another currency than the company currency, sessions without a final cost and sessions that cost nothing are left off and listed. Sessions paid by card are never on it.
@@ -506,8 +504,6 @@ Invoicing each driver cannot be turned on while services of an earlier release a
 #### Driver Invoices
 
 The **Unbilled Sessions** card on the **Unbilled Sessions** sub-tab of the **Billing** tab shows a **Driver Invoices** table for the **Month** you pick. It lists each driver with unbilled sessions billed to them on account: the driver, the number of sessions, the total, and the member invoice the month already has. A **No Email** badge marks a driver without an email address. A **No Address** badge marks a driver without a billing address (street and city).
-
-Click a column header (**Driver**, **Sessions**, **Total** or **Invoice**) to sort the table. The page address keeps the sort.
 
 - Click **Generate** on a row to issue the invoice of that driver and send it to the driver.
 - Click **Invoice All Members** to issue the invoices of every driver with unbilled sessions. The CSMS issues them in the background and sends each to its driver. The table updates as the invoices are issued.

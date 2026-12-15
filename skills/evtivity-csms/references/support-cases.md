@@ -118,7 +118,7 @@ Refunds can be issued on sessions with `captured` or `partially_refunded` paymen
 
 ## Unread Indicators
 
-The support cases navigation item shows a green pulsing dot when there are unread cases assigned to you. A case is marked as read when you view the detail page, which needs only `support:read`. New driver messages reset the read status.
+The support cases navigation item shows a green pulsing dot when there are unread cases assigned to you. A case is marked as read when you view the detail page. New driver messages reset the read status.
 
 Unread cases appear with bold text in the list view.
 

@@ -1,6 +1,6 @@
 # EVtivity API routes: Notifications
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -24,4 +24,4 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/notification-templates` | notifications:read | Get a notification template |
 | PUT | `/v1/notification-templates` | notifications:write | Create or update a notification template |
 | DELETE | `/v1/notification-templates` | notifications:write | Delete a notification template |
-| POST | `/v1/notification-templates/preview` | notifications:read | Preview a notification template with sample data |
+| POST | `/v1/notification-templates/preview` | notifications:write | Preview a notification template with sample data |

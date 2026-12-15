@@ -8,8 +8,6 @@ Configure company info, marketing, legal documents, notifications, sustainabilit
 
 The Settings page contains all system-wide configuration organized into tabs. Each tab requires a specific permission to view and edit. The Settings nav item is hidden when a user has no settings permissions.
 
-No settings tab and no settings API read returns a stored secret, such as an API key, password, token or certificate. This holds for every user, whatever their permissions. A secret field that holds a value stays empty and shows **Configured**. Leave it empty to keep the stored value, or type a new value to replace it when you save. Where a secret can be cleared, **Remove stored value** removes it when you save. The API returns each secret as `null` with a flag that says whether it is stored, for example `smtp.passwordConfigured` or `secretKeyConfigured`.
-
 ![Settings page](https://www.evtivity.com/screenshots/csms/settings.png)
 
 ## System Information
@@ -147,11 +145,11 @@ SMTP email server configuration.
 - **Host** - mail server hostname (e.g., `smtp.example.com`).
 - **Port** - mail server port (default 587).
 - **Username** - SMTP authentication username.
-- **Password** - SMTP authentication password. Shows **Configured** when stored, with **Remove stored value**.
+- **Password** - SMTP authentication password.
 - **From Address** - sender email address for outgoing emails (e.g., `noreply@example.com`).
 - **Send to** input + **Send Test** button - sends a test email to the address you type. Defaults to the From Address on first load; edit it to send the test to any inbox you control. The button is disabled until SMTP is saved and the Send to field has a value.
 
-A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again. When a password is stored and you change the **Host** or the **Port** without typing one, saving removes the stored password, and the card warns about it. Enter the **Password** again to keep sending email. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`.
+A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again and to enter the **Password** again. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`.
 
 When the test email fails, the card shows "Failed to send test notification." and the API answers `500 EMAIL_SEND_FAILED` without the mail server's reply. The API log holds the error.
 
@@ -162,7 +160,7 @@ When SMTP is not configured, email notifications fall back to the log channel.
 Twilio SMS delivery configuration.
 
 - **Account SID** - Twilio account identifier.
-- **Auth Token** - Twilio authentication token. Shows **Configured** when stored, with **Remove stored value**.
+- **Auth Token** - Twilio authentication token.
 - **From Number** - Twilio phone number for outgoing SMS (e.g., `+15551234567`).
 - **Send to** input + **Send Test** button - sends a test SMS to the number you type (E.164 format, e.g., `+15551234567`). Use a phone you can check directly, not the From Number, since Twilio rejects sending a message from a number to itself.
 
@@ -306,7 +304,7 @@ Global Stripe configuration. Step-by-step setup: [Stripe](https://www.evtivity.c
 - **Publishable Key** - Stripe publishable key for client-side payment forms.
 - **Webhook Signing Secret** - signing secret (`whsec_...`) of the platform webhook endpoint. Stored encrypted.
 - **Connect Webhook Signing Secret** - signing secret (`whsec_...`) of the Connect webhook endpoint, which sends `account.updated` for site host accounts. Stored encrypted.
-- Secret fields never show the stored value. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save.
+- Secret fields show the stored value, hidden until you click the eye icon. Edit a field to replace the value, or empty it to remove the stored value when you save.
 - **Test Connection** button - verifies the Stripe API key is valid.
 
 The **Webhooks** card creates and lists the two Stripe endpoints:
@@ -324,7 +322,7 @@ Adyen configuration. Adyen cannot be selected on the General tab while services 
 - **Merchant Account** - Adyen merchant account code.
 - **Environment** - Test or Live. **Live URL Prefix** and **Live Region** appear when live.
 - **Client Key** - public client key for the card forms. Add the portal and CSMS URLs to its allowed origins.
-- **API Key**, **HMAC Key**, **Webhook Password** - stored encrypted. Each shows **Configured** when stored, with **Remove stored value**, like the Stripe secrets.
+- **API Key**, **HMAC Key**, **Webhook Password** - stored encrypted. Each shows the stored value behind the eye icon, like the Stripe secrets.
 - **Webhook Username** - Basic auth username of the webhook.
 - **Authorization Adjustment** - raises the hold to the final cost instead of charging a second payment. Off by default. Turn it on only after Adyen enables it for your merchant category. See [Costs Above the Hold](https://www.evtivity.com/docs/integrations/adyen#costs-above-the-hold).
 - **Test connection** button - checks the API key with Adyen Checkout and lists the roles of the API credential, with a warning when the webhook role is missing.
@@ -405,7 +403,7 @@ ISO 15118 Plug and Charge configuration.
 - **Create Contract CA** button - creates the local contract CA once (Local provider). See [Certificates](https://www.evtivity.com/docs/csms/certificates#local-contract-ca).
 - **Hubject API Base URL** - OPCP API base URL.
 - **OAuth2 Client ID** - OAuth2 client ID.
-- **OAuth2 Client Secret** - OAuth2 client secret (stored encrypted). Shows **Configured** when stored. Leave it empty to keep it, or type a new one to replace it.
+- **OAuth2 Client Secret** - OAuth2 client secret (stored encrypted).
 - **OAuth2 Token URL** - OAuth2 token endpoint.
 - **Expiration Warning (days)** - days before certificate expiry to show warnings (default 30).
 - **Auto-Renewal Threshold (days)** - days before certificate expiry to trigger auto-renewal (default 7).
@@ -433,7 +431,7 @@ The CSMS does not follow redirects from an OCSP responder. A blocked request fai
 
 Public responders, such as those of Hubject or a public CA, need no entry.
 
-**How to set it.** Enter one host per line: a host name or an IP address, without scheme, port, or path (`ocsp.pki.internal`, `10.20.0.15`). The list holds at most 20 hosts. The CSMS stores them in lowercase and removes duplicates. A listed host skips the address check for every address it resolves to, so list only hosts you control. Changes take effect within 60 seconds. The setting key is `pnc.ocsp.allowedPrivateHosts`. The Plug & Charge settings are saved only on this tab or through `PUT /v1/pnc/settings`, which needs `settings.integrations:write`. The generic settings API refuses `pnc.*` keys.
+**How to set it.** Enter one host per line: a host name or an IP address, without scheme, port, or path (`ocsp.pki.internal`, `10.20.0.15`). The list holds at most 20 hosts. The CSMS stores them in lowercase and removes duplicates. A listed host skips the address check for every address it resolves to, so list only hosts you control. Changes take effect within 60 seconds. The setting key is `pnc.ocsp.allowedPrivateHosts`.
 
 ### Reservation
 
@@ -506,9 +504,9 @@ Billing settings.
 
 ### Messages
 
-Station display message configuration. Drives the all-state push pipeline that writes context-aware text to OCPP 2.x station displays as the connector and transaction state changes.
+Station display message configuration. Drives the all-state push pipeline that writes context-aware text to OCPP 2.1 station displays as the connector and transaction state changes.
 
-- **Enable Station Messages** - master toggle (`stationMessage.enabled`). When on, the CSMS pushes per-state messages to every connected OCPP 2.x station: Available, Occupied, Reserved, Charging, Suspended, Discharging, Faulted, and Unavailable. OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state. OCPP 1.6 stations get only the Idle screen as a vendor `DataTransfer`.
+- **Enable Station Messages** - master toggle (`stationMessage.enabled`). When on, the CSMS pushes per-state messages to every connected OCPP 2.1 station: Available, Occupied, Reserved, Charging, Suspended, Discharging, Faulted, and Unavailable.
 - **Pricing Format** - `compact` or `standard` (`stationMessage.pricingFormat`). Controls the format of the `{{pricingDisplay}}` variable inside the Available template.
 - **Charging Refresh Interval (seconds)** - per-station refresh threshold for the Charging template during an active session (`stationMessage.charging.refreshSeconds`, default 30). The cron handler ticks every 30 seconds and skips stations whose Charging slot was pushed within this window. Lower values increase OCPP traffic and risk display flicker on slow stations.
 - **Brand Line** - optional first line shown on every state (`stationMessage.brandLine`, the `{{brandLine}}` variable). Empty falls back to the company name.
@@ -538,7 +536,7 @@ Object storage for station images, avatars, and support case and AI chat attachm
 - **Save** on the active tab saves its changes. Every other tab has a button named after its provider, such as **Save and Use Cloudflare R2**, the one way to switch providers: saving it makes that provider store new files.
 - **Test Connection** shows on the active tab and tests the saved settings. It shows only whether the connection worked. The API log holds the details of a failure.
 - Each tab keeps its own unsaved changes while you open another tab. A tab of another provider starts empty: the stored keys never show there and never move to another provider.
-- **Access Key ID** and **Secret Access Key** are stored encrypted. Each shows **Configured** when stored. Leave both empty to keep them, or type both to replace them. The form needs both. An AWS deployment that sets the bucket in its app settings without keys uses the default AWS credential chain (the task or instance role) instead.
+- **Access Key ID** and **Secret Access Key** are stored encrypted. The form needs both. An AWS deployment that sets the bucket in its app settings without keys uses the default AWS credential chain (the task or instance role) instead.
 - A change of the provider, the endpoint, the Cloudflare R2 account or jurisdiction, or the Wasabi region asks you to confirm your sign-in again and needs both keys again. An API key cannot make these changes.
 - Each stored file keeps its bucket and key, not its provider. After you switch providers, the CSMS looks up files uploaded before the switch at the new provider, so copy them there first.
 
@@ -711,14 +709,14 @@ FTP server configuration for firmware file transfers.
 - **Host** - FTP server hostname.
 - **Port** - FTP server port (default 21).
 - **Username** - FTP authentication username.
-- **Password** - FTP authentication password. Shows **Configured** when stored, with **Remove stored value**.
+- **Password** - FTP authentication password.
 - **Path** - base directory path on the FTP server.
 
 ### Google Maps
 
 Google Maps integration for site and station mapping.
 
-- **API Key** - Google Maps JavaScript API key. Shows **Configured** when stored, with **Remove stored value**.
+- **API Key** - Google Maps JavaScript API key.
 - **Default Latitude** - map center latitude (default 39.8283, center of US).
 - **Default Longitude** - map center longitude (default -98.5795).
 - **Default Zoom Level** - initial map zoom level (default 4).
@@ -781,7 +779,7 @@ SAML-based Single Sign-On for operator accounts.
 - **Identity Provider** - select the identity provider: Okta, Azure AD, Google Workspace, or Custom.
 - **IdP Entry Point URL** - IdP's SAML SSO endpoint (e.g., `https://your-idp.example.com/sso/saml`).
 - **SP Entity ID (Issuer)** - service provider identifier (default `evtivity-csms`).
-- **IdP Certificate (X.509 PEM)** - PEM-encoded X.509 certificate from the identity provider (stored encrypted). A stored certificate shows **Certificate configured** and is never shown. Leave the field empty to keep it, or paste a new one to replace it.
+- **IdP Certificate (X.509 PEM)** - PEM-encoded X.509 certificate from the identity provider (stored encrypted).
 - **ACS Callback URL** - read-only Assertion Consumer Service URL. Copy button provided for IdP configuration.
 - **Auto-Provision Users** - toggle to automatically create operator accounts on first SSO login.
 - **Default Role for New Users** - role assigned to auto-provisioned users (shown when auto-provision is enabled). The **Fleet Manager** and **Finance Manager** roles are not offered.
@@ -883,8 +881,6 @@ Below the card, the tab embeds the Smart Charging Templates page. Create chargin
 
 **Permission:** `settings.ai:read` / `settings.ai:write`
 
-Changing an AI setting needs `settings.ai:write`, `settings.system:write` and access to every site. Without them the fields are read-only and **Save** is hidden. The API refuses a change of any AI setting without `settings.ai:write` (`403 INSUFFICIENT_PERMISSIONS`) and returns the stored provider API keys only to users with `settings.ai:read`.
-
 Configures the [AI assistant](https://www.evtivity.com/docs/csms/ai-assistant), the support case AI draft, driver support, [automatic insights](https://www.evtivity.com/docs/csms/ai-insights), [background AI workers](https://www.evtivity.com/docs/csms/ai-workers), and the [MCP server](https://www.evtivity.com/docs/integrations/mcp-server). The tab has seven tabs, one per function, in this order: **Providers and Keys**, **Assistant**, **Support Drafts**, **Driver Support**, **Automatic Insights**, **MCP**, and **Usage and Limits**.
 
 Each tab has its own link: `/settings?tab=ai&sub=<id>`, where `<id>` is `providers`, `assistant`, `support`, `driver`, `insights`, `mcp`, or `usage`. An unknown id opens **Providers and Keys**. Each tab starts with a short description of what it does. Each card has its own **Save** button. Rarely used options, such as base URLs, system prompts, and MCP origins, sit under **Advanced Options**. Unsaved changes stay when you switch to another tab.
@@ -910,8 +906,8 @@ One API key per provider. Every AI feature uses these keys: each feature tab pic
 
 For each provider:
 
-- **API key** - the provider API key, stored encrypted (`ai.<provider>.apiKeyEnc`, for example `ai.anthropic.apiKeyEnc`). A stored key shows **Configured**, with **Remove stored value**. The API returns `ai.<provider>.apiKeyConfigured` instead of the key.
-- **Base URL (optional)** - under **Advanced Options**. Leave it blank for the official endpoint (**Default endpoint**). A custom URL must use https and point to a public host (`ai.<provider>.baseUrl`). The base URL decides where the API key goes, so changing it asks you to confirm with a code of your current second factor or a passkey, else your current password. The change removes the stored company key of that provider and every personal key users saved for it. Enter the key again in the same form: a key you type is saved after the new base URL. An API key cannot change a base URL (`403 SESSION_REQUIRED`).
+- **API key** - the provider API key, stored encrypted (`ai.<provider>.apiKeyEnc`, for example `ai.anthropic.apiKeyEnc`).
+- **Base URL (optional)** - under **Advanced Options**. Leave it blank for the official endpoint (**Default endpoint**). A custom URL must use https and point to a public host (`ai.<provider>.baseUrl`).
 
 The tab warns: "Messages, tool results and attachments are sent to the selected provider and leave this deployment. Check the provider's data retention terms."
 
@@ -1004,7 +1000,7 @@ The **AI Insights Scope** card chooses which sites and stations automatic insigh
 - **All Sites** (default) - every site and station, including ones added later.
 - **Selected Sites** - only the sites you turn on in the site list. The list is searchable and scrolls inside the card. Expand a site to see its stations, and turn off single stations of a selected site. A station switch is disabled while its site is not selected. New sites start unselected, and new stations follow their site. Stations without a site are not analyzed in this mode.
 
-Click **Save** to apply the changes. Sites and stations you take out of the scope get no new insights or suggested actions, their open insights are dismissed, and their waiting actions expire. The detail page of each [station](https://www.evtivity.com/docs/csms/stations#details) and [site](https://www.evtivity.com/docs/csms/sites#details) shows whether insights run there and why. **Suppress** is offered only for sites and stations in the scope. Changing the scope needs access to every site and the `settings.system:write` and `settings.ai:write` permissions. The API is `GET` and `PUT /v1/settings/ai/insights-scope`.
+Click **Save** to apply the changes. Sites and stations you take out of the scope get no new insights or suggested actions, their open insights are dismissed, and their waiting actions expire. The detail page of each [station](https://www.evtivity.com/docs/csms/stations#details) and [site](https://www.evtivity.com/docs/csms/sites#details) shows whether insights run there and why. **Suppress** is offered only for sites and stations in the scope. Changing the scope needs access to every site and the `settings.system:write` permission. The API is `GET` and `PUT /v1/settings/ai/insights-scope`.
 
 ![AI Insights Scope card](https://www.evtivity.com/screenshots/csms/settings-ai-insights-scope.png)
 
@@ -1082,7 +1078,7 @@ The same users also get these alerts as system notifications by email and SMS: *
 
 **Permission:** `settings.system:read` / `settings.system:write` and access to every site.
 
-Sets how many days the CSMS keeps each kind of stored data. A prune job deletes older rows at its next run. Without `settings.system:write` the fields are read-only and **Save** is hidden. The fields of the **AI** card also need `settings.ai:write`, else they are read-only. Changes appear on the **History** tab.
+Sets how many days the CSMS keeps each kind of stored data. A prune job deletes older rows at its next run. Without `settings.system:write` the fields are read-only and **Save** is hidden. Changes appear on the **History** tab.
 
 The tab starts with a warning: chaos mode and large networks need large storage. Every OCPP message is a row in `ocpp_message_logs` and every meter reading a row in `meter_values`, so both tables grow with the number of connected stations.
 

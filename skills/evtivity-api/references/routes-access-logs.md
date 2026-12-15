@@ -1,6 +1,6 @@
 # EVtivity API routes: Access Logs
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -12,5 +12,4 @@ A `write` permission includes `read` for the same resource.
 |---|---|---|---|
 | GET | `/v1/access-logs` | logs:read | List access log entries |
 | POST | `/v1/access-logs` | logs:write | Create an operator access log entry |
-| POST | `/v1/access-logs/me` |  | Record the sign-in or sign-out of the current user |
 | GET | `/v1/worker-logs` | logs:read | List worker job logs |
