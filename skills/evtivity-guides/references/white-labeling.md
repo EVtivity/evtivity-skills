@@ -169,7 +169,7 @@ Have your legal team draft these before launch and replace every bracketed place
 
 ## 6. Station Display Messages
 
-Settings &rarr; Integrations & Features &rarr; Messages (OCPP 2.1 stations only):
+Settings &rarr; Integrations & Features &rarr; Messages (OCPP 2.x stations only):
 
 Per-state Handlebars templates pushed to the station's display:
 
@@ -234,7 +234,7 @@ Before announcing the launch:
 - [ ] Privacy Policy and Terms of Service drafted in every language you support.
 - [ ] Email wrapper preview matches your brand guidelines.
 - [ ] Invoice template live preview shows your logo, colors, seller details, and bank details.
-- [ ] Station display messages tested on at least one OCPP 2.1 station.
+- [ ] Station display messages tested on at least one OCPP 2.x station.
 - [ ] Analytics IDs replaced with yours.
 - [ ] A driver can register, charge, and pay end-to-end.
 - [ ] An operator user with the right RBAC role can manage stations and view reports.
