@@ -504,9 +504,9 @@ Billing settings.
 
 ### Messages
 
-Station display message configuration. Drives the all-state push pipeline that writes context-aware text to OCPP 2.x station displays as the connector and transaction state changes.
+Station display message configuration. Drives the all-state push pipeline that writes context-aware text to OCPP 2.1 station displays as the connector and transaction state changes.
 
-- **Enable Station Messages** - master toggle (`stationMessage.enabled`). When on, the CSMS pushes per-state messages to every connected OCPP 2.x station: Available, Occupied, Reserved, Charging, Suspended, Discharging, Faulted, and Unavailable. OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state. OCPP 1.6 stations get only the Idle screen as a vendor `DataTransfer`.
+- **Enable Station Messages** - master toggle (`stationMessage.enabled`). When on, the CSMS pushes per-state messages to every connected OCPP 2.1 station: Available, Occupied, Reserved, Charging, Suspended, Discharging, Faulted, and Unavailable.
 - **Pricing Format** - `compact` or `standard` (`stationMessage.pricingFormat`). Controls the format of the `{{pricingDisplay}}` variable inside the Available template.
 - **Charging Refresh Interval (seconds)** - per-station refresh threshold for the Charging template during an active session (`stationMessage.charging.refreshSeconds`, default 30). The cron handler ticks every 30 seconds and skips stations whose Charging slot was pushed within this window. Lower values increase OCPP traffic and risk display flicker on slow stations.
 - **Brand Line** - optional first line shown on every state (`stationMessage.brandLine`, the `{{brandLine}}` variable). Empty falls back to the company name.
