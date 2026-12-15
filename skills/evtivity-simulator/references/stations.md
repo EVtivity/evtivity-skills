@@ -149,6 +149,8 @@ Each simulated station maintains internal state that mirrors what a real station
 
 The SimulatorManager joins `charging_stations` and `vendors` when it loads station config so the simulator's BootNotification carries the right vendor and model values without duplicating them on the simulator side.
 
+The BootNotification also carries the SIM card of the station's modem when it has one: OCPP 2.0.1 and 2.1 in `chargingStation.modem` (`iccid`, `imsi`), OCPP 1.6 as `iccid` and `imsi`. The simulator takes it from the `CSS_STATION_SIMS` environment variable, else from the SIM attached to the station, else from the ICCID and IMSI stored on the station. It reads them when the simulated station starts. A station without a SIM sends none of these fields. A boot that reports the SIM the CSMS already holds changes no SIM, attachment or confirmation, so you can test the station SIM features without a real charger.
+
 ## API Endpoints
 
 | Method | Path | Purpose |

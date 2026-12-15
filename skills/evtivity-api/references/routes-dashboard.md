@@ -1,6 +1,6 @@
 # EVtivity API routes: Dashboard
 
-Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -16,7 +16,7 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/dashboard/station-status` | dashboard:read | Get connector counts grouped by status |
 | GET | `/v1/dashboard/utilization` | dashboard:read | Get site utilization percentages |
 | GET | `/v1/dashboard/peak-usage` | dashboard:read | Get peak usage heatmap by hour and day of week |
-| GET | `/v1/dashboard/financial-stats` |  | Get financial summary statistics |
+| GET | `/v1/dashboard/financial-stats` | dashboard:read | Get financial summary statistics |
 | GET | `/v1/dashboard/revenue-history` | dashboard:read | Get revenue history by day |
 | GET | `/v1/dashboard/payment-breakdown` | dashboard:read | Get payment counts and totals grouped by status |
 | GET | `/v1/dashboard/uptime` | dashboard:read | Get station uptime percentage and port counts |

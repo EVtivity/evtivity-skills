@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/guides/station-display-messages. Do
 
 # Station Display Messages
 
-How EV chargers display messages today, what the OCPP 2.1 spec defines, and how EVtivity drives the on-charger screen.
+How EV chargers display messages today, what the OCPP 2.x spec defines, and how EVtivity drives the on-charger screen.
 
 This guide explains how the on-charger screen actually gets updated in modern EV charging networks. It starts with the industry landscape - what hardware vendors do, what OCPP standardizes, what doesn't - then walks through the way EVtivity uses those primitives to keep the display accurate while a session runs.
 
@@ -16,27 +16,27 @@ There is no single way to drive a charger's screen. What you see at a public cha
 
 3. **Vendor `DataTransfer` extensions.** OCPP 1.6 has no standard "set screen" command, so vendors layered their own on top of the generic `DataTransfer` action. A typical pattern is `DataTransfer(vendorId="com.acme", messageId="DisplayText", data=...)` carrying a JSON or text payload that the firmware parses into the active screen. Each vendor invents its own contract. Networks running mixed fleets end up maintaining a dispatch table that picks the right vendor format per station.
 
-4. **OCPP 2.1 `SetDisplayMessage`.** The 2.1 spec introduced a real, standardized command for on-charger messaging. The CSMS sends `SetDisplayMessage` with a slot id, a `MessageState` enum (Idle / Charging / Suspended / Discharging / Faulted / Unavailable), a priority, optional time bounds, and the message body. The firmware stores the message and renders the slot whose `MessageState` matches the station's current condition. `ClearDisplayMessage` removes a slot, `GetDisplayMessages` reads them back.
+4. **OCPP 2.x `SetDisplayMessage`.** The 2.x spec introduced a real, standardized command for on-charger messaging. The CSMS sends `SetDisplayMessage` with a slot id, a `MessageState` enum (Idle / Charging / Suspended / Discharging / Faulted / Unavailable), a priority, optional time bounds, and the message body. The firmware stores the message and renders the slot whose `MessageState` matches the station's current condition. `ClearDisplayMessage` removes a slot, `GetDisplayMessages` reads them back.
 
-The 2.1 design is a big step up because it gives the CSMS deterministic control over which screen the driver sees, but it covers only what 2.1 stations support natively. The OCPP 2.1 fleet is still small relative to the installed 1.6 base, so most production networks today run a hybrid: standardized `SetDisplayMessage` for new 2.1 hardware, vendor `DataTransfer` for some 1.6 vendors, vendor config keys for others, and firmware defaults for the rest.
+The 2.x design is a big step up because it gives the CSMS deterministic control over which screen the driver sees, but it covers only what 2.x stations support natively. The OCPP 2.x fleet is still small relative to the installed 1.6 base, so most production networks today run a hybrid: standardized `SetDisplayMessage` for new 2.x hardware, vendor `DataTransfer` for some 1.6 vendors, vendor config keys for others, and firmware defaults for the rest.
 
-## What OCPP 2.1 actually standardizes
+## What OCPP 2.x actually standardizes
 
-OCPP 2.1 splits station state into three different enums and conflating them is the most common source of bugs when integrators wire up display messages.
+OCPP 2.x splits station state into three different enums and conflating them is the most common source of bugs when integrators wire up display messages.
 
 - **ConnectorStatus** (from `StatusNotification`): `Available`, `Occupied`, `Reserved`, `Unavailable`, `Faulted`. Coarse grained.
 - **chargingState** (from `TransactionEvent`): `Charging`, `EVConnected`, `SuspendedEV`, `SuspendedEVSE`, `Idle`, `Discharging`. Reported only while a transaction is active.
-- **MessageState** (in `SetDisplayMessage`): `Idle`, `Charging`, `Suspended`, `Discharging`, `Faulted`, `Unavailable`. The station automatically renders the slot whose state matches its current condition.
+- **MessageState** (in `SetDisplayMessage`): `Idle`, `Charging`, `Suspended`, `Discharging`, `Faulted`, `Unavailable`. The station automatically renders the slot whose state matches its current condition. OCPP 2.0.1 has only `Idle`, `Charging`, `Faulted`, and `Unavailable`.
 
 The CSMS's job is to take the connector and chargingState signals it receives over OCPP and translate them into the right `MessageState` slot pushes. The firmware then handles slot selection automatically as the underlying state changes.
 
 ## How EVtivity drives the display
 
-EVtivity supports all four layers above, but its first-class implementation is for OCPP 2.1. The pipeline keeps the screen accurate while a session runs without operator intervention, and degrades cleanly to vendor extensions on 1.6 hardware.
+EVtivity supports all four layers above, but its first-class implementation is for OCPP 2.x. The pipeline keeps the screen accurate while a session runs without operator intervention, and degrades cleanly to vendor extensions on 1.6 hardware.
 
 ### The six slots EVtivity manages
 
-![OCPP 2.1 Station Display Message Pipeline](https://www.evtivity.com/images/station-display-messages.png)
+![OCPP 2.x Station Display Message Pipeline](https://www.evtivity.com/images/station-display-messages.png)
 
 EVtivity edits eight templates in the operator dashboard but only six MessageState slots ever live on the station. The three "no transaction" connector statuses - Available, Occupied without an active session, and Reserved - all share the `Idle` slot, and EVtivity rewrites that slot's contents as the connector status changes.
 
@@ -51,13 +51,13 @@ EVtivity edits eight templates in the operator dashboard but only six MessageSta
 | `faulted`     | ConnectorStatus -> Faulted                         | Faulted      | 9004             |
 | `unavailable` | ConnectorStatus -> Unavailable                     | Unavailable  | 9005             |
 
-Slots 9004 and 9005 are pushed once at boot and persist on the station. Slots 9001, 9002, and 9003 are pushed when a `TransactionEvent` arrives and cleared when the transaction ends.
+Slots 9004 and 9005 are pushed at every boot and persist on the station. Slots 9001, 9002, and 9003 are pushed when a `TransactionEvent` arrives and cleared when the transaction ends. On OCPP 2.0.1 stations, slots 9002 and 9003 use the `Charging` MessageState.
 
 ### The refresh pipeline
 
 EVtivity reacts to two kinds of OCPP triggers and renders a Handlebars template against live context (cost so far, energy delivered, elapsed time, station name, etc.) before pushing the result to the charger.
 
-1. **Connector status change.** On every `StatusNotification`, for OCPP 1.6 and 2.1 stations, the OCPP server adds a refresh job to the worker's `station-messages` job queue. The worker re-renders the Idle, Faulted, and Unavailable slots and pushes a fresh `SetDisplayMessage` if the content changed.
+1. **Connector status change.** On every `StatusNotification`, for OCPP 1.6 and 2.x stations, the OCPP server adds a refresh job to the worker's `station-messages` job queue. The worker re-renders the Idle, Faulted, and Unavailable slots and pushes a fresh `SetDisplayMessage` if the content changed.
 2. **Transaction event.** On `TransactionEvent.Started`, `Updated`, and `Ended`, the OCPP server adds a transaction job to the same queue. The worker renders slot 9001/9002/9003 with current cost and energy.
 
 Events for the same station or session within half a second become one job. The jobs wait in the queue while the worker is down.
@@ -68,6 +68,8 @@ A change to a setting that shows on the screens (the station message settings, c
 
 Every push is hashed and compared against the last value stored for that slot. Identical content is skipped, so Available `<->` Occupied churn during a quiet day doesn't flood the station with redundant `SetDisplayMessage` calls.
 
+A slot counts as pushed only when the station answers `Accepted`. On OCPP 1.6, a `DataTransfer` answer of `UnknownVendorId` or `UnknownMessageId` also counts, since the station will never take it. A refusal, an error, a timeout or a closed connection records nothing, so the next trigger sends the slot again. While the station stays connected, the CSMS retries a failed push after 30 seconds, 2 minutes and 10 minutes, then waits for the next trigger. At every boot the CSMS forgets what the station showed and sends every slot again.
+
 ### The editor
 
 Operators edit templates in **Settings -> Integrations & Features -> Messages**. The page is a two-pane editor:
@@ -77,7 +79,7 @@ Operators edit templates in **Settings -> Integrations & Features -> Messages**.
 
 Each state has a template per language: English, German, Spanish, Simplified Chinese, and Traditional Chinese. Stations show the templates in their site's display language, else the company display language.
 
-Every default state template starts with `{{brandLine}}`: the brand line setting, or the company name when it is empty. Variables include `{{brandLine}}`, `{{companyName}}`, `{{stationOcppId}}`, `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}`, and `{{elapsedFormatted}}`, plus computed helpers like `{{pricingDisplay}}`, which renders the active tariff in compact (`€0.30/kWh + €0.02/min`) or standard (`Energy: €0.30/kWh | Time: €0.02/min | Session: €2.00`) format depending on `stationMessage.pricingFormat`. Amounts are formatted in the company currency and the display language before they reach the template, so the body just references the variable. `{{elapsedFormatted}}` is the charging time in the display language: `1h 5m` in English and `1 Std., 5 Min.` in German.
+Every default state template starts with `{{brandLine}}`: the brand line setting, or the company name when it is empty. The default templates do not show the station ID. Add `{{stationOcppId}}` to a template to show it. Variables include `{{brandLine}}`, `{{companyName}}`, `{{stationOcppId}}`, `{{energyKwh}}`, `{{powerKw}}`, `{{costFormatted}}`, and `{{elapsedFormatted}}`, plus computed helpers like `{{pricingDisplay}}`, which renders the active tariff in compact (`€0.30/kWh + €0.02/min`) or standard (`Energy: €0.30/kWh | Time: €0.02/min | Session: €2.00`) format depending on `stationMessage.pricingFormat`. Amounts are formatted in the company currency and the display language before they reach the template, so the body just references the variable. `{{elapsedFormatted}}` is the charging time in the display language: `1h 5m` in English and `1 Std., 5 Min.` in German.
 
 Templates accept a limited set of Handlebars features: variables such as `{{energyKwh}}`, comments, and `{{#if}}` and `{{#unless}}` blocks on a single variable with an optional `{{else}}`. Helpers with arguments, partials, other blocks such as `{{#each}}`, parent paths (`../`) and `@` variables are not allowed. Saving a template that uses anything else is refused with the reason, and the preview stays empty for it.
 
@@ -120,7 +122,7 @@ OCPP 1.6 has no `SetDisplayMessage`, so EVtivity falls back to vendor extensions
 - **`DataTransfer` fallback.** EVtivity sends `DataTransfer` with `vendorId='com.evtivity'`, `messageId='PricingDisplay'`, and a JSON payload containing the rendered text (`{"pricing": "..."}`) - but only for the shared Idle slot. It re-renders on connect and on every connector status change (Available, Occupied, Reserved), in the station's display language, and skips unchanged text. Slots 9001-9005 are skipped on 1.6 stations because there is no general way to address them. A station without this vendor extension answers `UnknownVendorId` and keeps its firmware screen.
 - **Vendor-specific config keys.** For vendors that drive the screen through OCPP configuration keys (IoCharger, several Asian DC fast-charger OEMs), operators target those keys with a Configuration Template under **Settings -> Station Configurations** and push it on demand. EVtivity ships with a few starter templates for common vendors; the rest live as operator-authored templates that name the right keys (`QR0`, `connCode0`, `welcomeText`, etc.).
 
-In both cases you trade portability for vendor lock-in. Mixed fleets accept that some stations will run with whatever default the firmware ships with, and that screen messaging on 1.6 will never be as live or as deterministic as on 2.1.
+In both cases you trade portability for vendor lock-in. Mixed fleets accept that some stations will run with whatever default the firmware ships with, and that screen messaging on 1.6 will never be as live or as deterministic as on 2.x.
 
 ## Related
 

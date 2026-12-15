@@ -74,9 +74,11 @@ The **AI Usage** tab of a site shows the **AI Usage** card: the site's tokens th
 
 ![Site AI tab](https://www.evtivity.com/screenshots/csms/site-ai-tab.png)
 
-Users with access to every site and the `sites:write` permission can also change:
+Users with access to every site and the `sites:write` and `settings.ai:write` permissions can also change:
 
 - **Monthly token budget**: leave it empty to use **Tokens per site per month**. 0 means no limit.
+
+The site budget overrides **Tokens per site per month**, so it counts as an AI setting. Without `settings.ai:write` the field is read-only, and the API refuses a change of `aiMonthlyTokenBudget` in `PATCH /v1/sites/{id}` with `403 INSUFFICIENT_PERMISSIONS`. A user without access to every site gets `404`.
 
 Which sites automatic insights analyze is set in the **AI Insights Scope** card of **Settings > AI > Automatic Insights** (see [Settings](https://www.evtivity.com/docs/csms/settings#automatic-insights)).
 
@@ -90,6 +92,7 @@ The footer of the assistant panel shows your tokens today against your daily bud
 |------------|--------|
 | `aiUsage:read` | See company and site usage. A user limited to some sites sees only those sites, with no company totals, no assistant row, and no top users. |
 | `aiAssistant:read` | See your own usage in the panel footer |
+| `settings.ai:write` | With access to every site and `sites:write`, change a site's **Monthly token budget** |
 
 By default, operators have `aiUsage:read`.
 

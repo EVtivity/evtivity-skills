@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -143,7 +143,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `FLEET_INVITATION_NOT_PENDING` | 409 | This invitation is no longer open. It was accepted, declined, revoked or has expired. |
 | `FLEET_INVITATION_RATE_LIMITED` | 429 | Too many invitations were sent. Try again later. |
 | `FLEET_INVOICE_NOTHING_TO_BILL` | 409 | The fleet has no unbilled sessions with a cost to invoice for this period. |
-| `FLEET_INVOICE_PERIOD_EXISTS` | 409 | The fleet already has an invoice for this period. Credit it to bill the period again. |
+| `FLEET_INVOICE_PERIOD_EXISTS` | 409 | This month already has an invoice. |
 | `FLEET_NOT_FOUND` | 404 | Fleet not found |
 | `FLEET_RESERVATION_ALREADY_CANCELLED` | 400 | Fleet reservation is already cancelled |
 | `FLEET_RESERVATION_CREATE_FAILED` | 400 | Failed to create fleet reservation |

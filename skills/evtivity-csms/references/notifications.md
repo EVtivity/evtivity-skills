@@ -73,6 +73,8 @@ Changing the card needs the `notifications:write` permission and access to every
 6. Click **Save** to store the custom template.
 7. Click **Reset Template** to revert to the default file-based template.
 
+**Preview Template** needs only the `notifications:read` permission. Saving and resetting a template need `notifications:write`.
+
 SMS texts, push messages and email subjects are plain text: variables are inserted as is, without HTML escaping, so a link or an apostrophe arrives unchanged. Email bodies escape variables as HTML.
 
 Dates in a notification use the recipient's time zone. An operator's profile accepts only a valid time zone. A recipient without one gets the system time zone.
