@@ -53,7 +53,7 @@ Test Connection runs at most 6 times a minute. While Hologram asks the CSMS to s
 ### Hologram data
 
 - Hologram reports a data session only after it closes, up to 6 hours later. The newest hours show as **Pending** until then.
-- Hologram keeps 90 days of data. A Refresh cannot fetch older periods.
+- Hologram keeps three calendar months of data, so the CSMS fetches Hologram sessions up to 88 days back. A Refresh cannot fetch older periods.
 - A SIM alert (data limit reached, data warning, the SIM moved to another device, device model changed, first device) reaches the CSMS only with a Refresh.
 - When Hologram answers `429`, the CSMS calls Hologram again only after the wait it gives, at most one hour (60 seconds when it gives none).
 
