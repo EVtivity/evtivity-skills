@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.54-beta.2 (https://github.com/EVtivity/evtivity-csms, commit 8d7263d37f99) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -42,7 +42,7 @@ A `write` permission includes `read` for the same resource.
 | Portal Chargers | 19 | `references/routes-portal-chargers.md` |
 | Portal Guest | 9 | `references/routes-portal-guest.md` |
 | Portal Payout Onboarding | 2 | `references/routes-portal-payout-onboarding.md` |
-| Access Logs | 3 | `references/routes-access-logs.md` |
+| Access Logs | 4 | `references/routes-access-logs.md` |
 | Portal Access Logs | 1 | `references/routes-portal-access-logs.md` |
 | Display Messages | 4 | `references/routes-display-messages.md` |
 | Reports | 13 | `references/routes-reports.md` |
@@ -50,7 +50,7 @@ A `write` permission includes `read` for the same resource.
 | Webhooks | 3 | `references/routes-webhooks.md` |
 | Invoices | 23 | `references/routes-invoices.md` |
 | Received Payments | 9 | `references/routes-received-payments.md` |
-| Finance | 6 | `references/routes-finance.md` |
+| Finance | 7 | `references/routes-finance.md` |
 | Support Cases | 16 | `references/routes-support-cases.md` |
 | Portal Vehicles | 6 | `references/routes-portal-vehicles.md` |
 | Portal Invoices | 4 | `references/routes-portal-invoices.md` |
