@@ -20,7 +20,7 @@ The pages of the Integrations docs section are the source of truth. Read the ref
 
 - Ask the user before any call that moves money or changes live payment behavior: capture, refund, retry capture, pre-authorize, ad hoc payment, changing `payments.provider`, saving provider keys, creating or replacing webhooks, creating payout accounts, changing the company currency or tax basis.
 - Never print, log, commit or echo secret keys (`sk_...`, `rk_...`, `whsec_...`, Adyen API key, HMAC key, webhook password). Ask the user to enter them in the dashboard.
-- `GET /v1/settings/stripe` and `GET /v1/settings/adyen` return decrypted secrets when the caller also holds `settings.system:read`. Filter them out with jq before you show output.
+- `GET /v1/settings/stripe` and `GET /v1/settings/adyen` never return stored secrets: each secret field is `null`, and its `*Configured` flag says whether it is stored.
 - Stay in Stripe test mode, the Adyen test environment, or the test provider until the user says to go live.
 - Ask before pushing load management or charging profile changes to live stations. They cap the power drivers get.
 

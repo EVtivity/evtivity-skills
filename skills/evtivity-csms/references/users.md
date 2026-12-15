@@ -118,7 +118,7 @@ A search permission opens no **Sites** or **Stations** page, tab, or link, and t
 
 ### Settings Permissions (24)
 
-12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`). Every AI setting also needs `settings.ai:write` to change, and the bus depot interface switch needs `settings.integrations:write`, in the CSMS and through the API.
+12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`). Every AI setting, a site's monthly AI token budget included, also needs `settings.ai:write` to change, and the bus depot interface switch needs `settings.integrations:write`, in the CSMS and through the API.
 
 ### What You See Without a Permission
 

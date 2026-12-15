@@ -24,8 +24,6 @@ For the station side (Refresh, Confirm SIM, the timeline and the network reset),
 |---|---|
 | View the SIM Providers settings | `settings.integrations:read` and access to every site |
 | Save the settings, Test Connection | `settings.integrations:write` and access to every site |
-| See the stored API key | `settings.system:read` (other users see only that a key is stored) |
-| See the stored client secret | `settings.system:read` (other users see only that a secret is stored) |
 
 The settings apply to every site. A user with access to some sites only sees a note instead of the settings, and the API answers `404` to that user.
 
@@ -42,7 +40,7 @@ In the Hologram Dashboard, open the API page of your account settings and create
 3. Enter the **API Key**.
 4. Click **Save**.
 
-The CSMS stores the API key encrypted. It never appears in logs, and the settings audit log records it as `<redacted>`.
+The CSMS stores the API key encrypted. No user can read it back: the field shows **Configured** when a key is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
 ### 3. Test the connection
 
@@ -72,7 +70,7 @@ In the 1NCE Portal, open **Account > Management API Access** and create an API c
 3. Enter the **Client Secret**.
 4. Click **Save**.
 
-The CSMS stores the client secret encrypted. It never appears in logs, and the settings audit log records it as `<redacted>`.
+The CSMS stores the client secret encrypted. No user can read it back: the field shows **Configured** when a secret is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
 ### 3. Test the connection
 
