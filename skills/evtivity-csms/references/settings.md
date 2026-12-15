@@ -433,7 +433,7 @@ The CSMS does not follow redirects from an OCSP responder. A blocked request fai
 
 Public responders, such as those of Hubject or a public CA, need no entry.
 
-**How to set it.** Enter one host per line: a host name or an IP address, without scheme, port, or path (`ocsp.pki.internal`, `10.20.0.15`). The list holds at most 20 hosts. The CSMS stores them in lowercase and removes duplicates. A listed host skips the address check for every address it resolves to, so list only hosts you control. Changes take effect within 60 seconds. The setting key is `pnc.ocsp.allowedPrivateHosts`.
+**How to set it.** Enter one host per line: a host name or an IP address, without scheme, port, or path (`ocsp.pki.internal`, `10.20.0.15`). The list holds at most 20 hosts. The CSMS stores them in lowercase and removes duplicates. A listed host skips the address check for every address it resolves to, so list only hosts you control. Changes take effect within 60 seconds. The setting key is `pnc.ocsp.allowedPrivateHosts`. The Plug & Charge settings are saved only on this tab or through `PUT /v1/pnc/settings`, which needs `settings.integrations:write`. The generic settings API refuses `pnc.*` keys.
 
 ### Reservation
 
@@ -911,7 +911,7 @@ One API key per provider. Every AI feature uses these keys: each feature tab pic
 For each provider:
 
 - **API key** - the provider API key, stored encrypted (`ai.<provider>.apiKeyEnc`, for example `ai.anthropic.apiKeyEnc`). A stored key shows **Configured**, with **Remove stored value**. The API returns `ai.<provider>.apiKeyConfigured` instead of the key.
-- **Base URL (optional)** - under **Advanced Options**. Leave it blank for the official endpoint (**Default endpoint**). A custom URL must use https and point to a public host (`ai.<provider>.baseUrl`).
+- **Base URL (optional)** - under **Advanced Options**. Leave it blank for the official endpoint (**Default endpoint**). A custom URL must use https and point to a public host (`ai.<provider>.baseUrl`). The base URL decides where the API key goes, so changing it asks you to confirm with a code of your current second factor or a passkey, else your current password. The change removes the stored company key of that provider and every personal key users saved for it. Enter the key again in the same form: a key you type is saved after the new base URL. An API key cannot change a base URL (`403 SESSION_REQUIRED`).
 
 The tab warns: "Messages, tool results and attachments are sent to the selected provider and leave this deployment. Check the provider's data retention terms."
 
