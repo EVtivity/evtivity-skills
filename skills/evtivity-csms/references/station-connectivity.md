@@ -31,10 +31,10 @@ The CSMS keeps one record per SIM card on the [SIMs](https://www.evtivity.com/do
 The CSMS finds the SIM from the station's ICCID. The station reports it when it boots, or you enter it on the **Details** tab (19 or 20 digits, a 19-digit ICCID may end in F, with an optional IMSI of up to 15 digits).
 
 - **An ICCID you enter.** Saving it creates the SIM when it is new and attaches it to the station. It replaces the station's attachment of another SIM. When the SIM is attached to another station, it is not attached here and the **Details** tab says why. A user with access to every site moves the SIM here only when its other attachment is unconfirmed and was reported by that station. An inactive SIM is not attached either.
-- **An ICCID the station reports.** When a station boots with another ICCID, its attachment ends. The next **Refresh** creates the SIM when it is new and attaches it unconfirmed, unless the SIM is attached to another station. A reported ICCID never moves a SIM from another station.
+- **An ICCID the station reports.** When a station boots with another ICCID, its attachment ends. While a SIM provider is turned on, the CSMS then creates the SIM when it is new and attaches it unconfirmed at once, unless the SIM is attached to another station or inactive. With every provider off, the next **Refresh** does this. A reported ICCID never moves a SIM from another station, and a boot never asks a provider. The old SIM stays active and shows as not in a station on the SIMs page.
 - **An ICCID entered while the SIM features were off** is stored on the station only. The first **Refresh** after a SIM provider or **Read Signal from Stations** is turned on attaches it as entered by that user.
 
-On the first **Refresh**, the CSMS asks each enabled provider for the ICCID and stores the first match on the SIM. When no provider knows the ICCID, the tab says so and the CSMS does not ask again for an hour. **Look Up Again** asks at once.
+On the first **Refresh**, the CSMS asks each enabled provider for the ICCID and stores the first match on the SIM. When no provider knows the ICCID, the tab says so and the CSMS does not ask again for an hour. **Look Up Again** asks at once. Turning a provider on, or changing the credentials of a provider that is on, in the SIM provider settings makes the next **Refresh** ask again for every SIM no provider knew.
 
 **View SIM** opens the SIM's page. **Detach SIM** ends the station's attachment after a confirmation. The SIM, its attachment history and its stored sessions and alerts stay. While the station keeps the same ICCID, the next **Refresh** attaches the SIM again, unconfirmed, so it needs **Confirm SIM** again before anything is fetched or reset. To take a SIM out of a station for good, remove its ICCID on the **Details** tab or deactivate the SIM on its page.
 
@@ -59,6 +59,10 @@ The dialog shows the ICCID, the provider and where the ICCID came from: reported
 While a confirmed attachment is open, the station uses the **Cellular** data plan, unless a plan is set on the station itself on the **Data Plan** tab. After a detach the station goes back to its site's plan or the default. See [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations#pick-the-cellular-plan).
 
 When the station's SIM is attached to another station or is inactive, the tab says so and shows no SIM data.
+
+### SIM history
+
+The **SIM History** card lists the station's SIMs, newest first: the SIM (ICCID shortened to its first 6 and last 4 digits), when it was attached and detached, why it was detached and where the attachment came from. An unconfirmed attachment shows **Unconfirmed**. When the station booted with another SIM, a **SIM Changed** notice above the provider card names the old and the new SIM. A user with access to some sites only sees the attachments from the station's time at their sites.
 
 ### Data from earlier attachments
 
@@ -112,6 +116,7 @@ Pick a **Range** (**Last Hour**, **Last 24 Hours**, **Last 7 Days**, **Last 31 D
 - SIM **Data Session** with its end, data, network and cell
 - SIM alerts: **Data Limit Reached**, **Data Warning**, **Moved to Another Device**, **Device Model Changed**, **First Device**
 - **Low Signal** and **Signal Restored**, from the low signal alert
+- **SIM Attached** and **SIM Detached**, when a SIM attachment of the station began or ended, with the shortened ICCID, the source and the reason
 
 The note above the timeline says when SIM data was last fetched and that the provider reports a data session only after it closes (Hologram: up to 6 hours later, 1NCE: about 1 hour later).
 

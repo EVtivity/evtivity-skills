@@ -85,11 +85,11 @@ Test Connection runs at most 6 times a minute. While 1NCE asks the CSMS to slow 
 - A session shows about 1 hour after it ends. The newest hour shows as **Pending** until then.
 - Data usage is the SIM's lifetime data quota, shown as used of total. The usage warning shows at 80 percent.
 - SIM alerts: data warning (less than 20 percent of the quota left), data limit (the quota is used up) and the SIM moved to another device. They reach the CSMS only with a Refresh.
-- The network name, the radio type and the cell ID of a 1NCE session are not shown yet.
+- Each 1NCE session shows its network name, radio type and cell ID, read from the session's network events.
 - A SIM that is Disabled in 1NCE shows as **Suspended**.
 - A Refresh reads at most 10000 events. When a SIM has more in the period, the coverage starts at the oldest event read.
 - When 1NCE answers `429`, the CSMS calls 1NCE again only after the wait it gives, at most one hour (60 seconds when it gives none).
-- 1NCE allows 10 API requests a second per account, shared with your other 1NCE tools. One Refresh makes 3 calls plus up to 10 event pages.
+- 1NCE allows 10 API requests a second per account, shared with your other 1NCE tools. One Refresh makes 4 calls plus up to 10 event pages.
 - **Reset Network**: 1NCE queues the reset, and the CSMS shows **Network reset queued, it runs within a few minutes.** A reset 1NCE refuses shows an error.
 
 ## Session History
