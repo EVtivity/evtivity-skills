@@ -62,15 +62,19 @@ When the station's SIM is attached to another station or is inactive, the tab sa
 
 ### SIM history
 
-The **SIM History** card lists the station's SIMs, newest first: the SIM (ICCID shortened to its first 6 and last 4 digits), when it was attached and detached, why it was detached and where the attachment came from. An unconfirmed attachment shows **Unconfirmed**. When the station booted with another SIM, a **SIM Changed** notice above the provider card names the old and the new SIM. A user with access to some sites only sees the attachments from the station's time at their sites.
+The **SIM History** card lists the station's SIMs, newest first: the SIM (ICCID shortened to its first 6 and last 4 digits), when it was attached and detached, why it was detached and where the attachment came from. An unconfirmed attachment shows **Unconfirmed**. When the station booted with another SIM, a **SIM Changed** notice above the **Connectivity** card names the old and the new SIM. A user with access to some sites only sees the attachments from the station's time at their sites.
 
 ### Data from earlier attachments
 
 The tab shows the SIM's status, sessions, alerts and fetched days only from the last time an attachment of the SIM ended: detached, replaced, moved, deactivated, or ended because the station reported another ICCID. So a SIM that comes from another station shows none of its time there. A SIM never attached elsewhere shows everything stored for it, also the days the first **Refresh** fetched before **Confirm SIM**. The SIM page shows the full history to users with access to every site.
 
-## Refresh
+## Connectivity Card
 
-The **Connectivity** card has one **Refresh** control. One click reads the SIM provider and, while **Read Signal from Stations** is on, the station. Each part reports its own result line, such as the number of sessions and alerts stored or why it was skipped.
+The tab opens with one card, **Connectivity**. At the top are **Refresh**, the time the provider status was fetched and the result of the last **Refresh**. Below them the card shows what the provider reports, with **Confirm SIM**, **Reset Network** and **Detach SIM** in the card header and **View SIM** under the notice. While no provider data can show, the card says why in that place: the station has no ICCID, no SIM provider is set up, the SIM was not fetched yet, no provider knows it (with **Look Up Again**), it is attached to another station, or it is inactive. **SIM History**, **From the Station** and the **Timeline** follow as their own cards. A role that cannot hold `stations:write` sees the card without **Refresh**.
+
+### Refresh
+
+**Refresh** sits at the top of the card. One click reads the SIM provider and, while **Read Signal from Stations** is on, the station. Each part reports its own result line, such as the number of sessions and alerts stored or why it was skipped.
 
 1. Pick a **Period**: the last 1, 3, 7, 14 or 31 days, or the default period from the settings (7 days unless changed). Periods older than the history window of the SIM's own provider (Hologram: 88 days, 1NCE: 7 days) or than the CSMS keeps data are disabled, with the reason below the select. Before the first Refresh finds the provider, or while that provider is turned off, the shortest window of the providers that are on applies. See [History Windows](https://www.evtivity.com/docs/integrations/sim-providers#history-windows).
 2. Or click **Custom Range** and pick up to 31 days within that window. Days count in the time zone of the station's site, else the system time zone, and the range cannot end in the future. The dialog shows what is already stored for the chosen days.
@@ -80,9 +84,9 @@ The provider part reads the SIM status, then the data sessions and SIM alerts of
 
 A station can be refreshed 6 times a minute. More answers `429 SIM_PROVIDER_RATE_LIMITED` and the tab shows how long to wait.
 
-## From the Provider
+### Provider Status
 
-The card shows the SIM as the provider reported it at the last **Refresh**:
+Below **Refresh**, the card shows when the provider status was fetched and the SIM as the provider reported it at the last **Refresh**:
 
 - **Provider**, **State** (**Active**, **Pending**, **Suspended**, **Inactive**, **Deactivated**, **Test** or **Unknown**, with the provider's own state name)
 - **In Session**: whether a data session is open, and since when
@@ -113,10 +117,12 @@ The grade is **Good** at or above the good threshold (default -65 dBm), **Fair**
 Pick a **Range** (**Last Hour**, **Last 24 Hours**, **Last 7 Days**, **Last 31 Days** or a custom range). The timeline lists, newest first:
 
 - OCPP **Connected** and **Disconnected**
-- SIM **Data Session** with its end, data, network and cell
+- SIM **Data Session** with its duration, data, network and cell
 - SIM alerts: **Data Limit Reached**, **Data Warning**, **Moved to Another Device**, **Device Model Changed**, **First Device**
 - **Low Signal** and **Signal Restored**, from the low signal alert
 - **SIM Attached** and **SIM Detached**, when a SIM attachment of the station began or ended, with the shortened ICCID, the source and the reason
+
+Events are grouped by day under a date heading, in the time zone of the station's site. Each row shows the time, an icon for the kind of event, the event name with its source (**SIM** or **OCPP**) and, for a disconnect, its likely cause, then one line of details.
 
 The note above the timeline says when SIM data was last fetched and that the provider reports a data session only after it closes (Hologram: up to 6 hours later, 1NCE: about 1 hour later).
 
