@@ -35,6 +35,10 @@ The **Local Controller Offline** email goes out at most once per controller ever
 
 When a stored transaction message carries an RFID card the CSMS refuses, the CSMS stops that transaction once, with the reason `DeAuthorized`. The same applies when an OCPP 1.6 member starts a transaction late with an ID tag that is blocked, expired or invalid.
 
+- The stop applies to every station that sends a transaction message it stored offline, not only to members. The CSMS sends it also when the station is set to keep charging on an invalid ID (`TxCtrlr.StopTxOnInvalidId` false): a refused card never keeps charging on a late message.
+- When the station rejects the stop, the CSMS sends it again with the next message that carries the card.
+- A fleet RFID card used outside its charge scope or past a usage limit is handled by the payment rules of the session, not by this stop.
+
 ## Held Transaction Messages
 
 When the CSMS refuses a transaction message of a member three times, the controller does not discard it. It holds the message and sends nothing more for it until you retry.

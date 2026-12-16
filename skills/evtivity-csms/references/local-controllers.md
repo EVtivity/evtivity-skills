@@ -47,7 +47,7 @@ A controller holds at most 200 members.
 
 ## Turn On Local Controllers
 
-Local Controllers are off by default. While the setting is off, the **Local Controllers** page leaves the navigation, every local controller action answers `400 LOCAL_CONTROLLER_DISABLED`, and the CSMS does no controller work: it sends no member lists, signs no controller certificates and sends no controller alerts. A station that reports itself as a local controller boots as an ordinary station. Registered controllers and their members stay stored.
+Local Controllers are off by default. While the setting is off, the **Local Controllers** page leaves the navigation, every local controller action answers `400 LOCAL_CONTROLLER_DISABLED`, and so do the station page actions and the OCPP commands for a controller. The CSMS refuses a controller's own connection with `403`, and does no controller work: it sends no member lists, signs no controller certificates and sends no controller alerts. A station that reports itself as a local controller boots as an ordinary station. Registered controllers and their members stay stored.
 
 1. Open **Settings** and click the **Integrations & Features** tab.
 2. Click the **Station** tab.

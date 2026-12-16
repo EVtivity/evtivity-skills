@@ -37,7 +37,7 @@ The suffix cannot be an IP address, a public suffix such as `com` or `co.uk` alo
 | Option | What you get |
 |---|---|
 | **Generate CA** | A new ECDSA P-256 CA valid for 10 years. It can sign names under the suffix only, so stations reject certificates for other names. |
-| **Upload CA** | Your own CA. The certificate must be a CA that may sign certificates and stay valid for at least 90 more days. The key must be an unencrypted PEM key: ECDSA P-256, P-384, P-521 or RSA of at least 2048 bits. |
+| **Upload CA** | Your own CA. The certificate must be a CA that may sign certificates, carry a critical Name Constraints extension that permits only DNS names under the suffix, and stay valid for at least 90 more days. Member stations install the CA as a CSMS root, so a CA without that limit could vouch for any host. The key must be an unencrypted PEM key: ECDSA P-256, P-384, P-521 or RSA of at least 2048 bits. |
 
 The private key is stored encrypted in the CSMS and never shown. An API key cannot set up the CA.
 
