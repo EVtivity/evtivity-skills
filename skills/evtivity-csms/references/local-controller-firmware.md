@@ -11,7 +11,7 @@ This page shows you how to let Local Controllers serve firmware to their member 
 A Local Controller helps with two kinds of updates:
 
 - **Station firmware**: a firmware campaign can let each controller download the file once and serve it to its members over the site network. This saves uplink data when many stations at a site need the same file.
-- **Controller software**: you update the controller itself from its page, with a signed controller image.
+- **Controller software**: you update the controller itself from its page, with a controller image named by its digest.
 
 Without **Serve From Local Controller**, members get firmware updates like any other station: the controller relays the update command and the status reports unchanged.
 
@@ -64,22 +64,21 @@ The **Controller Software** card on the **Details** tab shows the **Current Vers
 
 - You need `stations:write` and `settings.firmware:write`.
 - The controller is connected.
-- You have the controller image named by its digest, and the signing certificate and signature from the controller release.
+- You have the controller image named by its digest.
 
 ### Steps
 
 1. Open the controller page and stay on the **Details** tab.
 2. On **Controller Software**, click **Update Controller**.
 3. Enter the **Controller Image**: the image repository followed by `@sha256:` and 64 lowercase hexadecimal characters.
-4. Paste the **Signing Certificate** (PEM) and the **Signature**.
-5. Leave **Install Even While Sessions Run** unchecked to install once no member charges. Check it to install at once.
-6. Click **Update Controller**.
+4. Leave **Install Even While Sessions Run** unchecked to install once no member charges. Check it to install at once.
+5. Click **Update Controller**.
 
-The controller checks the signing certificate, and its updater verifies the image signature before it installs anything. It refuses an image outside its configured repository.
+The controller installs only an image from its configured repository, named by its digest. It refuses a request that names any other location.
 
 ### What You'll See
 
-The message **The controller accepted the update.** appears. Progress shows on the **Firmware** tab of the controller's own station page. When the new version does not start, the controller goes back to the previous version and reports the failure there.
+The message **The controller accepted the update.** appears. The progress of the controller software update shows on the **Firmware** tab of the controller's own station page. When the new version does not pass its health check within 10 minutes, the controller goes back to the previous version and reports the failure there.
 
 > **Warning:**
 >
