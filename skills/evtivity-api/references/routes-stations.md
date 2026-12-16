@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -95,7 +95,24 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/stations/{id}/images/{imageId}/download-url` | stations:read | Get a presigned download URL for a station image |
 | PATCH | `/v1/stations/{id}/images/reorder` | stations:write | Reorder station images |
 | POST | `/v1/stations/{id}/images/{imageId}/set-main` | stations:write | Set an image as the main station image |
+| GET | `/v1/local-controllers` | stations:read | List local controllers |
+| POST | `/v1/local-controllers` | stations:write | Register a local controller before its first connection |
+| GET | `/v1/local-controllers/{id}` | stations:read | Get a local controller with its members, delegated panel and certificate |
+| PATCH | `/v1/local-controllers/{id}` | stations:write | Update a local controller |
+| DELETE | `/v1/local-controllers/{id}` | stations:write | Delete a local controller without members or a delegated panel |
+| POST | `/v1/local-controllers/{id}/members` | stations:write | Connect a station through the local controller |
+| POST | `/v1/local-controllers/{id}/members/{stationId}/remove` | stations:write | Connect a member station directly to the CSMS again |
+| POST | `/v1/local-controllers/flagged-stations/{stationId}/clear` | stations:write | Clear the Local Controller flag of a station |
+| POST | `/v1/local-controllers/{id}/member-list/send` | stations:write | Send the local controller its member list again |
+| POST | `/v1/local-controllers/{id}/certificate-requests/{csrId}/sign` | stations:write | Sign the local controller server certificate request |
+| POST | `/v1/local-controllers/{id}/certificate/replace` | stations:write | Ask the local controller for a new server certificate |
+| PUT | `/v1/local-controllers/{id}/functions` | stations:write | Set the local controller functions |
+| POST | `/v1/local-controllers/{id}/held-messages/retry` | stations:write | Ask the local controller to send its held messages again |
+| POST | `/v1/local-controllers/{id}/firmware-update` | stations:write | Update the local controller software |
+| POST | `/v1/local-controllers/{id}/members/install-ca` | stations:write | Install the Local Controller CA certificate on every member |
+| GET | `/v1/local-controllers/{id}/eligible-stations` | stations:read | Stations of the controller site that can join it |
 | GET | `/v1/stations/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
+| GET | `/v1/local-controllers/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/config-templates/{id}/neighbors` | settings.stationConfig:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/smart-charging/templates/{id}/neighbors` | smartCharging:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/firmware-campaigns/{id}/neighbors` | settings.firmware:read | Get previous and next entity IDs in default list order |

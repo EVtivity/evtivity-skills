@@ -1,6 +1,6 @@
 # EVtivity API routes: Load Management
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -33,6 +33,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/sites/{siteId}/transformers` | loadManagement:write | Create a transformer |
 | PATCH | `/v1/sites/{siteId}/transformers/{transformerId}` | loadManagement:write | Update a transformer |
 | DELETE | `/v1/sites/{siteId}/transformers/{transformerId}` | loadManagement:write | Delete a transformer |
+| PUT | `/v1/local-controllers/{id}/delegation` | stations:write | Delegate a panel subtree to the local controller, or end the delegation |
 | GET | `/v1/sites/{id}/stations/{stationId}/unit-budgets` | loadManagement:read | List the Station Unit budgets of a station |
 | PUT | `/v1/sites/{id}/stations/{stationId}/units/{unitId}/load-budget` | loadManagement:write | Set the budget of a Station Unit |
 | DELETE | `/v1/sites/{id}/stations/{stationId}/units/{unitId}/load-budget` | loadManagement:write | Remove the budget of a Station Unit |

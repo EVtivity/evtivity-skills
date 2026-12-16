@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -14,7 +14,7 @@ A `write` permission includes `read` for the same resource.
 |---|---|---|
 | Health | 2 | `references/routes-health.md` |
 | Sites | 40 | `references/routes-sites.md` |
-| Stations | 89 | `references/routes-stations.md` |
+| Stations | 106 | `references/routes-stations.md` |
 | SIMs | 18 | `references/routes-sims.md` |
 | Sessions | 10 | `references/routes-sessions.md` |
 | Users | 64 | `references/routes-users.md` |
@@ -27,11 +27,11 @@ A `write` permission includes `read` for the same resource.
 | Fleets | 60 | `references/routes-fleets.md` |
 | Tokens | 12 | `references/routes-tokens.md` |
 | Dashboard | 23 | `references/routes-dashboard.md` |
-| Settings | 67 | `references/routes-settings.md` |
+| Settings | 70 | `references/routes-settings.md` |
 | Documentation | 1 | `references/routes-documentation.md` |
 | Payments | 40 | `references/routes-payments.md` |
 | Events | 1 | `references/routes-events.md` |
-| Load Management | 47 | `references/routes-load-management.md` |
+| Load Management | 48 | `references/routes-load-management.md` |
 | Notifications | 15 | `references/routes-notifications.md` |
 | Reservations | 9 | `references/routes-reservations.md` |
 | Maintenance | 11 | `references/routes-maintenance.md` |

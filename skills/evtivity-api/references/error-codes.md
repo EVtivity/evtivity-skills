@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -88,7 +88,6 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DOWNTIME_NOT_FOUND` | 404 | Excluded downtime record not found |
 | `DRIVER_AI_NOTICE_OUTDATED` | 409 | The AI notice has changed. Read it and choose again |
 | `DRIVER_ALREADY_IN_FLEET` | 409 | Driver is already in this fleet |
-| `DRIVER_CREATE_FAILED` | 500 | Failed to create driver |
 | `DRIVER_ERASED` | 409 | The driver was erased |
 | `DRIVER_HAS_ACTIVE_SESSION` | 409 | The driver has an active charging session |
 | `DRIVER_HAS_OPEN_PAYMENT_HOLD` | 409 | A payment is still open. Try again once it is settled. |
@@ -219,7 +218,18 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LOAD_NOT_FOUND` | 404 | Load not found |
 | `LOCAL_CA_EXISTS` | 409 | A local contract CA already exists |
 | `LOCAL_CA_NOT_CONFIGURED` | 409 | Create the local contract CA first |
+| `LOCAL_CONTROLLER_CA_NOT_CONFIGURED` | 409 | Set up the Local Controller CA in Settings first |
+| `LOCAL_CONTROLLER_CIRCUIT_INVALID` | 409 | The station cannot be placed there: it conflicts with a panel delegated to a local controller |
+| `LOCAL_CONTROLLER_DELEGATION_INVALID` | 409 | The panel cannot be delegated to this local controller |
+| `LOCAL_CONTROLLER_DISABLED` | 400 | Local controllers are turned off in Settings |
+| `LOCAL_CONTROLLER_DNS_NAME_TAKEN` | 409 | Another local controller uses this DNS name |
+| `LOCAL_CONTROLLER_IN_USE` | 409 | Remove the members and the delegated panel of this local controller first |
+| `LOCAL_CONTROLLER_MEMBER_INVALID` | 409 | This station cannot join the local controller |
+| `LOCAL_CONTROLLER_NOT_FOUND` | 404 | Local controller not found |
+| `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | 409 | Local controllers support Equal Share and station priority only |
+| `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | 409 | Update the local controller to a compatible version |
 | `LOCAL_CPO_SUB_CA_EXISTS` | 409 | The local contract CA already has its CPO Sub-CAs |
+| `LOCAL_LIST_PUSH_IN_PROGRESS` | 409 | Another push to this station is in progress. Try again in a moment. |
 | `LOCATION_NOT_FOUND` | 404 | Location not found |
 | `MAINTENANCE_ACTIVE` | 409 | Site is currently under maintenance |
 | `MAINTENANCE_ALREADY_ACTIVE` | 409 | Maintenance event is already active |
@@ -495,6 +505,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `WEAK_PASSWORD` | 400 | Password does not meet complexity requirements |
 | `WEBAUTHN_CHALLENGE_EXPIRED` | 400 | The passkey request expired or was already used. Try again. |
 | `WEBAUTHN_VERIFICATION_FAILED` | 400 | The passkey or security key could not be verified. |
+| `WEBHOOK_AUTH_INVALID` | 401 | Invalid credentials |
 | `WEBHOOK_NOT_CONFIGURED` | 500 | Webhook not configured |
 | `WEBHOOK_SIGNATURE_INVALID` | 400, 401 | Invalid signature |
 | `WEBHOOK_SIGNATURE_MISSING` | 400, 401 | Missing webhook signature or credentials |

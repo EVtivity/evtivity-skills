@@ -1,6 +1,6 @@
 # EVtivity API routes: Settings
 
-Generated from EVtivity CSMS v0.1.54-beta.3 (https://github.com/EVtivity/evtivity-csms, commit 1cbc569ace75) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -76,4 +76,7 @@ A `write` permission includes `read` for the same resource.
 | PUT | `/v1/station-message-templates/{state}` | settings.integrations:write | Upsert a station message template body |
 | DELETE | `/v1/station-message-templates/{state}` | settings.integrations:write | Reset a station message template to its seed default |
 | POST | `/v1/station-message-templates/preview` | settings.integrations:read | Render a station message template body with sample variables |
+| GET | `/v1/settings/local-controller-ca` | settings.system:read | Get the Local Controller CA |
+| PUT | `/v1/settings/local-controller-ca` | settings.system:write | Upload a Local Controller CA |
+| POST | `/v1/settings/local-controller-ca/generate` | settings.system:write | Generate a Local Controller CA |
 | POST | `/v1/cache/flush` |  | Flush the HTTP response cache |
