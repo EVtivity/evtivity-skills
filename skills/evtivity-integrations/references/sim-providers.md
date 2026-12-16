@@ -50,8 +50,8 @@ Test Connection runs at most 6 times a minute. While Hologram asks the CSMS to s
 
 ### Hologram data
 
-- Hologram reports a data session only after it closes, up to 6 hours later. The newest hours show as **Pending** until then.
-- Hologram keeps three calendar months of data, so the CSMS fetches Hologram sessions up to 88 days back. A Refresh cannot fetch older periods.
+- Hologram reports a data session only after it closes, up to 6 hours later. The newest 6 hours show as **Pending** until then.
+- The CSMS fetches Hologram sessions up to 88 days back. Hologram refuses older periods, so a Refresh cannot fetch them. See [History Windows](#history-windows).
 - A SIM alert (data limit reached, data warning, the SIM moved to another device, device model changed, first device) reaches the CSMS only with a Refresh.
 - When Hologram answers `429`, the CSMS calls Hologram again only after the wait it gives, at most one hour (60 seconds when it gives none).
 
@@ -81,8 +81,8 @@ Test Connection runs at most 6 times a minute. While 1NCE asks the CSMS to slow 
 ### 1NCE data
 
 - Sessions come from the SIM's network events: the start and the end of each data session.
-- The CSMS reads about 7 days of history. Refresh periods longer than that are disabled.
-- A session shows about 1 hour after it ends. The newest hour shows as **Pending** until then.
+- The CSMS fetches 1NCE sessions up to 7 days back. Refresh periods older than that are disabled for a 1NCE SIM. See [History Windows](#history-windows).
+- 1NCE reports a session up to 1 hour after it ends. The newest hour shows as **Pending** until then.
 - Data usage is the SIM's lifetime data quota, shown as used of total. The usage warning shows at 80 percent.
 - SIM alerts: data warning (less than 20 percent of the quota left), data limit (the quota is used up) and the SIM moved to another device. They reach the CSMS only with a Refresh.
 - Each 1NCE session shows its network name, radio type and cell ID, read from the session's network events.
@@ -91,6 +91,27 @@ Test Connection runs at most 6 times a minute. While 1NCE asks the CSMS to slow 
 - When 1NCE answers `429`, the CSMS calls 1NCE again only after the wait it gives, at most one hour (60 seconds when it gives none).
 - 1NCE allows 10 API requests a second per account, shared with your other 1NCE tools. One Refresh makes 4 calls plus up to 10 event pages.
 - **Reset Network**: 1NCE queues the reset, and the CSMS shows **Network reset queued, it runs within a few minutes.** A reset 1NCE refuses shows an error.
+
+## History Windows
+
+Each provider keeps SIM data for a limited time and reports a session with a delay. The CSMS uses a fixed history window and reporting delay for each provider.
+
+| Provider | How far back | Reporting delay | Why |
+|---|---|---|---|
+| Hologram | 88 days | 6 hours | Hologram's usage API refuses a start more than three calendar months back. The shortest three calendar months are 89 days, and the CSMS keeps a 1-day margin. The CSMS also limits every request to three calendar months. |
+| 1NCE | 7 days | 1 hour | 1NCE does not document how long its API keeps data, and the 1NCE Portal deletes logging data after 7 days. |
+
+Sessions younger than the reporting delay show as **Pending**. Click **Refresh** again after the delay to fetch them.
+
+### How the CSMS picks the limit
+
+A Refresh period, from the **Period** select or **Custom Range**, on a station's **Connectivity** tab or on a SIM page, reaches back at most as far as this limit:
+
+- Once a Refresh has found the SIM's provider, the window of that provider applies. With Hologram and 1NCE both on, a Hologram SIM can refresh up to 88 days back and a 1NCE SIM up to 7 days back.
+- Before the provider is known (the first Refresh looks it up), or while the SIM's provider is turned off, the shortest window of the providers that are on applies. With both on, that is 7 days.
+- On a station's **Connectivity** tab before a SIM is attached, the window of the SIM that the station reported applies.
+
+A custom range is still at most 31 days long. The retention of **SIM Sessions and Alerts** in **Settings > Data Retention** also limits it. Periods past either limit are disabled, with the reason below the select.
 
 ## Session History
 
