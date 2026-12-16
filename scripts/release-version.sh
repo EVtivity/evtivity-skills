@@ -47,6 +47,26 @@ release_base_version() {
   echo "${version%%-*}"
 }
 
+# release_branch_of_tag <tag>: print the release branch of the tag's version line,
+# v plus the digits of X.Y.Z (v0.1.54-beta.4 -> v0154). Exit 1 for an invalid tag.
+release_branch_of_tag() {
+  local version
+  version=$(release_base_version "${1:-}") || return 1
+  echo "v${version//./}"
+}
+
+# release_branch_allowed <tag> <branch>: exit 0 when the tag may be released from
+# the branch. A stable release comes from main only; a prerelease from main or
+# its version line's release branch (release_branch_of_tag), where the prerelease
+# skills live while main carries the stable release.
+release_branch_allowed() {
+  local tag="${1:-}" branch="${2:-}"
+  release_tag_is_valid "$tag" || return 1
+  [ "$branch" = main ] && return 0
+  release_tag_is_prerelease "$tag" || return 1
+  [ "$branch" = "$(release_branch_of_tag "$tag")" ]
+}
+
 # release_latest_stable_tag: print the highest stable tag in the repo (prereleases
 # skipped), or nothing when there is none.
 release_latest_stable_tag() {
