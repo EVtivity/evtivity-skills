@@ -176,6 +176,16 @@ Pick the site in the list at the top of the card. Your choice is saved with your
 
 The card needs the `sites:read` permission. Like the other panels, you can move or hide it in [customize mode](#customize-the-live-dashboard). The 3D view renders only while the card is on screen and the browser tab shows. When the browser cannot show 3D (WebGL is not available), the card shows a note and the **Open Site Layout** link.
 
+## Local Controllers
+
+While **Enable Local Controllers** is on (see [Turn On Local Controllers](https://www.evtivity.com/docs/csms/local-controllers#turn-on-local-controllers)), three Local Controller charts are available. They are hidden by default: show them in [customize mode](#customize-the-live-dashboard). While the setting is off, the charts are not shown or offered, and a layout that holds them keeps their place for when it is on again. Each chart needs the `stations:read` permission and shows the controllers of your sites only.
+
+- **Local Controller Status**: two bars. **Controllers** counts your controllers online and offline. **Member Stations** counts their members online, **Offline Through Controller** (the member is offline because its controller is offline) and **Offline** (the member is offline while its controller is online).
+- **Held Messages and Link Drops**: per controller, the transaction messages it holds now after the CSMS refused them repeatedly (see [held messages](https://www.evtivity.com/docs/csms/local-controller-offline)), and how often its link to the CSMS dropped in the chosen date range. CSMS restarts are not counted. Link drops come from the connection log, which keeps 90 days by default.
+- **Local Controller Budget**: per controller that runs a [delegated panel](https://www.evtivity.com/docs/csms/local-controller-power-sharing), the zone budget it last reported in kW beside what its members draw now. A budget that is older than 60 seconds while the controller is online, not bounded, or for an older zone configuration shows as unconfirmed in the tooltip.
+
+Example: a depot controller with 12 members reports a budget of 138 kW (200 A x 230 V x 3 phases) while its members draw 96 kW, so the bars show 138 and 96.
+
 ## Fleets
 
 While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) sees the fleet cards on its Live dashboard. The fleet search in the **Fleets** section header picks one of its fleets. Clear it to see all of them. The date range next to it applies to every fleet card and chart. On a phone, the search and the date range stack under the heading.

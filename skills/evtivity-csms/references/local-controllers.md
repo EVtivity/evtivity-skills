@@ -55,6 +55,10 @@ Local Controllers are off by default. While the setting is off, the **Local Cont
 
 After you turn it on, the **Local Controller CA** card appears below the switch, and **Local Controllers** shows in the navigation.
 
+## Dashboard Charts
+
+While Local Controllers are on, the [Dashboard](https://www.evtivity.com/docs/csms/dashboard#local-controllers) offers three charts, hidden by default: the controllers and their members online and offline, the held messages and link drops of each controller, and the zone budget of each delegated panel beside what its members draw. Add them with **Customize**.
+
 ## Next Steps
 
 1. [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates): set up the Local Controller CA.
