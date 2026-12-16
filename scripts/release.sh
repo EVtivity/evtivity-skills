@@ -2,10 +2,13 @@
 # Cut a release of the EVtivity skills. The tag matches the EVtivity CSMS
 # release the skills target.
 #
-# Usage: scripts/release.sh <tag> [--push] [--website <dir>] [--website-ref <ref>] [--csms <dir>]
+# Usage: scripts/release.sh <tag> [--push] [--branch <name>] [--website <dir>] [--website-ref <ref>] [--csms <dir>]
 #   <tag>          vX.Y.Z (stable) or vX.Y.Z-alpha[.N], -beta[.N]
-#   --push         push main and the tag to origin (the Release workflow then
+#   --push         push the branch and the tag to origin (the Release workflow then
 #                  creates the GitHub release). Without it, nothing leaves this machine.
+#   --branch       branch to release from and push (default: main). A stable release
+#                  comes from main only; a prerelease may come from its version line's
+#                  release branch (v0.1.54-beta.4 -> v0154), which must be checked out.
 #   --website      checkout of the website repository (default: ../evtivity.com)
 #   --website-ref  website ref the references are generated from (default: origin/main)
 #   --csms         CSMS checkout already at the tag's commit with its OpenAPI spec
@@ -14,7 +17,7 @@
 #                  the tag into a temporary directory and its spec generated.
 #   Relative paths are relative to the root of this repository.
 #
-# Steps: validate the tag, require a clean main that matches origin/main,
+# Steps: validate the tag, require a clean branch that matches its origin branch,
 # resolve the commit of the CSMS release tag, regenerate the references from
 # the website docs at the ref, set `evtivity-version` (X.Y.Z),
 # `evtivity-release` (the tag) and `evtivity-commit` (the CSMS commit) in every
@@ -33,13 +36,15 @@ push="n"
 website="../evtivity.com"
 website_ref="origin/main"
 csms_given=""
+release_branch="main"
 while [ $# -gt 0 ]; do
   case "$1" in
     --push) push="y"; shift ;;
+    --branch) release_branch="${2:?--branch needs a name}"; shift 2 ;;
     --website) website="${2:?--website needs a path}"; shift 2 ;;
     --website-ref) website_ref="${2:?--website-ref needs a ref}"; shift 2 ;;
     --csms) csms_given="${2:?--csms needs a path}"; shift 2 ;;
-    -h | --help) sed -n '2,24p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,27p' "$0"; exit 0 ;;
     -*) echo "Unknown option: $1" >&2; exit 2 ;;
     *)
       if [ -n "$tag" ]; then echo "Only one tag, got $tag and $1" >&2; exit 2; fi
@@ -57,9 +62,13 @@ if ! release_tag_is_valid "$tag"; then
   exit 2
 fi
 
+if ! release_branch_allowed "$tag" "$release_branch"; then
+  echo "$tag cannot be released from $release_branch: a stable release comes from main, a prerelease from main or $(release_branch_of_tag "$tag")." >&2
+  exit 1
+fi
 branch=$(git rev-parse --abbrev-ref HEAD)
-if [ "$branch" != "main" ]; then
-  echo "Release from main (current branch: $branch)." >&2
+if [ "$branch" != "$release_branch" ]; then
+  echo "Release from $release_branch (current branch: $branch)." >&2
   exit 1
 fi
 if [ -n "$(git status --porcelain)" ]; then
@@ -71,9 +80,9 @@ if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
   exit 1
 fi
 if git remote get-url origin >/dev/null 2>&1; then
-  git fetch --quiet --tags origin main
-  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-    echo "main differs from origin/main. Pull or push first." >&2
+  git fetch --quiet --tags origin "$release_branch"
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$release_branch")" ]; then
+    echo "$release_branch differs from origin/$release_branch. Pull or push first." >&2
     exit 1
   fi
   if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
@@ -172,9 +181,9 @@ git tag "$tag"
 echo "Tagged $tag ($(release_tag_channel "$tag")) at $(git rev-parse --short HEAD)."
 
 if [ "$push" = "y" ]; then
-  git push --quiet origin main
+  git push --quiet origin "$release_branch"
   git push --quiet origin "$tag"
-  echo "Pushed main and $tag. The Release workflow creates the GitHub release."
+  echo "Pushed $release_branch and $tag. The Release workflow creates the GitHub release."
 else
-  echo "Not pushed. To publish: git push origin main && git push origin $tag"
+  echo "Not pushed. To publish: git push origin $release_branch && git push origin $tag"
 fi
