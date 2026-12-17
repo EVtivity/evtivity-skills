@@ -16,13 +16,19 @@ The demo data set fills an empty install with test data: sites, simulated chargi
 
 ### Docker Compose and local development
 
-Set `SEED_DEMO=true` in your `.env` file, then seed the database:
+Set `SEED_DEMO=true` in your `.env` file, then seed the database. With the Docker Compose stack of [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start), the seed runs inside Docker and needs no Node.js on your machine:
+
+```bash
+./scripts/docker-seed.sh
+```
+
+It restarts a running simulator, so the simulator loads the demo stations. For local development ([Installation](https://www.evtivity.com/docs/getting-started/installation)), run the seed on your machine instead:
 
 ```bash
 npm run db:seed
 ```
 
-With `SEED_DEMO=false` (the default) the seed creates only the roles, the admin user and the settings. See [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start) and [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
+With `SEED_DEMO=false` (the default) the seed creates only the roles and the settings. The migrate container has already created the admin and driver accounts. See [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start) and [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
 
 ### Helm
 
@@ -76,11 +82,11 @@ The demo is created only in an empty inventory. The built-in Main Office site an
 | Riverside Community Center (free vend) | Albany, NY | `CS-2003` (OCPP 2.1), `CS-2004` (OCPP 1.6) |
 | Laadplein Papendorp | Utrecht, Netherlands | `CS-4001` to `CS-4007` |
 
-With these two sites the demo has 22 sites and 2,009 stations outside the site layout demo.
+With these two sites the demo has 22 sites and 2,009 stations outside the site layout demo. With the built-in Main Office site, its stations `CS-0001` and `CS-0002` and the nine site layout demo sites below, the install has 32 sites and 2,074 stations.
 
 ### Site layout demo
 
-Eight sites show the [site layout](https://www.evtivity.com/docs/csms/sites) of each site type. Their stations run OCPP 2.1, except the Parkhaus Lindenhof station, which runs OCPP 1.6.
+Nine sites show the [site layout](https://www.evtivity.com/docs/csms/sites) of each site type. Their stations run OCPP 2.1, except the Parkhaus Lindenhof and Tiefgarage Schlossberg stations, which run OCPP 1.6.
 
 | Site | Site type | Stations |
 |---|---|---|
@@ -92,6 +98,7 @@ Eight sites show the [site layout](https://www.evtivity.com/docs/csms/sites) of 
 | Northgate Fleet Depot | Depot | 8 DC |
 | Patroon Creek Charging Plaza | Parking lot, chargers on islands | 8 AC, 4 DC |
 | Parkhaus Lindenhof (Freiburg, Germany) | Parking lot | 1 AC station with 16 EVSEs |
+| Tiefgarage Schlossberg (Freiburg, Germany) | Parking lot | 1 AC station with 16 EVSEs |
 
 The first seven sites hold stations `CS-3001` to `CS-3061`. Every station has its own circuit. Every DC fast charger at a public site has a simulated card reader.
 
@@ -128,6 +135,8 @@ EVSE 1 of `CS-4001` and `CS-4003` reports `SmartChargingCtrlr.ACPhaseSwitchingSu
 ### Station units
 
 The Parkhaus Lindenhof station `EM4-MASTER-01` is one master with seven extenders behind one Charge Point ID: 16 Type 2 22 kW EVSEs, three-phase 230 V, grouped into 8 [units](https://www.evtivity.com/docs/csms/stations#units) `Box 1` to `Box 8` of 2 EVSEs each. It hangs on one feeder circuit of a 400 A main distribution board under a 225 kVA transformer.
+
+The Tiefgarage Schlossberg station `EM4-MASTER-02` has the same master, extenders and units. It hangs on one 115 A three-phase circuit of a 125 A main distribution board, so load management shares that circuit among its 16 EVSEs. Three AC tariffs that apply only at this site hold sessions to 8, 16 or 20 A for the drivers of six demo RFID cards.
 
 ## Charging History
 
@@ -173,7 +182,7 @@ Plug and Charge, the Hologram SIM provider, route-aware charging, station units 
 
 ## Running the Seed Again
 
-`npm run db:seed` never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments.
+The seed (`npm run db:seed` or `./scripts/docker-seed.sh`) never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments.
 
 To add the feature examples to an existing demo install, run:
 
@@ -183,11 +192,12 @@ npm run seed:demo-features -w @evtivity/database
 
 It uses fixed ids and inserts only rows that are missing.
 
-`npm run db:seed -- --apply-config` is the one exception: it writes the values from `packages/database/seed.config.json` over the existing settings.
+`npm run db:seed -- --apply-config` (with Docker, `./scripts/docker-seed.sh --apply-config`) is the one exception: it writes the values from `packages/database/seed.config.json` over the existing settings.
 
 For a clean slate, delete the database (for Docker Compose, `docker compose down --volumes`), migrate, and seed again.
 
 ## Notes
 
 - The 2,000 simulated stations fill the database fast once the simulator connects them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
+- On a seed run on your machine, the seed skips the security profile 3 certificates and prints a notice, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
 - Counts that come from random picks (connectors, completed and faulted sessions, switched-off stations) differ between installs.

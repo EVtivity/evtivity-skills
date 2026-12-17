@@ -16,7 +16,7 @@ A Local Controller is a site gateway between your charging stations and the CSMS
 
 The stations behind a controller are its **members**. The CSMS stays the single authority for them: it sees each member as an ordinary station, sends every command to it through the controller, and sets the limits of the members.
 
-The **Local Controllers** page lists your registered controllers. Open it from **Local Controllers** in the navigation, below **SIMs**. It needs `stations:read`.
+The **Local Controllers** page lists your registered controllers. Open it from **Local Controllers** in the navigation, directly below **Stations**. It needs `stations:read`.
 
 ## When to Use a Local Controller
 

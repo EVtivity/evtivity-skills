@@ -54,9 +54,11 @@ What you CANNOT brand without a commercial license:
 
 Set under Settings &rarr; Company Info:
 
-- **Driver Portal URL** - the public URL of your driver portal (e.g., `https://charge.example.com`). The operator login page shows it as a link.
+- **Driver Portal URL** - the public URL of your driver portal (e.g., `https://charge.example.com`). Station QR codes, payment receipts, the operator login page link and the other portal links use it. While it is empty, they use the API's `PORTAL_URL` environment variable.
 
-Station QR codes and email links use the portal URL from your deployment configuration (the portal hostname below and the API's `PORTAL_URL` environment variable), not this setting. If you change the portal hostname after stations are deployed, the QR codes will route drivers to the wrong host. Plan domains before printing station signage.
+Emailed links that carry a one-time code (password reset, account activation, email verification, invitations, payout onboarding) and driver passkeys always use `PORTAL_URL`. In production the setting must be an `https` address. When the portal runs only at this address, add its origin to `CORS_ORIGIN`. See [Company Info](https://www.evtivity.com/docs/csms/settings#company-info).
+
+Printed QR codes keep the address they were printed with. If you change the portal address after stations are deployed, printed codes route drivers to the old host. Plan domains before printing station signage. Stations with dynamic QR codes get the new address when you select **Update and rotate secret** on their QR Codes tab.
 
 ### Helm / Gateway API
 

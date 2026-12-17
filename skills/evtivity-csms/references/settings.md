@@ -77,7 +77,14 @@ Uploading a new image replaces the current one.
 - **Support Email** - displayed in support communications.
 - **Support Phone** - displayed in support communications and email footers.
 - **Street Address, City, State / Province, ZIP / Postal Code, Country** - company address used in email footers and in the "From" block of invoices. Pick **Country** from the list, which shows each country by its name in your interface language. EVtivity stores it as the two-letter ISO code, for example `US`. A stored value that is not a known country shows a message to pick the country from the list. The Adyen card forms, the [invoice rules](https://www.evtivity.com/docs/csms/invoice-rules), and [e-invoicing](https://www.evtivity.com/docs/csms/e-invoicing) use it.
-- **Driver Portal URL** - the public URL of the driver portal (e.g., `https://portal.example.com`). Used for QR code links and email links, and shown as a link on the operator login page.
+- **Driver Portal URL** - the public URL of the driver portal (e.g., `https://portal.example.com`). While it is empty, every portal link uses the `PORTAL_URL` of the deployment. When it is set, these links use it:
+  - static and dynamic QR codes
+  - payment receipts and the payment return pages
+  - the Autocharge notice and the portal links in the CSMS
+  - the portal link of the operator login page and of the branding the mobile app reads
+  - the Apple Pay and Google Pay domain of Stripe
+
+  Links that carry a one-time code stay on `PORTAL_URL`: password reset, account activation, email verification, fleet invitations and payout onboarding. Driver passkeys also stay on `PORTAL_URL`. Enter an address without a query or fragment. In production it must be `https`, except for `localhost`. When the portal runs only at this address, also add its origin to `CORS_ORIGIN` (see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#api-server)). Stations with dynamic QR codes keep the old address until you send them the new one (see [Stations](https://www.evtivity.com/docs/csms/stations#dynamic-qr-codes)).
 
 ### Tax calculation method
 
@@ -200,9 +207,9 @@ Parameters for CO₂ emissions calculations on the sustainability report.
 
 **Permission:** `settings.payment:read` / `settings.payment:write`. Creating webhooks, saving Adyen settings, and site payout actions also need `payments:write`. Without it, those controls are hidden.
 
-Card payment, prepaid card, and invoice configuration with seven sub-tabs: **General**, **Prepaid Cards**, **Invoices**, **Stripe**, **Adyen**, **Payment Terminals**, and **Site Configurations**. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
+Card payment, prepaid card, dynamic QR code, and invoice configuration with eight sub-tabs: **General**, **Prepaid Cards**, **Dynamic QR Codes**, **Invoices**, **Stripe**, **Adyen**, **Payment Terminals**, and **Site Configurations**. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
 
-Each sub-tab has its own link: `/settings?tab=payment&sub=<id>`, where `<id>` is `general`, `prepaid`, `invoices`, `stripe`, `adyen`, `terminals`, or `siteConfigs`.
+Each sub-tab has its own link: `/settings?tab=payment&sub=<id>`, where `<id>` is `general`, `prepaid`, `dynamicQr`, `invoices`, `stripe`, `adyen`, `terminals`, or `siteConfigs`.
 
 The **Payment Terminals** sub-tab holds the ID TECH account of the card readers at the chargers: environment, merchant ID, API key, API secret and webhook secret. Changing the environment, the merchant ID or a credential asks you to confirm your sign-in again, and an API key cannot change them. See [Payment Terminals](https://www.evtivity.com/docs/integrations/payment-terminals#settings).
 
@@ -232,6 +239,25 @@ A site-restricted user does not see the General, Stripe, Adyen, and Payment Term
 The **Prepaid Cards** card holds **Low Credit Notice Threshold**, the balance below which a debit sends the driver the low credit notice `prepaid.LowCredit`. Enter it in the company currency (default 5.00). 0 turns the notice off. Setting `prepaid.lowCreditThresholdCents`. See [Prepaid Cards](https://www.evtivity.com/docs/csms/tokens#prepaid-cards).
 
 ![Payment settings, Prepaid Cards tab](https://www.evtivity.com/screenshots/csms/settings-prepaid-cards.png)
+
+### Dynamic QR Codes
+
+**Permission:** `settings.system:read` and access to all sites to view, `settings.system:write` to change.
+
+These settings apply to OCPP 2.1 stations that show a changing QR code for ad hoc payment (see [Dynamic QR codes](https://www.evtivity.com/docs/csms/stations#dynamic-qr-codes)).
+
+**EVSE Hold After QR Scan**:
+
+- **Hold EVSE After QR Scan** - on by default. After a driver scans a valid dynamic QR code, the CSMS tells the station. The station shows that the scan worked and keeps local users off that EVSE until the hold time ends or the paid session starts. Off, the station gets no message and local use stays open.
+- **Hold Time (seconds)** - how long the station may keep the EVSE for the driver, from 30 to 300 seconds (default 180). The station frees it earlier when the paid session starts.
+
+The CSMS sends the hold once per QR code. Scanning the same code again, or a new code during a running hold, does not extend it. A station that is offline at the scan gets no hold, and the driver can still start.
+
+**Defaults for New Setups**: the **Dynamic QR Codes** card of a station starts with these values when you turn on dynamic QR codes or rotate the secret.
+
+- **Code Validity (seconds)** - how long one QR code stays valid before the station shows a new one, from 6 to 3600 seconds (default 60).
+- **Code Length** - the number of characters of the one-time password in the QR code, from 6 to 32 (default 8).
+- **QR Code Quality** - the error correction level of the QR code: **Station Default** (the default), **Low**, **Medium**, **Quartile** or **High**. A higher level reads better on a dirty or damaged display and makes the code denser. **Station Default** sends no value, and a station without this setting keeps its own.
 
 ### Invoices
 

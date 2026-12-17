@@ -5,7 +5,8 @@
 # Usage: check-stack.sh [--dir <evtivity-csms checkout>] [--host <host>]
 #   --dir   checkout with docker-compose.yml and an optional .env (default: current directory)
 #   --host  host the endpoints are checked on (default: BIND_IP from .env, else localhost)
-# Env: EVTIVITY_COMPOSE_PROJECT (default: evtivity, the name in docker-compose.yml)
+# Env: EVTIVITY_COMPOSE_PROJECT (default: COMPOSE_PROJECT_NAME from the shell or .env,
+#      else evtivity, the name in docker-compose.yml)
 # Exit: 0 every container is up and healthy and the API answers, 1 a container
 # failed or is stopped, 3 still starting (health check pending or API not up yet).
 set -euo pipefail
@@ -16,12 +17,11 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --dir) dir="${2:?--dir needs a path}"; shift 2 ;;
     --host) host="${2:?--host needs a host}"; shift 2 ;;
-    -h | --help) sed -n '2,11p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,12p' "$0"; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
 
-project="${EVTIVITY_COMPOSE_PROJECT:-evtivity}"
 
 # env_value <name> <default>: the value from <dir>/.env, else the default.
 env_value() {
@@ -31,6 +31,10 @@ env_value() {
   fi
   echo "${value:-$2}"
 }
+
+# The Compose project: EVTIVITY_COMPOSE_PROJECT, else COMPOSE_PROJECT_NAME from
+# the shell or .env (Compose reads it the same way), else evtivity.
+project="${EVTIVITY_COMPOSE_PROJECT:-${COMPOSE_PROJECT_NAME:-$(env_value COMPOSE_PROJECT_NAME evtivity)}}"
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "docker: not installed"
@@ -93,7 +97,7 @@ printf '  %-10s %-6s %s\n' \
   portal "$(http_status "http://$host:$(env_value PORTAL_PORT 7101)/")" "http://$host:$(env_value PORTAL_PORT 7101)" \
   api "$(http_status "http://$host:$api_port/v1/health")" "http://$host:$api_port/v1/health" \
   ocpp "$(http_status "http://$host:$(env_value OCPP_PORT 7103)/")" "ws://$host:$(env_value OCPP_PORT 7103) (426 means listening)" \
-  ocpp-tls "$(http_status "https://$host:8443/")" "wss://$host:8443 (open means listening)"
+  ocpp-tls "$(http_status "https://$host:$(env_value OCPP_TLS_PORT 8443)/")" "wss://$host:$(env_value OCPP_TLS_PORT 8443) (open means listening)"
 if printf '%s\n' "$ps_out" | grep -q '^ocpi|running'; then
   printf '  %-10s %-6s %s\n' ocpi "$(http_status "http://$host:$(env_value OCPI_PORT 7104)/")" "http://$host:$(env_value OCPI_PORT 7104)"
 fi

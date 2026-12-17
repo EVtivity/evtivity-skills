@@ -12,8 +12,12 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 
 | Variable | Default | Description |
 |---|---|---|
-| `BIND_IP` | `0.0.0.0` | IP address to bind the user-facing Docker ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Use `0.0.0.0` for all interfaces (accessible from other machines) or `127.0.0.1` for localhost only. |
+| `BIND_IP` | `0.0.0.0` | IP address to bind the user-facing Docker ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Use `0.0.0.0` for all interfaces (accessible from other machines) or `127.0.0.1` for localhost only. `scripts/docker-build.sh` asks once and saves the answer here. |
 | `INFRA_BIND_IP` | `127.0.0.1` | IP address to bind the Docker Compose infrastructure and tool ports to (postgres, pgadmin, mailpit, ftp, prometheus, grafana, loki). They use default logins, so they stay on localhost unless you set `0.0.0.0` or a LAN IP on a trusted network. Redis and the Node inspector (9229) always stay on `127.0.0.1`. |
+| `COMPOSE_PROJECT_NAME` | `evtivity` | Docker Compose project name. Containers and volumes carry it. A second stack on the same machine needs its own name and free host ports. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#project-name). |
+| `POSTGRES_PORT` | `5433` | Docker Compose host port of PostgreSQL. Programs on the host then need the same port in `DATABASE_URL`. |
+| `REDIS_PORT` | `6379` | Docker Compose host port of Redis. Programs on the host then need the same port in `REDIS_URL`. |
+| `OCPP_INSPECT_PORT` | `9229` | Docker Compose host port of the OCPP server's Node inspector |
 
 ## Database and Redis
 
@@ -24,7 +28,7 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 | `REDIS_URL` | `redis://localhost:6379` | Redis connection string for pub/sub, queues, and caching. In Docker Compose, Helm, and AWS each service connects as its own ACL user (`redis://<user>:<password>@host:6379`) |
 | `REDIS_TLS_CA_PEM` | - | CA certificate (PEM) that signed the Redis server certificate, for a `rediss://` URL with a private CA. The Helm chart sets it when `redisTls.enabled` |
 | `REDIS_TLS_CA_FILE` | - | Path to that CA certificate, as an alternative to `REDIS_TLS_CA_PEM` |
-| `SEED_DEMO` | `false` | Read by `npm run db:seed`. Set to `true` to populate demo data (stations, sessions, drivers) when seeding. When `false`, only settings, roles, and the admin user are created. The migrate container does not auto-seed; seeding is always explicit. The demo data includes 2,000 simulated stations, which need large database storage once the simulator connects them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention). |
+| `SEED_DEMO` | `false` | Read by `npm run db:seed` and `scripts/docker-seed.sh`. Set to `true` to populate demo data (stations, sessions, drivers) when seeding. When `false`, only settings, roles, and the admin user are created. The migrate container does not auto-seed; seeding is always explicit. The demo data includes 2,000 simulated stations, which need large database storage once the simulator connects them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention). |
 | `SEED_CSS_TARGET_URL` | `ws://ocpp:7103` | Override for the OCPP URL written to simulator station rows by the demo seed, as reachable from the simulator container. |
 | `SEED_CSS_TLS_TARGET_URL` | `wss://ocpp:8443` | TLS variant of the seeded simulator target URL. |
 | `REGISTRATION_POLICY` | `approval-required` | Station onboarding policy at first install. `approval-required` or `open`. Change it later in the dashboard or with the API. |
@@ -48,7 +52,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `API_PORT` | `7102` | HTTP port for the REST API |
 | `API_HOST` | `0.0.0.0` | Bind address |
 | `JWT_SECRET` | - | Secret for signing JWTs. Required. The API refuses to start with a value shorter than 32 characters or a published example value (except with `NODE_ENV=test`). Use a long random value, for example `openssl rand -hex 32`. |
-| `CORS_ORIGIN` | `*` | Allowed CORS origins, comma-separated. `local` allows private network and same-origin requests and refuses others with 403. A listed origin gets the CORS headers. Any other origin gets the response without them, so the browser blocks the page from reading it. |
+| `CORS_ORIGIN` | `*` | Allowed CORS origins, comma-separated. `local` allows private network and same-origin requests and refuses others with 403. A listed origin gets the CORS headers. Any other origin gets the response without them, so the browser blocks the page from reading it. When the driver portal runs only at the **Driver Portal URL** of Settings > Company Info, add that origin here too. |
 | `SETTINGS_ENCRYPTION_KEY` | - | Any non-empty value. The AES-256-GCM key for sensitive settings is derived from it with scrypt. Use a long random value (32 characters or more). Required; the API refuses to start without it. |
 | `LOG_LEVEL` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error`, `fatal` |
 | `NODE_ENV` | `production` | `development`, `production`, or `test`. The published API, OCPP, OCPI and worker images set `production`. Docker Compose sets `development`. Development settings such as the simulated payment provider need `development` or `test`. |
@@ -61,7 +65,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `FLEET_INVITATION_FLEET_DAILY_LIMIT` | `100` | Fleet member invitations per fleet per 24 hours (1 to 100000) |
 | `METRICS_PORT` | `9091` | Prometheus metrics endpoint port |
 | `CSMS_URL` | `http://localhost:7100` | Public URL of the CSMS frontend |
-| `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal |
+| `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal. Links that carry a one-time code (password reset, account activation, email verification, fleet invitations, payout onboarding), driver passkeys and System Information always use it. QR codes, receipts and the other portal links use **Driver Portal URL** of Settings > Company Info when it is set, else this value. See [Company Info](https://www.evtivity.com/docs/csms/settings#company-info). |
 | `COOKIE_DOMAIN` | - | Domain for auth cookies. Set for cross-subdomain cookies. |
 | `TRUST_PROXY` | - | API and OCPI. Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the service. The service then takes the client address from their `X-Forwarded-For` (and the scheme from `X-Forwarded-Proto`), so rate limits, the guest charging limits per IP address, and audit and access logs see the real client behind a load balancer or ingress. Empty trusts no proxy, and behind a proxy the guest charging limits per IP address are then off. A hop count or `true` is refused at startup. Leave it empty when the ports are published directly, as in Docker Compose. |
 | `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/authentication#passkeys-and-security-keys). |
@@ -82,7 +86,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `OCPP_PORT` | `7103` | WebSocket port for OCPP connections |
 | `OCPP_HOST` | `0.0.0.0` | Bind address |
 | `OCPP_HEALTH_PORT` | `8081` | Health check endpoint port |
-| `OCPP_TLS_PORT` | `8443` | TLS WebSocket port for TLS + Basic Auth and Mutual TLS connections |
+| `OCPP_TLS_PORT` | `8443` | TLS WebSocket port for TLS + Basic Auth and Mutual TLS connections. With Docker Compose it sets the host port, and the container listens on 8443. |
 | `OCPP_TLS_CERT` | - | Path to TLS certificate file |
 | `OCPP_TLS_KEY` | - | Path to TLS private key file |
 | `OCPP_TLS_CA` | - | Path to CA certificate file for client cert validation |

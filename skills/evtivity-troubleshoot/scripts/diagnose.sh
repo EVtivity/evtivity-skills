@@ -18,7 +18,8 @@
 #   --lines       warning and error lines shown per service (default: 5)
 #   --keep-hosts  keep IP addresses, hostnames, BIND_IP and CORS_ORIGIN (not for sharing)
 #   --redact      only redact stdin to stdout
-# Env: EVTIVITY_COMPOSE_PROJECT (default: evtivity, the name in docker-compose.yml)
+# Env: EVTIVITY_COMPOSE_PROJECT (default: COMPOSE_PROJECT_NAME from the shell or .env,
+#      else evtivity, the name in docker-compose.yml)
 # Needs bash, awk, sed and perl.
 set -uo pipefail
 
@@ -34,7 +35,7 @@ while [ $# -gt 0 ]; do
     --lines) lines="${2:?--lines needs a number}"; shift 2 ;;
     --keep-hosts) keep_hosts="y"; shift ;;
     --redact) redact_only="y"; shift ;;
-    -h | --help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,23p' "$0"; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -44,7 +45,6 @@ if ! command -v perl >/dev/null 2>&1; then
   exit 1
 fi
 
-project="${EVTIVITY_COMPOSE_PROJECT:-evtivity}"
 scan=400   # log lines read per service
 width=240  # longest log line printed
 
@@ -130,6 +130,10 @@ env_value() {
   echo "${value:-$2}"
 }
 
+# The Compose project: EVTIVITY_COMPOSE_PROJECT, else COMPOSE_PROJECT_NAME from
+# the shell or .env (Compose reads it the same way), else evtivity.
+project="${EVTIVITY_COMPOSE_PROJECT:-${COMPOSE_PROJECT_NAME:-$(env_value COMPOSE_PROJECT_NAME evtivity)}}"
+
 # http_status <url>: the HTTP status, "open" (accepts connections, no HTTP answer) or "down".
 http_status() {
   local code rc=0
@@ -208,12 +212,12 @@ report() {
   echo "  portal $(http_status "http://$host:$(env_value PORTAL_PORT 7101)/")"
   echo "  api /v1/health $(http_status "http://$host:$api_port/v1/health"): $(curl -s --max-time 5 "http://$host:$api_port/v1/health" 2>/dev/null || true)"
   echo "  ocpp ws $(http_status "http://$host:$(env_value OCPP_PORT 7103)/") (426 means listening)"
-  echo "  ocpp wss $(http_status "https://$host:8443/") (open means listening)"
+  echo "  ocpp wss $(http_status "https://$host:$(env_value OCPP_TLS_PORT 8443)/") (open means listening)"
 
   if command -v lsof >/dev/null 2>&1; then
     held=""
-    for port in 5433 6379 "$(env_value CSMS_PORT 7100)" "$(env_value PORTAL_PORT 7101)" "$api_port" \
-      "$(env_value OCPP_PORT 7103)" 8443 "$(env_value OCPI_PORT 7104)"; do
+    for port in "$(env_value POSTGRES_PORT 5433)" "$(env_value REDIS_PORT 6379)" "$(env_value CSMS_PORT 7100)" "$(env_value PORTAL_PORT 7101)" "$api_port" \
+      "$(env_value OCPP_PORT 7103)" "$(env_value OCPP_TLS_PORT 8443)" "$(env_value OCPI_PORT 7104)"; do
       owner=$(lsof -nP -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | awk 'NR > 1 { print $1 }' | sort -u | tr '\n' ' ')
       case "$owner" in
         '' | *com.docke* | *docker* | *vpnkit* | *rootlessk*) ;;

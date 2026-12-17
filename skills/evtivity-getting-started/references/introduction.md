@@ -64,11 +64,11 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 
 ## Architecture
 
-EVtivity is a monorepo with 13 packages. The core services are the REST API (Fastify), OCPP WebSocket server, and Worker (BullMQ), backed by PostgreSQL and Redis. Two React frontends (CSMS Dashboard and Driver Portal) connect to the API. Supporting services include the OCPI roaming server and the charging station simulator.
+EVtivity is a monorepo with 18 packages. The core services are the REST API (Fastify), OCPP WebSocket server, and Worker (BullMQ), backed by PostgreSQL and Redis. Two React frontends (CSMS Dashboard and Driver Portal) connect to the API. Supporting services include the OCPI roaming server and the charging station simulator.
 
 ![EVtivity architecture](https://www.evtivity.com/images/architecture.png)
 
-Shared libraries (`configs`, `lib`, `database`, `codegen`) provide the foundation across all packages.
+Shared packages (`lib`, `database`, `services`, `payments`, `ai`) hold the code the services share. Each service validates its own environment variables with Zod.
 
 All packages use the `@evtivity/*` namespace, ESM modules, and strict TypeScript.
 

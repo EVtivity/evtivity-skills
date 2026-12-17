@@ -2,7 +2,7 @@
 name: evtivity-getting-started
 description: "Install and run EVtivity CSMS locally with Docker: one setup script stands up the stack, checks health and prints the URLs, ports and demo sign-in. Use to install, stand up, start, try or demo EVtivity on a laptop or one machine, or to learn the code layout. Not for production deploys (evtivity-deployment) or failures (evtivity-troubleshoot)."
 license: MIT
-compatibility: The setup script needs bash, git, curl, Docker with Docker Compose v2 and Node.js 26 or later with npm (the database seed runs on the host). Linux, macOS, or WSL on Windows.
+compatibility: The setup script needs bash, git, curl, openssl and Docker with Docker Compose v2. A release without ./scripts/docker-seed.sh also needs Node.js 26 or later with npm (its database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
   evtivity-version: "0.1.54"
   evtivity-release: "v0.1.54-beta.4"
@@ -32,7 +32,7 @@ Which path to take:
    bash scripts/setup.sh --check
    ```
 
-   It checks Docker (daemon running, Compose v2), git, curl, Node.js 26 or later with npm, and that ports 5433, 6379, 7100 to 7104 and 8443 are free.
+   It checks Docker (daemon running, Compose v2), git, curl, openssl, and that ports 5433, 6379, 7100 to 7104 and 8443 are free. Node.js 26 or later with npm is checked after the checkout, only for a release without `./scripts/docker-seed.sh`.
 
 2. Ask the user:
    - Where to put the CSMS checkout. Default: `evtivity-csms` next to the evtivity-skills clone, else `./evtivity-csms`.
@@ -46,19 +46,19 @@ Which path to take:
 
    Release: it installs exactly the CSMS release in `metadata.evtivity-release` above, and stops when that tag no longer points to `metadata.evtivity-commit`. When the tag does not exist, it installs the latest stable release. It never installs `main` or a prerelease (alpha or beta) unless the user passes `--tag <tag>`. `--print-release` shows the choice without installing.
 
-   Then it runs `npm ci`, copies `.env.example` to `.env` only when `.env` is missing, runs the repository's `./scripts/docker-build.sh` with the prompts answered from the options, waits until every service is healthy (up to 600 seconds, `--timeout`), and prints the URLs and the sign-in.
+   Then it copies `.env.example` to `.env` only when `.env` is missing, runs `npm ci` only for a release without `./scripts/docker-seed.sh` (newer releases seed inside Docker), runs the repository's `./scripts/docker-build.sh` with the prompts answered from the options, waits until every service is healthy (up to 600 seconds, `--timeout`), and prints the URLs and the sign-in.
 
-4. Exit code 4 means an EVtivity database already exists on this machine. Ask the user whether to keep it (`--keep-data`) or delete it and reseed (`--wipe`), then rerun with that flag. Never choose `--wipe` without the user's answer.
+4. Exit code 4 means a decision is needed. When an EVtivity database already exists on this machine, ask the user whether to keep it (`--keep-data`) or delete it and reseed (`--wipe`), then rerun with that flag. Never choose `--wipe` without the user's answer. When a stack of the same Compose project runs from another checkout, ask the user whether to stop it first or give this checkout its own `COMPOSE_PROJECT_NAME` and free host ports in its `.env` (`references/quick-start.md`).
 
 5. Any other failure prints the last log lines. Switch to the evtivity-troubleshoot skill.
 
-The first run builds every image from source and takes several minutes. The Compose project is named `evtivity`, so a second checkout on the same machine replaces the first stack.
+The first run builds every image from source and takes several minutes. The Compose project is `COMPOSE_PROJECT_NAME` from `.env`, default `evtivity` (`EVTIVITY_COMPOSE_PROJECT` overrides it for the scripts). Two checkouts with the same name share one stack, so `setup.sh` stops before it would replace another checkout's stack.
 
 ## Network exposure
 
 The release's `docker-compose.yml` binds its ports in three groups (`references/quick-start.md`; the full list is on the Docker Compose page of the evtivity-deployment skill):
 
-- `BIND_IP` binds the user-facing ports: dashboard, portal, API, OCPP (including 8443) and OCPI. `setup.sh` sets it to 127.0.0.1 unless you pass `--lan` or `.env` sets `BIND_IP`.
+- `BIND_IP` binds the user-facing ports: dashboard, portal, API, OCPP (including 8443) and OCPI. `setup.sh` sets it to 127.0.0.1 unless you pass `--lan` or `.env` sets `BIND_IP`. Run by hand, `./scripts/docker-build.sh` asks once (default yes: `0.0.0.0`, reachable from the network) and saves the answer as `BIND_IP` in `.env`.
 - `INFRA_BIND_IP` (default 127.0.0.1) binds PostgreSQL 5433, pgAdmin, Mailpit, FTP, Prometheus, Grafana and Loki. These use default logins (PostgreSQL `evtivity` / `evtivity`). Set it in `.env` only on a trusted network, and change the PostgreSQL login first. Otherwise use an SSH tunnel.
 - Redis 6379 and the OCPP Node inspector 9229 always bind to 127.0.0.1.
 
@@ -81,7 +81,7 @@ The `migrate` container creates both accounts on the first start. Before others 
 
 ## Next steps
 
-- Demo data: set `SEED_DEMO=true` in `.env` and run `npm run db:seed` in the checkout, or pass `--demo` on a fresh install.
+- Demo data: set `SEED_DEMO=true` in `.env` and run `./scripts/docker-seed.sh` in the checkout (a release without it: `npm run db:seed`), or pass `--demo` on a fresh install.
 - Simulated stations that charge: `CSS_MODE=chaos docker compose up -d` in the checkout (evtivity-simulator).
 - Connect a real station: evtivity-guides. Operate the dashboard: evtivity-csms. Payments: evtivity-integrations. Script it: evtivity-api. OCPP tests: evtivity-conformance.
 
@@ -89,19 +89,19 @@ The `migrate` container creates both accounts on the first start. Before others 
 
 ```bash
 git clone --branch <release tag> https://github.com/EVtivity/evtivity-csms.git && cd evtivity-csms
-cp .env.example .env            # set JWT_SECRET and SETTINGS_ENCRYPTION_KEY (openssl rand -hex 32)
+bash ./scripts/ensure-env.sh    # creates .env and writes random secrets
 docker compose up -d
 ```
 
-`docker compose up` stops with an error while `JWT_SECRET` or `SETTINGS_ENCRYPTION_KEY` is missing from `.env` (the Docker Compose page of evtivity-deployment, "Secrets").
+`docker compose up` stops with an error while `JWT_SECRET` or `SETTINGS_ENCRYPTION_KEY` is missing from `.env` (the Docker Compose page of evtivity-deployment, "Secrets"). A release without `./scripts/ensure-env.sh` needs `cp .env.example .env` and both values set by hand (`openssl rand -hex 32`).
 
-`./scripts/docker-build.sh` is the guided build. It needs `.env` (`cp .env.example .env`) and `npm ci` first. It asks: bind to the LAN IP (skipped when `BIND_IP` is set), dev tools, OCPI, monitoring, and whether to restart postgres and redis (wipes all data and reseeds).
+`./scripts/docker-build.sh` is the guided build. It creates `.env` with random secrets when missing. It asks: allow access from other devices on the network (skipped when `BIND_IP` is set, the answer is saved as `BIND_IP`), dev tools, OCPI, monitoring, and whether to restart postgres and redis (wipes all data and reseeds inside Docker). A release without `./scripts/docker-seed.sh` needs `.env` and `npm ci` first and seeds on the host.
 
 ## Stop and reset
 
 ```bash
-docker compose down              # stop, keep data
-docker compose down --volumes    # stop and DELETE all data
+docker compose --profile tools --profile ocpi --profile monitoring down            # stop, keep data
+docker compose --profile tools --profile ocpi --profile monitoring down --volumes  # stop and DELETE all data
 ```
 
 Confirm with the user before `--volumes`.

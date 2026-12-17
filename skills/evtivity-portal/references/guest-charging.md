@@ -26,7 +26,7 @@ Some OCPP 2.1 stations show a QR code on their display that changes over time in
 
 When a driver scans a dynamic QR code, the portal opens `/qr/...` and checks the password:
 
-- **Valid code**: the portal continues to the landing page of that connector, the same page a static QR code opens.
+- **Valid code**: the portal continues to the landing page of that connector, the same page a static QR code opens. With **Hold EVSE After QR Scan** on (the default), the station also shows that the scan worked and keeps local users off that EVSE for the hold time (default 180 seconds) or until the session starts. See [Dynamic QR Codes](https://www.evtivity.com/docs/csms/settings#dynamic-qr-codes).
 - **Expired or invalid code**: the portal shows **QR Code Not Valid** and does not start a session. Scan the QR code shown on the station again.
 
 A valid scan gives the browser a scan token for that connector, valid for 10 minutes. At a station with dynamic QR codes, a guest start needs it: a printed or bookmarked `/charge/...` link, or a start more than 10 minutes after the scan, is refused with "Scan the QR code shown on the charger to start charging." (`QR_SCAN_REQUIRED`). Scan the code on the charger again.

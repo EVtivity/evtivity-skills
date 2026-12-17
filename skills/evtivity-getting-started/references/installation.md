@@ -4,25 +4,26 @@ Generated from https://www.evtivity.com/docs/getting-started/installation. Do no
 
 Set up EVtivity CSMS for local development with hot reload.
 
-This guide sets up native development with hot reload. Services run directly on your machine with live code reloading. PostgreSQL and Redis run in Docker.
+This guide sets up native development with hot reload. Services run directly on your machine with live code reloading. PostgreSQL, Redis and the dev tools run in Docker.
 
 For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start).
 
 ## Prerequisites
 
-- Node.js 26 or later
-- Docker Desktop (for PostgreSQL and Redis)
+- Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm.
+- Docker Desktop (for PostgreSQL, Redis and the dev tools)
+- Git and OpenSSL. macOS and most Linux distributions include both.
 
 ## 1. Clone and install
 
 ```bash
-git clone https://github.com/evtivity/evtivity-csms.git
+git clone https://github.com/EVtivity/evtivity-csms.git
 cd evtivity-csms
+git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -v -e - | head -n 1)"
 npm install
-cp .env.example .env
 ```
 
-The `.env` file is required for the local dev scripts. The defaults in `.env.example` work out of the box. Edit later if you need to override a value.
+The `git checkout` command selects the newest stable release, the version these docs describe. The default branch holds the newest prerelease. `npm install` also builds every package once. npm 11 can print a notice that some packages have install scripts not covered by `allowScripts`. The install still completes, and you need to do nothing.
 
 ## 2. Start infrastructure
 
@@ -30,17 +31,32 @@ The `.env` file is required for the local dev scripts. The defaults in `.env.exa
 npm run dev:infra
 ```
 
-This starts PostgreSQL, Redis, runs database migrations, and launches dev tools (Mailpit, Prometheus, Grafana, Loki). Migrations are idempotent and never wipe data. Wait for the migrate container to exit before starting services.
+`dev:infra` first prepares `.env`, the file the local dev scripts and Docker Compose read:
+
+- It creates `.env` from `.env.example` when `.env` does not exist.
+- It writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `REDIS_ADMIN_PASSWORD` and the service Redis passwords when they are empty or a published example value. Each value is 64 hexadecimal characters.
+- When `REDIS_URL` is the default, it points it at the Redis `admin` user with that password, so `npm run dev:*` can sign in to Redis.
+- It keeps every value that is already set. When the database volume already exists, it keeps the settings key the stored credentials were encrypted with, because a new key cannot read them.
+
+All other defaults in `.env.example` work as they are.
+
+It then starts PostgreSQL, Redis, the migrate container, Mailpit, Prometheus, Grafana, Loki and Alloy. The first run builds the migrate image. The migrate container applies the database migrations and creates the admin and driver accounts. Migrations are idempotent and never wipe data.
+
+Wait until the migrate container has finished before you start the services. This command shows `Exited (0)` when it is done:
+
+```bash
+docker compose ps -a migrate
+```
 
 ## 3. Seed the database
-
-The migrate step runs schema migrations only. Seed the admin user (and optional demo data) explicitly:
 
 ```bash
 npm run db:seed
 ```
 
-`db:seed` reads `SEED_DEMO` from your `.env` file. Set `SEED_DEMO=false` (default) for a clean install with only the admin user. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments.
+`db:seed` adds the roles and the settings. It reads `SEED_DEMO` from your `.env` file. Set `SEED_DEMO=false` (default) for a clean install. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data).
+
+The seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
 
 > **Warning:**
 >
@@ -58,7 +74,7 @@ npm run dev:csms         # Operator dashboard (Vite dev server)
 npm run dev:portal       # Driver portal (Vite dev server)
 ```
 
-`dev:worker` is **required** alongside `dev:api`. It owns guest charging session linking and payment finalization, scheduled cron jobs (payment reconciliation, dashboard snapshots, stale-session cleanup, guest-session expiry, tariff boundary checks), site-level load management, future-dated reservation activation, and OCTT conformance test runs. The API runs in multiple replicas in production, so this work is centralized in the worker for idempotency. Without `dev:worker`, guest charging hangs in "Starting Charger…" forever and several other features silently misbehave. See [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for the full breakdown.
+`dev:worker` is **required** alongside `dev:api`. It owns guest charging session linking and payment finalization, scheduled cron jobs (payment reconciliation, dashboard snapshots, stale-session cleanup, guest-session expiry, tariff boundary checks), site-level load management, future-dated reservation activation, reports, AI jobs and OCTT conformance test runs. The API runs in multiple replicas in production, so this work is centralized in the worker for idempotency. Without `dev:worker`, guest charging hangs in "Starting Charger…" forever and several other features silently misbehave. See [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for the full breakdown.
 
 Additional services are optional:
 
@@ -67,21 +83,23 @@ npm run dev:css          # Charging station simulator
 npm run dev:ocpi         # OCPI roaming server
 ```
 
+The native simulator starts in standby mode (`CSS_MODE` in `.env`). It starts only stations whose target is its OCPP server, `ws://localhost:7103` (`OCPP_SERVER_URL` in `.env`). The seed points simulated stations at `ws://ocpp:7103`, the Docker Compose host name, so the native simulator refuses them and logs that the target is not the OCPP server. To run demo stations natively, set `SEED_CSS_TARGET_URL=ws://localhost:7103` in `.env` before you load the demo data. For the default stations `CS-0001` and `CS-0002`, use the Docker stack from [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start).
+
 ## 5. Open in browser
 
 | Service | URL | Credentials |
 |---|---|---|
 | CSMS dashboard | http://localhost:7100 | admin@evtivity.local / admin123 |
-| Driver portal | http://localhost:7101 | Register a new account |
+| Driver portal | http://localhost:7101 | driver@evtivity.local / driver123, or register a new account |
 | API docs | http://localhost:7102/docs | - |
 
-Auto-login is enabled by default in development. The `.env.example` file has `VITE_CSMS_AUTO_LOGIN` and `VITE_PORTAL_AUTO_LOGIN` set to skip the login page. Remove these lines to test the login flow.
+Auto-login is off by default. To skip the login page, uncomment `VITE_CSMS_AUTO_LOGIN` and `VITE_PORTAL_AUTO_LOGIN` in `.env`, then restart `dev:csms` and `dev:portal`.
 
 ## All services
 
 | Command | Service | Port |
 |---|---|---|
-| `npm run dev:infra` | PostgreSQL, Redis, migrations, monitoring | 5433, 6379 |
+| `npm run dev:infra` | PostgreSQL, Redis, migrations, dev tools, monitoring | 5433, 6379 |
 | `npm run dev:api` | REST API | 7102 |
 | `npm run dev:ocpp` | OCPP WebSocket server | 7103 |
 | `npm run dev:worker` | Background job processor (required for guest charging) | - |
@@ -99,6 +117,8 @@ Started automatically by `npm run dev:infra`:
 | Grafana | http://localhost:7107 | admin / admin |
 | Mailpit | http://localhost:7108 | - |
 | Prometheus | http://localhost:9090 | - |
+
+`dev:infra` also starts Loki and Alloy, which collect the container logs for Grafana.
 
 ## Database commands
 
@@ -119,15 +139,21 @@ npm run test:integration # Integration tests (requires running database)
 
 ## Environment variables
 
-The `.env` file (created in step 1) provides default values for every environment variable used by the local dev scripts. Edit it to override database URLs, ports, secrets, or feature toggles. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables) for the full reference.
+The `.env` file (created by `npm run dev:infra` in step 2) provides default values for every environment variable used by the local dev scripts. Edit it to override database URLs, ports, secrets, or feature toggles. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables) for the full reference.
+
+The Vite dev servers read `CSMS_PORT`, `PORTAL_PORT` and `API_PORT` from your shell, not from `.env`. When you change these ports, export them in the terminal before `npm run dev:csms` or `npm run dev:portal`. When port 7100 or 7101 is taken, Vite moves to the next free port and still forwards API calls to port 7102.
+
+To move PostgreSQL or Redis on the host, set `POSTGRES_PORT` (default 5433) or `REDIS_PORT` (default 6379) in `.env`. Then use the same port in `DATABASE_URL` and `REDIS_URL`, which the dev services read.
 
 ## Stopping
 
-Stop infrastructure:
+Stop infrastructure, including Mailpit, Prometheus, Grafana, Loki and Alloy:
 
 ```bash
 npm run dev:infra:down
 ```
+
+The data stays in the Docker volumes.
 
 Stop individual services with Ctrl+C in each terminal.
 

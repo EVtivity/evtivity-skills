@@ -49,7 +49,7 @@ The session then follows the same rules as a card start: payment method, pricing
 
 ## Notifications
 
-Each Autocharge start sends the driver the **Autocharge Session Started** notice (email and push) in place of the session started notice. It is always on: the operator switch is locked and the driver cannot turn it off. It names the vehicle and links to the portal Vehicles page, where the driver turns Autocharge off. The link needs the **Driver Portal URL** in **Settings** > **Company Info**.
+Each Autocharge start sends the driver the **Autocharge Session Started** notice (email and push) in place of the session started notice. It is always on: the operator switch is locked and the driver cannot turn it off. It names the vehicle and links to the portal Vehicles page, where the driver turns Autocharge off. The link uses the **Driver Portal URL** in **Settings** > **Company Info**, else the `PORTAL_URL` of the deployment.
 
 ## Blocking a Vehicle
 

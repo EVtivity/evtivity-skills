@@ -2,68 +2,102 @@ Generated from https://www.evtivity.com/docs/getting-started/quick-start. Do not
 
 # Quick Start
 
-Run EVtivity CSMS locally with Docker in under 5 minutes.
+Run the latest stable EVtivity CSMS release on one machine with Docker Compose.
+
+This page starts the CSMS dashboard, the driver portal and the charging station simulator on your machine with Docker Compose.
 
 ## Prerequisites
 
 - [Docker Desktop](https://docs.docker.com/get-docker/) (includes Docker Compose)
+- Git and OpenSSL. macOS and most Linux distributions include both.
 
-## 1. Clone and start
+You need no Node.js on your machine. The database seed runs inside a Docker container.
+
+## 1. Clone the latest stable release
 
 ```bash
-git clone https://github.com/evtivity/evtivity-csms.git
+git clone https://github.com/EVtivity/evtivity-csms.git
 cd evtivity-csms
+git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -v -e - | head -n 1)"
+```
+
+The last command checks out the newest stable release, the version these docs describe. The default branch holds the newest prerelease, which can differ from these docs.
+
+## 2. Build and start the stack
+
+```bash
 ./scripts/docker-build.sh
 ```
 
-`scripts/docker-build.sh` writes random `JWT_SECRET` and `SETTINGS_ENCRYPTION_KEY` values into `.env`, asks which optional services to start (press Enter for the defaults), then builds and starts the stack. To update later, run `git pull` and the script again.
+The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It then asks five questions. Press Enter to accept each default:
 
-Wait about 60 seconds for the database to migrate and all services to become healthy. Check status with:
+| Question | Default | What it does |
+|---|---|---|
+| Allow access from other devices on your network (your LAN IP)? | Yes | Yes binds the dashboard, portal, API, OCPP and OCPI ports to `0.0.0.0`, so they answer on `localhost` and on your LAN IP. No binds them to `127.0.0.1`. The script saves the answer as `BIND_IP` in `.env`. |
+| Start dev tools? | No | pgAdmin, Mailpit, notify-sink, FTP, SFTP, file receiver and MinIO |
+| Start OCPI roaming? | No | The OCPI server and its two simulators |
+| Start monitoring? | No | Prometheus, Grafana, Loki and Alloy |
+| Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json`, one dev site and five dev stations. |
+
+The script skips the network question when `BIND_IP` is set in `.env`. When it finds no LAN IP, it binds to `127.0.0.1` without asking.
+
+The script stops and asks first when a stack with the same project name already runs from another folder, because the build would replace it. See [Run a second stack](#run-a-second-stack).
+
+The first run downloads and builds every image. The script waits for the database migrations, starts the services and prints their URLs at the end. Check the containers with:
 
 ```bash
 docker ps --format "table {{.Names}}\t{{.Status}}"
 ```
 
-## 2. Open the dashboard
+## 3. Open the dashboard
 
-Go to [http://localhost:7100](http://localhost:7100) and log in:
+Open [http://localhost:7100](http://localhost:7100), the CSMS URL the script prints. With the default answers, other devices on your network open `http://<your LAN IP>:7100`, for example `http://192.168.1.20:7100`.
+
+Log in with the admin account:
 
 - **Email**: `admin@evtivity.local`
 - **Password**: `admin123`
 
 With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`, and a Finance Manager signs in with `finance@evtivity.local` and `finance123`.
 
-## 3. Open the driver portal
+## 4. Open the driver portal
 
-Go to [http://localhost:7101](http://localhost:7101) and register a new driver account, or log in with a seeded driver:
+Open [http://localhost:7101](http://localhost:7101), the Portal URL the script prints. Register a new driver account, or log in with the seeded driver:
 
 - **Email**: `driver@evtivity.local`
 - **Password**: `driver123`
 
 ## Services
 
-| Service | URL |
-|---|---|
-| CSMS dashboard | [http://localhost:7100](http://localhost:7100) |
-| Driver portal | [http://localhost:7101](http://localhost:7101) |
-| REST API | http://localhost:7102 |
-| OCPP WebSocket | ws://localhost:7103 |
-| OCPP WebSocket TLS | wss://localhost:8443 |
-| OCPI | http://localhost:7104 |
+From another device on your network, use your LAN IP in place of `localhost`.
+
+| Service | URL | Runs |
+|---|---|---|
+| CSMS dashboard | [http://localhost:7100](http://localhost:7100) | Always |
+| Driver portal | [http://localhost:7101](http://localhost:7101) | Always |
+| REST API docs | http://localhost:7102/docs | Always |
+| OCPP WebSocket | ws://localhost:7103 | Always |
+| OCPP WebSocket TLS | wss://localhost:8443 | Always |
+| OCPI | http://localhost:7104 | With the `ocpi` profile |
 
 ## Load demo data
 
-The migrate container runs schema migrations only. Seed the database explicitly with the npm script:
+The migrate container applies the database migrations and creates the admin and driver accounts. `scripts/docker-seed.sh` adds the roles and the settings and, with `SEED_DEMO=true`, the demo data. It runs the seed in the migrate image, so it needs only Docker.
+
+1. Set `SEED_DEMO=true` in `.env`.
+2. Run the seed:
 
 ```bash
-npm run db:seed
+./scripts/docker-seed.sh
 ```
 
-This honors `SEED_DEMO` in your `.env` file. Set `SEED_DEMO=false` (default) to seed only the admin user. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments.
+The script restarts a running simulator, so the simulator loads the seeded stations. With `SEED_DEMO=false` (the default) the seed adds only the roles and the settings. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data) for what the demo creates.
+
+The seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the simulator image. This is expected.
 
 > **Warning:**
 >
-> Re-running `db:seed` adds only what is missing and keeps existing settings, the admin password, and roles. `npm run db:seed -- --apply-config` writes the values from `packages/database/seed.config.json` over existing settings, and dashboard changes to those settings are lost.
+> Re-running the seed adds only what is missing and keeps existing settings, the admin password, and roles. `./scripts/docker-seed.sh --apply-config` writes the values from `packages/database/seed.config.json` over existing settings, and dashboard changes to those settings are lost.
 
 ## Enable the charging station simulator
 
@@ -82,7 +116,7 @@ CSS_MODE=chaos docker compose up -d
 Add profiles for additional services:
 
 ```bash
-# Dev tools (pgAdmin, Mailpit, FTP)
+# Dev tools (pgAdmin, Mailpit, notify-sink, FTP, SFTP, file receiver, MinIO)
 docker compose --profile tools up -d
 
 # OCPI roaming (OCPI server + simulators)
@@ -104,29 +138,46 @@ docker compose --profile tools --profile ocpi --profile monitoring up -d
 
 ## Access from other devices
 
-By default, the user-facing services (dashboard, portal, API, OCPP, OCPI) bind to `0.0.0.0` (all network interfaces). Other devices on your network can access the dashboard at `http://YOUR_IP:7100`. Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
+With the default answer, `scripts/docker-build.sh` binds the user-facing services (dashboard, portal, API, OCPP, OCPI) to `0.0.0.0`, all network interfaces. Other devices on your network then reach the dashboard at `http://<your LAN IP>:7100`. On macOS, `ipconfig getifaddr en0` prints your LAN IP. On Linux, use `hostname -I | awk '{print $1}'`.
 
-To bind to your current LAN IP automatically:
+The script saves the answer as `BIND_IP` in `.env`, so later `docker compose` commands, like the commands above, bind the same way. To change it, edit `BIND_IP` in `.env`: `127.0.0.1` allows access from this machine only, and a LAN IP such as `192.168.1.20` binds to that address only. Then run `docker compose up -d` again.
+
+Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. Redis always binds to `127.0.0.1`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
+
+## Port conflicts
+
+The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229, and the tools and monitoring ports in the table above. If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
+
+- To move the dashboard, portal or OCPI port, set `CSMS_PORT`, `PORTAL_PORT` or `OCPI_PORT` in `.env`.
+- To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. These change the host port only. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.
+- Do not change `API_PORT` or `OCPP_PORT` for Docker Compose. The dashboard and portal containers forward to the API on port 7102 and to the OCPP server on port 7103, so other values break sign-in. To move these host ports, map other host ports in a `docker-compose.override.yml`.
+
+## Run a second stack
+
+Docker Compose names the stack after `COMPOSE_PROJECT_NAME`, default `evtivity`. The containers and volumes carry this name. To run a second stack on the same machine, for example from a second checkout, give it its own name and free host ports in its `.env`:
 
 ```bash
-BIND_IP=$(ipconfig getifaddr en0) docker compose up -d
+COMPOSE_PROJECT_NAME=evtivity-test
+CSMS_PORT=7200
+PORTAL_PORT=7201
+OCPI_PORT=7204
+POSTGRES_PORT=5533
+REDIS_PORT=6479
+OCPP_TLS_PORT=8543
+OCPP_INSPECT_PORT=9329
 ```
 
-On Linux, use `hostname -I | awk '{print $1}'` instead of `ipconfig getifaddr en0`.
+Without its own name, `scripts/docker-build.sh` in the second checkout would replace the first stack, so it asks first. The API and OCPP ports cannot move (see above), so a second stack also needs a `docker-compose.override.yml` that maps other host ports for them.
 
-To restrict access to localhost only, create a `.env` file:
-
-```bash
-BIND_IP=127.0.0.1
-```
+Some tools and monitoring ports are fixed: Mailpit SMTP 1025, FTP 21, Prometheus 9090 and Loki 3100. Start the `tools` and `monitoring` profiles in one stack only.
 
 ## Stop
 
 ```bash
-docker compose down
+docker compose --profile tools --profile ocpi --profile monitoring down
 ```
 
-Add `--volumes` to also delete the database data.
+A plain `docker compose down` leaves the services of the optional profiles running. Add `--volumes` to also delete the database data.
 
 ## Next steps
 

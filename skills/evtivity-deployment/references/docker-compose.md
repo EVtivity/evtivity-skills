@@ -28,9 +28,9 @@ docker compose up
 
 ## Secrets
 
-`docker compose up` needs `JWT_SECRET` and `SETTINGS_ENCRYPTION_KEY` in `.env`: `docker-compose.yml` has no defaults for them and stops with an error without them. `scripts/docker-build.sh` writes random values (`openssl rand -hex 32`) into `.env` when a value is missing or a published example value. It keeps the built-in `SETTINGS_ENCRYPTION_KEY` of a stack whose database volume already exists and prints a warning, because a new key cannot decrypt the credentials stored with it.
+`docker compose up` needs `JWT_SECRET` and `SETTINGS_ENCRYPTION_KEY` in `.env`: `docker-compose.yml` has no defaults for them and stops with an error without them. `scripts/docker-build.sh` and `npm run dev:infra` create `.env` from `.env.example` when it is missing, then write random values (`openssl rand -hex 32`) into it when a value is missing or a published example value. Values that are already set stay. They keep the built-in `SETTINGS_ENCRYPTION_KEY` of a stack whose database volume already exists and prints a warning, because a new key cannot decrypt the credentials stored with it.
 
-The script also writes a random `REDIS_ADMIN_PASSWORD` and random passwords for the service Redis users (`REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`) when one is missing or the published default. Redis loads them when its container is recreated.
+They also write a random `REDIS_ADMIN_PASSWORD` and random passwords for the service Redis users (`REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`) when one is missing or the published default. Redis loads them when its container is recreated.
 
 ## Redis Users
 
@@ -42,13 +42,37 @@ redis-cli --user admin --pass "$REDIS_ADMIN_PASSWORD" ping
 
 ## Port Binding
 
-User-facing ports (csms, portal, api, ocpp including 8443, ocpi) bind to `BIND_IP` (default `0.0.0.0`). Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
+User-facing ports (csms, portal, api, ocpp including 8443, ocpi) bind to `BIND_IP` (default `0.0.0.0`). `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes (the default), `127.0.0.1` for no. Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
+
+### Host Ports
+
+These variables in `.env` move a host port. The container port stays the same.
+
+| Variable | Default | Service |
+|---|---|---|
+| `CSMS_PORT` | 7100 | csms |
+| `PORTAL_PORT` | 7101 | portal |
+| `OCPI_PORT` | 7104 | ocpi |
+| `POSTGRES_PORT` | 5433 | postgres |
+| `REDIS_PORT` | 6379 | redis |
+| `OCPP_TLS_PORT` | 8443 | ocpp TLS listener |
+| `OCPP_INSPECT_PORT` | 9229 | ocpp Node inspector |
+
+Programs on the host then need the same port, for example in `DATABASE_URL` and `REDIS_URL`. Keep `API_PORT` 7102 and `OCPP_PORT` 7103: the csms and portal containers forward to these ports. To move them on the host, map other host ports in a `docker-compose.override.yml`.
+
+### Exposing Infrastructure Ports
 
 To expose the infrastructure ports, set `INFRA_BIND_IP=0.0.0.0` (or a LAN IP) in `.env`. Do this only on a trusted network. Before you expose PostgreSQL, change its default `evtivity` / `evtivity` login. Otherwise reach them from another machine through an SSH tunnel, for example for Grafana:
 
 ```bash
 ssh -N -L 7107:localhost:7107 user@your-host
 ```
+
+## Project Name
+
+Docker Compose names the stack, its containers and its volumes after `COMPOSE_PROJECT_NAME`, default `evtivity`. Set it in `.env` or the shell. The volumes are then `<project>_pgdata`, `<project>_redisdata` and so on.
+
+To run a second stack on the same machine, give it its own `COMPOSE_PROJECT_NAME` and free host ports (see [Host Ports](#host-ports)). `scripts/docker-build.sh` asks before it replaces a stack with the same project name that runs from another folder.
 
 ## Profiles
 
@@ -64,7 +88,11 @@ docker compose --profile tools up
 |----------|-----------|--------------------------------|
 | pgadmin  | 7109      | PostgreSQL admin UI            |
 | mailpit  | 7108, 1025 | Local email testing (SMTP)     |
+| notify-sink | 7111   | Receives driver SMS and push notifications in place of Twilio and Expo |
 | ftp      | 21, 30000-30009 | FTP server for firmware files  |
+| sftp     | 2222      | SFTP server for station log uploads and firmware downloads |
+| file-receiver | 7112, 7113 | HTTP and HTTPS server for station log uploads and firmware downloads |
+| minio    | 7114, 7115 | S3-compatible object storage and its console |
 
 ### Monitoring
 
@@ -99,11 +127,15 @@ To start only the infrastructure services (useful for local development where yo
 npm run dev:infra
 ```
 
-This starts postgres, redis, migrate, mailpit, prometheus, grafana, loki, and alloy.
+It first creates `.env` and its secrets when they are missing (see [Secrets](#secrets)), then starts postgres, redis, migrate, mailpit, prometheus, grafana, loki, and alloy. Stop them with:
+
+```bash
+npm run dev:infra:down
+```
 
 ## Volumes
 
-Persistent data is stored in named Docker volumes:
+Persistent data is stored in named Docker volumes. Each name starts with the project name, for example `evtivity_pgdata`:
 
 - `pgdata` - PostgreSQL data. It grows with the number of connected stations, most of all in `ocpp_message_logs` and `meter_values`. Chaos mode with many simulated stations can fill tens of gigabytes. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
 - `redisdata` - Redis data
@@ -112,6 +144,7 @@ Persistent data is stored in named Docker volumes:
 - `prometheusdata` - Prometheus metrics
 - `grafanadata` - Grafana dashboards and config
 - `lokidata` - Loki log data
+- `miniodata` - MinIO objects
 
 ## Environment Variables
 

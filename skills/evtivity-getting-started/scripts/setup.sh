@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Stand up a local EVtivity CSMS with Docker Compose, end to end:
-# prerequisites, checkout at the matching release tag, npm ci, .env,
+# prerequisites, checkout at the matching release tag, .env, npm ci only for
+# a release that seeds on the host (no scripts/docker-seed.sh),
 # scripts/docker-build.sh (answers piped to its prompts), wait until healthy,
 # then print the URLs and the sign-in. Safe to rerun: each step skips work
 # that is already done, and existing data is never wiped without --wipe.
@@ -13,7 +14,7 @@
 #                    evtivity-commit, else the latest stable release; never a
 #                    prerelease unless passed here)
 #   --lan            bind to this machine's LAN IP (default: 127.0.0.1 only)
-#   --tools          start pgAdmin, Mailpit and FTP
+#   --tools          start the dev tools (pgAdmin, Mailpit, FTP and others)
 #   --ocpi           start the OCPI roaming server and simulators
 #   --monitoring     start Prometheus, Grafana, Loki and Alloy
 #   --demo           load demo data (sets SEED_DEMO=true in a new .env)
@@ -22,7 +23,8 @@
 #   --timeout <sec>  how long to wait for healthy services (default: 600)
 #   --check          only check the prerequisites
 #   --print-release  only print the CSMS release tag and commit it would install
-# Env: EVTIVITY_COMPOSE_PROJECT (default: evtivity, the name in docker-compose.yml),
+# Env: EVTIVITY_COMPOSE_PROJECT (default: COMPOSE_PROJECT_NAME of an existing .env,
+#      else evtivity, the name in docker-compose.yml),
 #      EVTIVITY_CSMS_REPO (default: https://github.com/EVtivity/evtivity-csms.git)
 # Exit: 0 running and healthy, 1 failed, 2 bad arguments, 4 a decision is needed
 set -euo pipefail
@@ -30,7 +32,7 @@ set -euo pipefail
 REPO_URL="${EVTIVITY_CSMS_REPO:-https://github.com/EVtivity/evtivity-csms.git}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 SKILL_DIR="$(dirname "$SCRIPT_DIR")"
-project="${EVTIVITY_COMPOSE_PROJECT:-evtivity}"
+project="${EVTIVITY_COMPOSE_PROJECT:-}"
 
 dir=""
 tag=""
@@ -57,7 +59,7 @@ while [ $# -gt 0 ]; do
     --timeout) timeout="${2:?--timeout needs seconds}"; shift 2 ;;
     --check) check_only="y"; shift ;;
     --print-release) print_release="y"; shift ;;
-    -h | --help) sed -n '2,27p' "$0"; exit 0 ;;
+    -h | --help) sed -n '2,29p' "$0"; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -141,21 +143,33 @@ elif ! docker compose version >/dev/null 2>&1; then
 fi
 command -v git >/dev/null 2>&1 || missing+=("git")
 command -v curl >/dev/null 2>&1 || missing+=("curl")
-if command -v node >/dev/null 2>&1; then
-  node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
-  if [ "$node_major" -lt 26 ]; then
-    missing+=("Node.js 26 or later (found $(node --version)); the database seed runs on the host")
-  fi
-else
-  missing+=("Node.js 26 or later with npm (https://nodejs.org); the database seed runs on the host")
-fi
-command -v npm >/dev/null 2>&1 || missing+=("npm (ships with Node.js)")
+command -v openssl >/dev/null 2>&1 || missing+=("openssl (writes the random secrets of .env)")
 if [ "${#missing[@]}" -gt 0 ]; then
   printf 'Missing:\n'
   printf '  - %s\n' "${missing[@]}"
   exit 1
 fi
-echo "docker $(docker version --format '{{.Server.Version}}'), compose $(docker compose version --short), node $(node --version), npm $(npm --version), git ok, curl ok"
+echo "docker $(docker version --format '{{.Server.Version}}'), compose $(docker compose version --short), git ok, curl ok, openssl ok"
+
+# check_node: Node.js 26 or later with npm, needed only by a release that seeds
+# the database on the host (one without scripts/docker-seed.sh).
+check_node() {
+  local node_missing=()
+  if command -v node >/dev/null 2>&1; then
+    node_major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)
+    if [ "$node_major" -lt 26 ]; then
+      node_missing+=("Node.js 26 or later (found $(node --version)); this release seeds the database on the host")
+    fi
+  else
+    node_missing+=("Node.js 26 or later with npm (https://nodejs.org); this release seeds the database on the host")
+  fi
+  command -v npm >/dev/null 2>&1 || node_missing+=("npm (ships with Node.js)")
+  if [ "${#node_missing[@]}" -gt 0 ]; then
+    printf 'Missing:\n'
+    printf '  - %s\n' "${node_missing[@]}"
+    exit 1
+  fi
+}
 
 # Ports the stack publishes. A port held by this project's own containers is fine:
 # docker-build.sh stops them before it starts the new ones.
@@ -165,7 +179,7 @@ for port in $PORTS; do
   if ! (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then continue; fi
   owners=$(docker ps --filter "publish=$port" --format '{{.Label "com.docker.compose.project"}}' 2>/dev/null | sort -u | tr '\n' ' ')
   case " $owners " in
-    *" $project "*) continue ;;
+    *" ${project:-evtivity} "*) continue ;;
   esac
   holder=""
   if [ -n "${owners// /}" ]; then
@@ -224,12 +238,17 @@ cd "$dir"
 
 # ---------------------------------------------------------------- npm ci
 step "Dependencies"
-if [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; then
-  echo "node_modules up to date"
+if [ -f scripts/docker-seed.sh ]; then
+  echo "none on the host: this release seeds the database inside Docker"
 else
-  echo "npm ci (a few minutes on the first run)"
-  npm ci --no-audit --no-fund --loglevel=error >/dev/null || fail "npm ci failed. Rerun 'npm ci' in $dir to see why."
-  echo "installed"
+  check_node
+  if [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; then
+    echo "node_modules up to date"
+  else
+    echo "npm ci (a few minutes on the first run)"
+    npm ci --no-audit --no-fund --loglevel=error >/dev/null || fail "npm ci failed. Rerun 'npm ci' in $dir to see why."
+    echo "installed"
+  fi
 fi
 
 # ---------------------------------------------------------------- .env
@@ -253,6 +272,22 @@ env_value() {
   value=$(grep -E "^$1=" .env 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"'"'" || true)
   echo "${value:-${2:-}}"
 }
+
+# The Compose project name: EVTIVITY_COMPOSE_PROJECT, else COMPOSE_PROJECT_NAME
+# in .env, else evtivity. Exported so docker-build.sh and Compose use the same.
+project="${project:-$(env_value COMPOSE_PROJECT_NAME evtivity)}"
+export COMPOSE_PROJECT_NAME="$project"
+
+# A stack of the same project started from another checkout would be replaced.
+dir_physical=$(pwd -P)
+other_dirs=$(docker ps -a --filter "label=com.docker.compose.project=$project" \
+  --format '{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null | sort -u |
+  grep -vxF -e "$dir" -e "$dir_physical" || true)
+if [ -n "$other_dirs" ]; then
+  echo "Compose project '$project' already runs from another checkout: $other_dirs"
+  echo "Ask the user: stop that stack first, or set COMPOSE_PROJECT_NAME and free host ports in $dir/.env, then rerun."
+  exit 4
+fi
 
 # ---------------------------------------------------------------- data decision
 if docker volume inspect "${project}_pgdata" >/dev/null 2>&1; then
@@ -284,11 +319,13 @@ fi
 export BIND_IP="$bind_ip"
 
 # Answer docker-build.sh's prompts in the order the script asks them. With
-# BIND_IP set, it skips the LAN question.
+# BIND_IP set, it skips the network question. The question about replacing a
+# stack of another checkout is not asked: the check above stops first.
 answers=""
 while IFS= read -r prompt; do
   case "$prompt" in
-    *"LAN IP"*) continue ;;
+    *"LAN IP"* | *"other devices"*) continue ;;
+    *"Replace project"*) continue ;;
     *"dev tools"*) answers+="$tools"$'\n' ;;
     *"OCPI"*) answers+="$ocpi"$'\n' ;;
     *"monitoring"*) answers+="$monitoring"$'\n' ;;
@@ -342,7 +379,7 @@ cat <<EOF
 Dashboard:  http://$host:$(env_value CSMS_PORT 7100)
 Portal:     http://$host:$(env_value PORTAL_PORT 7101)
 API:        http://$host:$(env_value API_PORT 7102)  (Swagger UI at /docs)
-OCPP:       ws://$host:$(env_value OCPP_PORT 7103)/<stationId>, wss://$host:8443/<stationId>
+OCPP:       ws://$host:$(env_value OCPP_PORT 7103)/<stationId>, wss://$host:$(env_value OCPP_TLS_PORT 8443)/<stationId>
 Checkout:   $dir
 
 Dashboard sign-in: $admin_email / $([ "$admin_password" = admin123 ] && echo admin123 || echo 'INITIAL_ADMIN_PASSWORD in .env')
