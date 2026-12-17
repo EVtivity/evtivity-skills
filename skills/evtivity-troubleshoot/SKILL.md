@@ -40,6 +40,7 @@ curl -s http://localhost:7102/v1/health
 Start at the first symptom that matches.
 
 - `migrate` exited with a non-zero code, and api, ocpp and worker are `created` but never start: go to A.
+- `secrets-setup` exited with code 1, or api, ocpp or worker exits at start with a `load.sh:` message (settings key differs, Docker Engine 26 required): go to L.
 - A port is already allocated, or a container will not bind: go to F.
 - api, ocpp or worker restarts, and its log shows Redis errors (`WRONGPASS`, `NOPERM`, `ECONNREFUSED ...:6379`): go to D.
 - The stack is healthy but sign-in fails with `RECAPTCHA_REQUIRED` or `RECAPTCHA_FAILED`: go to C.
@@ -108,7 +109,7 @@ Fix, best first:
 
 ### D. Redis connection or ACL errors
 
-Each service connects to Redis as its own ACL user (`api`, `ocpp`, `ocpi`, `worker`, `css`). Compose creates the users from `docker/redis/acl-rules.conf` at every Redis start, with passwords from `REDIS_<USER>_PASSWORD` (default `<user>-dev-password`).
+Each service connects to Redis as its own ACL user (`api`, `ocpp`, `ocpi`, `worker`, `css`). Compose creates the users from `docker/redis/acl-rules.conf` at every Redis start, with passwords from `REDIS_<USER>_PASSWORD` in `.env`, else the random ones `secrets-setup` stored in the secrets volume.
 
 Confirm: `docker compose logs --tail 100 api ocpp worker | grep -iE 'redis|WRONGPASS|NOPERM'` and `docker compose logs --tail 50 redis`.
 
@@ -129,11 +130,11 @@ Fix: enter the provider's keys (Settings > Payment > Stripe or Adyen), then pick
 
 ### F. Ports in use
 
-Compose publishes 5433 (PostgreSQL), 6379 (Redis, loopback only), 7100 to 7104, 8443 and 9229, plus 7107 to 7109 and 9090 with profiles.
+Compose publishes 5433 (PostgreSQL), 6379 (Redis, loopback only), 7100 to 7104, 8443 and 9229, plus 7107 to 7109 and 9090 with profiles. Every `*_PORT` variable moves only the host port; the containers keep theirs.
 
 Confirm: `docker compose up` reports `port is already allocated` or `address already in use`. `diagnose.sh` lists ports held by other processes. By hand: `lsof -nP -iTCP:<port> -sTCP:LISTEN`.
 
-Fix: stop the other process or container, or move EVtivity with `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`, then `docker compose up -d`. A second EVtivity checkout uses the same Compose project name (`evtivity`). Stop one with `docker compose -p evtivity down` before you start the other.
+Fix: stop the other process or container, or move EVtivity with `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`, then `docker compose up -d`. A moved `CSMS_PORT` or `PORTAL_PORT` also needs `CSMS_URL` and `PORTAL_URL` with the new port. A second EVtivity checkout uses the same Compose project name (`evtivity`). Stop one with `docker compose -p evtivity down`, or give it its own `COMPOSE_PROJECT_NAME`, free ports and URLs.
 
 ### G. Stale images or volume after an upgrade
 
@@ -190,6 +191,18 @@ A campaign completes when every target station is Installed or Failed. Open the 
 - The station reports a status: follow its progress. Installed and Failed are final.
 
 Detail: evtivity-csms (Firmware Updates).
+
+### L. Secrets setup or a service refuses to start
+
+Compose stores `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords in the `<project>_secrets` volume on the first start (`secrets-setup`). Each Node service loads them through `load.sh` and exits with a `load.sh:` message when they do not fit.
+
+Confirm: `docker compose ps -a secrets-setup` and `docker compose logs secrets-setup`, or `docker compose logs --tail 20 api`.
+
+- `settings_encryption_key is missing and the database volume already holds data encrypted with another key`: set `SETTINGS_ENCRYPTION_KEY` in `.env` to that key, or restore the secrets volume. Only with the user's agreement: `docker compose down -v` (deletes all data).
+- `SETTINGS_ENCRYPTION_KEY in .env or the shell differs from the key stored in the secrets volume`: remove it from `.env`, or set it to the stored key (`./scripts/compose-secrets-env.sh` writes it). Never replace the stored key: it encrypted the stored credentials.
+- `Docker Engine 26 or later is required`: check `docker version --format '{{.Server.Version}}'` and update Docker (Docker Desktop 4.29 or later).
+
+Then `docker compose up -d`.
 
 ## 3. After the fix
 

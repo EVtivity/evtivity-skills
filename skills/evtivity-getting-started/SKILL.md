@@ -2,7 +2,7 @@
 name: evtivity-getting-started
 description: "Install and run EVtivity CSMS locally with Docker: one setup script stands up the stack, checks health and prints the URLs, ports and demo sign-in. Use to install, stand up, start, try or demo EVtivity on a laptop or one machine, or to learn the code layout. Not for production deploys (evtivity-deployment) or failures (evtivity-troubleshoot)."
 license: MIT
-compatibility: The setup script needs bash, git, curl, openssl and Docker with Docker Compose v2. A release without ./scripts/docker-seed.sh also needs Node.js 26 or later with npm (its database seed runs on the host). Linux, macOS, or WSL on Windows.
+compatibility: The setup script needs bash, git, curl, openssl and Docker Engine 26 or later (Docker Desktop 4.29 or later) with Docker Compose v2. A release without ./scripts/docker-seed.sh also needs Node.js 26 or later with npm (its database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
   evtivity-version: "0.1.54"
   evtivity-release: "v0.1.54-beta.5"
@@ -32,7 +32,7 @@ Which path to take:
    bash scripts/setup.sh --check
    ```
 
-   It checks Docker (daemon running, Compose v2), git, curl, openssl, and that ports 5433, 6379, 7100 to 7104 and 8443 are free. Node.js 26 or later with npm is checked after the checkout, only for a release without `./scripts/docker-seed.sh`.
+   It checks Docker (daemon running, Engine 26 or later, Compose v2), git, curl, openssl, and that ports 5433, 6379, 7100 to 7104 and 8443 are free. Node.js 26 or later with npm is checked after the checkout, only for a release without `./scripts/docker-seed.sh`.
 
 2. Ask the user:
    - Where to put the CSMS checkout. Default: `evtivity-csms` next to the evtivity-skills clone, else `./evtivity-csms`.
@@ -58,7 +58,7 @@ The first run builds every image from source and takes several minutes. The Comp
 
 The release's `docker-compose.yml` binds its ports in three groups (`references/quick-start.md`; the full list is on the Docker Compose page of the evtivity-deployment skill):
 
-- `BIND_IP` binds the user-facing ports: dashboard, portal, API, OCPP (including 8443) and OCPI. `setup.sh` sets it to 127.0.0.1 unless you pass `--lan` or `.env` sets `BIND_IP`. Run by hand, `./scripts/docker-build.sh` asks once (default yes: `0.0.0.0`, reachable from the network) and saves the answer as `BIND_IP` in `.env`.
+- `BIND_IP` binds the user-facing ports: dashboard, portal, API, OCPP (including 8443) and OCPI. With no `BIND_IP` set, Compose publishes them on 127.0.0.1 only. `BIND_IP=0.0.0.0` in `.env` makes them reachable from other machines; change the default admin password first. `setup.sh` sets it to 127.0.0.1 unless you pass `--lan` or `.env` sets `BIND_IP`. Run by hand, `./scripts/docker-build.sh` asks once (default yes: `0.0.0.0`) and saves the answer as `BIND_IP` in `.env`.
 - `INFRA_BIND_IP` (default 127.0.0.1) binds PostgreSQL 5433, pgAdmin, Mailpit, FTP, Prometheus, Grafana and Loki. These use default logins (PostgreSQL `evtivity` / `evtivity`). Set it in `.env` only on a trusted network, and change the PostgreSQL login first. Otherwise use an SSH tunnel.
 - Redis 6379 and the OCPP Node inspector 9229 always bind to 127.0.0.1.
 
@@ -77,23 +77,22 @@ Default URLs (`references/quick-start.md`): dashboard http://localhost:7100, por
 - Dashboard: `admin@evtivity.local` / `admin123`, or `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` from `.env`.
 - Driver portal: `driver@evtivity.local` / `driver123`, or the `INITIAL_DRIVER_*` values, or register a new driver.
 
-The `migrate` container creates both accounts on the first start. Before others can reach the host, change these passwords and the `.env` secrets (`JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `REDIS_*_PASSWORD`). Every variable: the evtivity-configuration skill.
+The `migrate` container creates both accounts on the first start. Change these passwords before others can reach the host. The secrets (`JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `REDIS_*_PASSWORD`) are random per stack: set in `.env`, or generated into the stack's secrets volume. Every variable: the evtivity-configuration skill.
 
 ## Next steps
 
 - Demo data: set `SEED_DEMO=true` in `.env` and run `./scripts/docker-seed.sh` in the checkout (a release without it: `npm run db:seed`), or pass `--demo` on a fresh install.
-- Simulated stations that charge: `CSS_MODE=chaos docker compose up -d` in the checkout (evtivity-simulator).
+- Simulated stations that charge: `CSS_MODE=chaos docker compose up -d` in the checkout (evtivity-simulator). `.env` holds `CSS_MODE=standby`, so the next `docker compose up` returns to standby; set `CSS_MODE=chaos` in `.env` to keep it.
 - Connect a real station: evtivity-guides. Operate the dashboard: evtivity-csms. Payments: evtivity-integrations. Script it: evtivity-api. OCPP tests: evtivity-conformance.
 
 ## Manual Docker path (without setup.sh)
 
 ```bash
 git clone --branch <release tag> https://github.com/EVtivity/evtivity-csms.git && cd evtivity-csms
-bash ./scripts/ensure-env.sh    # creates .env and writes random secrets
 docker compose up -d
 ```
 
-`docker compose up` stops with an error while `JWT_SECRET` or `SETTINGS_ENCRYPTION_KEY` is missing from `.env` (the Docker Compose page of evtivity-deployment, "Secrets"). A release without `./scripts/ensure-env.sh` needs `cp .env.example .env` and both values set by hand (`openssl rand -hex 32`).
+`docker compose up` needs no `.env`. On the first start the `secrets-setup` service stores `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords in the `<project>_secrets` volume (a value from `.env` or the shell, else random). Later starts reuse them, a `.env` value wins, and a `SETTINGS_ENCRYPTION_KEY` in `.env` must equal the stored key or the services refuse to start. `docker compose down -v` deletes the secrets with the database. Services started on the host (`npm run dev:*`) need `./scripts/compose-secrets-env.sh`, which writes the stored settings key and Redis admin password into `.env`. Details: the Docker Compose page of evtivity-deployment, "Secrets". A release without the `secrets-setup` service needs `bash ./scripts/ensure-env.sh` first (or `cp .env.example .env` and both values set by hand with `openssl rand -hex 32`).
 
 `./scripts/docker-build.sh` is the guided build. It creates `.env` with random secrets when missing. It asks: allow access from other devices on the network (skipped when `BIND_IP` is set, the answer is saved as `BIND_IP`), dev tools, OCPI, monitoring, and whether to restart postgres and redis (wipes all data and reseeds inside Docker). A release without `./scripts/docker-seed.sh` needs `.env` and `npm ci` first and seeds on the host.
 

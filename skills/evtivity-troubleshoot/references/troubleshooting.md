@@ -14,6 +14,10 @@ This page is a growing FAQ for issues operators run into in the field. Each entr
 - [Session faulted with stopped reason EndRequestFailed](#session-end-failed)
 - [Drivers do not see the AI option on a new support case](#driver-ai-not-offered)
 - [A driver support case went straight to the support team](#driver-ai-skipped)
+- [The secrets-setup service exits with code 1](#secrets-setup-failed)
+- [A service refuses to start because the settings key differs](#settings-key-differs)
+- [A service refuses to start on an older Docker Engine](#docker-engine-too-old)
+- [Docker Compose reports that a port is already allocated](#port-allocated)
 
 ## Phantom or stuck charging session won't end
 
@@ -213,3 +217,70 @@ To let more cases through, raise the limits in **Settings > AI > Driver Support*
 
 - **Many cases fail with AI provider error.** Check the API key and the provider status, and look for provider errors in the worker log.
 - **Budgets look unused.** Check **Settings > AI > Usage and Limits** for the company and site totals of the month. See [AI Usage and Budgets](https://www.evtivity.com/docs/csms/ai-usage).
+
+## The secrets-setup service exits with code 1
+
+### Symptom
+
+`docker compose up` stops. The `secrets-setup` service exits with code 1, and its log shows `settings_encryption_key is missing and the database volume already holds data encrypted with another key`.
+
+### Why it happens
+
+The database volume holds data, but the secrets volume stores no settings key, and `.env` sets none. A new key cannot read the credentials stored in the database, so the service refuses to generate one.
+
+### Fix
+
+Choose one:
+
+1. Set `SETTINGS_ENCRYPTION_KEY` in `.env` to the key the database was written with.
+2. Restore the stack's secrets volume from a backup.
+3. Delete the database with `docker compose down -v`. This deletes all data.
+
+Check the log with `docker compose logs secrets-setup`.
+
+## A service refuses to start because the settings key differs
+
+### Symptom
+
+The api, ocpp or another service exits right after the start. Its log shows `SETTINGS_ENCRYPTION_KEY in .env or the shell differs from the key stored in the secrets volume`.
+
+### Why it happens
+
+The stored credentials were encrypted with the key in the secrets volume. A different key in `.env` or the shell cannot read them, so the service refuses to start.
+
+### Fix
+
+1. Remove `SETTINGS_ENCRYPTION_KEY` from `.env`, or set it to the stored key. `./scripts/compose-secrets-env.sh` writes the stored key into `.env`.
+2. Run `docker compose up -d` again.
+
+## A service refuses to start on an older Docker Engine
+
+### Symptom
+
+The api, ocpp or another service exits right after the start. Its log shows `holds the whole secrets volume, not one service's grants: Docker Engine 26 or later is required`.
+
+### Why it happens
+
+Each service mounts only its own part of the secrets volume. Docker Engine before 26 ignores that limit and mounts the whole volume, so the service refuses to start.
+
+### Fix
+
+1. Check the version with `docker version --format '{{.Server.Version}}'`.
+2. Update to Docker Engine 26 or later, or Docker Desktop 4.29 or later.
+3. Run `docker compose up -d` again.
+
+## Docker Compose reports that a port is already allocated
+
+### Symptom
+
+`docker compose up` stops with `port is already allocated` or `address already in use`.
+
+### Why it happens
+
+Another program or another stack holds one of the host ports, for example 7100 or 5433.
+
+### Fix
+
+1. Find the program, for example with `lsof -i :7100` on macOS or Linux.
+2. Stop it, or move the EVtivity host port with a port variable in `.env`, for example `CSMS_PORT=7200`. See [Host Ports](https://www.evtivity.com/docs/deployment/docker-compose#host-ports).
+3. Run `docker compose up -d` again.

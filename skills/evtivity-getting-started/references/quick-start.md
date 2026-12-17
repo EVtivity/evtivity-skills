@@ -8,7 +8,7 @@ This page starts the CSMS dashboard, the driver portal and the charging station 
 
 ## Prerequisites
 
-- [Docker Desktop](https://docs.docker.com/get-docker/) (includes Docker Compose)
+- [Docker Desktop](https://docs.docker.com/get-docker/) 4.29 or later, or Docker Engine 26 or later with Docker Compose
 - Git and OpenSSL. macOS and most Linux distributions include both.
 
 You need no Node.js on your machine. The database seed runs inside a Docker container.
@@ -29,6 +29,8 @@ The last command checks out the newest stable release, the version these docs de
 ./scripts/docker-build.sh
 ```
 
+The script is optional. A plain `docker compose up` needs no `.env` file: it generates the secrets on the first start and keeps them in a Docker volume (see [Secrets](https://www.evtivity.com/docs/deployment/docker-compose#secrets)). The script adds the setup questions below, a database reset with a seed, and the list of URLs.
+
 The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It then asks five questions. Press Enter to accept each default:
 
 | Question | Default | What it does |
@@ -39,7 +41,7 @@ The script creates `.env` from `.env.example` and writes random values for `JWT_
 | Start monitoring? | No | Prometheus, Grafana, Loki and Alloy |
 | Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json`, one dev site and five dev stations. |
 
-The script skips the network question when `BIND_IP` is set in `.env`. When it finds no LAN IP, it binds to `127.0.0.1` without asking.
+The script skips the network question when `BIND_IP` is set in `.env`. When it finds no LAN IP, it binds to `127.0.0.1` without asking. A plain `docker compose up` with no `BIND_IP` set also binds to `127.0.0.1`.
 
 The script stops and asks first when a stack with the same project name already runs from another folder, because the build would replace it. See [Run a second stack](#run-a-second-stack).
 
@@ -52,6 +54,10 @@ docker ps --format "table {{.Names}}\t{{.Status}}"
 ## 3. Open the dashboard
 
 Open [http://localhost:7100](http://localhost:7100), the CSMS URL the script prints. With the default answers, other devices on your network open `http://<your LAN IP>:7100`, for example `http://192.168.1.20:7100`.
+
+> **Warning:**
+>
+> Change the default admin password before other devices can reach the stack. Anyone on your network can otherwise sign in with it.
 
 Log in with the admin account:
 
@@ -107,6 +113,8 @@ The simulator connects virtual stations to the OCPP server. It starts in standby
 CSS_MODE=chaos docker compose up -d
 ```
 
+`.env` holds `CSS_MODE=standby`, so the next `docker compose up` returns the simulator to standby. To keep chaos mode, set `CSS_MODE=chaos` in `.env`.
+
 > **Warning:**
 >
 > Chaos mode fills the database fast. Every OCPP message and every meter reading is stored, in `ocpp_message_logs` and `meter_values`. With about 2,000 simulated stations, the number the demo data (`SEED_DEMO=true`) creates, the database reached 90 GB. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) before you run chaos mode on a large network.
@@ -138,9 +146,9 @@ docker compose --profile tools --profile ocpi --profile monitoring up -d
 
 ## Access from other devices
 
-With the default answer, `scripts/docker-build.sh` binds the user-facing services (dashboard, portal, API, OCPP, OCPI) to `0.0.0.0`, all network interfaces. Other devices on your network then reach the dashboard at `http://<your LAN IP>:7100`. On macOS, `ipconfig getifaddr en0` prints your LAN IP. On Linux, use `hostname -I | awk '{print $1}'`.
+With the default answer, `scripts/docker-build.sh` binds the user-facing services (dashboard, portal, API, OCPP, OCPI) to `0.0.0.0`, all network interfaces. With no `BIND_IP` set, Docker Compose binds them to `127.0.0.1`, and only this machine reaches them. Other devices on your network then reach the dashboard at `http://<your LAN IP>:7100`. On macOS, `ipconfig getifaddr en0` prints your LAN IP. On Linux, use `hostname -I | awk '{print $1}'`.
 
-The script saves the answer as `BIND_IP` in `.env`, so later `docker compose` commands, like the commands above, bind the same way. To change it, edit `BIND_IP` in `.env`: `127.0.0.1` allows access from this machine only, and a LAN IP such as `192.168.1.20` binds to that address only. Then run `docker compose up -d` again.
+The script saves the answer as `BIND_IP` in `.env`, so later `docker compose` commands, like the commands above, bind the same way. To change it, edit `BIND_IP` in `.env`: `0.0.0.0` allows access from other machines, `127.0.0.1` allows access from this machine only, and a LAN IP such as `192.168.1.20` binds to that address only. Then run `docker compose up -d` again. Change the default admin password before you allow access from other machines.
 
 Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. Redis always binds to `127.0.0.1`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
 
@@ -148,9 +156,9 @@ Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Gr
 
 The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229, and the tools and monitoring ports in the table above. If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
 
-- To move the dashboard, portal or OCPI port, set `CSMS_PORT`, `PORTAL_PORT` or `OCPI_PORT` in `.env`.
-- To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. These change the host port only. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.
-- Do not change `API_PORT` or `OCPP_PORT` for Docker Compose. The dashboard and portal containers forward to the API on port 7102 and to the OCPP server on port 7103, so other values break sign-in. To move these host ports, map other host ports in a `docker-compose.override.yml`.
+- To move the dashboard, portal, API, OCPP or OCPI port, set `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`. When you move the dashboard or portal port, also set `CSMS_URL` and `PORTAL_URL` to the new ports.
+- To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.
+- Under Docker Compose, every port variable changes the host port only. The containers keep their ports.
 
 ## Run a second stack
 
@@ -160,14 +168,18 @@ Docker Compose names the stack after `COMPOSE_PROJECT_NAME`, default `evtivity`.
 COMPOSE_PROJECT_NAME=evtivity-test
 CSMS_PORT=7200
 PORTAL_PORT=7201
+API_PORT=7202
+OCPP_PORT=7203
 OCPI_PORT=7204
+CSMS_URL=http://localhost:7200
+PORTAL_URL=http://localhost:7201
 POSTGRES_PORT=5533
 REDIS_PORT=6479
 OCPP_TLS_PORT=8543
 OCPP_INSPECT_PORT=9329
 ```
 
-Without its own name, `scripts/docker-build.sh` in the second checkout would replace the first stack, so it asks first. The API and OCPP ports cannot move (see above), so a second stack also needs a `docker-compose.override.yml` that maps other host ports for them.
+Without its own name, `scripts/docker-build.sh` in the second checkout would replace the first stack, so it asks first.
 
 Some tools and monitoring ports are fixed: Mailpit SMTP 1025, FTP 21, Prometheus 9090 and Loki 3100. Start the `tools` and `monitoring` profiles in one stack only.
 

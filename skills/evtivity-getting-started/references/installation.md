@@ -11,7 +11,7 @@ For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/g
 ## Prerequisites
 
 - Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm.
-- Docker Desktop (for PostgreSQL, Redis and the dev tools)
+- Docker Desktop 4.29 or later, or Docker Engine 26 or later (for PostgreSQL, Redis and the dev tools)
 - Git and OpenSSL. macOS and most Linux distributions include both.
 
 ## 1. Clone and install
@@ -37,6 +37,7 @@ npm run dev:infra
 - It writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `REDIS_ADMIN_PASSWORD` and the service Redis passwords when they are empty or a published example value. Each value is 64 hexadecimal characters.
 - When `REDIS_URL` is the default, it points it at the Redis `admin` user with that password, so `npm run dev:*` can sign in to Redis.
 - It keeps every value that is already set. When the database volume already exists, it keeps the settings key the stored credentials were encrypted with, because a new key cannot read them.
+- When the stack's secrets volume exists, it leaves the settings key out of `.env`. Run `./scripts/compose-secrets-env.sh` to copy the stored settings key and Redis admin password into `.env` for the services you start on your machine.
 
 All other defaults in `.env.example` work as they are.
 

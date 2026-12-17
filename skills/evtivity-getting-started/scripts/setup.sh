@@ -140,6 +140,14 @@ elif ! docker info >/dev/null 2>&1; then
   missing+=("Docker is installed but the daemon is not running: start Docker")
 elif ! docker compose version >/dev/null 2>&1; then
   missing+=("Docker Compose v2 (the 'docker compose' plugin): install or update Docker")
+else
+  # Each service mounts only its own part of the secrets volume (a volume
+  # subpath), which Docker Engine 26 and later support.
+  engine_major=$(docker version --format '{{.Server.Version}}' 2>/dev/null | cut -d. -f1)
+  case "$engine_major" in
+    '' | *[!0-9]*) ;;
+    *) [ "$engine_major" -ge 26 ] || missing+=("Docker Engine 26 or later (Docker Desktop 4.29 or later): update Docker") ;;
+  esac
 fi
 command -v git >/dev/null 2>&1 || missing+=("git")
 command -v curl >/dev/null 2>&1 || missing+=("curl")

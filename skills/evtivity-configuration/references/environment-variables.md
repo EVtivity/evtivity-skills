@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/configuration/environment-variables
 
 All environment variables for EVtivity CSMS, organized by service.
 
-Copy `.env.example` to `.env` at the repo root. The defaults work for local development. Production deployments require you to set secrets and URLs explicitly.
+Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it generates the secrets on the first start. For services you start on your machine, copy `.env.example` to `.env`. The defaults work for local development. Production deployments require you to set secrets and URLs explicitly.
 
 When adding a new environment variable, update all 5 locations: Zod config schema, `.env.example`, `docker-compose.yml`, Helm `values.yaml`, and Helm `configmap.yaml`.
 
@@ -12,7 +12,7 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 
 | Variable | Default | Description |
 |---|---|---|
-| `BIND_IP` | `0.0.0.0` | IP address to bind the user-facing Docker ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Use `0.0.0.0` for all interfaces (accessible from other machines) or `127.0.0.1` for localhost only. `scripts/docker-build.sh` asks once and saves the answer here. |
+| `BIND_IP` | `127.0.0.1` | IP address to bind the user-facing Docker Compose ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Unset, only this machine reaches them. Set `0.0.0.0` to reach the stack from other machines. Change the default admin password first. `scripts/docker-build.sh` asks once and saves the answer here. |
 | `INFRA_BIND_IP` | `127.0.0.1` | IP address to bind the Docker Compose infrastructure and tool ports to (postgres, pgadmin, mailpit, ftp, prometheus, grafana, loki). They use default logins, so they stay on localhost unless you set `0.0.0.0` or a LAN IP on a trusted network. Redis and the Node inspector (9229) always stay on `127.0.0.1`. |
 | `COMPOSE_PROJECT_NAME` | `evtivity` | Docker Compose project name. Containers and volumes carry it. A second stack on the same machine needs its own name and free host ports. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#project-name). |
 | `POSTGRES_PORT` | `5433` | Docker Compose host port of PostgreSQL. Programs on the host then need the same port in `DATABASE_URL`. |
@@ -28,6 +28,8 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 | `REDIS_URL` | `redis://localhost:6379` | Redis connection string for pub/sub, queues, and caching. In Docker Compose, Helm, and AWS each service connects as its own ACL user (`redis://<user>:<password>@host:6379`) |
 | `REDIS_TLS_CA_PEM` | - | CA certificate (PEM) that signed the Redis server certificate, for a `rediss://` URL with a private CA. The Helm chart sets it when `redisTls.enabled` |
 | `REDIS_TLS_CA_FILE` | - | Path to that CA certificate, as an alternative to `REDIS_TLS_CA_PEM` |
+| `REDIS_ADMIN_PASSWORD` | - | Password of the development-only Redis `admin` user that host tools (`npm run dev:*`, `redis-cli`) sign in as. Optional for Docker Compose: generated on the first start and kept in the secrets volume. A value set here wins. See [Secrets](https://www.evtivity.com/docs/deployment/docker-compose#secrets). |
+| `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD` | - | Passwords of the Redis users of the api, ocpp, ocpi, worker and simulator services. Optional for Docker Compose: generated on the first start and kept in the secrets volume. A value set here wins. |
 | `SEED_DEMO` | `false` | Read by `npm run db:seed` and `scripts/docker-seed.sh`. Set to `true` to populate demo data (stations, sessions, drivers) when seeding. When `false`, only settings, roles, and the admin user are created. The migrate container does not auto-seed; seeding is always explicit. The demo data includes 2,000 simulated stations, which need large database storage once the simulator connects them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention). |
 | `SEED_CSS_TARGET_URL` | `ws://ocpp:7103` | Override for the OCPP URL written to simulator station rows by the demo seed, as reachable from the simulator container. |
 | `SEED_CSS_TLS_TARGET_URL` | `wss://ocpp:8443` | TLS variant of the seeded simulator target URL. |
@@ -49,11 +51,11 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 
 | Variable | Default | Description |
 |---|---|---|
-| `API_PORT` | `7102` | HTTP port for the REST API |
+| `API_PORT` | `7102` | HTTP port for the REST API. With Docker Compose it sets the host port, and the container listens on 7102. |
 | `API_HOST` | `0.0.0.0` | Bind address |
-| `JWT_SECRET` | - | Secret for signing JWTs. Required. The API refuses to start with a value shorter than 32 characters or a published example value (except with `NODE_ENV=test`). Use a long random value, for example `openssl rand -hex 32`. |
+| `JWT_SECRET` | - | Secret for signing JWTs. Required outside Docker Compose. The API refuses to start with a value shorter than 32 characters or a published example value (except with `NODE_ENV=test`). Use a long random value, for example `openssl rand -hex 32`. Docker Compose generates it on the first start and keeps it in the secrets volume. A value set here wins. |
 | `CORS_ORIGIN` | `*` | Allowed CORS origins, comma-separated. `local` allows private network and same-origin requests and refuses others with 403. A listed origin gets the CORS headers. Any other origin gets the response without them, so the browser blocks the page from reading it. When the driver portal runs only at the **Driver Portal URL** of Settings > Company Info, add that origin here too. |
-| `SETTINGS_ENCRYPTION_KEY` | - | Any non-empty value. The AES-256-GCM key for sensitive settings is derived from it with scrypt. Use a long random value (32 characters or more). Required; the API refuses to start without it. |
+| `SETTINGS_ENCRYPTION_KEY` | - | Any non-empty value. The AES-256-GCM key for sensitive settings is derived from it with scrypt. Use a long random value (32 characters or more). Required outside Docker Compose. The API refuses to start without it. Docker Compose generates it on the first start and keeps it in the secrets volume. A value set here must equal the stored key, or the services refuse to start. |
 | `LOG_LEVEL` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error`, `fatal` |
 | `NODE_ENV` | `production` | `development`, `production`, or `test`. The published API, OCPP, OCPI and worker images set `production`. Docker Compose sets `development`. Development settings such as the simulated payment provider need `development` or `test`. |
 | `RATE_LIMIT_MAX` | `3000` | Max requests per window for general endpoints |
@@ -83,7 +85,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 
 | Variable | Default | Description |
 |---|---|---|
-| `OCPP_PORT` | `7103` | WebSocket port for OCPP connections |
+| `OCPP_PORT` | `7103` | WebSocket port for OCPP connections. With Docker Compose it sets the host port, and the container listens on 7103. |
 | `OCPP_HOST` | `0.0.0.0` | Bind address |
 | `OCPP_HEALTH_PORT` | `8081` | Health check endpoint port |
 | `OCPP_TLS_PORT` | `8443` | TLS WebSocket port for TLS + Basic Auth and Mutual TLS connections. With Docker Compose it sets the host port, and the container listens on 8443. |
