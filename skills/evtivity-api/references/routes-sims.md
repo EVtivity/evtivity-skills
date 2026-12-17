@@ -1,6 +1,6 @@
 # EVtivity API routes: SIMs
 
-Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.5 (https://github.com/EVtivity/evtivity-csms, commit 2f2abe00e3b5) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -27,4 +27,5 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/sims/{id}/timeline` | sims:read | Get a SIM's timeline |
 | POST | `/v1/sims/{id}/refresh` | sims:read | Refresh a SIM's data |
 | POST | `/v1/sims/{id}/network-reset` | sims:write | Reset a SIM's network |
+| GET | `/v1/sims/dashboard` | sims:read | SIM figures for the Dashboard |
 | GET | `/v1/sims/{id}/neighbors` | sims:read | Get previous and next entity IDs in default list order |

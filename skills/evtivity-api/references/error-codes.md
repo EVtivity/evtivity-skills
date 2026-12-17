@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.54-beta.5 (https://github.com/EVtivity/evtivity-csms, commit 2f2abe00e3b5) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -52,7 +52,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `ATTACHMENT_NOT_FOUND` | 404 | Attachment not found |
 | `ATTESTATION_FAILED` | 403 | Device attestation failed. Update the app and try again. |
 | `AUDIT_ENTITY_TYPE_INVALID` | 400 | Unknown audit entity type |
-| `AUTOCHARGE_CLAIM_REQUIRED` | 409 | Autocharge works only with vehicle ids a charger sent in one of your sessions. Use the vehicle id from a session first. |
+| `AUTOCHARGE_CLAIM_REQUIRED` | 409 | Autocharge works only with vehicle ids a station sent in one of your sessions. Use the vehicle id from a session first. |
 | `CAMPAIGN_NOT_ACTIVE` | 409 | Only active campaigns can be cancelled |
 | `CAMPAIGN_NOT_FOUND` | 404 | Campaign not found |
 | `CASE_NOT_FOUND` | 404 | Case not found |
@@ -318,7 +318,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_RECORD_NOT_RECOVERABLE` | 409 | Payment record is not in a recoverable state |
 | `PAYMENT_REFUND_EXCEEDS_REMAINDER` | 409 | The refund is more than the payment has left |
 | `PAYMENT_REQUEST_ID_REUSED` | 409 | The request ID was already used for another payment. Start a new payment |
-| `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this charger changed. The payment form was reloaded. Please pay again. |
+| `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this station changed. The payment form was reloaded. Please pay again. |
 | `PAYMENT_TERMINAL_BUSY` | 409 | The payment terminal already has a payment in progress |
 | `PAYMENT_TERMINAL_DEVICE_TAKEN` | 409 | This device is already registered as a payment terminal |
 | `PAYMENT_TERMINAL_EVSE_TAKEN` | 409 | Another active payment terminal is paired to this connector |
@@ -359,7 +359,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PROVIDER_TEST_FAILED` |  | Provider returned ... |
 | `PUSH_NOT_FOUND` | 404 | Push not found |
 | `PUSH_REJECTED` | 502 | Station rejected push: ... |
-| `QR_SCAN_REQUIRED` | 403 | Scan the QR code shown on the charger to start charging. |
+| `QR_SCAN_REQUIRED` | 403 | Scan the QR code shown on the station to start charging. |
 | `RATE_LIMITED` | 429 | Too many requests. Wait a moment and try again. |
 | `RECAPTCHA_FAILED` | 403 | reCAPTCHA verification failed |
 | `RECAPTCHA_REQUIRED` | 400 | reCAPTCHA token is required |
@@ -399,7 +399,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SESSION_NOT_FOUND` | 400, 404 | Session not found |
 | `SESSION_NOT_LINKED` | 400 | Session not linked to this case |
 | `SESSION_NOT_ON_ACCOUNT` | 409 | The session is not billed on account to a fleet |
-| `SESSION_NO_VEHICLE_ID` | 409 | The charger sent no vehicle id for this session. |
+| `SESSION_NO_VEHICLE_ID` | 409 | The station sent no vehicle id for this session. |
 | `SESSION_REBILL_IN_PROGRESS` | 409 | The session is being billed. Try again in a few minutes. |
 | `SESSION_REBILL_NOT_ELIGIBLE` | 409 | This session cannot be billed |
 | `SESSION_REBILL_PAYMENT_PENDING` | 409 | The session has a payment the provider has not settled yet. Try again later. |

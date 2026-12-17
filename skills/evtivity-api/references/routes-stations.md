@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.54-beta.4 (https://github.com/EVtivity/evtivity-csms, commit bd64d5350ab3) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.5 (https://github.com/EVtivity/evtivity-csms, commit 2f2abe00e3b5) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -111,6 +111,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/local-controllers/{id}/firmware-update` | stations:write | Update the local controller software |
 | POST | `/v1/local-controllers/{id}/members/install-ca` | stations:write | Install the Local Controller CA certificate on every member |
 | GET | `/v1/local-controllers/{id}/eligible-stations` | stations:read | Stations of the controller site that can join it |
+| GET | `/v1/local-controllers/dashboard` | stations:read | Local controller figures for the Dashboard |
 | GET | `/v1/stations/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/local-controllers/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/config-templates/{id}/neighbors` | settings.stationConfig:read | Get previous and next entity IDs in default list order |
