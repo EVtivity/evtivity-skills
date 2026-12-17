@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.54-beta.5 (https://github.com/EVtivity/evtivity-csms, commit 2f2abe00e3b5) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.54-beta.6 (https://github.com/EVtivity/evtivity-csms, commit bf667a101c77) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -42,7 +42,7 @@ A `write` permission includes `read` for the same resource.
 | Portal Chargers | 19 | `references/routes-portal-chargers.md` |
 | Portal Guest | 9 | `references/routes-portal-guest.md` |
 | Portal Payout Onboarding | 2 | `references/routes-portal-payout-onboarding.md` |
-| Access Logs | 4 | `references/routes-access-logs.md` |
+| Access Logs | 5 | `references/routes-access-logs.md` |
 | Portal Access Logs | 1 | `references/routes-portal-access-logs.md` |
 | Display Messages | 4 | `references/routes-display-messages.md` |
 | Reports | 13 | `references/routes-reports.md` |
