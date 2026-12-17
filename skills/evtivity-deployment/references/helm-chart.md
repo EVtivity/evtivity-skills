@@ -406,8 +406,8 @@ monitoring:
 
 Components:
 
-- **Prometheus** - scrapes API metrics port (9091)
-- **Grafana** - provisions Prometheus and Loki datasources with three pre-built dashboards (system metrics, business metrics, logs). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
+- **Prometheus** - scrapes two targets: the API metrics port (9091, job `evtivity-api`) and the worker metrics port (`worker.env.metricsPort`, default 9092, job `evtivity-worker`). The worker port is set and its `ClusterIP` Service exists only while `monitoring.enabled` is true. The worker endpoint reports the jobs in each worker queue by state (waiting, delayed, active and failed). This queue depth shows in Grafana only, not on the CSMS Dashboard.
+- **Grafana** - provisions Prometheus and Loki datasources with three pre-built dashboards (system metrics, business metrics, logs). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status). The system metrics dashboard also shows the worker jobs, cron jobs and queue depth, and the alert rules **Worker Jobs Unfinished**, **Cron Job Overdue** and **Worker Queue Backlog** watch them (see [Docker Compose monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring)). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
 - **Loki** - log aggregation (sub-toggled under monitoring)
 - **Alloy** - ships container logs to Loki (sub-toggled under monitoring)
 

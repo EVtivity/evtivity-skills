@@ -198,7 +198,7 @@ The API and OCPI services run behind the Application Load Balancer. The stacks s
 
 Every environment runs the Helm chart's dashboards and alert rules:
 
-- **Prometheus** runs in agent mode and writes to Amazon Managed Service for Prometheus.
+- **Prometheus** runs in agent mode and writes to Amazon Managed Service for Prometheus. It scrapes the API (port 9091, job `evtivity-api`) and the worker (port 9092, job `evtivity-worker`). The stacks set `WORKER_METRICS_PORT` on the worker task only while observability is on, and only the observability security group reaches the port. The worker endpoint reports the jobs in each worker queue by state. This queue depth shows in Grafana only, not on the CSMS Dashboard.
 - **Logs** stay in CloudWatch Logs. Grafana reads them directly through its CloudWatch data source, so the logs dashboard uses Logs Insights instead of Loki.
 - **Grafana** keeps its database on encrypted EFS. Alerts publish to the environment's SNS topic.
 

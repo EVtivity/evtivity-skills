@@ -34,14 +34,15 @@ docker compose up
 - `JWT_SECRET`
 - `SETTINGS_ENCRYPTION_KEY`
 - `REDIS_ADMIN_PASSWORD` and the passwords of the service Redis users (`REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`)
+- `MINIO_ROOT_PASSWORD`, the password of the MinIO root user `evtivity` (tools profile)
 
 For each secret, it stores the value set in `.env` or the shell. Without one, it generates a random value. Later starts reuse the stored values, so deleting `.env` changes nothing.
 
-- A value set in `.env` or the shell wins over the stored value.
+- A value set later in `.env` or the shell that differs from the stored one replaces it. This applies to the JWT secret, the Redis passwords and the MinIO root password. To sign in to the MinIO console with a password you know, set `MINIO_ROOT_PASSWORD` in `.env`.
 - `SETTINGS_ENCRYPTION_KEY` in `.env` must equal the stored key. Otherwise the services refuse to start, because the stored credentials were encrypted with the stored key.
 - `docker compose down -v` deletes the secrets together with the database.
 
-`scripts/docker-build.sh` and `npm run dev:infra` also create `.env` from `.env.example` when it is missing. They write random values for the secrets into it when a value is missing or a published example value. Values that are already set stay. When the stack's secrets volume exists, they leave the settings key out of `.env`.
+`scripts/docker-build.sh` and `npm run dev:infra` also create `.env` from `.env.example` when it is missing. They write random values for the secrets into it when a value is missing or a published example value. Values that are already set stay. When the stack's secrets volume exists, they leave the settings key out of `.env`. They keep `.env` readable by its owner only (mode 600), because it holds secrets.
 
 Programs you start on the host (`npm run dev:*`) need the stored settings key and the Redis admin password. This script writes both into `.env`:
 
@@ -59,7 +60,7 @@ redis-cli --user admin --pass "$REDIS_ADMIN_PASSWORD" ping
 
 ## Port Binding
 
-User-facing ports (csms, portal, api, ocpp including 8443, ocpi) bind to `BIND_IP`. With no `BIND_IP` set, Docker Compose publishes them on `127.0.0.1` only, so only this machine reaches the stack. To reach it from other machines, set `BIND_IP=0.0.0.0` in `.env`. `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes, `127.0.0.1` for no. Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
+User-facing ports (csms, portal, api, ocpp including 8443, ocpi, and the MinIO S3 API 7114 of the tools profile) bind to `BIND_IP`. With no `BIND_IP` set, Docker Compose publishes them on `127.0.0.1` only, so only this machine reaches the stack. To reach it from other machines, set `BIND_IP=0.0.0.0` in `.env`. `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes (the default), `127.0.0.1` for no. Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, the MinIO console 7115, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
 
 > **Warning:**
 >
@@ -130,6 +131,23 @@ docker compose --profile monitoring up
 | loki       | 3100      | Log aggregation                   |
 | alloy      | -         | Grafana Alloy log/metric shipper  |
 
+Prometheus collects metrics from two targets, and Grafana shows them:
+
+| Job | Endpoint | Metrics |
+|---|---|---|
+| `evtivity-api` | `api:9091/metrics` (`METRICS_PORT`) | HTTP, OCPP health and business metrics, and the worker metrics the API reads from the database: jobs started and failed in the last hour, job duration, unfinished jobs, and failed and overdue cron jobs |
+| `evtivity-worker` | `worker:9092/metrics` (`WORKER_METRICS_PORT`) | The worker's own endpoint: the jobs in each worker queue by state (waiting, delayed, active and failed) |
+
+The worker endpoint listens only while `WORKER_METRICS_PORT` is set. `scripts/docker-build.sh` writes `WORKER_METRICS_PORT=9092` into `.env` when you start the monitoring profile. Without `scripts/docker-build.sh`, set it in `.env` yourself. Docker Compose publishes no host port for it: only Prometheus on the Docker network reaches it. The queue depth shows in Grafana only, not on the CSMS Dashboard.
+
+The Grafana **System Metrics** dashboard shows the worker in its **Worker Jobs and Crons** row. These alert rules watch the worker:
+
+| Alert | Fires when |
+|---|---|
+| **Worker Jobs Unfinished** | A job started 30 to 90 minutes ago never finished, for 15 minutes |
+| **Cron Job Overdue** | A cron job started no run within 10 minutes of a due time in the last 70 minutes, for 10 minutes |
+| **Worker Queue Backlog** | The largest queue holds more than 200 waiting jobs for 15 minutes |
+
 ### OCPI
 
 ```bash
@@ -162,7 +180,7 @@ Persistent data is stored in named Docker volumes. Each name starts with the pro
 
 - `pgdata` - PostgreSQL data. It grows with the number of connected stations, most of all in `ocpp_message_logs` and `meter_values`. Chaos mode with many simulated stations can fill tens of gigabytes. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
 - `redisdata` - Redis data
-- `secrets` - The JWT secret, the settings key and the Redis passwords (see [Secrets](#secrets))
+- `secrets` - The JWT secret, the settings key, the Redis passwords and the MinIO root password (see [Secrets](#secrets))
 - `ftpdata` - FTP server files
 - `pgadmindata` - pgAdmin configuration
 - `prometheusdata` - Prometheus metrics

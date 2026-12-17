@@ -79,12 +79,14 @@ Uploading a new image replaces the current one.
 - **Street Address, City, State / Province, ZIP / Postal Code, Country** - company address used in email footers and in the "From" block of invoices. Pick **Country** from the list, which shows each country by its name in your interface language. EVtivity stores it as the two-letter ISO code, for example `US`. A stored value that is not a known country shows a message to pick the country from the list. The Adyen card forms, the [invoice rules](https://www.evtivity.com/docs/csms/invoice-rules), and [e-invoicing](https://www.evtivity.com/docs/csms/e-invoicing) use it.
 - **Driver Portal URL** - the public URL of the driver portal (e.g., `https://portal.example.com`). While it is empty, every portal link uses the `PORTAL_URL` of the deployment. When it is set, these links use it:
   - static and dynamic QR codes
-  - payment receipts and the payment return pages
+  - the payment return pages
   - the Autocharge notice and the portal links in the CSMS
   - the portal link of the operator login page and of the branding the mobile app reads
   - the Apple Pay and Google Pay domain of Stripe
 
-  Links that carry a one-time code stay on `PORTAL_URL`: password reset, account activation, email verification, fleet invitations and payout onboarding. Driver passkeys also stay on `PORTAL_URL`. Enter an address without a query or fragment. In production it must be `https`, except for `localhost`. When the portal runs only at this address, also add its origin to `CORS_ORIGIN` (see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#api-server)). Stations with dynamic QR codes keep the old address until you send them the new one (see [Stations](https://www.evtivity.com/docs/csms/stations#dynamic-qr-codes)).
+  Links that carry a one-time code stay on `PORTAL_URL`: password reset, account activation, email verification, fleet invitations, payout onboarding and the payment terminal receipt link. Driver passkeys also stay on `PORTAL_URL`. Enter an address without a query or fragment. In production it must be `https`, except for `localhost`. When the portal runs only at this address, also add its origin to `CORS_ORIGIN` (see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#api-server)). Stations with dynamic QR codes keep the old address until you send them the new one (see [Stations](https://www.evtivity.com/docs/csms/stations#dynamic-qr-codes)).
+
+  Driver links and station QR codes point to this address, so changing it to another host asks you to confirm with a code of your current second factor or a passkey, else your current password. Another host means another scheme, host name or port, and clearing the field counts too. A change of the path on the same host needs no confirmation. An API key cannot change the address to another host (`403 SESSION_REQUIRED`).
 
 ### Tax calculation method
 
@@ -251,7 +253,7 @@ These settings apply to OCPP 2.1 stations that show a changing QR code for ad ho
 - **Hold EVSE After QR Scan** - on by default. After a driver scans a valid dynamic QR code, the CSMS tells the station. The station shows that the scan worked and keeps local users off that EVSE until the hold time ends or the paid session starts. Off, the station gets no message and local use stays open.
 - **Hold Time (seconds)** - how long the station may keep the EVSE for the driver, from 30 to 300 seconds (default 180). The station frees it earlier when the paid session starts.
 
-The CSMS sends the hold once per QR code. Scanning the same code again, or a new code during a running hold, does not extend it. A station that is offline at the scan gets no hold, and the driver can still start.
+The CSMS sends the hold once per QR code, and one QR code holds at most one EVSE. A station holds at most one EVSE at a time: while a hold runs at a station, a scan at any of its EVSEs sends no new hold. Scanning the same code again, or a new code during a running hold, does not extend it. A station that is offline at the scan gets no hold, and the driver can still start.
 
 **Defaults for New Setups**: the **Dynamic QR Codes** card of a station starts with these values when you turn on dynamic QR codes or rotate the secret.
 

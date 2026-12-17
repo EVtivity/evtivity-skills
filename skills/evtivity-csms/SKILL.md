@@ -52,7 +52,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 
 | Task | Reference | Dashboard page | Permission |
 |---|---|---|---|
-| Network overview, revenue, layout (Customize) | `references/dashboard.md` | Dashboard | `dashboard:read` |
+| Network overview, revenue, layout (Customize), worker and cron job charts | `references/dashboard.md` | Dashboard | `dashboard:read` |
 | Payment states, Dashboard finance cards, Finance Manager | `references/finance.md` | Dashboard (Finance) | `invoices:read`, all sites |
 | Invoice list, Record Payment, Mark Paid, credit notes | `references/invoices.md` | Invoices | `invoices:read`, pay `payments:write`, credit `creditNotes:write` |
 | Record, assign, release, refund, reverse payments | `references/payments.md` | Payments | `payments:write`, assign also `invoices:read` |

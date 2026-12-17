@@ -131,6 +131,7 @@ The header shows the label, or the ICCID when the SIM has no label, with **Prev*
 | **Another SIM was entered on the station** | A user entered another ICCID on the station |
 | **Moved to another station** | A user with access to every site entered this ICCID on another station while this attachment was unconfirmed and reported by the station |
 | **The SIM was deactivated** | A user clicked **Deactivate** |
+| **The station moved to another site** | The station was moved to another site. The SIM stays attached in a new attachment |
 
 ## Attach, confirm and detach
 
@@ -145,6 +146,13 @@ A SIM can also sit in a payment terminal that has its own cellular connection. I
 **Detach SIM** ends the attachment. The SIM, its attachment history and its stored sessions and alerts stay. While the station keeps the same ICCID, the next **Refresh** on its **Connectivity** tab attaches the SIM again, unconfirmed.
 
 When an attachment ends for any reason, the station's **Connectivity** tab shows the SIM's data only from that moment on, wherever the SIM goes next. The SIM page keeps the full history for users with access to every site.
+
+When a station moves to another site, its SIM stays attached and keeps its confirmation. The CSMS ends the attachment with the reason **The station moved to another site** and starts a new one at the same moment. The SIM usage and alerts from before the move stay with the old site:
+
+- The station's **Connectivity** tab shows the SIM's data only from the move on, as after any end of an attachment.
+- A user with access to the new site but not the old one sees, on the SIM page and in the Dashboard SIM charts, only the data from the time the station is at the new site.
+
+Example: a station moves from site A to site B on 1 March. A user with access to site B only sees the SIM sessions and alerts from 1 March on.
 
 ## Deactivate and reactivate
 

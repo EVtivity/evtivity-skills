@@ -94,7 +94,7 @@ Charging never runs without a hold: when a hold is released during a session, th
 
 ### Receipts
 
-After the capture, the driver gets a receipt link. It shows as a QR code on the terminal screen or on the station display, and goes by email when the driver gave an email address. The link opens the session receipt in the driver portal. There is no paper receipt.
+After the capture, the driver gets a receipt link. It shows as a QR code on the terminal screen or on the station display, and goes by email when the driver gave an email address. The link opens the session receipt in the driver portal. It always uses the `PORTAL_URL` of the deployment, never the **Driver Portal URL** of Settings > Company Info. There is no paper receipt.
 
 The texts on the station display (card prompt, payment result, receipt link) come from station message templates in the six display languages. See [Messages](https://www.evtivity.com/docs/csms/settings#messages).
 

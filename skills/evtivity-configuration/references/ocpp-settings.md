@@ -161,7 +161,7 @@ Each instance subscribes to both the global `ocpp_commands` channel and its own 
 
 ### Per-process health
 
-Each OCPP server process reports its own health: its connected stations and its ping figures. The dashboard **OCPP and Infrastructure** cards add up all processes, so the connected station count covers every OCPP server. A process that stops drops out of the totals.
+Each OCPP server process reports its own health: its connected stations and its ping figures. The Dashboard **OCPP Connections**, **Ping Latency** and **Ping Success Rate** cards combine all processes, so the connected station count covers every OCPP server. A process that stops drops out of the totals.
 
 The API exports these values to Prometheus on its metrics port:
 

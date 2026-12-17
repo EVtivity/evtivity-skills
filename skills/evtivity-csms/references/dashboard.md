@@ -12,6 +12,7 @@ The Dashboard is the main landing page of the CSMS. It provides a comprehensive 
 - The **Active Sessions** table needs the sessions permission (`sessions:read`).
 - The **Finance** cards show to a Finance Manager only: the invoices permission (`invoices:read`), access to all sites and no dashboard permission (`dashboard:read`). See [Finance](#finance).
 - The OCPP ping cards need access to all sites.
+- The worker charts need the logs permission (`logs:read`) and access to all sites. See [Worker Jobs and Cron Jobs](#worker-jobs-and-cron-jobs).
 
 ![Dashboard](https://www.evtivity.com/screenshots/csms/dashboard.png)
 
@@ -68,13 +69,20 @@ Trend mode shows 14-day sparkline charts for each metric. Each stat card display
 
 ## Stat Cards
 
-The dashboard displays three rows of stat cards.
+In Live mode, the stat cards sit in three rows:
 
-**Station Health**: Total stations, online percentage, active sessions, energy delivered, faulted stations, total ports. **Total Stations** and the online percentage count accepted stations. Pending and blocked stations (see [Onboarding Status](https://www.evtivity.com/docs/csms/stations#onboarding-status)) show as a small note under **Total Stations**.
+1. **Station network**: **Total Stations**, **Charging Units**, **Total Ports**, **Online**, **Uptime**, **Faults** and **Active Sessions**. On wide screens, all seven cards fit in one row.
+2. **Charging activity and connectivity**: **Total Sessions**, **Energy Delivered**, **CO₂ Avoided**, **OCPP Connections**, **Ping Latency** and **Ping Success Rate**.
+3. **Financials**: the money cards described below.
 
-**Charging Units** shows when a station of your sites has [units](https://www.evtivity.com/docs/csms/stations#units), right after **Total Stations**. Without units, the dashboard shows no such card. It counts the physical chargers of the accepted stations. A station without [units](https://www.evtivity.com/docs/csms/stations#units) counts as one. A station with units counts each unit that has an EVSE in service, plus one when it has EVSEs in service without a unit. For example, one station with 8 boxes of 2 EVSEs shows **Total Stations** 1, **Charging Units** 8 and **Total Ports** 16.
+**Total Stations** and **Online** count accepted stations. Pending and blocked stations (see [Onboarding Status](https://www.evtivity.com/docs/csms/stations#onboarding-status)) show as a small note under **Total Stations**. **Uptime** is the uptime percentage over the last 30 days. The ping cards show only to users with access to all sites, so the second row has 6 cards for them and 4 cards for other users.
 
-**OCPP and Infrastructure**: Connected stations, uptime percentage over the last 30 days, average ping latency, ping success rate. The ping cards show only to users with access to all sites.
+**Charging Units** shows when a station of your sites has [units](https://www.evtivity.com/docs/csms/stations#units). Without units, the dashboard shows no such card, and the first row has 6 cards. It counts the physical chargers of the accepted stations. A station without [units](https://www.evtivity.com/docs/csms/stations#units) counts as one. A station with units counts each unit that has an EVSE in service, plus one when it has EVSEs in service without a unit. For example, one station with 8 boxes of 2 EVSEs shows **Total Stations** 1, **Charging Units** 8 and **Total Ports** 16.
+
+Historical and Trend modes group their cards the same way:
+
+- Historical: **Total Stations**, **Online**, **Uptime** and **Active Sessions** in the first row. **Total Sessions**, **Day Sessions** and **Day Energy** in the second row. With the payments permission, **Total Revenue (incl. tax)**, **Day Revenue**, **Revenue/Session**, **Total Transactions** and **Day Transactions** in the third row.
+- Trend: one row of **Total Stations**, **Online**, **Uptime**, **Total Sessions**, **Day Sessions** and **Day Energy**, then **Day Revenue** and **Revenue/Session** with the payments permission.
 
 Every card in a Dashboard row has the height of the tallest card in that row, so the titles, values and notes line up.
 
@@ -198,6 +206,21 @@ The charts show only what a **Refresh** on a station's [Connectivity](https://ww
 - **SIM Alerts**: the stored SIM alerts in the chosen date range, by kind: **Data Limit Reached**, **Data Warning**, **Moved to Another Device**, **Device Model Changed** and **First Device**.
 
 Example: a SIM with a 1 GB limit that used 850 MB at its last Refresh shows an amber bar at 85 percent.
+
+## Worker Jobs and Cron Jobs
+
+The worker runs the background jobs and the scheduled (cron) jobs of the CSMS. Four charts show its work. They are hidden by default: show them in [customize mode](#customize-the-live-dashboard). They show and are offered only to users with the dashboard permission (`dashboard:read`), the logs permission (`logs:read`) and access to all sites, because the jobs cover the whole company.
+
+- **Worker Jobs by Queue**: one bar per queue for the jobs started in the last 24 hours, split into **Completed**, **Failed**, **Running** and **Unfinished**. A job is unfinished when it started 30 minutes ago or more and never finished: the worker stopped in the middle of it, or it still runs. The line under the title counts the jobs, the failed jobs and the unfinished jobs.
+- **Worker Job Throughput**: the jobs started in each hour of the last 24 hours, completed and failed, in your time zone.
+- **Worker Job Duration**: the **Average** and **Longest** duration in seconds of the jobs that finished in the last 24 hours, per queue.
+- **Cron Jobs**: a full-width table of every scheduled job with the columns **Cron Job**, **Status**, **Last Run**, **Duration** and **Schedule**. A failed run shows its error under the name. A cron job that never ran shows **Not Run Yet**. The duration shows only beside **Completed**. The line under the title counts the cron jobs, the failed ones and the overdue ones.
+
+A cron job is **Overdue** when no run started within 10 minutes of its due time. The badge stays until the next run starts. Example: a cron job that runs every 15 minutes last ran at 10:00. Its next due time is 10:15, so from 10:25 it shows **Overdue**.
+
+**View Worker Logs** opens the **Workers** tab of the **Logs** page. The charts reload every 60 seconds.
+
+The number of jobs waiting in each queue is not on the Dashboard. It shows in Grafana only. See [Monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring).
 
 ## Fleets
 
