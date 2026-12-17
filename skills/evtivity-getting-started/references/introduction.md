@@ -10,17 +10,57 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 
 ## Key Features
 
-- **OCPP 1.6, 2.0.1 and 2.1**, with conformance tests for the CSMS in all three versions
-- **Real-time monitoring** of station status, connector state, and active sessions
-- **Multi-tenant RBAC** with organizations, roles, and granular permissions
-- **Driver portal** for EV drivers to find stations, start sessions, and manage payments
-- **Billing** with Stripe integration, flexible tariffs, and automated invoicing
-- **Notifications** via email, SMS, push, and webhooks with customizable templates
-- **Load management** with site-level power limits and dynamic distribution
-- **OCPI roaming** (2.2.1 and 2.3.0) for interoperability with roaming networks
-- **Plug and Charge** (ISO 15118) with certificate management
-- **Carbon footprint tracking** per session and per driver
-- **AI Assistant** with Anthropic, OpenAI, Gemini, or DeepSeek: answers questions in plain language, proposes changes that run only after you confirm, drafts support replies in the driver's language, and redacts secrets and personal data before they reach the model
+### Charging Network
+
+- **OCPP 1.6, 2.0.1 and 2.1** on one server, with [conformance tests](https://www.evtivity.com/docs/conformance/overview) for the CSMS in all three versions.
+- **[Real-time monitoring](https://www.evtivity.com/docs/csms/dashboard)** of station status, connectors and active sessions, with trend charts.
+- **[Stations](https://www.evtivity.com/docs/csms/stations)** with onboarding approval, security profiles, [units](https://www.evtivity.com/docs/csms/stations#units) for one station built from several charger boxes, and [messages on station screens](https://www.evtivity.com/docs/csms/display-messages).
+- **[Sites](https://www.evtivity.com/docs/csms/sites)** with a 3D and 2D layout of where each station stands.
+- **[Local Controllers](https://www.evtivity.com/docs/csms/local-controllers)** that keep a site charging, authorizing RFID cards and sharing power while its internet connection is down.
+- **[Firmware updates](https://www.evtivity.com/docs/csms/firmware-updates)** as campaigns across groups of stations, including signed firmware, and [maintenance windows](https://www.evtivity.com/docs/csms/maintenance) that take stations out of service.
+- **[Cellular stations](https://www.evtivity.com/docs/csms/sims)** with SIM records, the SIM status, data sessions and alerts from Hologram or 1NCE, and SIM charts on the Dashboard.
+
+### Energy
+
+- **[Load management](https://www.evtivity.com/docs/csms/load-management)** shares site power within every transformer, panel and circuit limit, with battery and solar supply.
+- **[Smart charging](https://www.evtivity.com/docs/csms/smart-charging)** with charging profile templates, and [route-aware charging](https://www.evtivity.com/docs/csms/route-aware-charging) that charges each depot vehicle by its departure time for its next route.
+
+### Drivers
+
+- **[Driver portal](https://www.evtivity.com/docs/portal/charging)** and **[mobile app](https://www.evtivity.com/docs/mobile-app/overview)** to find stations, start and pay for sessions and open support cases, both white-labeled with your brand.
+- **[Guest charging](https://www.evtivity.com/docs/portal/guest-charging)** with a QR code and a credit card, without an account.
+- **[RFID cards](https://www.evtivity.com/docs/csms/tokens)** with prepaid balances, [local authorization lists](https://www.evtivity.com/docs/csms/local-auth-list) for offline stations, and [Autocharge](https://www.evtivity.com/docs/csms/autocharge) by vehicle ID.
+- **[Reservations](https://www.evtivity.com/docs/csms/reservations)** that hold a connector for a driver.
+
+### Billing
+
+- **[Payments](https://www.evtivity.com/docs/integrations/payment-providers)** through Stripe, with Apple Pay and Google Pay, or Adyen, including refunds and Stripe Connect payouts to site hosts.
+- **[Tariffs](https://www.evtivity.com/docs/csms/pricing)** for energy, time, session and idle fees, with time-of-day, holiday and energy threshold rules.
+- **[Invoices](https://www.evtivity.com/docs/csms/invoice-templates)** and credit notes from your own templates, checked against per-country rules, and [EN 16931 e-invoices](https://www.evtivity.com/docs/csms/e-invoicing) such as ZUGFeRD, XRechnung and Peppol.
+- **[Finance](https://www.evtivity.com/docs/csms/finance)** with lists of [invoices](https://www.evtivity.com/docs/csms/invoices) and [payments](https://www.evtivity.com/docs/csms/payments), payments you record by hand, finance exports and Finance Manager users.
+- **[Fleets](https://www.evtivity.com/docs/csms/fleets)** with their own pricing, RFID cards, account billing and Fleet Manager users.
+
+### Operations
+
+- **[OCPI roaming](https://www.evtivity.com/docs/csms/roaming)** with partner networks over OCPI 2.2.1 and 2.3.0.
+- **[Plug and Charge](https://www.evtivity.com/docs/csms/certificates)** (ISO 15118) and Mutual TLS station certificates.
+- **[Notifications](https://www.evtivity.com/docs/csms/notifications)** by email, SMS, push and webhooks, with templates you edit.
+- **[Reports](https://www.evtivity.com/docs/csms/reports)** on revenue, utilization, energy, CO₂ avoided and NEVI compliance, as CSV, PDF or Excel, on demand or on a schedule.
+- **[Support cases](https://www.evtivity.com/docs/csms/support-cases)** with threaded messages, attachments, linked sessions and refunds.
+
+### AI
+
+- **[AI assistant](https://www.evtivity.com/docs/csms/ai-assistant)** with Anthropic, OpenAI, Gemini or DeepSeek: answers questions in plain language, proposes changes that run only after you confirm, drafts support replies in the language of the driver, and redacts secrets and personal data before they reach the model.
+- **[AI insights](https://www.evtivity.com/docs/csms/ai-insights)** with likely causes and suggested fixes for offline or faulted stations, failed sessions and refused authorizations.
+- **[MCP server](https://www.evtivity.com/docs/integrations/mcp-server)** for AI agents, limited to the permissions and sites of their API key.
+
+### Security and Platform
+
+- **[Roles and permissions](https://www.evtivity.com/docs/csms/users)**: Admin, Operator, Viewer, Fleet Manager and Finance Manager roles, permissions per user and access limited to chosen sites.
+- **[Sign-in security](https://www.evtivity.com/docs/configuration/authentication)** with MFA by email, authenticator app or SMS, passkeys, recovery codes and SAML single sign-on.
+- **[Audit logs](https://www.evtivity.com/docs/guides/audit-logs)** of every operator change, and an [access log](https://www.evtivity.com/docs/csms/access-logs) of operator, driver, API and background activity.
+- **[Charging station simulator](https://www.evtivity.com/docs/simulator/overview)** for OCPP 1.6, 2.0.1 and 2.1 stations, to test without hardware.
+- **Deployment** with [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose), a [Helm chart](https://www.evtivity.com/docs/deployment/helm-chart) or [AWS CDK](https://www.evtivity.com/docs/deployment/aws), with optional Prometheus, Grafana and Loki monitoring.
 
 ## Architecture
 
