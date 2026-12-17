@@ -186,6 +186,19 @@ While **Enable Local Controllers** is on (see [Turn On Local Controllers](https:
 
 Example: a depot controller with 12 members reports a budget of 138 kW (200 A x 230 V x 3 phases) while its members draw 96 kW, so the bars show 138 and 96.
 
+## SIMs
+
+While a SIM provider is on (Hologram or 1NCE, see [SIM Providers](https://www.evtivity.com/docs/integrations/sim-providers)), four SIM charts are available. They are hidden by default: show them in [customize mode](#customize-the-live-dashboard). While both providers are off, the charts are not shown or offered, and a layout that holds them keeps their place for when a provider is on again. **Read Signal from Stations** alone does not show them. Each chart needs the `sims:read` permission. A user with access to some sites only sees the SIMs attached to stations of those sites, with the data from while they were attached there.
+
+The charts show only what a **Refresh** on a station's [Connectivity](https://www.evtivity.com/docs/csms/station-connectivity) tab or on a [SIM](https://www.evtivity.com/docs/csms/sims) page stored. They never call the provider.
+
+- **SIMs by State**: one bar per provider state of each SIM's last Refresh: **Active**, **Suspended**, **Pending**, **Inactive** and **Other** (test or unknown). **Not Fetched** counts SIMs without a stored status, and **Deactivated in CSMS** counts SIMs deactivated in the CSMS, whatever the provider reports.
+- **SIMs Near Their Data Limit**: the 10 active SIMs that use the largest share of the data limit their provider reports. A bar is red at the limit, amber from 80 percent and blue below. The line under the title counts the SIMs at and near the limit.
+- **SIM Data Used**: the cellular data of the stored SIM sessions in the chosen date range, per day, by the day each session ended.
+- **SIM Alerts**: the stored SIM alerts in the chosen date range, by kind: **Data Limit Reached**, **Data Warning**, **Moved to Another Device**, **Device Model Changed** and **First Device**.
+
+Example: a SIM with a 1 GB limit that used 850 MB at its last Refresh shows an amber bar at 85 percent.
+
 ## Fleets
 
 While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) sees the fleet cards on its Live dashboard. The fleet search in the **Fleets** section header picks one of its fleets. Clear it to see all of them. The date range next to it applies to every fleet card and chart. On a phone, the search and the date range stack under the heading.
