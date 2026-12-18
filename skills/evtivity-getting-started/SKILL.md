@@ -5,8 +5,8 @@ license: MIT
 compatibility: The setup script needs bash, git, curl, openssl and Docker Engine 26 or later (Docker Desktop 4.29 or later) with Docker Compose v2. A release without ./scripts/docker-seed.sh also needs Node.js 26 or later with npm (its database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
   evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54-beta.6"
-  evtivity-commit: "bf667a101c7763bfdb27ba3d58123b559ba519cb"
+  evtivity-release: "v0.1.54-beta.7"
+  evtivity-commit: "907cd23a15606ee204f356f56b97b57e8387fae2"
   evtivity-docs-section: getting-started
 ---
 
