@@ -4,8 +4,8 @@ description: "Operate the EVtivity dashboard: sites, stations, sessions, drivers
 license: MIT
 metadata:
   evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54-beta.7"
-  evtivity-commit: "907cd23a15606ee204f356f56b97b57e8387fae2"
+  evtivity-release: "v0.1.54"
+  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
   evtivity-docs-section: csms
 ---
 

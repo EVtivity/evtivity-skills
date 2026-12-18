@@ -18,10 +18,9 @@ You need no Node.js on your machine. The database seed runs inside a Docker cont
 ```bash
 git clone https://github.com/EVtivity/evtivity-csms.git
 cd evtivity-csms
-git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -v -e - | head -n 1)"
 ```
 
-The last command checks out the newest stable release, the version these docs describe. The default branch holds the newest prerelease, which can differ from these docs.
+The default branch `main` holds the newest stable release, the version these docs describe. Prereleases are on the `next` branch.
 
 ## 2. Build and start the stack
 

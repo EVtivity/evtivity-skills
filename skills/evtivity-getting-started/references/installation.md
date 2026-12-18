@@ -19,11 +19,10 @@ For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/g
 ```bash
 git clone https://github.com/EVtivity/evtivity-csms.git
 cd evtivity-csms
-git checkout "$(git tag --list 'v*' --sort=-v:refname | grep -v -e - | head -n 1)"
 npm install
 ```
 
-The `git checkout` command selects the newest stable release, the version these docs describe. The default branch holds the newest prerelease. `npm install` also builds every package once. npm 11 can print a notice that some packages have install scripts not covered by `allowScripts`. The install still completes, and you need to do nothing.
+The default branch `main` holds the newest stable release, the version these docs describe. Prereleases are on the `next` branch. `npm install` also builds every package once. npm 11 can print a notice that some packages have install scripts not covered by `allowScripts`. The install still completes, and you need to do nothing.
 
 ## 2. Start infrastructure
 
