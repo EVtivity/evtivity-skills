@@ -12,7 +12,7 @@ Once you have opened a station, you choose a connector and start charging. While
 
 ## Start a session
 
-1. Open the station from search, nearby, or a QR scan.
+1. Open the station from search, nearby, or a QR scan. Scan the station's QR code with the app's scanner or with the phone camera. A QR code on the station's display changes every few seconds: the app checks it first and opens the scanned connector, with **QR code checked** and any limits you set on the station.
 2. Check that a payment card is shown. Tap **Change** to pick a different one if needed.
 3. Plug the cable into your vehicle.
 4. Select an **Available** connector tile. Unavailable connectors are greyed out and cannot be selected.

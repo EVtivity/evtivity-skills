@@ -49,6 +49,32 @@ Both settings are JSON lists and have no dashboard field. Set them on Helm (`app
 
 Some branding is also served at runtime from the CSMS (`/v1/portal/branding`): the company name and logo can come from the operator's Settings, so a few visual details can change without an app release. Identifiers, icons, and store listings are build-time and per operator.
 
+## Portal links open the app
+
+A station QR code holds your portal's https address, for example `https://portal.example.com/qr/CS-1000/1/aHicux89/v1` for a dynamic QR code or `https://portal.example.com/charge/CS-1000/1` for a printed one. With the steps below, a phone camera scan opens your app when it is installed. A phone without the app opens the web portal, as before. The in-app scanner handles the same addresses without this setup.
+
+1. In the CSMS, set **Settings > Company Info > Driver Portal URL** to the https base address of your portal (see [Settings](https://www.evtivity.com/docs/csms/settings)). Its host is your link domain.
+2. On the brand, set `linkDomains` to that host (add the host of `PORTAL_URL` too while the two differ), `appleTeamId` to your 10 character Apple team id, and `androidSha256CertFingerprints` to the SHA-256 fingerprints of your Android signing certificates: the Play App Signing key from the Play Console, plus the upload or local key for test builds.
+3. Turn on the **Associated Domains** capability for the iOS App ID in your Apple Developer account.
+4. Run `npm run app-links` in the app repo (`npm run app-links -- --all` for every brand). It prints the values of `mobile.app.iosAppIds` and `mobile.app.androidAppLinks`.
+5. Set them on the CSMS: Helm `appSettings.mobile.app.iosAppIds` and `appSettings.mobile.app.androidAppLinks`, CDK `mobileAppLinks.iosAppIds` and `mobileAppLinks.androidAppLinks`, or `PUT /v1/settings/:key`. The CSMS then serves `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` on the portal host, for the paths `/qr/*` and `/charge/*`.
+6. Prebuild and build the app.
+
+Requirements: `https`, a public domain, both files served with status 200, `application/json` and no redirect. An `http` address on a local network never verifies, so the camera opens the browser there.
+
+What the app does with a scanned link:
+
+- It sends the address only to its own CSMS, and only for your link domains or the portal address the CSMS reports. A charger of another network opens in the browser.
+- A dynamic QR code is checked by the CSMS first, the same check as in the web portal. An invalid or expired code stops with **QR code not valid**.
+- A signed-in driver lands on the station with the scanned connector and starts charging as usual. Limits the driver set on the charger (energy, time, cost) are shown. The charger enforces them.
+- A signed-out driver chooses **Sign In to Charge** or **Pay as Guest in the Browser**. The browser opens the portal page under `/web/`, a path that never opens the app.
+
+Test it:
+
+- Android: `adb shell pm get-app-links <package>` shows `verified` for each host. Scan a station QR code with the camera: the app opens. On a phone without the app, the portal opens. `scripts/app-link-device-check.sh` in the app repo checks the routing on a device or emulator.
+- iOS: install the build on a device and scan a station QR code. A development build can use the developer mode of associated domains to skip Apple's CDN while you test.
+- Both files: open `https://<portal host>/.well-known/assetlinks.json` and `https://<portal host>/.well-known/apple-app-site-association`. Each lists your builds. A 404 means the list on the CSMS is empty.
+
 ## Theming
 
 The brand's `colors` feed the design system's light and dark palettes (the same tokens the components reference through NativeWind). Because components never hard-code colors, swapping the palette restyles the whole app. The branded backdrop and surfaces keep text contrast correct in both themes.
@@ -71,6 +97,7 @@ The license converts to Apache 2.0 four years after each version is released. Th
 - Brand entry in `brands/` with identity, identifiers, `apiUrl`, theme, and legal URLs.
 - CSMS branding configured in the operator's Settings.
 - With Adyen: the brand's `scheme` in `mobile.app.urlSchemes` and its `androidPackage` in `mobile.app.androidPackageNames` on the CSMS.
+- For portal links that open the app: `linkDomains`, `appleTeamId` and `androidSha256CertFingerprints` on the brand, the Associated Domains capability, and the `npm run app-links` values on the CSMS.
 - EAS project id and push credentials under the operator's accounts.
 - App Store and Google Play listings with the brand's identifiers.
 - Icons and splash sized for both platforms.

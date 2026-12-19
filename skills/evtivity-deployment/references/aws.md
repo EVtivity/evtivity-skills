@@ -137,7 +137,7 @@ The database job writes only deployment settings from `appSettings`:
 
 | Group | Keys |
 |-------|------|
-| Mobile app | `mobile.app.urlSchemes` and `mobile.app.androidPackageNames`, the lists of your mobile app builds for the Adyen 3D Secure return (defaults `[evtivity]` and `[com.evtivity.driver]`). These two keys take lists, as in `mobile.app.urlSchemes: [evtivity, acme]`. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling). |
+| Mobile app | `mobile.app.urlSchemes` and `mobile.app.androidPackageNames`, the lists of your mobile app builds for the Adyen 3D Secure return (defaults `[evtivity]` and `[com.evtivity.driver]`). These two keys take lists, as in `mobile.app.urlSchemes: [evtivity, acme]`. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling). The app builds that portal links open go in the `mobileAppLinks` block (`iosAppIds`, `androidAppLinks`), not in `appSettings`. |
 | Network limits | `notifications.webhookAllowedPrivateHosts`, `guest.startsPerIpPerHour`, `guest.declinesPerIpPerHour` |
 | Update check | `system.updateCheckEnabled` |
 

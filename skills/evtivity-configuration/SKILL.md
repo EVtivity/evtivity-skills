@@ -38,6 +38,7 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Keep the database small, change how long logs and meter values are kept | Settings > Data Retention in the CSMS (`logs.*.retentionDays` and the other retention settings, `PUT /v1/settings/data-retention`); Helm and CDK do not set them | `references/data-retention.md` |
 | Fix "too many connections" | `DB_POOL_MAX` per process, sum below Postgres `max_connections` | `references/environment-variables.md` |
 | Cross-subdomain cookies | `COOKIE_DOMAIN`, plus `CSMS_URL`, `PORTAL_URL`, `CORS_ORIGIN` | `references/environment-variables.md` |
+| Make station QR codes open the operator's mobile app | Settings > Company Info > Driver Portal URL as the https base address (a public domain), plus the deployment settings `mobile.app.iosAppIds` and `mobile.app.androidAppLinks` (Helm `appSettings.mobile.app.*`, CDK `mobileAppLinks`) and the domain in each app brand; an http LAN address always opens the browser | evtivity-csms skill, Settings page; evtivity-mobile-app skill, white-labeling page |
 | Script against the API | API key from the dashboard, sent as Bearer | `references/authentication.md` |
 | Restrict what a user can do | Custom role from `resource:action` permissions | `references/authentication.md` |
 | Turn on MFA or reCAPTCHA | Settings > Security in the dashboard | `references/authentication.md` |

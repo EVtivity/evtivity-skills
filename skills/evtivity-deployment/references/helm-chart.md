@@ -538,6 +538,8 @@ Select the payment provider and set the payment amounts, the test provider, and 
 | `payments.allowSimulatedProvider` | `true` or `false` | `false` | Sets `PAYMENTS_ALLOW_SIMULATED` on the API, OCPP server, and worker. Allows the test payment provider, which moves no money. Required when demo data is seeded (`seedDemo`). Keep it `false` in production. |
 | `appSettings.mobile.app.urlSchemes` | List of lowercase app URL schemes, not `http`, `https`, or `adyencheckout` | `[evtivity]` | `mobile.app.urlSchemes`. The `scheme` of each mobile app brand. The API accepts an Adyen 3D Secure return to the iOS app only for these. |
 | `appSettings.mobile.app.androidPackageNames` | List of Android application ids | `[com.evtivity.driver]` | `mobile.app.androidPackageNames`. The `androidPackage` of each mobile app brand, for the Adyen 3D Secure return on Android. |
+| `appSettings.mobile.app.iosAppIds` | List of iOS app ids: the 10 character Apple team id, a dot and the bundle id | `[]` | `mobile.app.iosAppIds`. The iOS builds that portal links (`/qr/`, `/charge/`) open. The API serves them in `/.well-known/apple-app-site-association` on the portal host. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app). |
+| `appSettings.mobile.app.androidAppLinks` | List of `packageName` and `sha256CertFingerprints` (at least one, 32 uppercase hex bytes separated by colons), one entry per package | `[]` | `mobile.app.androidAppLinks`. The Android builds that portal links open, served in `/.well-known/assetlinks.json` on the portal host. |
 
 The mobile app lists have defaults, so every upgrade writes them. Set them to your brands.
 

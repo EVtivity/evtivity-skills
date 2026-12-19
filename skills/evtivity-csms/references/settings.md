@@ -86,6 +86,13 @@ Uploading a new image replaces the current one.
 
   Links that carry a one-time code stay on `PORTAL_URL`: password reset, account activation, email verification, fleet invitations, payout onboarding and the payment terminal receipt link. Driver passkeys also stay on `PORTAL_URL`. Enter an address without a query or fragment. In production it must be `https`, except for `localhost`. When the portal runs only at this address, also add its origin to `CORS_ORIGIN` (see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#api-server)). Stations with dynamic QR codes keep the old address until you send them the new one (see [Stations](https://www.evtivity.com/docs/csms/stations#dynamic-qr-codes)).
 
+  Enter the base address of the portal (`https://portal.example.com`), not a page such as `/login`. The same address is the Universal Link (iOS) and App Link (Android) domain of your mobile app: a phone that scans a station QR code opens the app when it is installed and verified for this domain, else the web portal. That needs:
+  - `https` on a public domain that Apple and Google can reach
+  - the two files `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` on that domain, which the CSMS serves from the deployment settings `mobile.app.iosAppIds` and `mobile.app.androidAppLinks`
+  - the domain listed in each branded app build (see [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app))
+
+  An `http` address on your local network always opens the browser. The app's own scanner still works there.
+
   Driver links and station QR codes point to this address, so changing it to another host asks you to confirm with a code of your current second factor or a passkey, else your current password. Another host means another scheme, host name or port, and clearing the field counts too. A change of the path on the same host needs no confirmation. An API key cannot change the address to another host (`403 SESSION_REQUIRED`).
 
 ### Tax calculation method
