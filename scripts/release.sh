@@ -6,9 +6,10 @@
 #   <tag>          vX.Y.Z (stable) or vX.Y.Z-alpha[.N], -beta[.N]
 #   --push         push the branch and the tag to origin (the Release workflow then
 #                  creates the GitHub release). Without it, nothing leaves this machine.
-#   --branch       branch to release from and push (default: main). A stable release
-#                  comes from main only; a prerelease may come from its version line's
-#                  release branch (v0.1.54-beta.4 -> v0154), which must be checked out.
+#   --branch       branch to release from and push (default: main for a stable tag,
+#                  next for a prerelease). A stable release comes from main only, a
+#                  prerelease from next only; the branch must be checked out. A stable
+#                  release needs main to hold origin/next (merge next into main first).
 #   --website      checkout of the website repository (default: ../evtivity.com)
 #   --website-ref  website ref the references are generated from (default: origin/main)
 #   --csms         CSMS checkout already at the tag's commit with its OpenAPI spec
@@ -36,7 +37,7 @@ push="n"
 website="../evtivity.com"
 website_ref="origin/main"
 csms_given=""
-release_branch="main"
+release_branch=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --push) push="y"; shift ;;
@@ -62,8 +63,9 @@ if ! release_tag_is_valid "$tag"; then
   exit 2
 fi
 
+[ -n "$release_branch" ] || release_branch=$(release_branch_of_tag "$tag")
 if ! release_branch_allowed "$tag" "$release_branch"; then
-  echo "$tag cannot be released from $release_branch: a stable release comes from main, a prerelease from main or $(release_branch_of_tag "$tag")." >&2
+  echo "$tag cannot be released from $release_branch: a stable release comes from main, a prerelease from $RELEASE_NEXT_BRANCH." >&2
   exit 1
 fi
 branch=$(git rev-parse --abbrev-ref HEAD)
@@ -87,6 +89,13 @@ if git remote get-url origin >/dev/null 2>&1; then
   fi
   if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
     echo "Tag $tag already exists on origin." >&2
+    exit 1
+  fi
+  # A stable release is cut from main holding next, so main never drops prerelease skills.
+  if ! release_tag_is_prerelease "$tag" &&
+    git fetch --quiet origin "$RELEASE_NEXT_BRANCH" 2>/dev/null &&
+    ! git merge-base --is-ancestor "origin/$RELEASE_NEXT_BRANCH" HEAD; then
+    echo "main lacks commits of origin/$RELEASE_NEXT_BRANCH. Merge $RELEASE_NEXT_BRANCH into main first (plain merge, never force)." >&2
     exit 1
   fi
 fi

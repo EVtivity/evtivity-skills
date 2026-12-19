@@ -47,23 +47,24 @@ release_base_version() {
   echo "${version%%-*}"
 }
 
-# release_branch_of_tag <tag>: print the release branch of the tag's version line,
-# v plus the digits of X.Y.Z (v0.1.54-beta.4 -> v0154). Exit 1 for an invalid tag.
+# The permanent prerelease branch: main carries the stable skills, next every
+# prerelease (like the CSMS; it replaced the per-version v<digits> branches).
+RELEASE_NEXT_BRANCH=next
+
+# release_branch_of_tag <tag>: print the branch the tag is released from: main
+# for a stable tag, next for a prerelease. Exit 1 for an invalid tag.
 release_branch_of_tag() {
-  local version
-  version=$(release_base_version "${1:-}") || return 1
-  echo "v${version//./}"
+  local tag="${1:-}"
+  release_tag_is_valid "$tag" || return 1
+  if release_tag_is_prerelease "$tag"; then echo "$RELEASE_NEXT_BRANCH"; else echo main; fi
 }
 
 # release_branch_allowed <tag> <branch>: exit 0 when the tag may be released from
-# the branch. A stable release comes from main only; a prerelease from main or
-# its version line's release branch (release_branch_of_tag), where the prerelease
-# skills live while main carries the stable release.
+# the branch. A stable release comes from main only, a prerelease from next only:
+# main holds the stable skills, so a prerelease never goes there.
 release_branch_allowed() {
   local tag="${1:-}" branch="${2:-}"
   release_tag_is_valid "$tag" || return 1
-  [ "$branch" = main ] && return 0
-  release_tag_is_prerelease "$tag" || return 1
   [ "$branch" = "$(release_branch_of_tag "$tag")" ]
 }
 
