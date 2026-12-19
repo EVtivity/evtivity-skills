@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.54 (https://github.com/EVtivity/evtivity-csms, commit 7179ace0bad5) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.55-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 2b32d85edfd2) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.

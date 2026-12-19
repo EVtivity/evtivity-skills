@@ -4,9 +4,9 @@ description: "Install and run EVtivity CSMS locally with Docker: one setup scrip
 license: MIT
 compatibility: The setup script needs bash, git, curl, openssl and Docker Engine 26 or later (Docker Desktop 4.29 or later) with Docker Compose v2. A release without ./scripts/docker-seed.sh also needs Node.js 26 or later with npm (its database seed runs on the host). Linux, macOS, or WSL on Windows.
 metadata:
-  evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54"
-  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
+  evtivity-version: "0.1.55"
+  evtivity-release: "v0.1.55-beta.1"
+  evtivity-commit: "2b32d85edfd2dd12b83b554e0d7f9997f8894f3f"
   evtivity-docs-section: getting-started
 ---
 

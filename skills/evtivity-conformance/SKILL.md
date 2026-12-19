@@ -4,9 +4,9 @@ description: "Test OCPP on EVtivity: send OCPP 1.6, 2.0.1 or 2.1 commands such a
 license: MIT
 compatibility: API examples use curl and jq against a running EVtivity API (default http://localhost:7102 with Docker Compose). Command-line conformance runs need a CSMS source checkout with Node.js.
 metadata:
-  evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54"
-  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
+  evtivity-version: "0.1.55"
+  evtivity-release: "v0.1.55-beta.1"
+  evtivity-commit: "2b32d85edfd2dd12b83b554e0d7f9997f8894f3f"
   evtivity-docs-section: conformance
 ---
 

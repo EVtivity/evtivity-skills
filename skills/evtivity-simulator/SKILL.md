@@ -4,9 +4,9 @@ description: "Run the EVtivity charging station simulator: create simulated OCPP
 license: MIT
 compatibility: Needs a running EVtivity CSMS with the simulator service (Docker Compose service "simulator"), curl and jq for the API examples.
 metadata:
-  evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54"
-  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
+  evtivity-version: "0.1.55"
+  evtivity-release: "v0.1.55-beta.1"
+  evtivity-commit: "2b32d85edfd2dd12b83b554e0d7f9997f8894f3f"
   evtivity-docs-section: simulator
 ---
 

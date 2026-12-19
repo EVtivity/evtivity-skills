@@ -3,9 +3,9 @@ name: evtivity-guides
 description: "EVtivity how-to guides: onboard a station, station lifecycle, session monitoring, RFID cards, reservations, charging profiles, notifications, display messages, users and audit, white-labeling, fix stuck sessions and SuspendedEV, EVSEs and site setups. Use for an end-to-end procedure. Not for one dashboard page in detail (evtivity-csms)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54"
-  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
+  evtivity-version: "0.1.55"
+  evtivity-release: "v0.1.55-beta.1"
+  evtivity-commit: "2b32d85edfd2dd12b83b554e0d7f9997f8894f3f"
   evtivity-docs-section: guides
 ---
 

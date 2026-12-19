@@ -3,9 +3,9 @@ name: evtivity-portal
 description: "Use the EVtivity driver portal web app and its API: driver registration, sign-in, find a station, start and stop charging, guest charging by QR code, saved cards, RFID cards, sessions and receipts, vehicles, favorites, station watches, support cases. Use when a driver works in the portal. Not for the native app (evtivity-mobile-app)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.54"
-  evtivity-release: "v0.1.54"
-  evtivity-commit: "7179ace0bad54ed7e4c8e3332eaa9133c03a941b"
+  evtivity-version: "0.1.55"
+  evtivity-release: "v0.1.55-beta.1"
+  evtivity-commit: "2b32d85edfd2dd12b83b554e0d7f9997f8894f3f"
   evtivity-docs-section: portal
 ---
 
