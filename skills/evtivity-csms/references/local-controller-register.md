@@ -87,6 +87,8 @@ A new controller gets **Authorization Cache** and **Local Authorization List**. 
 2. Select at least one function.
 3. Click **Save**.
 
+The controller reports the OCPP variable `SmartChargingCtrlr.Enabled` as true whenever its software supports power sharing, with or without **Local Load Balancing**. **Functions** show whether power sharing runs.
+
 The CSMS sends the functions to a connected controller at once. An offline controller gets them at its next boot. When the controller reports other functions than the CSMS set, the card says so, and the CSMS sends them again at the next boot. Editing needs `stations:write`.
 
 ## Delete a Controller

@@ -13,6 +13,7 @@ When the connection between a site and the CSMS fails, the member stations keep 
 - **Authorization**: with the **Local Authorization List** function, the controller authorizes the RFID cards of its **Local Auth List**. With the **Authorization Cache** function, it also uses the answers the CSMS gave for RFID cards earlier.
 - **Power sharing**: with a delegated panel, the controller keeps sharing the last budget the CSMS sent. See [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing).
 - **Transactions**: the controller stores the transaction messages of its members and sends them when the CSMS is reachable again.
+- **Session limits**: the session limits the CSMS set stay in force. On OCPP 2.1, a limit with a maximum offline duration stops applying once the outage is longer. See [Session Limits From the CSMS](https://www.evtivity.com/docs/csms/local-controller-how-it-works#session-limits-from-the-csms).
 
 In the CSMS, you see the outage as one controller event, not one alert per station.
 
@@ -84,6 +85,10 @@ Cause: the controller has not delivered its stored messages yet, or the CSMS ref
 ### A driver could not start charging during the outage
 
 Cause: the RFID card was in neither the controller's **Local Auth List** nor its cache. Check: the controller's **Local Auth List** tab and its **Functions**. Fix: add the card to the controller's list and push it, or turn on **Authorization Cache**.
+
+### A station charges at 0 kW after a controller restart
+
+Cause: the controller could not read the session limits it stored for its stations. It holds each station that had session limits at 0 kW, because it no longer knows them. Without a readable list of those stations, it holds every station with a session. Check: look for the security event `HeldChargingProfilesLost`. In EVtivity mode, open the controller page, click **Open its connection, logs and commands** on the **Details** tab and click the **Security** tab. The event names the held stations. In Universal mode, the controller writes it to its container log. Fix: have the CSMS set or clear a session limit for each held station, for example by sending its `TxProfile` again. Each station is released as soon as the CSMS writes its limits again. Then check the gateway storage, because the store did not read.
 
 ## Next Steps
 

@@ -130,6 +130,10 @@ The **Status** page shows the mode, the CSMS online or offline with its queued m
 
 At the CSMS, each station appears online as an ordinary station. The controller itself does not appear.
 
+## Session Limits From Your CSMS
+
+Your CSMS can still set a charging limit for a session, or a default limit for new sessions, on a station behind the controller. With a panel layout stored, the controller keeps each such limit, answers your CSMS and applies it as its own limit on the EVSE, never above what your CSMS set. Reads and clears of these limits are answered from what the controller keeps, so your CSMS sees its own limits as it sent them. See [Session Limits From the CSMS](https://www.evtivity.com/docs/csms/local-controller-how-it-works#session-limits-from-the-csms).
+
 ## Other Pages
 
 | Page | What it does |
