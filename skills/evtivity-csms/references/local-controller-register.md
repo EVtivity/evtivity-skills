@@ -8,7 +8,9 @@ This page shows you how to register a Local Controller, what its page shows, and
 
 ## Overview
 
-The CSMS accepts a Local Controller only after you register it. You register it on the **Local Controllers** page before its first connection, with the identity and credentials you also put in the controller's own setup file.
+The CSMS accepts a Local Controller only after you register it. You register it on the **Local Controllers** page before its first connection, with the identity and credentials you also put in the controller's bootstrap file.
+
+The EVtivity Local Controller connects to the CSMS in EVtivity mode. Its bootstrap file holds `"mode": "evtivity"`, the CSMS address in `csmsUrl` (for example `wss://csms.example.com:8443`) with the CA in `csmsRootCaFile`, and the credentials in `security`: profile 2 with the commissioning `password`, or profile 3 with `clientCertificateFile` and `clientKeyFile`. A controller from another vendor follows its own setup. See [Controllers From Other Vendors](https://www.evtivity.com/docs/csms/local-controller-other-vendors).
 
 The list shows each controller's **Identity**, **Site**, **DNS Name**, **Status**, **Version** and **Members**. Filter it by **Site**, or search by identity, DNS name or site.
 
@@ -97,6 +99,7 @@ When a station that is not registered as a controller reports a local controller
 
 ## Next Steps
 
+- [Controller Hardware](https://www.evtivity.com/docs/csms/local-controller-hardware)
 - [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members)
 - [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing)
 - [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates)

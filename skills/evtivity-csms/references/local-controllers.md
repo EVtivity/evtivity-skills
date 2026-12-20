@@ -8,13 +8,15 @@ This page explains what a Local Controller is, when to use one and how to turn t
 
 ## Overview
 
-A Local Controller is a site gateway between your charging stations and the CSMS. The stations connect to the controller, and the controller relays every OCPP message between each station and the CSMS unchanged. When the internet connection of the site fails, the controller keeps the site running:
+A Local Controller is a site gateway between your charging stations and the CSMS. The stations connect to the controller, and the controller relays every OCPP message between each station and the CSMS. The one exception: it refuses CSMS commands that could lift its own limit on a station. When the internet connection of the site fails, the controller keeps the site running:
 
 - Drivers still start sessions with their RFID cards, checked against the controller's Local Authorization List and Authorization Cache.
 - The controller keeps sharing power among its stations within the last budget the CSMS sent.
 - The controller stores the transaction messages of its stations and sends them to the CSMS when the connection is back, so every session is billed.
 
 The stations behind a controller are its **members**. The CSMS stays the single authority for them: it sees each member as an ordinary station, sends every command to it through the controller, and sets the limits of the members.
+
+The EVtivity Local Controller runs in one of two modes. In **EVtivity mode**, which this section covers, the EVtivity CSMS registers and manages the controller. In **Universal mode**, the controller works with any OCPP CSMS and you set it up on its own admin page. See [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode). The EVtivity CSMS also accepts controllers from other vendors that follow the Open Charge Alliance application note. See [Controllers From Other Vendors](https://www.evtivity.com/docs/csms/local-controller-other-vendors).
 
 The **Local Controllers** page lists your registered controllers. Open it from **Local Controllers** in the navigation, directly below **Stations**. It needs `stations:read`.
 
@@ -61,9 +63,13 @@ While Local Controllers are on, the [Dashboard](https://www.evtivity.com/docs/cs
 
 ## Next Steps
 
-1. [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates): set up the Local Controller CA.
-2. [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register): add the controller before it connects.
-3. [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members): connect stations through the controller.
-4. [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing): hand a panel to the controller.
-5. [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline): what you see while a site is cut off.
-6. [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware): update stations and the controller.
+1. [How a Local Controller Works](https://www.evtivity.com/docs/csms/local-controller-how-it-works): the modes and the rules the controller follows.
+2. [Controller Hardware](https://www.evtivity.com/docs/csms/local-controller-hardware): pick the gateway the controller runs on.
+3. [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates): set up the Local Controller CA.
+4. [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register): add the controller before it connects.
+5. [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members): connect stations through the controller.
+6. [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing): hand a panel to the controller.
+7. [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline): what you see while a site is cut off.
+8. [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware): update stations and the controller.
+9. [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode): run the controller with any OCPP CSMS.
+10. [Controllers From Other Vendors](https://www.evtivity.com/docs/csms/local-controller-other-vendors): connect another vendor's controller.

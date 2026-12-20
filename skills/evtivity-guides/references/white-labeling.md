@@ -58,6 +58,8 @@ Set under Settings &rarr; Company Info:
 
 Emailed links that carry a one-time code (password reset, account activation, email verification, invitations, payout onboarding) and driver passkeys always use `PORTAL_URL`. In production the setting must be an `https` address. When the portal runs only at this address, add its origin to `CORS_ORIGIN`. See [Company Info](https://www.evtivity.com/docs/csms/settings#company-info).
 
+The same address is the Universal Link (iOS) and App Link (Android) domain of your branded mobile app: a phone that scans a station QR code opens the app when it is installed and verified for this domain, else the web portal. See [Portal Links Open the App](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app).
+
 Printed QR codes keep the address they were printed with. If you change the portal address after stations are deployed, printed codes route drivers to the old host. Plan domains before printing station signage. Stations with dynamic QR codes get the new address when you select **Update and rotate secret** on their QR Codes tab.
 
 ### Helm / Gateway API

@@ -14,6 +14,21 @@ Because the controller holds the budget, power sharing goes on while the CSMS is
 
 Each controller manages at most one panel. Inside it, the controller uses the site's strategy, **Equal Share** or **Priority Based**, with the same rules as the CSMS. See [How Load Management Works](https://www.evtivity.com/docs/csms/load-management-how-it-works).
 
+## Which Part the Controller Takes Over
+
+You hand one panel of the site's electrical tree to the controller. The CSMS keeps managing the grid connection, the transformers, the other panels and circuits, and their stations.
+
+![The site's electrical tree from the grid connection through the transformer and main panel. The CSMS manages the grid connection, transformer, main panel and circuit 1, and sends each of its stations its limit over the internet. The panel handed to the controller, with circuits 2 and 3 and their stations, is managed by the Local Controller. The CSMS sends the controller one budget for the panel, the controller sends each of its stations its limit on site, and the controller reports back that the panel stays within its budget.](https://www.evtivity.com/images/local-controller-takeover.png)
+
+| | Load management only | With a Local Controller |
+|---|---|---|
+| What decides the panel's budget | The CSMS, as part of the whole site | The CSMS, as part of the whole site |
+| Who sends each station its limit | The CSMS, over the internet | The controller, on site |
+| When the internet drops | No new limit reaches the stations until the link is back | The controller keeps sharing the last budget among its stations |
+| Strategies | Equal Share, Priority Based or Departure Aware | Equal Share or Priority Based |
+
+![On the left, load management only: the CSMS sends every station its limit over the internet. On the right, with a Local Controller: the CSMS sends one budget over the internet, the controller sends each station its limit on site and reports its status back.](https://www.evtivity.com/images/local-controller-before-after.png)
+
 ## Before You Start
 
 - Load management is set up for the site, with the panel and its circuits. See [Load Management](https://www.evtivity.com/docs/csms/load-management).
@@ -72,6 +87,7 @@ The CSMS manages the panel's stations directly again from its next cycle, and re
 
 ## Next Steps
 
+- [How a Local Controller Works](https://www.evtivity.com/docs/csms/local-controller-how-it-works#the-rules-it-follows)
 - [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline)
 - [Load Management Sharing](https://www.evtivity.com/docs/csms/load-management-sharing)
 - [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods)

@@ -43,6 +43,8 @@ Confirm: the Maintenance History columns Taken Offline, Re-asserted and Restored
 - A member joins from the controller's Members tab or the station page (Connect Through Local Controller). It must be at the controller's site, on security profile 2 or 3. OCPP 1.6 and offline stations need the address entered by hand.
 - A delegated panel refuses Departure Aware and every manual limit on members and the controller (`400 CHARGING_PROFILE_LOAD_MANAGED`).
 - Held transaction messages: fix the cause first, then Retry Held Messages.
+- Universal mode (`references/local-controller-universal-mode.md`): the controller works with any OCPP CSMS and is set up on its own admin page (CSMS, panel layout, admitted stations). At the CSMS each station shows as an ordinary station, the controller does not appear. Lost admin password: restart with `LC_ADMIN_RESET` set to a new value.
+- Another vendor's controller (`references/local-controller-other-vendors.md`): needs OCPP 2.0.1 or 2.1 and security profile 2 or 3. No delegated panel, held message reports or controller updates. Its own connection accepts only BootNotification, Heartbeat, NotifyReport, NotifyEvent, SignCertificate, SecurityEventNotification, the firmware and log status messages and the EVtivity DataTransfer; the CSMS refuses the rest. Connected OCPP 2.0.1 and 2.1 members join only when it accepts the EVtivity member list. A version outside the EVtivity line shows **Unsupported Version**, which blocks only a delegated panel.
 
 ## Firmware and station configurations (`references/firmware-updates.md`, `references/station-configurations.md`)
 
