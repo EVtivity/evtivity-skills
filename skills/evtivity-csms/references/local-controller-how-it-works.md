@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/csms/local-controller-how-it-works.
 
 # How a Local Controller Works
 
-A plain overview of what a Local Controller does online and offline, its two modes, and the safety rules it follows.
+A plain overview of what a Local Controller does online and offline, its two modes, and the safety rules it follows, station certificates included.
 
 This page explains what a Local Controller does for a site, online and offline, and the rules it follows to keep every panel and circuit within its limit.
 
@@ -97,6 +97,18 @@ Assume the worst when unsure.
 - **No answer counts as full power.** A station that has not accepted its limit counts at the most it might draw.
 - **Lost session limits mean 0 kW.** When the controller cannot read its stored session limits after a restart, each station that had them charges at 0 kW until the CSMS sets or clears a session limit for it. The controller raises the security event `HeldChargingProfilesLost`. See [A station charges at 0 kW after a controller restart](https://www.evtivity.com/docs/csms/local-controller-offline#a-station-charges-at-0-kw-after-a-controller-restart).
 
+### Station Certificates
+
+Never let a weak sign-in through. These rules apply to stations that sign in with a client certificate (security profile 3). See [Set Up Certificate Sign-In for Stations](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-certificate-sign-in-for-stations).
+
+- **Every check, every time.** A station certificate counts only when a CA the controller trusts issued it, directly or through up to 3 intermediate certificates the station sends. It must also be valid now, carry one common name (CN) equal to the station identity and allow client authentication. When a CSO name is set, its organization (O) must match, and its fingerprint must not be denied.
+- **A failed certificate never falls back.** A station whose certificate fails is refused, even when it also sends the correct password.
+- **Profile 3 means certificate only.** A station set to profile 3 never signs in with a password.
+- **The controller clock decides.** Validity is checked at the controller's clock with no grace period. A wrong clock refuses valid certificates rather than accept expired ones.
+- **A change closes what it no longer admits.** A new or removed CA, a denied certificate, a new CSO name or a profile change checks every open connection again. The ones that no longer pass close, and the station must sign in again. The controller checks once more right before a new connection counts as open.
+- **An expired controller certificate is never sent.** Without a valid controller client certificate, profile 3 stations wait (503) instead of reaching the CSMS.
+- **No online revocation check.** The controller checks no revocation list, so it works offline. Deny a revoked certificate by its fingerprint, or remove the station.
+
 ### Offline
 
 Keep charging and keep every message.
@@ -118,7 +130,7 @@ Share only within the layout.
 Only the operator changes the setup.
 
 - **No OCPP message changes the mode.** Only the operator does, on the admin page or in the controller's bootstrap file.
-- **Every change is recorded.** Each change on the admin page needs a signed-in session and is written to the audit log before it applies.
+- **Every change is recorded.** Each change on the admin page needs a signed-in session and is written to the audit log before it applies. Certificate changes, the certificate rules and the profile 3 stations also need the admin password again, so a stolen session alone cannot weaken station sign-in.
 - **Updates wait for idle stations.** A controller update installs when no station charges, and rolls back when the new version is not healthy within 10 minutes.
 
 ## Next Steps

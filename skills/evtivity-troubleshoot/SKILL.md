@@ -55,6 +55,7 @@ Start at the first symptom that matches.
 - A firmware campaign stays Active, or a station shows Pending for a long time: go to K.
 - A camera scan of a station QR code opens the browser instead of the operator's mobile app: go to M.
 - A Local Controller from another vendor (**Extension**: **OCA Standard**): connected OCPP 2.0.1 or 2.1 members join through SetNetworkProfile without the member list, so the controller must admit them in its own setup. Refused messages on its connection and **Unsupported Version** are expected. Handing it a panel fails with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED`: only the EVtivity Local Controller in EVtivity mode takes a delegated panel. `409 STATION_OFFLINE` on a join: the controller refused the member list or the CSMS could not read it. A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
+- A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), or a profile 3 station gets 503: go to N.
 - Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-csms.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
@@ -149,72 +150,9 @@ Fix: `git status` (clean, at the new tag), then `docker compose up -d --build`.
 
 Stale volume: the data in a volume does not fit the release, for example after a downgrade, a skipped required upgrade step, or a PostgreSQL major version change (`database files are incompatible with server`). Read the release notes for the upgrade path first. For data you must keep, back up first: `docker compose exec postgres pg_dump -U evtivity evtivity > backup.sql`. For disposable data only, and only after the user agrees: `docker compose down --volumes` (deletes all data), then `docker compose up -d`.
 
-### H. No SIM data for a station
+### H to N. More fixes (`references/more-fixes.md`)
 
-Confirm: the station Connectivity tab names the state. The tab and the SIMs page exist only while a SIM provider or **Read Signal from Stations** is on (else `400 SIM_FEATURE_DISABLED`).
-
-Fix, by state:
-
-- Not confirmed: nothing is fetched until a user with access to every site checks the SIM is in the station and clicks **Confirm SIM**.
-- Attached to another station: a SIM sits in one station at a time. A user with access to every site detaches it on the SIM page, or corrects the ICCID on the station Details tab.
-- Inactive: **Reactivate SIM** on the SIM page. Deactivation never changed the SIM at the provider.
-- No provider knows the ICCID: check the ICCID and the provider account (Test Connection), then **Look Up Again**.
-- Older data missing: the station tab shows a SIM's data only from its last detach, move or deactivation. The SIM page shows the full history to users with access to every site.
-
-Detail: evtivity-csms (Station Connectivity, SIMs), evtivity-integrations (SIM providers).
-
-### I. Database disk filling up
-
-Every OCPP message is a row in `ocpp_message_logs`, heartbeats included, and every meter reading is a row in `meter_values`. Both grow with the number of connected stations. About 2,000 simulated stations (the demo data, or chaos mode) filled 90 GB on a test network.
-
-Confirm: list the largest tables with `docker compose exec postgres psql -U evtivity evtivity -c "SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) FROM pg_stat_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10"`.
-
-Fix: lower **OCPP Messages** (`logs.ocppMessage.retentionDays`, default 30) and **Meter Values** (`logs.meterValues.retentionDays`, default 90) in Settings > Data Retention, run fewer simulated stations (every enabled one stays connected, also in standby), or add disk. The daily `log-retention-prune` job deletes the old rows at 03:30 UTC. PostgreSQL reuses the freed space, the files do not shrink.
-
-Detail: evtivity-configuration (Data Retention).
-
-### J. A driver does not get a notification
-
-From v0.1.51 three settings decide each channel, in this order:
-
-1. Notifications > Driver Events: an event switched off is never sent, also when it is mandatory.
-2. The Driver Choice card of the event: a Mandatory channel is sent to every driver, whatever they chose.
-3. The driver's own choice in the portal or the app (Account > Notifications), else the driver's All switch of that channel.
-
-Confirm: in Notifications > History, a row with `smtp_not_configured` or `twilio_not_configured` means the channel is not set up (Settings > Notifications); no row at all means a setting above stopped it. Account and security messages (password reset, sign-in codes) are always sent.
-
-Detail: evtivity-csms (Notifications), evtivity-portal (Notification Preferences).
-
-### K. A firmware campaign stays Active
-
-A campaign completes when every target station is Installed or Failed. Open the campaign detail page and check the stations still Pending:
-
-- The station is offline: it gets the update when it connects. A station that never connects keeps the campaign Active. Cancel the campaign to stop waiting for it.
-- The station is online and never answered the update command: from v0.1.53 the update fails with `CommandTimeout` after 10 minutes online without a firmware status report (the check runs every 5 minutes). The same applies to an update sent from the station's OCPP Commands tab, on OCPP 1.6 and 2.1.
-- The station reports a status: follow its progress. Installed and Failed are final.
-
-Detail: evtivity-csms (Firmware Updates).
-
-### L. Secrets setup or a service refuses to start
-
-Compose stores `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords in the `<project>_secrets` volume on the first start (`secrets-setup`). Each Node service loads them through `load.sh` and exits with a `load.sh:` message when they do not fit.
-
-Confirm: `docker compose ps -a secrets-setup` and `docker compose logs secrets-setup`, or `docker compose logs --tail 20 api`.
-
-- `settings_encryption_key is missing and the database volume already holds data encrypted with another key`: set `SETTINGS_ENCRYPTION_KEY` in `.env` to that key, or restore the secrets volume. Only with the user's agreement: `docker compose down -v` (deletes all data).
-- `SETTINGS_ENCRYPTION_KEY in .env or the shell differs from the key stored in the secrets volume`: remove it from `.env`, or set it to the stored key (`./scripts/compose-secrets-env.sh` writes it). Never replace the stored key: it encrypted the stored credentials.
-- `Docker Engine 26 or later is required`: check `docker version --format '{{.Server.Version}}'` and update Docker (Docker Desktop 4.29 or later).
-
-Then `docker compose up -d`.
-
-### M. A QR code scan opens the browser, not the app
-
-Phones open the app only for a verified link domain. Check, in order:
-
-- Settings > Company Info > Driver Portal URL is an https address on a public domain. An http or LAN address never opens the app from the camera (expected; the in-app scanner still works).
-- `curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://<portal host>/.well-known/assetlinks.json` (and `/.well-known/apple-app-site-association`) answers `200 application/json` without a redirect. A 404 means `mobile.app.androidAppLinks` or `mobile.app.iosAppIds` is empty on the CSMS: set them from `npm run app-links` in the app repo. A portal served by your own proxy must forward these two paths to the API.
-- The app build lists the host in its brand `linkDomains`, and the iOS App ID has Associated Domains. Android: `adb shell pm get-app-links <package>` shows `verified`; a fingerprint that does not match the signing key leaves it unverified.
-- A dynamic QR code that the app shows as **QR code not valid**: the code expired (it changes every few seconds) or the station holds an old address; rotate its secret on the station QR Codes tab.
+No SIM data (H), database disk filling up (I), a missing driver notification (J), a firmware campaign that stays Active (K), secrets setup or a service that refuses to start (L), a QR code scan that opens the browser (M) and a Local Controller that refuses a station's client certificate (N): read the section of the same letter in `references/more-fixes.md`.
 
 ## 3. After the fix
 
@@ -222,6 +160,7 @@ Run `scripts/diagnose.sh` again and confirm every service is healthy and the sym
 
 ## References
 
-Generated from the website docs. Never edit them. The first line is the live page URL: link it when you answer.
+`references/troubleshooting.md` is generated from the website docs. Never edit it. Its first line is the live page URL: link it when you answer.
 
 - `references/troubleshooting.md`: field fixes for stuck sessions, stale connector status and `SuspendedEV`.
+- `references/more-fixes.md`: not generated. It holds sections H to N of the decision tree and is edited here.

@@ -90,8 +90,30 @@ Cause: the RFID card was in neither the controller's **Local Auth List** nor its
 
 Cause: the controller could not read the session limits it stored for its stations. It holds each station that had session limits at 0 kW, because it no longer knows them. Without a readable list of those stations, it holds every station with a session. Check: look for the security event `HeldChargingProfilesLost`. In EVtivity mode, open the controller page, click **Open its connection, logs and commands** on the **Details** tab and click the **Security** tab. The event names the held stations. In Universal mode, the controller writes it to its container log. Fix: have the CSMS set or clear a session limit for each held station, for example by sending its `TxProfile` again. Each station is released as soon as the CSMS writes its limits again. Then check the gateway storage, because the store did not read.
 
+### A Station Is Refused With Its Client Certificate
+
+This applies in Universal mode. Cause: the station's certificate failed one of the controller's checks, so the controller refused the connection (401). Check: on the admin page **Status** page, the **Refused certificates** row shows how many station certificates were refused since the controller started, the time of the last one and its reason. The container log has every refusal as `station credential refused`, with the station identity and the reason. Fix: by the reason.
+
+| Reason | Fix |
+|---|---|
+| `certificate does not verify` | The certificate does not chain to a CA on the **Certificate** page. Upload its root or issuing CA, or have the station send its intermediate certificates. |
+| `certificate not valid now` | Renew the station certificate. When it should be valid, check the gateway clock. |
+| `certificate not issued by the station client CA` | The chain ends at a CA no longer uploaded, or uses more than 3 intermediates. Upload the CA again, or issue the station a new certificate. |
+| `certificate CN is not the station id` | Issue a certificate whose only CN is the station identity, with the same upper and lower case. |
+| `certificate not for client authentication` | Issue a certificate that allows client authentication (`clientAuth`). |
+| `certificate O is not the CSO name` | Issue a certificate with the **CSO name** as its organization (O), or clear the **CSO name**. |
+| `certificate denied` | The fingerprint is in **Denied certificates**. Issue the station a new certificate. |
+| `profile 3 member without a valid certificate` | No station client CA is uploaded. Upload it on the **Certificate** page. |
+
+A profile 3 station that sends no certificate at all is refused too, and only the container log shows it. The counter starts again at 0 after a controller restart.
+
+### A Profile 3 Station Gets 503
+
+This applies in Universal mode. Cause: the controller has no valid client certificate to present to the CSMS. Check: on the **Status** page, the **Profile 3** row shows `no controller client certificate` or `controller client certificate expired` with the date. Fix: upload a valid certificate under **Controller Client Certificate** on the **Certificate** page.
+
 ## Next Steps
 
+- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-certificate-sign-in-for-stations)
 - [Local Auth List](https://www.evtivity.com/docs/csms/local-auth-list)
 - [Notifications](https://www.evtivity.com/docs/csms/notifications)
 - [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware)
