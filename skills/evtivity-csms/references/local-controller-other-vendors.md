@@ -23,8 +23,8 @@ The EVtivity CSMS follows the Open Charge Alliance (OCA) application note "Local
 | Functions set by the CSMS | Yes |
 | Local Authorization List from the CSMS | Yes |
 | OCPP 1.6 and offline stations as members | Yes, you enter the controller address on the station |
-| Connected OCPP 2.0.1 and 2.1 stations as members | Only when the controller accepts the EVtivity member list |
-| Local power sharing (delegated panel) | No |
+| Connected OCPP 2.0.1 and 2.1 stations as members | Yes. The CSMS moves the station with SetNetworkProfile, without the EVtivity member list |
+| Local power sharing (delegated panel) | No. The CSMS refuses it with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` |
 | Held message reports and controller updates from the CSMS | No |
 
 On the controller's own connection, the CSMS accepts only BootNotification, Heartbeat, NotifyReport, NotifyEvent, SignCertificate, SecurityEventNotification, FirmwareStatusNotification, PublishFirmwareStatusNotification, LogStatusNotification and DataTransfer messages of the EVtivity controller. It refuses every other message there.
@@ -61,7 +61,7 @@ For example `wss://csms.example.com:8443/LC-DEPOT-01`. The port is the TLS port 
 
 ### What You'll See
 
-When the controller boots, its page shows **Online**. The CSMS reads the controller's station address, ports and functions, sends the functions it set, and sends the member list. The **Version** shows what the controller reports. The CSMS marks a version outside the EVtivity controller line **Unsupported Version**, which blocks only a delegated panel.
+When the controller boots, its page shows **Online**. The CSMS reads the controller's station address, ports and functions, sends the functions it set, and sends the member list only to a controller that runs the EVtivity extension. The **Details** tab shows **Extension**: **OCA Standard** for a controller without it. The **Version** shows what the controller reports. The CSMS marks a version outside the EVtivity controller line **Unsupported Version**, which blocks only a delegated panel.
 
 ## Get the Server Certificate Signed
 
@@ -80,9 +80,9 @@ The stations must trust the CA that signed the certificate. See [Install the CA 
 Add stations on the controller's **Members** tab or with **Connect Through Local Controller** on the station page. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members). A member uses security profile 2 or 3 and belongs to the controller's site.
 
 - **OCPP 1.6 station, or a station that is offline**: the CSMS stores the membership and shows the controller's `wss://` address. Enter it on the station. Make sure the controller admits the station in its own setup.
-- **Connected OCPP 2.0.1 or 2.1 station**: the CSMS first sends the controller its member list, a DataTransfer message with vendor `com.evtivity.lc` and message `MemberList`. Only when the controller accepts it, the CSMS sends the station SetNetworkProfile with the controller's address and resets it when idle. A controller that refuses the member list gets the reply `409 STATION_OFFLINE`, and the station stays connected to the CSMS directly.
+- **Connected OCPP 2.0.1 or 2.1 station**: the CSMS first reads the controller's variables. When the controller answers `UnknownComponent` or `UnknownVariable` for `EVtivityLocalController.ZoneConfigSchemaVersions`, it gets no member list: the CSMS sends the station SetNetworkProfile with the controller's address and resets it when idle. Make sure the controller admits the station in its own setup. After any other answer, or no answer, for example while the controller is offline, the station moves only when the controller accepts the EVtivity member list, a DataTransfer message with vendor `com.evtivity.lc` and message `MemberList`. If the controller does not accept the list, or the CSMS cannot read a controller that answered as a standard controller before, the reply is `409 STATION_OFFLINE`, and the station stays connected to the CSMS directly.
 
-A security profile 2 member signs in with its own password, which the controller passes to the CSMS. For a security profile 3 member, the controller connects to the CSMS with its own client certificate. The CSMS accepts it only when it is the controller's active certificate and the member belongs to that controller.
+A security profile 2 member signs in with its own password, which the controller passes to the CSMS. The CSMS cannot tell which security profile 2 stations a controller from another vendor relays: its own setup decides which stations it admits, and each station still needs its own password. For a security profile 3 member, the controller connects to the CSMS with its own client certificate. The CSMS accepts it only when it is the controller's active certificate and the member belongs to that controller.
 
 ## Next Steps
 

@@ -54,7 +54,7 @@ Start at the first symptom that matches.
 - A driver does not get a notification (v0.1.51 and later): go to J.
 - A firmware campaign stays Active, or a station shows Pending for a long time: go to K.
 - A camera scan of a station QR code opens the browser instead of the operator's mobile app: go to M.
-- A Local Controller from another vendor gets messages refused, its connected OCPP 2.0.1 or 2.1 members do not join, or it shows **Unsupported Version**: expected limits, not a fault (only the EVtivity controller's messages, member list and delegated panel are supported). A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
+- A Local Controller from another vendor (**Extension**: **OCA Standard**): connected OCPP 2.0.1 or 2.1 members join through SetNetworkProfile without the member list, so the controller must admit them in its own setup. Refused messages on its own connection and **Unsupported Version** are expected limits. Handing it a panel fails with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED`: only the EVtivity Local Controller in EVtivity mode takes a delegated panel. `409 STATION_OFFLINE` on a join: the controller refused the member list or the CSMS could not read it. A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
 ### A. Migrate container failed

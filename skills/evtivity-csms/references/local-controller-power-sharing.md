@@ -51,6 +51,7 @@ The CSMS refuses the change with `409` when a requirement above is not met:
 | `LOCAL_CONTROLLER_DELEGATION_INVALID` | The panel is at another site, a panel above or below it is delegated, or a station on it is not a member (or a member is not on it) |
 | `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | The site uses **Departure Aware** |
 | `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | The controller runs a version this CSMS does not support |
+| `LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` | The controller does not run the EVtivity extension: only the EVtivity Local Controller in EVtivity mode takes a panel |
 
 ### What You'll See
 
@@ -66,6 +67,7 @@ The CSMS stays on the safe side while it waits for the controller:
 
 - Until the controller reports a recent status for the current configuration that keeps its members within the budget, the CSMS counts the panel at its full capacity.
 - After the CSMS lowers the budget, it raises no limit at the site until the controller confirms the lower budget.
+- When the controller of a delegated panel no longer reports the EVtivity extension, its **Load Management** tab shows a warning, and the CSMS keeps counting the panel at its full capacity until a current zone status arrives.
 
 ## What Changes for the Panel
 

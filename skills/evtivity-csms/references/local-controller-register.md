@@ -12,6 +12,8 @@ The CSMS accepts a Local Controller only after you register it. You register it 
 
 The EVtivity Local Controller connects to the CSMS in EVtivity mode. Its bootstrap file holds `"mode": "evtivity"`, the CSMS address in `csmsUrl` (for example `wss://csms.example.com:8443`) with the CA in `csmsRootCaFile`, and the credentials in `security`: profile 2 with the commissioning `password`, or profile 3 with `clientCertificateFile` and `clientKeyFile`. A controller from another vendor follows its own setup. See [Controllers From Other Vendors](https://www.evtivity.com/docs/csms/local-controller-other-vendors).
 
+The **Register Local Controller** form says so too: power sharing and held message reports need the EVtivity Local Controller in EVtivity mode. Controllers from other vendors that follow the OCA note connect with fewer features.
+
 The list shows each controller's **Identity**, **Site**, **DNS Name**, **Status**, **Version** and **Members**. Filter it by **Site**, or search by identity, DNS name or site.
 
 ## Before You Start
@@ -61,9 +63,10 @@ The header shows **Online** or **Offline**, and **Unsupported Version** when the
 | **Version** | The software version the controller reports |
 | **Last Message** | When the controller last sent a message |
 | **Station URL** | The address the controller reports for its stations, which members get when they join |
+| **Extension** | **EVtivity Mode** when the controller runs the EVtivity extension, **OCA Standard** for a controller without it, **Not Known Yet** until it answers the CSMS |
 | **Own Connection** | **Open its connection, logs and commands**: the controller's own station page, with its OCPP log and **OCPP Commands** tab |
 
-**Member List** shows **Current** when the controller accepted the latest member list, else **Not Current**, with the time it last accepted one. The CSMS sends the list after every membership change and when the controller boots. **Send Again** sends it now.
+**Member List** shows **Current** when the controller accepted the latest member list, else **Not Current**, with the time it last accepted one. The CSMS sends the list after every membership change and when the controller boots. **Send Again** sends it now. For an **OCA Standard** controller, the card says that the controller keeps its own list of the stations it admits, and **Send Again** is not shown.
 
 **Server Certificate** shows the expiry date and any request waiting for a signature. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
 
