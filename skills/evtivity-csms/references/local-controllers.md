@@ -8,7 +8,7 @@ This page explains what a Local Controller is, when to use one and how to turn t
 
 ## Overview
 
-A Local Controller is a site gateway between your charging stations and the CSMS. The stations connect to the controller, and the controller relays every OCPP message between each station and the CSMS. The one exception: it refuses CSMS commands that could lift its own limit on a station. When the internet connection of the site fails, the controller keeps the site running:
+A Local Controller is a site gateway between your charging stations and the CSMS. The stations connect to the controller, and the controller relays every OCPP message between each station and the CSMS. A CSMS command that could lift the controller's own limit on a station waits until the other stations leave room for it. When the internet connection of the site fails, the controller keeps the site running:
 
 - Drivers still start sessions with their RFID cards, checked against the controller's Local Authorization List and Authorization Cache.
 - The controller keeps sharing power among its stations within the last budget the CSMS sent.

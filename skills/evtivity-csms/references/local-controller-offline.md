@@ -107,6 +107,25 @@ This applies in Universal mode. Cause: the station's certificate failed one of t
 
 A profile 3 station that sends no certificate at all is refused too, and only the container log shows it. The counter starts again at 0 after a controller restart.
 
+### The CSMS Gets InternalError for a Station Command
+
+Cause: the command could lift the controller's limit, and the other stations could not leave room for the station at its full rating before the CSMS would time out. It also happens while the controller holds every station at 0 kW, and when the controller cannot store its record of the command. Check: the controller container log shows `no room for a lifting call before its deadline` with the station identity and the command. Fix: send the command again when fewer cars charge. To lower a station's power, send a station maximum below the station's top stack level: it goes out at once. See [How the Controller Keeps Its Limit](https://www.evtivity.com/docs/csms/local-controller-how-it-works#how-the-controller-keeps-its-limit).
+
+### A Station Is Listed Under Members at Their Rating
+
+This applies in Universal mode. Cause: the controller cannot confirm its own limit on the station, so it counts the station at its full rating. That station takes power from the others. Check: the reason after the station identity on the admin page **Status** page. Fix: by the reason.
+
+| Reason | Fix |
+|---|---|
+| `a CSMS profile at its top stack level overrides the controller` | Your CSMS set a station maximum or `LocalGeneration` profile at or above the station's top stack level, or on an EVSE other than 0. Have your CSMS clear it, or send it below the top stack level. |
+| `the CSMS turned smart charging off` | Have your CSMS set `SmartChargingCtrlr.Enabled` to `true`. The controller does not set it back. |
+| `the CSMS changed its network settings` | Make sure the station's network profile still points at the controller. The reason clears once the station connects to the controller again. |
+| `no readable top stack level` | The station does not report `SmartChargingCtrlr.ProfileStackLevel` (OCPP 1.6 `ChargeProfileMaxStackLevel`). Ask the station maker for firmware that reports it. |
+| `refuses a profile at its top stack level` | The station refuses a profile at the stack level it reports as its top. Ask the station maker for a fix. |
+| `controller limit not yet confirmed`, `a CSMS call that could lift the limit is going out`, `waiting before the controller limit goes out again` | These clear by themselves once a read shows the controller's limit back. When a station stays listed, check **Repeated CSMS lifts**. |
+
+When **Repeated CSMS lifts** lists the station, your CSMS sent 3 or more commands in the last hour that could lift the controller's limit, often because it clears charging profiles it did not set. Change that CSMS setting, or have it clear only its own profiles.
+
 ### A Profile 3 Station Gets 503
 
 This applies in Universal mode. Cause: the controller has no valid client certificate to present to the CSMS. Check: on the **Status** page, the **Profile 3** row shows `no controller client certificate` or `controller client certificate expired` with the date. Fix: upload a valid certificate under **Controller Client Certificate** on the **Certificate** page.

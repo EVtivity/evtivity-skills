@@ -56,6 +56,7 @@ Start at the first symptom that matches.
 - A camera scan of a station QR code opens the browser instead of the operator's mobile app: go to M.
 - A Local Controller from another vendor (**Extension**: **OCA Standard**): connected OCPP 2.0.1 or 2.1 members join through SetNetworkProfile without the member list, so the controller must admit them in its own setup. Refused messages on its connection and **Unsupported Version** are expected. Handing it a panel fails with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED`: only the EVtivity Local Controller in EVtivity mode takes a delegated panel. `409 STATION_OFFLINE` on a join: the controller refused the member list or the CSMS could not read it. A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
 - A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), or a profile 3 station gets 503: go to N.
+- A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: go to O.
 - Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-csms.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
@@ -150,9 +151,9 @@ Fix: `git status` (clean, at the new tag), then `docker compose up -d --build`.
 
 Stale volume: the data in a volume does not fit the release, for example after a downgrade, a skipped required upgrade step, or a PostgreSQL major version change (`database files are incompatible with server`). Read the release notes for the upgrade path first. For data you must keep, back up first: `docker compose exec postgres pg_dump -U evtivity evtivity > backup.sql`. For disposable data only, and only after the user agrees: `docker compose down --volumes` (deletes all data), then `docker compose up -d`.
 
-### H to N. More fixes (`references/more-fixes.md`)
+### H to O. More fixes (`references/more-fixes.md`)
 
-No SIM data (H), database disk filling up (I), a missing driver notification (J), a firmware campaign that stays Active (K), secrets setup or a service that refuses to start (L), a QR code scan that opens the browser (M) and a Local Controller that refuses a station's client certificate (N): read the section of the same letter in `references/more-fixes.md`.
+No SIM data (H), database disk filling up (I), a missing driver notification (J), a firmware campaign that stays Active (K), secrets setup or a service that refuses to start (L), a QR code scan that opens the browser (M) a Local Controller that refuses a station's client certificate (N) and a Local Controller that holds back CSMS commands or counts a station at its full rating (O): read the section of the same letter in `references/more-fixes.md`.
 
 ## 3. After the fix
 

@@ -223,7 +223,7 @@ On each station, set the CSMS address to the controller's station address, for e
 
 ### What You'll See
 
-The **Status** page shows the mode, the CSMS online or offline with its queued messages, how many admitted stations are connected, and power sharing with the budget. Under **Details**, **Profile 3** shows the certificate sign-in state and **Refused certificates** counts the station certificates refused since the controller started.
+The **Status** page shows the mode, the CSMS online or offline with its queued messages, how many admitted stations are connected, and power sharing with the budget. Under **Details**, **Profile 3** shows the certificate sign-in state and **Refused certificates** counts the station certificates refused since the controller started. **Members at their rating** lists each station the controller counts at its full rating, with the reason. **Repeated CSMS lifts** lists each station whose CSMS sent 3 or more commands in the last hour that could lift the controller's limit. Both show `None` when all is well.
 
 ![The Status page with Universal mode, the CSMS, 0 of 4 stations connected, power sharing on with a 110.4 kW budget, Profile 3 on with 1 CA and 1 refused certificate.](https://www.evtivity.com/screenshots/csms/lc-admin-status.png)
 
@@ -231,7 +231,18 @@ At the CSMS, each station appears online as an ordinary station. The controller 
 
 ## Session Limits From Your CSMS
 
-Your CSMS can still set a charging limit for a session, or a default limit for new sessions, on a station behind the controller. With a panel layout stored, the controller keeps each such limit, answers your CSMS and applies it as its own limit on the EVSE, never above what your CSMS set. Reads and clears of these limits are answered from what the controller keeps, so your CSMS sees its own limits as it sent them. See [Session Limits From the CSMS](https://www.evtivity.com/docs/csms/local-controller-how-it-works#session-limits-from-the-csms).
+Your CSMS can still set a charging limit for a session, or a default limit for new sessions, on a station behind the controller. With a panel layout stored, the controller keeps each such limit, answers your CSMS and applies it as its own limit on the EVSE, never above what your CSMS set. Reads of these limits show what the controller keeps, so your CSMS sees its own limits as it sent them. A clear goes to the station, and the controller also removes the limits it keeps that the clear matches. See [Session Limits From the CSMS](https://www.evtivity.com/docs/csms/local-controller-how-it-works#session-limits-from-the-csms).
+
+## Station Limits From Your CSMS
+
+Your CSMS can keep sending charging profiles and settings to the stations. The controller passes each command to the station unchanged. Its own station maximum sits at the highest stack level each station accepts, so it stays the limit. What your CSMS notices:
+
+- A station maximum below that stack level goes out at once. The controller never gives the station more than it.
+- A command that could lift the controller's limit, for example a station maximum at the top stack level or a clear of every charging profile, can take up to your CSMS timeout to be answered. It waits until the other stations leave room for the station at its full rating.
+- When room does not come in time, your CSMS gets the OCPP error `InternalError`. Send the command again later.
+- `GetChargingProfiles` replies leave out the controller's own profiles. `GetCompositeSchedule` replies come from the station and include them.
+
+For the most power on each station, have your CSMS send station maximums below the station's top stack level, leave smart charging on and clear only the charging profiles it set. See [How the Controller Keeps Its Limit](https://www.evtivity.com/docs/csms/local-controller-how-it-works#how-the-controller-keeps-its-limit).
 
 ## Other Pages
 
