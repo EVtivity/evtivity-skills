@@ -73,6 +73,20 @@ A session ends after 15 idle minutes, after 8 hours, at a password change and at
 
 When the bootstrap file names a CSMS, that CSMS wins over the admin page.
 
+## Move to Another CSMS
+
+You change the CSMS in one place. The stations keep their settings.
+
+1. Register every station at the new CSMS with the same identity and password.
+2. Wait until the **Status** page shows 0 messages queued for the current CSMS.
+3. Set the new address as in [Set the CSMS](#set-the-csms) and restart the controller.
+
+At the restart, the controller forgets the RFID cards, station passwords and charging limits it kept from the old CSMS. Messages still waiting for the old CSMS move to the **Refused Messages** page. They never go to the new CSMS on their own. Export them there, and give them to whoever bills the old sessions.
+
+If it is the same CSMS under a new address, click **Send Again** on that page.
+
+If it is another CSMS, delete the messages there after the export. **Send Again** sends every message on the page to the current CSMS.
+
 ## Enter the Panel Layout
 
 The panel layout is the electrical tree the stations sit on: a service transformer or a panel on top, then sub-panels, circuits and stations. A stored layout turns power sharing on, and the controller admits exactly the stations of the layout.
@@ -253,6 +267,8 @@ The table assumes an EC certificate in the bootstrap file. The controller serves
 
 To stop serving the RSA certificate, open **Remove the RSA server certificate**, check **I want to remove the RSA server certificate.**, enter the **Admin password** and click **Remove**. Stations that support only RSA can then no longer connect.
 
+The **Status** page warns 30 days before a station certificate expires. Stations cannot connect with an expired certificate.
+
 ## Point the Stations at the Controller
 
 On each station, set the CSMS address to the controller's station address, for example `wss://lc01.depot.example.com:8443/ocpp`. The station keeps its identity and its password at the CSMS. It must trust the CA that signed the controller's server certificate.
@@ -264,6 +280,16 @@ The **Status** page shows the mode, the CSMS online or offline with its queued m
 ![The Status page with Universal mode, the CSMS, 0 of 4 stations connected, power sharing on with a 110.4 kW budget, Profile 3 on with 1 CA and 1 refused certificate.](https://www.evtivity.com/screenshots/csms/lc-admin-status.png)
 
 At the CSMS, each station appears online as an ordinary station. The controller itself does not appear.
+
+## Add a New Station
+
+Connect a new station to the CSMS first and move it behind the controller afterwards. The CSMS then gives the station its final password before the controller passes it on.
+
+1. Connect the station directly to the CSMS and check that it is online there.
+2. Add it to the panel layout or the station list of the controller.
+3. Point the station at the controller, as described above.
+
+When the station can only be set up behind the controller, do it on a network you trust.
 
 ## Session Limits From Your CSMS
 

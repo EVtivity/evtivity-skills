@@ -90,6 +90,12 @@ The **Local Controller Alerts** group of **System Events** holds four alerts. Li
 
 Each alert goes to every active user with `stations:write` and access to the controller's site, in the user's language and time zone, by email and SMS. See [Notifications](https://www.evtivity.com/docs/csms/notifications#system-events).
 
+## Keep the Clock Right
+
+While the CSMS cannot be reached, the stations take the time from the controller, and sessions are billed by those times. The controller uses the clock of its gateway.
+
+Turn on time synchronization (NTP) on the gateway, and check it after the installation. On most Linux systems, `timedatectl` shows **System clock synchronized: yes**. Without internet access, use a time server on the site network.
+
 ## Troubleshooting
 
 ### A member shows Offline but not Offline (via local controller)

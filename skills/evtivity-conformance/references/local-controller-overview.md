@@ -21,6 +21,8 @@ No release has published results yet. The results appear here with the next rele
 >
 > EVtivity wrote this suite and runs it itself. It is a self-run conformance check, not an Open Charge Alliance certification.
 
+In Universal mode, the controller has no connection of its own to the CSMS. The note recommends one (LC.010) but does not require it, and it allows managing the controller another way (LC.017). The OCA Security Operations Guide is stricter: a controller without a connection to a central system should not be used (SEC-0232). If you use Universal mode, give your team secure remote access to the admin page and install updates regularly. See [Local Controller Site Security](https://www.evtivity.com/docs/csms/local-controller-site-security).
+
 ## How It Tests
 
 The suite starts the container image of the controller. It plays the CSMS and the charging stations around it. It reaches the controller only the way an operator or the network can: the station port, the connections to the CSMS, the admin page, the mounted folders and the container commands. It reads no internal state of the controller.

@@ -91,6 +91,17 @@ The controller reports the OCPP variable `SmartChargingCtrlr.Enabled` as true wh
 
 The CSMS sends the functions to a connected controller at once. An offline controller gets them at its next boot. When the controller reports other functions than the CSMS set, the card says so, and the CSMS sends them again at the next boot. Editing needs `stations:write`.
 
+## Change the CSMS Password
+
+A controller with security profile 2 signs in to the CSMS with a password. Change it when someone who knew it leaves, or when you suspect that it leaked. The controller must be online.
+
+1. Open the controller and go to **CSMS Password**.
+2. Click **Rotate Credentials** and confirm.
+
+The CSMS creates a new password and sends it to the controller, which stores it encrypted. The old password stops working once the controller accepts the new one. If the change fails, the old password stays valid.
+
+The password in the controller's bootstrap file no longer works after that. When you replace the gateway, set a new password in the CSMS and enter it in the new bootstrap file.
+
 ## Delete a Controller
 
 **Delete Local Controller** on the **Details** tab deletes the controller and its connection record. Remove its members and its delegated panel first, else the CSMS answers `409 LOCAL_CONTROLLER_IN_USE`.

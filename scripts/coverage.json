@@ -69,6 +69,7 @@
     "csms/local-controller-other-vendors",
     "csms/local-controller-power-sharing",
     "csms/local-controller-register",
+    "csms/local-controller-site-security",
     "csms/local-controller-universal-mode",
     "csms/local-controllers",
     "csms/maintenance",
