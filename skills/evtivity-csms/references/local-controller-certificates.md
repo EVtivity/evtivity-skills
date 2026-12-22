@@ -36,7 +36,7 @@ The suffix cannot be an IP address, a public suffix such as `com` or `co.uk` alo
 
 | Option | What you get |
 |---|---|
-| **Generate CA** | A new ECDSA P-256 CA valid for 10 years. It can sign names under the suffix only, so stations reject certificates for other names. |
+| **Generate CA** | A new ECDSA P-384 CA valid for 10 years. It can sign names under the suffix only, so stations reject certificates for other names. |
 | **Upload CA** | Your own CA. The certificate must be a CA that may sign certificates, carry a critical Name Constraints extension that permits only DNS names under the suffix, and stay valid for at least 90 more days. Member stations install the CA as a CSMS root, so a CA without that limit could vouch for any host. The key must be an unencrypted PEM key: ECDSA P-256, P-384, P-521 or RSA of at least 2048 bits. |
 
 The private key is stored encrypted in the CSMS and never shown. An API key cannot set up the CA.
@@ -76,7 +76,7 @@ While a Local Controller CA is set up, registering a controller and changing its
 
 The controller requests two server certificates, one for each key type:
 
-- An **EC** certificate (P-256). Most stations use it, and every station that supports both gets this one.
+- An **EC** certificate (P-384). Most stations use it, and every station that supports both gets this one.
 - An **RSA** certificate (3072 bits), for stations that support only RSA.
 
 With a Local Controller CA, you do nothing: the CSMS signs both requests at once, and the controller installs both. Without one, two requests wait on the **Details** tab. Sign each of them.
