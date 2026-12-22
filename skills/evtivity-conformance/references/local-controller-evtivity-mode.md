@@ -10,113 +10,113 @@ These are the test cases for the EVtivity Local Controller in EVtivity mode, whe
 
 ## Test Cases
 
-No release has published results yet. The results appear here with the next release of the Local Controller.
+Results of release v0.1.55-beta.2, run on 2026-12-22.
 
 ### A - Own connection, device model and management
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_A_01 | Own connection with its own identity | Applies |
-| TC_LC_A_02 | Device model report shows a Local Controller | Applies |
-| TC_LC_A_03 | LocalController variables | Applies |
-| TC_LC_A_04 | Own BootNotification Rejected | Applies |
-| TC_LC_A_05 | Own BootNotification Pending | Applies |
-| TC_LC_A_06 | Active management: updates and credentials | Applies |
-| TC_LC_A_07 | Protection of keys and stored secrets | Applies |
-| TC_LC_A_08 | LCCertificate signing request | Applies |
-| TC_LC_A_09 | Smart charging reporting | Applies |
-| TC_LC_A_10 | Authorization Cache reporting | Applies |
-| TC_LC_A_11 | Local Authorization List reporting | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_A_01 | Own connection with its own identity | Passed | - | - |
+| TC_LC_A_02 | Device model report shows a Local Controller | Passed | - | - |
+| TC_LC_A_03 | LocalController variables | Passed | - | - |
+| TC_LC_A_04 | Own BootNotification Rejected | Passed | Passed | Passed |
+| TC_LC_A_05 | Own BootNotification Pending | Passed | Passed | Passed |
+| TC_LC_A_06 | Active management: updates and credentials | Passed | - | - |
+| TC_LC_A_07 | Protection of keys and stored secrets | Passed | - | - |
+| TC_LC_A_08 | LCCertificate signing request | Passed | - | - |
+| TC_LC_A_09 | Smart charging reporting | Passed | - | - |
+| TC_LC_A_10 | Authorization Cache reporting | Passed | - | - |
+| TC_LC_A_11 | Local Authorization List reporting | Passed | - | - |
 
 ### B - Station connection while the CSMS is online, and relay
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_B_01 | OCPP version selection | Applies |
-| TC_LC_B_02 | Online admission accepted | Applies |
-| TC_LC_B_03 | Online admission refused | Applies |
-| TC_LC_B_04 | Credentials cache holds only a salted hash | Applies |
-| TC_LC_B_05 | Credentials cache lifetime | Applies |
-| TC_LC_B_06 | Cache filled only from presented and accepted credentials | Applies |
-| TC_LC_B_07 | Station link lost | Applies |
-| TC_LC_B_08 | Every request forwarded both ways | Applies |
-| TC_LC_B_09 | Responses forwarded both ways, replies to the LC's own calls kept | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_B_01 | OCPP version selection | Passed | - | - |
+| TC_LC_B_02 | Online admission accepted | Passed | Passed | Pending |
+| TC_LC_B_03 | Online admission refused | Passed | Passed | Pending |
+| TC_LC_B_04 | Credentials cache holds only a salted hash | Passed | - | - |
+| TC_LC_B_05 | Credentials cache lifetime | Passed | Passed | Pending |
+| TC_LC_B_06 | Cache filled only from presented and accepted credentials | Passed | Passed | Pending |
+| TC_LC_B_07 | Station link lost | Passed | Passed | Passed |
+| TC_LC_B_08 | Every request forwarded both ways | Passed | Passed | Passed |
+| TC_LC_B_09 | Responses forwarded both ways, replies to the LC's own calls kept | Passed | Passed | Pending |
 
 ### C - Offline admission without cached credentials
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_C_01 | Unknown station refused while the CSMS is unavailable | Applies |
-| TC_LC_C_02 | Unknown station accepted unverified | Applies |
-| TC_LC_C_03 | CSMS available later and authenticates | Applies |
-| TC_LC_C_04 | CSMS available later and does not authenticate | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_C_01 | Unknown station refused while the CSMS is unavailable | Passed | Passed | Pending |
+| TC_LC_C_02 | Unknown station accepted unverified | Passed | Passed | Pending |
+| TC_LC_C_03 | CSMS available later and authenticates | Passed | Passed | Pending |
+| TC_LC_C_04 | CSMS available later and does not authenticate | Passed | Passed | Pending |
 
 ### D - Cached credentials and security profile 3
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_D_01 | Cached credentials, LocalBootNotificationResponse Accepted | Applies |
-| TC_LC_D_02 | Cached credentials, Pending | Applies |
-| TC_LC_D_03 | Cached credentials, Rejected | Applies |
-| TC_LC_D_04 | Profile 3 station with a valid client certificate | Applies |
-| TC_LC_D_05 | Profile 3 relay with the LC client certificate | Applies |
-| TC_LC_D_06 | Profile 3 boot while the CSMS is offline | Applies |
-| TC_LC_D_07 | CSMS returns and rejects | Applies |
-| TC_LC_D_08 | CSMS returns, trigger accepted, boot forwarded | Applies |
-| TC_LC_D_09 | Trigger rejected, the LC boots on behalf of the station | Applies |
-| TC_LC_D_10 | Boot on behalf answered Rejected or Pending | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_D_01 | Cached credentials, LocalBootNotificationResponse Accepted | Passed | Passed | Pending |
+| TC_LC_D_02 | Cached credentials, Pending | Passed | Passed | Pending |
+| TC_LC_D_03 | Cached credentials, Rejected | Passed | Passed | Pending |
+| TC_LC_D_04 | Profile 3 station with a valid client certificate | Passed | Passed | Passed |
+| TC_LC_D_05 | Profile 3 relay with the LC client certificate | Passed | Passed | Passed |
+| TC_LC_D_06 | Profile 3 boot while the CSMS is offline | Passed | Passed | Pending |
+| TC_LC_D_07 | CSMS returns and rejects | Passed | Passed | Pending |
+| TC_LC_D_08 | CSMS returns, trigger accepted, boot forwarded | Passed | Passed | Pending |
+| TC_LC_D_09 | Trigger rejected, the LC boots on behalf of the station | Passed | Passed | Pending |
+| TC_LC_D_10 | Boot on behalf answered Rejected or Pending | Passed | Passed | Pending |
 
 ### E - Offline
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_E_01 | Sockets stay open with load balancing | Applies |
-| TC_LC_E_02 | Functions Proxy: sockets stay open and stations are served | Applies |
-| TC_LC_E_03 | Status and availability: only the latest kept | Applies |
-| TC_LC_E_04 | TransactionEvent answered empty and stored | Applies |
-| TC_LC_E_05 | Other NotifyEvents within OfflineQueuingSeverity | Applies |
-| TC_LC_E_06 | Messages the LC handles locally | Applies |
-| TC_LC_E_07 | Everything else is not answered | Applies |
-| TC_LC_E_08 | Station replies to CSMS calls are not stored | Applies |
-| TC_LC_E_09 | Store full: only droppable events dropped | Applies |
-| TC_LC_E_10 | Availability sent after a long outage | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_E_01 | Sockets stay open with load balancing | Passed | Passed | Pending |
+| TC_LC_E_02 | Functions Proxy: sockets stay open and stations are served | Passed | Passed | Pending |
+| TC_LC_E_03 | Status and availability: only the latest kept | Passed | Passed | Pending |
+| TC_LC_E_04 | TransactionEvent answered empty and stored | Passed | Passed | Pending |
+| TC_LC_E_05 | Other NotifyEvents within OfflineQueuingSeverity | Passed | Passed | - |
+| TC_LC_E_06 | Messages the LC handles locally | Passed | Passed | Pending |
+| TC_LC_E_07 | Everything else is not answered | Passed | Passed | Pending |
+| TC_LC_E_08 | Station replies to CSMS calls are not stored | Passed | Passed | Pending |
+| TC_LC_E_09 | Store full: only droppable events dropped | Passed | Passed | Pending |
+| TC_LC_E_10 | Availability sent after a long outage | Passed | Passed | Pending |
 
 ### F - Restoring the CSMS connection
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_F_01 | All stored messages sent | Applies |
-| TC_LC_F_02 | TransactionEvent retried after a CALLERROR | Applies |
-| TC_LC_F_03 | TransactionEvent retried after a timeout | Applies |
-| TC_LC_F_04 | Other requests dropped after a timeout | Applies |
-| TC_LC_F_05 | Queue survives a controller restart (extension) (Goes beyond the OCA document) | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_F_01 | All stored messages sent | Passed | Passed | Pending |
+| TC_LC_F_02 | TransactionEvent retried after a CALLERROR | Passed | Passed | Pending |
+| TC_LC_F_03 | TransactionEvent retried after a timeout | Passed | Passed | Pending |
+| TC_LC_F_04 | Other requests dropped after a timeout | Passed | Passed | Pending |
+| TC_LC_F_05 | Queue survives a controller restart (extension) (Goes beyond the OCA document) | Passed | Passed | Pending |
 
 ### G - LC01 local load balancing
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_G_01 | CSMS ChargingStationMaxProfile on the LC | Applies |
-| TC_LC_G_02 | Configured maximum capacity | Applies |
-| TC_LC_G_03 | External constraints from an EMS (IS-12: The controller has no EMS input; no ChargingStationExternalConstraints profile.) | Not applicable |
-| TC_LC_G_04 | CSMS Tx(Default)Profile for a member | Applies |
-| TC_LC_G_05 | Safe minimum TxDefaultProfile | Applies |
-| TC_LC_G_06 | Allocation continues offline | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_G_01 | CSMS ChargingStationMaxProfile on the LC | Passed | Passed | Passed |
+| TC_LC_G_02 | Configured maximum capacity | Passed | Passed | Passed |
+| TC_LC_G_03 | External constraints from an EMS (IS-12: The controller has no EMS input; no ChargingStationExternalConstraints profile.) | Not applicable | Not applicable | Not applicable |
+| TC_LC_G_04 | CSMS Tx(Default)Profile for a member | Passed | Passed | Passed |
+| TC_LC_G_05 | Safe minimum TxDefaultProfile | Passed | Passed | - |
+| TC_LC_G_06 | Allocation continues offline | Passed | Passed | Pending |
 
 ### H - LC02 local authorization
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_H_01 | Authorization Cache answers offline | Applies |
-| TC_LC_H_02 | One cache for the cluster | Applies |
-| TC_LC_H_03 | Authorization Cache while online | Applies |
-| TC_LC_H_04 | Local Authorization List offline | Applies |
-| TC_LC_H_05 | Local Authorization List online | Applies |
-| TC_LC_H_06 | SendLocalList and GetLocalListVersion | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_H_01 | Authorization Cache answers offline | Passed | Passed | Pending |
+| TC_LC_H_02 | One cache for the cluster | Passed | Passed | Pending |
+| TC_LC_H_03 | Authorization Cache while online | Passed | Passed | Pending |
+| TC_LC_H_04 | Local Authorization List offline | Passed | Passed | Pending |
+| TC_LC_H_05 | Local Authorization List online | Passed | Passed | Passed |
+| TC_LC_H_06 | SendLocalList and GetLocalListVersion | Passed | Passed | Pending |
 
 ### I - LC03 Proxy
 
-| Test ID | Name | Status |
-|---|---|---|
-| TC_LC_I_01 | Proxy: CSMS messages unaltered | Applies |
-| TC_LC_I_02 | Proxy: station messages unaltered | Applies |
-| TC_LC_I_03 | Proxy never combined | Applies |
+| Test ID | Name | OCPP 2.1 | OCPP 2.0.1 | OCPP 1.6 (beyond the document) |
+|---|---|---|---|---|
+| TC_LC_I_01 | Proxy: CSMS messages unaltered | Passed | Passed | Passed |
+| TC_LC_I_02 | Proxy: station messages unaltered | Passed | Passed | Passed |
+| TC_LC_I_03 | Proxy never combined | Passed | - | - |

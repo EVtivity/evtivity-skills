@@ -371,4 +371,4 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 - The run ends within its time budget (210 s in EVtivity mode, 210 s in Universal mode) plus 50 percent.
 
-[A-own-connection.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/A-own-connection.md)
+[A-own-connection.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/A-own-connection.md)

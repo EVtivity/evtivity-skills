@@ -10,12 +10,12 @@ The Open Charge Alliance (OCA) publishes the application note **Local Controller
 
 The OCA publishes no test cases for Local Controllers. EVtivity wrote its own suite for the note, in the style of the OCTT. It tests the EVtivity Local Controller in [both modes](https://www.evtivity.com/docs/csms/local-controller-how-it-works#two-modes):
 
-No release has published results yet. The results appear here with the next release of the Local Controller.
+Results of release v0.1.55-beta.2, run on 2026-12-22.
 
-| Mode | Total | Not applicable | Applies |
-|---|---|---|---|
-| EVtivity mode | 63 | 1 | 62 |
-| Universal mode | 63 | 15 | 48 |
+| Mode | Total | Not applicable | Passed | Pending | Failed |
+|---|---|---|---|---|---|
+| EVtivity mode | 63 | 1 | 62 | 0 | 0 |
+| Universal mode | 63 | 15 | 48 | 0 | 0 |
 
 > **Note:**
 >

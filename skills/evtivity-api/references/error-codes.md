@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.55-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 2b32d85edfd2) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.55-beta.2 (https://github.com/EVtivity/evtivity-csms, commit acdc6ded6a63) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -223,6 +223,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LOCAL_CONTROLLER_DELEGATION_INVALID` | 409 | The panel cannot be delegated to this local controller |
 | `LOCAL_CONTROLLER_DISABLED` | 400 | Local controllers are turned off in Settings |
 | `LOCAL_CONTROLLER_DNS_NAME_TAKEN` | 409 | Another local controller uses this DNS name |
+| `LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` | 409 | Power sharing needs the EVtivity Local Controller in EVtivity mode |
 | `LOCAL_CONTROLLER_IN_USE` | 409 | Remove the members and the delegated panel of this local controller first |
 | `LOCAL_CONTROLLER_MEMBER_INVALID` | 409 | This station cannot join the local controller |
 | `LOCAL_CONTROLLER_NOT_FOUND` | 404 | Local controller not found |

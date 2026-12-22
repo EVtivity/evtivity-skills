@@ -12,90 +12,90 @@ Click a test case to read its steps. See [Local Controller Conformance](https://
 
 ## Requirement Table
 
-No release has published results yet. The results appear here with the next release of the Local Controller.
+Results of release v0.1.55-beta.2, run on 2026-12-22.
 
 | Requirement | Section, page | Type | Test cases | EVtivity mode | Universal mode |
 |---|---|---|---|---|---|
-| LC.010 | 4.1, p. 20 | RECOMMENDED | A_01 | Applies | Not applicable (IS-01) |
-| LC.011 | 4.1, p. 21 | SHALL NOT | A_02 | Applies | Not applicable (IS-01) |
-| LC.012 | 4.1, p. 21 | SHALL | A_02 | Applies | Not applicable (IS-01) |
+| LC.010 | 4.1, p. 20 | RECOMMENDED | A_01 | Passed | Not applicable (IS-01) |
+| LC.011 | 4.1, p. 21 | SHALL NOT | A_02 | Passed | Not applicable (IS-01) |
+| LC.012 | 4.1, p. 21 | SHALL | A_02 | Passed | Not applicable (IS-01) |
 | LC.014 | 4.1, p. 21 | CSMS duty | none (A_02 shows Functions is always reported) | Not a duty of the controller | Not a duty of the controller |
-| LC.015 | 4.1, p. 21 | SHALL | A_04 | Applies | Not applicable (IS-01) |
-| LC.016 | 4.1, p. 21 | SHALL NOT | A_05 | Applies | Not applicable (IS-01) |
-| LC.017 | 4.1, p. 21 | SHALL | A_06 | Applies | Applies |
+| LC.015 | 4.1, p. 21 | SHALL | A_04 | Passed | Not applicable (IS-01) |
+| LC.016 | 4.1, p. 21 | SHALL NOT | A_05 | Passed | Not applicable (IS-01) |
+| LC.017 | 4.1, p. 21 | SHALL | A_06 | Passed | Passed |
 | LC.018 | 4.1, p. 21 | RECOMMENDED | A_07 | Partly met | Partly met |
-| LC.019 | 4.1, p. 21; 3.4, p. 9 | SHALL | A_08 | Applies | Not applicable (IS-15) |
-| LC.020 | 4.1, p. 21 | RECOMMENDED | B_01 | Applies | Applies |
-| LC.022 | 4.1, p. 21 | SHALL | B_07 | Applies | Applies |
-| LC.030 | 4.1, p. 21 | SHALL | B_08, G_04 | Applies | Applies |
-| LC.040 | 4.1, p. 22 | SHALL | B_09, G_04 | Applies | Applies |
-| LC.050 | 4.1, p. 22 | SHALL | B_02 | Applies | Applies |
-| LC.051 | 4.1, p. 22 | SHALL | B_03 | Applies | Applies |
-| LC.052 | 4.1, p. 22 | SHALL | B_02 | Applies | Applies |
-| LC.053 | 4.1, p. 22 | SHALL, SHALL NOT | B_04 | Applies | Applies |
-| LC.054 | 4.1, p. 22 | SHALL | B_05 | Applies | Applies |
-| LC.055 | 4.1, p. 22; 3.3.1, p. 7 | SHALL | B_03, B_06 | Applies | Applies |
-| LC.060 | 4.1, p. 22 | SHALL | C_01 | Applies | Applies |
-| LC.061 | 4.1, p. 22 | SHALL | C_02 | Applies | Applies |
-| LC.063 | 4.1, p. 22 | SHALL | C_02 | Applies | Applies |
-| LC.064 | 4.1, p. 23 | SHALL | C_02 | Applies | Applies |
-| LC.065 | 4.1, p. 23 | SHALL | C_03, C_04 | Applies | Applies |
-| LC.066 | 4.1, p. 23 | SHALL | C_03 | Applies | Applies |
+| LC.019 | 4.1, p. 21; 3.4, p. 9 | SHALL | A_08 | Passed | Not applicable (IS-15) |
+| LC.020 | 4.1, p. 21 | RECOMMENDED | B_01 | Passed | Passed |
+| LC.022 | 4.1, p. 21 | SHALL | B_07 | Passed | Passed |
+| LC.030 | 4.1, p. 21 | SHALL | B_08, G_04 | Passed | Passed |
+| LC.040 | 4.1, p. 22 | SHALL | B_09, G_04 | Passed | Passed |
+| LC.050 | 4.1, p. 22 | SHALL | B_02 | Passed | Passed |
+| LC.051 | 4.1, p. 22 | SHALL | B_03 | Passed | Passed |
+| LC.052 | 4.1, p. 22 | SHALL | B_02 | Passed | Passed |
+| LC.053 | 4.1, p. 22 | SHALL, SHALL NOT | B_04 | Passed | Passed |
+| LC.054 | 4.1, p. 22 | SHALL | B_05 | Passed | Passed |
+| LC.055 | 4.1, p. 22; 3.3.1, p. 7 | SHALL | B_03, B_06 | Passed | Passed |
+| LC.060 | 4.1, p. 22 | SHALL | C_01 | Passed | Passed |
+| LC.061 | 4.1, p. 22 | SHALL | C_02 | Passed | Passed |
+| LC.063 | 4.1, p. 22 | SHALL | C_02 | Passed | Passed |
+| LC.064 | 4.1, p. 23 | SHALL | C_02 | Passed | Passed |
+| LC.065 | 4.1, p. 23 | SHALL | C_03, C_04 | Passed | Passed |
+| LC.066 | 4.1, p. 23 | SHALL | C_03 | Passed | Passed |
 | LC.067 | 4.1, p. 23 | CS will | C_03 (runner station plays it) | Not a duty of the controller | Not a duty of the controller |
-| LC.070 | 4.1, p. 23 | SHALL | C_04 | Applies | Applies |
+| LC.070 | 4.1, p. 23 | SHALL | C_04 | Passed | Passed |
 | LC.080 | 4.1, p. 23 | CS will | D_01 to D_03 (precondition) | Not a duty of the controller | Not a duty of the controller |
-| LC.081 | 4.1, p. 23 | SHALL | D_04 | Applies | Applies |
-| LC.082 | 4.1, p. 23 | SHALL | D_05 | Applies | Applies |
+| LC.081 | 4.1, p. 23 | SHALL | D_04 | Passed | Passed |
+| LC.082 | 4.1, p. 23 | SHALL | D_05 | Passed | Passed |
 | LC.083 | 4.1, p. 23 | CSMS duty | none | Not a duty of the controller | Not a duty of the controller |
 | LC.084 | 4.1, p. 23 | CS will | D_06 (precondition) | Not a duty of the controller | Not a duty of the controller |
-| LC.090 | 4.1, p. 23 | SHALL | D_01, D_06 | Applies | Applies |
-| LC.091 | 4.1, p. 23 | SHALL | D_02, D_06 | Applies | Applies |
-| LC.092 | 4.1, p. 23 | SHALL | D_03, D_06 | Applies | Applies |
-| LC.093 | 4.1, p. 24 | SHALL | D_07, D_08 | Applies | Applies |
-| LC.094 | 4.1, p. 24 | SHALL | D_07 | Applies | Applies |
-| LC.095 | 4.1, p. 24 | SHALL | D_08 | Applies | Applies |
-| LC.096 | 4.1, p. 24 | SHALL | D_08 | Applies | Applies |
-| LC.097 | 4.1, p. 24 | SHALL | D_09 | Applies | Applies |
-| LC.098 | 4.1, p. 24 | LC removes | D_10 | Applies | Applies |
-| LC.099 | 4.1, p. 24 | LC sends | D_10 | Applies | Applies |
-| LC.100 | 4.2, p. 25 | MAY | E_02 | Depends on IS-09 | Depends on IS-09 |
-| LC.110 | 4.2, p. 25 | SHALL | E_01, E_02 | Applies | Applies |
-| LC.120 | 4.2, p. 25 | SHALL | E_03 | Applies | Applies |
-| LC.121 | 4.2, p. 25 | SHALL | E_04 (also E_02) | Applies | Applies |
-| LC.122 | 4.2, p. 25 | SHALL | E_05 | Applies | Applies |
-| LC.123 | 4.2, p. 25 | SHALL | E_03, E_04, E_05 | Applies | Applies |
-| LC.124 | 4.2, p. 25 | SHALL | E_06, H_01, H_04 | Applies | E_06 and H_01 apply. H_04 N/A (IS-05) |
-| LC.125 | 4.2, p. 25 | SHALL NOT | E_07 | Applies | Applies |
-| LC.130 | 4.2, p. 25 | SHALL NOT | E_08 | Applies | Applies |
-| LC.140 | 4.2, p. 25 | MAY | E_09 | Depends on IS-10 | Not applicable (IS-02) |
-| LC.150 | 4.2, p. 26 | SHALL | E_10 | Applies | Applies |
-| LC.200 | 4.3, p. 26 | SHALL | F_01 (also E_02 to E_05) | Applies | Applies |
-| LC.220 | 4.3, p. 26 | SHALL | F_02, F_03 | Applies | Applies |
-| LC.230 | 4.3, p. 26 | SHALL | F_04 | Applies | Applies |
-| LC01.FR.010 | 5.1.1, p. 27 | SHALL | A_09 | Applies | Not applicable (IS-01) |
-| LC01.FR.020 | 5.1.1, p. 27 | LC allocates | G_01, G_02, G_03, G_06 | applies (G_03 N/A, IS-12) | G_02, G_06 apply. G_01 N/A (IS-01), G_03 N/A (IS-12) |
-| LC01.FR.030 | 5.1.1, p. 27 | SHALL NOT, SHALL | G_04 | Applies | Applies |
-| LC01.FR.040 | 5.1.1, p. 27 | MAY | G_05 | Depends on IS-11 | Depends on IS-11 |
-| LC02.FR.010 | 5.2.1, p. 28 | SHALL | A_10 | Applies | Not applicable (IS-01) |
-| LC02.FR.020 | 5.2.1, p. 28 | SHALL | A_10 | Applies | Not applicable (IS-01) |
-| LC02.FR.030 | 5.2.1, p. 28 | SHALL | H_01, H_02, H_03 | Applies | Applies |
-| LC02.FR.100 | 5.2.1, p. 28 | SHALL | A_11 | Applies | Not applicable (IS-01) |
-| LC02.FR.110 | 5.2.1, p. 28 | SHALL | A_11 | Applies | Not applicable (IS-01) |
-| LC02.FR.120 | 5.2.1, p. 28 | SHALL | H_04, H_05 | Applies | Not applicable (IS-05) |
-| LC02.FR.130 | 5.2.1, p. 28 | SHALL | H_06 | Applies | Not applicable (IS-05) |
-| LC03.FR.010 | 5.3.1, p. 29 | SHALL | I_01 | Applies | Applies |
-| LC03.FR.020 | 5.3.1, p. 29 | SHALL | I_02 | Applies | Applies |
-| LC03.FR.030 | 5.3.1, p. 29 | SHALL NOT | I_03 | Applies | Applies |
-| LocalController.Enabled | 7, p. 31 | optional, RO | A_03 | Applies | Not applicable (IS-02) |
-| LocalController.Functions | 7, p. 31, 33 | required, RW RO, MemberList | A_02, A_03, I_03 | Applies | I_03 applies (admin page). A_02, A_03 N/A (IS-02) |
-| LocalController.LocalBootNotificationResponse | 7, p. 32 | optional, RW RO, OptionList | A_03, D_01 to D_03 | Applies | D cases apply. A_03 N/A (IS-02) |
-| LocalController.AcceptConnectionWithoutAuthentication | 7, p. 32 | optional, RW | A_03, C_01, C_02 | Applies | C cases apply. A_03 N/A (IS-02) |
-| LocalController.CredentialsCacheLifeTime | 7, p. 32 | optional, RW | A_03, B_05 | Applies | B_05 applies. A_03 N/A (IS-02) |
-| LocalController.OcppLcUrl | 7, p. 32 | required, RW | A_03, A_08 | Applies | Not applicable (IS-02) |
-| LocalController.OcppLcPort | 7, p. 32 | optional, RW | A_03 (UnknownVariable expected, IS-06) | Applies | Not applicable (IS-02) |
-| LocalController.OcppLcTlsPort | 7, p. 32 | optional, RW | A_03 | Applies | Not applicable (IS-02) |
-| CustomizationCtrlr.CustomImplementationEnabled[org.openchargealliance.othercertificate] | 3.4, p. 9 | true when supported | A_08 | Applies | Not applicable (IS-15) |
-| Functions values LocalLoadBalancing, AuthorizationCache, LocalAuthorizationList, Proxy | 7, p. 33 | valuesList | A_03, G, H, I | Applies | applies except LocalAuthorizationList (IS-05) |
+| LC.090 | 4.1, p. 23 | SHALL | D_01, D_06 | Passed | Passed |
+| LC.091 | 4.1, p. 23 | SHALL | D_02, D_06 | Passed | Passed |
+| LC.092 | 4.1, p. 23 | SHALL | D_03, D_06 | Passed | Passed |
+| LC.093 | 4.1, p. 24 | SHALL | D_07, D_08 | Passed | Passed |
+| LC.094 | 4.1, p. 24 | SHALL | D_07 | Passed | Passed |
+| LC.095 | 4.1, p. 24 | SHALL | D_08 | Passed | Passed |
+| LC.096 | 4.1, p. 24 | SHALL | D_08 | Passed | Passed |
+| LC.097 | 4.1, p. 24 | SHALL | D_09 | Passed | Passed |
+| LC.098 | 4.1, p. 24 | LC removes | D_10 | Passed | Passed |
+| LC.099 | 4.1, p. 24 | LC sends | D_10 | Passed | Passed |
+| LC.100 | 4.2, p. 25 | MAY | E_02 | Passed (Depends on IS-09) | Passed (Depends on IS-09) |
+| LC.110 | 4.2, p. 25 | SHALL | E_01, E_02 | Passed | Passed |
+| LC.120 | 4.2, p. 25 | SHALL | E_03 | Passed | Passed |
+| LC.121 | 4.2, p. 25 | SHALL | E_04 (also E_02) | Passed | Passed |
+| LC.122 | 4.2, p. 25 | SHALL | E_05 | Passed | Passed |
+| LC.123 | 4.2, p. 25 | SHALL | E_03, E_04, E_05 | Passed | Passed |
+| LC.124 | 4.2, p. 25 | SHALL | E_06, H_01, H_04 | Passed | Passed (E_06 and H_01 apply. H_04 N/A (IS-05)) |
+| LC.125 | 4.2, p. 25 | SHALL NOT | E_07 | Passed | Passed |
+| LC.130 | 4.2, p. 25 | SHALL NOT | E_08 | Passed | Passed |
+| LC.140 | 4.2, p. 25 | MAY | E_09 | Passed (Depends on IS-10) | Not applicable (IS-02) |
+| LC.150 | 4.2, p. 26 | SHALL | E_10 | Passed | Passed |
+| LC.200 | 4.3, p. 26 | SHALL | F_01 (also E_02 to E_05) | Passed | Passed |
+| LC.220 | 4.3, p. 26 | SHALL | F_02, F_03 | Passed | Passed |
+| LC.230 | 4.3, p. 26 | SHALL | F_04 | Passed | Passed |
+| LC01.FR.010 | 5.1.1, p. 27 | SHALL | A_09 | Passed | Not applicable (IS-01) |
+| LC01.FR.020 | 5.1.1, p. 27 | LC allocates | G_01, G_02, G_03, G_06 | Passed (applies (G_03 N/A, IS-12)) | Passed (G_02, G_06 apply. G_01 N/A (IS-01), G_03 N/A (IS-12)) |
+| LC01.FR.030 | 5.1.1, p. 27 | SHALL NOT, SHALL | G_04 | Passed | Passed |
+| LC01.FR.040 | 5.1.1, p. 27 | MAY | G_05 | Passed (Depends on IS-11) | Passed (Depends on IS-11) |
+| LC02.FR.010 | 5.2.1, p. 28 | SHALL | A_10 | Passed | Not applicable (IS-01) |
+| LC02.FR.020 | 5.2.1, p. 28 | SHALL | A_10 | Passed | Not applicable (IS-01) |
+| LC02.FR.030 | 5.2.1, p. 28 | SHALL | H_01, H_02, H_03 | Passed | Passed |
+| LC02.FR.100 | 5.2.1, p. 28 | SHALL | A_11 | Passed | Not applicable (IS-01) |
+| LC02.FR.110 | 5.2.1, p. 28 | SHALL | A_11 | Passed | Not applicable (IS-01) |
+| LC02.FR.120 | 5.2.1, p. 28 | SHALL | H_04, H_05 | Passed | Not applicable (IS-05) |
+| LC02.FR.130 | 5.2.1, p. 28 | SHALL | H_06 | Passed | Not applicable (IS-05) |
+| LC03.FR.010 | 5.3.1, p. 29 | SHALL | I_01 | Passed | Passed |
+| LC03.FR.020 | 5.3.1, p. 29 | SHALL | I_02 | Passed | Passed |
+| LC03.FR.030 | 5.3.1, p. 29 | SHALL NOT | I_03 | Passed | Passed |
+| LocalController.Enabled | 7, p. 31 | optional, RO | A_03 | Passed | Not applicable (IS-02) |
+| LocalController.Functions | 7, p. 31, 33 | required, RW RO, MemberList | A_02, A_03, I_03 | Passed | Passed (I_03 applies (admin page). A_02, A_03 N/A (IS-02)) |
+| LocalController.LocalBootNotificationResponse | 7, p. 32 | optional, RW RO, OptionList | A_03, D_01 to D_03 | Passed | Passed (D cases apply. A_03 N/A (IS-02)) |
+| LocalController.AcceptConnectionWithoutAuthentication | 7, p. 32 | optional, RW | A_03, C_01, C_02 | Passed | Passed (C cases apply. A_03 N/A (IS-02)) |
+| LocalController.CredentialsCacheLifeTime | 7, p. 32 | optional, RW | A_03, B_05 | Passed | Passed (B_05 applies. A_03 N/A (IS-02)) |
+| LocalController.OcppLcUrl | 7, p. 32 | required, RW | A_03, A_08 | Passed | Not applicable (IS-02) |
+| LocalController.OcppLcPort | 7, p. 32 | optional, RW | A_03 (UnknownVariable expected, IS-06) | Passed | Not applicable (IS-02) |
+| LocalController.OcppLcTlsPort | 7, p. 32 | optional, RW | A_03 | Passed | Not applicable (IS-02) |
+| CustomizationCtrlr.CustomImplementationEnabled[org.openchargealliance.othercertificate] | 3.4, p. 9 | true when supported | A_08 | Passed | Not applicable (IS-15) |
+| Functions values LocalLoadBalancing, AuthorizationCache, LocalAuthorizationList, Proxy | 7, p. 33 | valuesList | A_03, G, H, I | Passed | Passed (applies except LocalAuthorizationList (IS-05)) |
 
 ## Partly Met
 

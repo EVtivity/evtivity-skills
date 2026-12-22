@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.55-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 2b32d85edfd2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.55-beta.2 (https://github.com/EVtivity/evtivity-csms, commit acdc6ded6a63) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -107,6 +107,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/local-controllers/{id}/certificate-requests/{csrId}/sign` | stations:write | Sign the local controller server certificate request |
 | POST | `/v1/local-controllers/{id}/certificate/replace` | stations:write | Ask the local controller for a new server certificate |
 | PUT | `/v1/local-controllers/{id}/functions` | stations:write | Set the local controller functions |
+| PUT | `/v1/local-controllers/{id}/station-certificate-organization` | stations:write | Set the local controller station certificate organization |
 | POST | `/v1/local-controllers/{id}/held-messages/retry` | stations:write | Ask the local controller to send its held messages again |
 | POST | `/v1/local-controllers/{id}/firmware-update` | stations:write | Update the local controller software |
 | POST | `/v1/local-controllers/{id}/members/install-ca` | stations:write | Install the Local Controller CA certificate on every member |

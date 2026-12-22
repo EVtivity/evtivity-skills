@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.55-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 2b32d85edfd2) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.55-beta.2 (https://github.com/EVtivity/evtivity-csms, commit acdc6ded6a63) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -13,8 +13,9 @@ A `write` permission includes `read` for the same resource.
 | Tag | Routes | File |
 |---|---|---|
 | Health | 2 | `references/routes-health.md` |
+| Mobile App Links | 2 | `references/routes-mobile-app-links.md` |
 | Sites | 40 | `references/routes-sites.md` |
-| Stations | 107 | `references/routes-stations.md` |
+| Stations | 108 | `references/routes-stations.md` |
 | SIMs | 19 | `references/routes-sims.md` |
 | Sessions | 10 | `references/routes-sessions.md` |
 | Users | 64 | `references/routes-users.md` |

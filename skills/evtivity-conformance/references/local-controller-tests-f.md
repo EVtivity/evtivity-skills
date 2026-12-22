@@ -190,4 +190,4 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 - No requirement of v1.0 covers persistence across a restart; the result is an extension result.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
-[F-restoring.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/F-restoring.md)
+[F-restoring.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/F-restoring.md)

@@ -57,7 +57,7 @@ A station leaves its controller from its own page.
 3. For an OCPP 2.0.1 station, select the **Network Interface**.
 4. Click **Connect Directly**.
 
-A connected OCPP 2.x station gets the CSMS address and restarts when idle. On an OCPP 1.6 or offline station, enter the address the message shows. The CSMS then ends the membership, gives a security profile 2 station a new password, and sends the controller its new member list.
+A connected OCPP 2.x station gets the CSMS address and restarts when idle. On an OCPP 1.6 or offline station, enter the address the message shows. The CSMS then ends the membership, gives a security profile 2 station a new password, and sends the controller its new member list. It also closes the connection the controller still holds for the station. A station that is charging then stays offline in the CSMS until its session ends and it restarts with the new address. It keeps its session data and sends it afterwards.
 
 The controller relayed the station password on every connection, so the CSMS changes it when the station leaves. A connected station gets the new password at once, an OCPP 1.6 station included. When the station is offline or refuses it, the leave still completes and a message asks you to change the password: open the station page and set a new password under **Security**. From then on, the station downloads campaign firmware from the firmware URL again.
 

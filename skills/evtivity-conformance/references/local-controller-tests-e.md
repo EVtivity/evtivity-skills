@@ -366,4 +366,4 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 - Reconnect bound: 2 x outage + 30 s. Silent detection bound: (3 x ping + MessageTimeout) s + 15 s.
 - OCPP 1.6 (extension): the run stops Pending before step 1 goes offline (PENDING_16_OFFLINE).
 
-[E-offline.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/E-offline.md)
+[E-offline.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/E-offline.md)
