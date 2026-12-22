@@ -40,12 +40,7 @@ The `stationId` in the URL must match the station ID configured in the CSMS. Cre
 
 ## Security Profiles
 
-| Profile | Auth Method | Port | Description |
-|---|---|---|---|
-| No Auth | None | 7103 | No authentication. Development only. |
-| Basic Auth | Basic Auth | 7103 | Username is stationId, password is a hash stored in the station record. |
-| TLS + Basic Auth | TLS | 8443 | Server-side TLS. Station validates the server certificate. |
-| Mutual TLS | Mutual TLS | 8443 | Client certificate required. Both sides validate certificates. |
+For what each profile protects and which one to use, see [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles). No Auth and Basic Auth stations connect on port 7103, TLS + Basic Auth and Mutual TLS stations on port 8443.
 
 TLS + Basic Auth and Mutual TLS share the same TLS port. The server is configured with `requestCert: true` and `rejectUnauthorized: false`, allowing it to accept both TLS + Basic Auth (no client cert) and Mutual TLS (with client cert) connections on a single port.
 

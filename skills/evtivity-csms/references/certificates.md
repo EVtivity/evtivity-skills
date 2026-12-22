@@ -137,3 +137,5 @@ Mutual TLS certificate management uses the same `SignCertificate` flow with `Cha
 On the station detail page, Mutual TLS stations show a Security Profile badge and hide the password field. Certificate management is done through the Certificates tab.
 
 For the TLS versions and cipher suites the TLS port accepts, see [TLS Versions and Cipher Suites](https://www.evtivity.com/docs/configuration/ocpp-settings#tls-versions-and-cipher-suites).
+
+To move a station to Mutual TLS, see [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change#for-mutual-tls).

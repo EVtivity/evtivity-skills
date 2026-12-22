@@ -178,12 +178,18 @@ test('helpers', () => {
 
 test('converts imported content in place and renders the Local Controller conformance components', () => {
   const page =
-    'import Cases from "~/content/lc-conformance/a.mdx";\nimport { LcRequirementMatrix } from "~/components/docs/lc-conformance";\n\n<Cases />\n\n<LcRequirementMatrix />\n\n<LcConformanceResults mode="universal" />\n';
+    'import Cases from "~/content/lc-conformance/a.mdx";\nimport { LcRequirementMatrix } from "~/components/docs/lc-conformance";\n\n<Cases />\n\n<LcRequirementMatrix />\n\n<LcPartlyMet />\n\n<LcImplementationStatement />\n\n<LcConformanceResults mode="universal" />\n';
   const octtLabels = {
     testId: 'Test ID',
     name: 'Name',
     statusLabel: 'Status',
-    status: { passed: 'Passed', failed: 'Failed', pending: 'Pending', notApplicable: 'Not applicable' },
+    status: {
+      passed: 'Passed',
+      failed: 'Failed',
+      pending: 'Pending',
+      partlyMet: 'Partly met',
+      notApplicable: 'Not applicable',
+    },
   };
   const labels = {
     noResults: 'No results yet.',
@@ -192,6 +198,9 @@ test('converts imported content in place and renders the Local Controller confor
     noDuty: 'No duty',
     dependsOn: 'Depends on {{item}}',
     version16: 'OCPP 1.6 (beyond)',
+    requirement: 'Requirement',
+    reason: 'Reason',
+    item: 'Item',
     modes: { evtivity: 'EVtivity mode', universal: 'Universal mode' },
   };
   const na = { universal: { item: 'IS-01', reason: 'No link.' } };
@@ -209,8 +218,17 @@ test('converts imported content in place and renders the Local Controller confor
     requirements: [
       { id: 'LC.010', where: '4.1', kind: 'SHALL', cases: 'A_01', applicability: { evtivity: 'applies', universal: 'IS-01' } },
       { id: 'LC.100', where: '4.2', kind: 'MAY', cases: 'E_02', applicability: { evtivity: 'per IS-09', universal: 'noDuty' } },
+      {
+        id: 'LC.200',
+        where: '4.3',
+        kind: 'SHALL',
+        cases: 'F_01',
+        applicability: { evtivity: 'applies', universal: 'applies' },
+        partlyMet: ['evtivity'],
+      },
     ],
-    items: { 'IS-01': 'No link.' },
+    partlyMet: [{ requirements: ['LC.200'], reason: 'Sent on reconnect.' }],
+    statement: [{ id: 'IS-01', item: 'Own link', evtivity: 'Supported.', universal: 'Not supported.' }],
     results: null,
   };
   const readContent = (file) => {
@@ -223,6 +241,9 @@ test('converts imported content in place and renders the Local Controller confor
   assert.match(none, /## T1 One\n\nSends \{x\}\./);
   assert.match(none, /\| LC\.010 \| 4\.1 \| SHALL \| A_01 \| Applies \| Not applicable \(IS-01\) \|/);
   assert.match(none, /\| LC\.100 .* \| Depends on IS-09 \| No duty \|/);
+  assert.match(none, /\| LC\.200 .* \| Partly met \| Applies \|/);
+  assert.match(none, /\| LC\.200 \| Sent on reconnect\. \|/);
+  assert.match(none, /\| IS-01 \| Own link \| Supported\. \| Not supported\. \|/);
   assert.match(none, /No results yet\./);
   assert.match(none, /\| T2 \| Two \| Applies \|/);
   assert.doesNotMatch(none, /Passed/);

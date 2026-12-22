@@ -109,7 +109,7 @@ These are the test cases of module I. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - Step 3 is Universal only (EVtivity sets LocalLoadBalancing through SetVariables like any other value, covered by step 1 and 2). Step 4 is EVtivity only (Universal has no device model report, IS-02); in Universal step 4 reads the Offline page value after every step instead.
-- TC_LC_A_02 and TC_LC_A_03 own the other reports.
+- Step 4 checks the reports this case requests itself. TC_LC_A_02 and TC_LC_A_03 own the other reports.
 - Versions: one run, the function setting does not depend on the station version.
 
-[I-proxy.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/I-proxy.md)
+[I-proxy.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/I-proxy.md)

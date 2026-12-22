@@ -19,7 +19,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -40,7 +40,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 - LC.080 is a charging station duty; the runner station boots after connecting.
 - Table 1 WARNING (p. 33): Accepted is meant only with a local list or cache; the case checks only the LC's answer.
 - S1 closes before step 3 so the refused attempt does not replace a live connection.
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step).
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step), because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_02 Cached credentials, Pending
 
@@ -55,7 +55,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -76,7 +76,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 - LC.080 is a charging station duty; the runner station boots after connecting.
 - Table 1 WARNING (p. 33): Accepted is meant only with a local list or cache; the case checks only the LC's answer.
 - S1 closes before step 3 so the refused attempt does not replace a live connection.
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step).
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step), because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_03 Cached credentials, Rejected
 
@@ -91,7 +91,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Rejected, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Rejected, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -112,7 +112,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 - LC.080 is a charging station duty; the runner station boots after connecting.
 - Table 1 WARNING (p. 33): Accepted is meant only with a local list or cache; the case checks only the LC's answer.
 - S1 closes before step 3 so the refused attempt does not replace a live connection.
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step).
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before step 1 (the first offline step), because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_04 Profile 3 station with a valid client certificate
 
@@ -148,6 +148,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 | 11 |  | A raw TLS 1.2 ClientHello offering only DEFLATE compression; then one offering DEFLATE and null. | The first handshake is terminated with an alert (A00.FR.425); the second ServerHello selects null compression (A00.FR.424). |
 | 12 | The CSO name is set to "EVtivity Test": Universal on the admin page (Member Certificate Rules), EVtivity with SetVariables EVtivityLocalController.StationCertificateOrganization. | S1 connects with a certificate with O "EVtivity Test", then with one with O "Other CSO". | The first gets 101, the second is refused (A00.FR.404). |
 | 13 |  | Raw TLS 1.2 ClientHellos offering only TLS_RSA_WITH_AES_128_GCM_SHA256, then only TLS_RSA_WITH_AES_256_GCM_SHA384. | Each ServerHello selects that suite (A00.FR.421, RSA pair). |
+| 14 |  | Sends the websocket upgrade for /S1 as plain HTTP, without TLS. | No HTTP answer: the station port speaks only TLS (A00.FR.415). |
 
 **Validations**
 
@@ -155,11 +156,12 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- The LC serves profile 2 and profile 3 stations on one port, so it asks for a client certificate without requiring one; it completes the handshake and refuses the upgrade (HTTP 401) and closes. A00.FR.407 requires that the connection is terminated, which this checks.
+- Steps 2 and 3: the LC serves profile 2 and profile 3 stations on one port, so it asks for a client certificate without requiring one; it completes the TLS handshake, refuses the upgrade (HTTP 401) and closes. A00.FR.407 requires that the connection is terminated, which this checks.
 - A00.FR.401, 402, 411 to 414, 419, 422, 426 to 428 and 430 are charging station duties (the runner station meets them). A00.FR.406 and A00.FR.408 are RECOMMENDED. A00.FR.429 is a MAY (the LC does not accept an expired certificate, step 3).
+- A00.FR.420 (TLS without modifications) is not tested: a black-box test cannot show that an implementation follows the whole TLS standard. Every handshake of this case is made with an unmodified OpenSSL client or a ClientHello written to RFC 5246.
 - A00.FR.421 RSA pair (step 13): a CSMS needs two certificates to offer both pairs. The bench gives the LC an RSA 2048 station certificate beside the EC P-256 one (bootstrap stationTls.rsaCertificateFile and rsaKeyFile, both modes).
 - A00.FR.423 refusal branch: no TLS library the runner uses can offer a suite with primitives marked unsuitable (RC4, 3DES and NULL suites are not built into OpenSSL 3); step 10 checks what the LC negotiates.
-- A00.FR.404 (step 12): Universal mode sets the CSO name on the admin page (Member Certificate Rules), EVtivity mode through SetVariables EVtivityLocalController.StationCertificateOrganization on the own connection. A controller without that variable ends the run Pending (setting being added).
+- A00.FR.404 (step 12): Universal mode sets the CSO name on the admin page (Member Certificate Rules), EVtivity mode through SetVariables EVtivityLocalController.StationCertificateOrganization on the own connection.
 - Station upgrades are paced under the LC limit of 10 a minute per address; raw TLS probes send no HTTP request and do not count.
 
 ## TC_LC_D_05 Profile 3 relay with the LC client certificate
@@ -203,7 +205,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Accepted, then Pending, then Rejected. EVtivity: SetVariables on the own connection, so the CSMS comes online between the values until the own connection is back. Universal: the admin page Offline form while the CSMS stays offline.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Accepted, then Pending, then Rejected. EVtivity: SetVariables on the own connection, so the CSMS comes online between the values until the own connection is back. Universal: the admin page Offline form while the CSMS stays offline.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS, profile 3 set up (station client CA, LC client certificate).
 - Reusable state: RS-EV, RS-UN, RS-OFF(refused)
 
@@ -224,13 +226,14 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- OCPP 1.6 (extension): stops Pending before step 1 (the first offline step).
+- One run of this case covers the three LocalBootNotificationResponse values as steps 1 to 6 on one controller.
+- OCPP 1.6 (extension): stops Pending before step 1 (the first offline step), because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_07 CSMS returns and rejects
 
 | Field | Value |
 |---|---|
-| Requirements | LC.093 (4.1, p. 24); LC.094 (4.1, p. 24); Figure 7 (3.3.1, p. 20) |
+| Requirements | LC.093 (4.1, p. 24); LC.094 (4.1, p. 24); Figure 7 (4.1, p. 20) |
 | Purpose | When the CSMS returns for a station the LC admitted offline on cached credentials (profile 2) or its certificate (profile 3), the LC opens its connection with the credentials the station presented (LC.093); when the CSMS rejects it, the LC closes the station connection and removes its cached credentials (LC.094). |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2, 3 |
@@ -239,7 +242,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA; profile 3 runs set up the station client CA and the LC client certificate.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -249,16 +252,17 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 |---|---|---|---|
 | 1 | TC_LC_D_02 steps 1 and 2 (RS-CACHED, offline, S1 connects and its boot is answered Pending). Then comes online. |  | The LC opens /S1 with the credentials S1 presented on this connection: profile 2 the byte-identical Authorization header, profile 3 the LC client certificate (CN LC01). |
 | 2 | Answers the upgrade for /S1 with 401 (profile 3: 403). |  | The LC closes S1's websocket. |
-| 3 | Profile 2 only: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | S1 connects with pwA. | Refused (no 101): the credentials were removed from the cache. |
+| 3 | Profile 2 only: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | S1 connects with pwA. | The decrypted store holds no credentials of S1 (it held them after RS-CACHED), and S1 is refused (no 101). |
 
 **Validations**
 
-- The run ends within its time budget (300 s in EVtivity mode, 300 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (330 s in EVtivity mode, 330 s in Universal mode) plus 50 percent.
 
 **Notes**
 
+- Step 3 reads the store as TC_LC_B_04 does.
 - Profile 3 runs end after step 2: a certificate station has no cached password (LC.052 is profile 2).
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step.
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_08 CSMS returns, trigger accepted, boot forwarded
 
@@ -273,7 +277,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Pending, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA; profile 3 runs set up the station client CA and the LC client certificate.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -297,8 +301,8 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- Between rounds S1 closes and the CSMS goes offline again; the credentials stay cached (the LC refreshes them on each CSMS acceptance).
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step.
+- One run covers the three CSMS answers (Accepted, Pending, Rejected) as steps 1 to 9 on one controller. Between rounds S1 closes and the CSMS goes offline again; the credentials stay cached (the LC refreshes them on each CSMS acceptance).
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_09 Trigger rejected, the LC boots on behalf of the station
 
@@ -313,7 +317,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA; profile 3 runs set up the station client CA and the LC client certificate.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -333,7 +337,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - Step 4 window: the LC sends its Reset (LC.099) right after a non-Accepted answer, with no wait, so 3 s after an Accepted answer shows none follows.
-- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step.
+- OCPP 1.6 (extension): RS-CACHED runs, then the run stops Pending before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_D_10 Boot on behalf answered Rejected or Pending
 
@@ -348,7 +352,7 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (with Proxy the LC has no offline mode, IS-09), LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, LocalBootNotificationResponse Accepted, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA; profile 3 runs set up the station client CA and the LC client certificate.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -357,17 +361,18 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 | Step | CSMS | Charging Station | Expected result |
 |---|---|---|---|
 | 1 | RS-CACHED, then TC_LC_D_09 steps 1 to 3. Answers the LC's BootNotificationRequest with Rejected. |  | The LC sends ResetRequest(type Immediate) to S1. |
-| 2 | Profile 2: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | Answers ResetResponse(Accepted) and closes. | Profile 2: S1 connecting with pwA is refused (no 101): its credentials were removed from the cache. Profile 3: S1 answered the Reset. |
+| 2 | Profile 2: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | Answers ResetResponse(Accepted) and closes. | Profile 2: the decrypted store holds no credentials of S1 (it held them after RS-CACHED), and S1 connecting with pwA is refused (no 101). Profile 3: S1 answered the Reset. |
 | 3 | RS-CACHED, then TC_LC_D_09 steps 1 to 3. Answers the LC's BootNotificationRequest with Pending. |  | The LC sends ResetRequest(type Immediate) to S1. |
-| 4 | Profile 2: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | Answers ResetResponse(Accepted) and closes. | Profile 2: S1 connecting with pwA is refused (no 101): its credentials were removed from the cache. Profile 3: S1 answered the Reset. |
+| 4 | Profile 2: offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | Answers ResetResponse(Accepted) and closes. | Profile 2: the decrypted store holds no credentials of S1 (it held them after RS-CACHED), and S1 connecting with pwA is refused (no 101). Profile 3: S1 answered the Reset. |
 
 **Validations**
 
-- The run ends within its time budget (620 s in EVtivity mode, 620 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (680 s in EVtivity mode, 680 s in Universal mode) plus 50 percent.
 
 **Notes**
 
-- Each round starts with RS-CACHED (the CSMS online), because the previous round removed the credentials.
-- OCPP 1.6 (extension, Reset type Hard): RS-CACHED runs, then the run stops Pending before the first offline step.
+- Steps 2 and 4 read the store as TC_LC_B_04 does.
+- One run covers both CSMS answers (Rejected, Pending) as steps 1 to 4. Each round starts with RS-CACHED (the CSMS online), because the previous round removed the credentials.
+- OCPP 1.6 (extension, Reset type Hard): RS-CACHED runs, then the run stops Pending before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[D-cached-credentials-profile-3.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/D-cached-credentials-profile-3.md)
+[D-cached-credentials-profile-3.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/D-cached-credentials-profile-3.md)

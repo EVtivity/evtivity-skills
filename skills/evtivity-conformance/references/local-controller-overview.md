@@ -14,7 +14,7 @@ No release has published results yet. The results appear here with the next rele
 
 | Mode | Total | Not applicable | Applies |
 |---|---|---|---|
-| EVtivity mode | 63 | 2 | 61 |
+| EVtivity mode | 63 | 1 | 62 |
 | Universal mode | 63 | 15 | 48 |
 
 > **Note:**
@@ -40,6 +40,7 @@ The note covers OCPP 2.0.1 and 2.1 stations. Runs with OCPP 1.6 stations go beyo
 |---|---|
 | Passed | Every step checked a real condition and got the expected result. |
 | Not applicable | The test case does not apply in this mode, or the requirement is a duty of the station or the CSMS. It is not run and does not count as passed. |
+| Partly met | Only for a requirement: all its test cases passed, but the controller meets it only in part. The [Requirements](https://www.evtivity.com/docs/conformance/local-controller-requirements#partly-met) page gives the reason. |
 | Pending | The test case applies but did not run, or a step cannot run from outside the controller. |
 | Failed | A step got another result, a message broke its schema, or the case ran too long or could not finish. |
 
@@ -63,7 +64,7 @@ The [test cases](https://www.evtivity.com/docs/conformance/local-controller-test
 
 - [EVtivity Mode](https://www.evtivity.com/docs/conformance/local-controller-evtivity-mode): every test case and its result in EVtivity mode.
 - [Universal Mode](https://www.evtivity.com/docs/conformance/local-controller-universal-mode): every test case and its result in Universal mode.
-- [Requirements](https://www.evtivity.com/docs/conformance/local-controller-requirements): every item of the note with the test cases that cover it.
+- [Requirements](https://www.evtivity.com/docs/conformance/local-controller-requirements): every numbered requirement and variable of the note with the test cases that cover it, the reasons for **Partly met**, and the implementation statement.
 
 This site shows only the results of a published release. The GitHub release of the controller holds the full result files, with every step.
 

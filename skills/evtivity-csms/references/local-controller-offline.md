@@ -11,6 +11,9 @@ This page explains what you see in the CSMS while a site with a Local Controller
 When the connection between a site and the CSMS fails, the member stations keep charging through the controller:
 
 - **Authorization**: with the **Local Authorization List** function, the controller authorizes the RFID cards of its **Local Auth List**. With the **Authorization Cache** function, it also uses the answers the CSMS gave for RFID cards earlier.
+- **No authorization function**: with the function **Proxy** alone, the controller does not answer RFID cards. A driver can start only where the station itself allows it.
+- **Restarted stations**: a station that restarts during the outage waits and does not charge until the CSMS is back. This is the default. Set `LocalBootNotificationResponse` to `Accepted` to let it charge.
+- **OCPP 1.6 stations**: the controller closes the connection of an OCPP 1.6 station once the station's power limit is in force. The station then authorizes and stores its messages itself until the CSMS is back.
 - **Power sharing**: with a delegated panel, the controller keeps sharing the last budget the CSMS sent. See [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing).
 - **Transactions**: the controller stores the transaction messages of its members and sends them when the CSMS is reachable again.
 - **Session limits**: the session limits the CSMS set stay in force. On OCPP 2.1, a limit with a maximum offline duration stops applying once the outage is longer. See [Session Limits From the CSMS](https://www.evtivity.com/docs/csms/local-controller-how-it-works#session-limits-from-the-csms).
@@ -40,6 +43,19 @@ When a stored transaction message carries an RFID card the CSMS refuses, the CSM
 - When the station rejects the stop, the CSMS sends it again with the next message that carries the card.
 - A fleet RFID card used outside its charge scope or past a usage limit is handled by the payment rules of the session, not by this stop.
 
+## When the Controller's Storage Fills Up
+
+The controller uses up to 2048 MB for its store by default. That holds about 12 days of messages for 20 EVSEs that report every 10 seconds. When an outage lasts longer:
+
+- **At the limit**, the controller drops some of the meter updates of each transaction. It never drops the start or the end of a transaction. The stations stay connected, and the controller still stores new messages.
+- **When the gateway's disk is full**, the controller closes the connection of a station whose transaction message it cannot store, for 60 seconds at a time. The other stations stay connected, and the power limits stay in force.
+
+In EVtivity mode, the **Security** tab of the controller's own connection shows the security events `StoreQuotaHigh` (80 percent used), `TransactionEventDropped` and `TransactionEventNotStored`. In Universal mode, the **Store** row on the admin page **Status** page shows the size and how many meter updates were dropped.
+
+> **Warning:**
+>
+> Until the messages are delivered, the gateway holds the only copy of these transaction records. A power loss does not harm them, but a broken or stolen gateway loses them. Keep the gateway in a locked place, with free disk space well above 2048 MB.
+
 ## Held Transaction Messages
 
 When the CSMS refuses a transaction message of a member three times, the controller does not discard it. It holds the message and sends nothing more for it until you retry.
@@ -52,6 +68,8 @@ The controller page then shows, above the **Details** tab content, how many tran
 4. Click **Retry Held Messages** in the dialog.
 
 The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write` and a connected controller.
+
+To keep a record, open **Refused Messages** on the controller's admin page and click **Export JSON**. After an export, you can delete the exported messages there with the admin password. The controller cannot send deleted messages to the CSMS any more.
 
 ## Local Auth List of the Controller
 

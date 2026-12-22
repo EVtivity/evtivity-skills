@@ -71,14 +71,14 @@ No release has published results yet. The results appear here with the next rele
 | Test ID | Name | Status |
 |---|---|---|
 | TC_LC_E_01 | Sockets stay open with load balancing | Applies |
-| TC_LC_E_02 | Without load balancing the LC MAY close sockets | Applies |
+| TC_LC_E_02 | Functions Proxy: sockets stay open and stations are served | Applies |
 | TC_LC_E_03 | Status and availability: only the latest kept | Applies |
 | TC_LC_E_04 | TransactionEvent answered empty and stored | Applies |
 | TC_LC_E_05 | Other NotifyEvents within OfflineQueuingSeverity | Applies |
 | TC_LC_E_06 | Messages the LC handles locally | Applies |
 | TC_LC_E_07 | Everything else is not answered | Applies |
 | TC_LC_E_08 | Station replies to CSMS calls are not stored | Applies |
-| TC_LC_E_09 | Store full: only droppable events dropped (IS-10: The MAY of LC.140 is not taken. At the store quota the controller protects the messages it has stored: it drops none, refuses new offline stations and closes the stations it answers locally, so they keep their own messages.) | Not applicable |
+| TC_LC_E_09 | Store full: only droppable events dropped | Applies |
 | TC_LC_E_10 | Availability sent after a long outage | Applies |
 
 ### F - Restoring the CSMS connection

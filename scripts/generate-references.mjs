@@ -46,7 +46,13 @@ const OCTT = new Set([
   'OcttPics',
   'OcttResultsDate',
 ]);
-const LC = new Set(['LcConformanceSummary', 'LcConformanceResults', 'LcRequirementMatrix']);
+const LC = new Set([
+  'LcConformanceSummary',
+  'LcConformanceResults',
+  'LcRequirementMatrix',
+  'LcPartlyMet',
+  'LcImplementationStatement',
+]);
 
 /** Parse `key="value"` and `key='value'` attributes of a JSX tag. */
 export function parseAttrs(text) {
@@ -525,7 +531,9 @@ export function renderLc(name, attrs, { data, labels: L, octt: O }) {
         const value = r.applicability[mode];
         if (value === 'noDuty') return L.noDuty;
         if (/^IS-\d+$/.test(value)) return `${O.status.notApplicable} (${value})`;
-        const status = results === null ? null : O.status[results.modes[mode].requirements[r.id]];
+        const status =
+          O.status[results?.modes[mode].requirements[r.id]] ??
+          (r.partlyMet?.includes(mode) ? O.status.partlyMet : null);
         if (value === 'applies') return status ?? L.applies;
         const depends = value.match(/^per (IS-\d+)$/);
         const text = depends ? L.dependsOn.replace('{{item}}', depends[1]) : value;
@@ -543,11 +551,18 @@ export function renderLc(name, attrs, { data, labels: L, octt: O }) {
             ...modes.map((mode) => state(r, mode)),
           ]),
         ),
-        ...Object.entries(data.items)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([item, reason]) => `- ${item}: ${reason}`),
       ];
     }
+    case 'LcPartlyMet':
+      return table(
+        [L.requirement, L.reason],
+        data.partlyMet.map((p) => [p.requirements.join(', '), p.reason]),
+      );
+    case 'LcImplementationStatement':
+      return table(
+        ['Id', L.item, ...modes.map((mode) => L.modes[mode])],
+        data.statement.map((s) => [s.id, s.item, ...modes.map((mode) => s[mode])]),
+      );
     default:
       throw new Error(`unknown Local Controller component ${name}`);
   }

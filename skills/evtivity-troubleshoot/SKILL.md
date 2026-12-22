@@ -79,7 +79,7 @@ Then `docker compose up migrate` (watch it exit 0) and `docker compose up -d`.
 
 EVtivity never creates a station on its own. An unknown station gets HTTP 404 at the WebSocket upgrade.
 
-Confirm in the dashboard: open the station, Security tab, Security Event Log. `auth_failed` entries name the reason. Also `docker compose logs --tail 200 ocpp | grep -i <stationId>`.
+Confirm in the dashboard: open the station, Security tab, Security Event Log. **Authentication Failed** entries (`auth_failed` in the API) name the reason. Also `docker compose logs --tail 200 ocpp | grep -i <stationId>`.
 
 Check in this order:
 

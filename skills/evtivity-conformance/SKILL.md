@@ -19,7 +19,7 @@ EVtivity speaks OCPP 1.6, 2.0.1 and 2.1 on one WebSocket server. The OCTT CSMS s
 - Manual: send single OCPP commands to a station and read the answer and the message log.
 - Automated: run the built-in OCTT conformance runner, which follows the Open Charge Alliance OCTT test cases. Its results are not an OCA certification.
 
-The EVtivity Local Controller has its own suite, for the OCA note "Local Controllers in OCPP 2.x". It lives in the controller repository, not in the CSMS. Start at `references/local-controller-overview.md`. Never state a pass count unless `references/local-controller-evtivity-mode.md` or `references/local-controller-universal-mode.md` shows results of a release.
+The EVtivity Local Controller has its own suite, for the OCA note "Local Controllers in OCPP 2.x". It lives in the controller repository, not in the CSMS. Start at `references/local-controller-overview.md`. Never state a pass count unless `references/local-controller-evtivity-mode.md` or `references/local-controller-universal-mode.md` shows results of a release. A requirement can be **Partly met**: `references/local-controller-requirements.md` gives each reason.
 
 The OCTT result references are large (hundreds of test cases). Grep them for a test case or module instead of reading them whole, for example `grep -n 'TC_E_04' references/csms-ocpp21.md` or `grep -n -i 'not applicable' references/charging-station-ocpp21.md`.
 

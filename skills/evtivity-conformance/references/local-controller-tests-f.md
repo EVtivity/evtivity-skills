@@ -13,7 +13,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 | Requirements | LC.200 (4.3, p. 26) |
 | Purpose | When the CSMS connection is restored, the LC sends every stored and unsent station message to the CSMS (LC.200), each on its own station's connection, also for a station that left meanwhile. |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
-| Security profiles | 2 |
+| Security profiles | 2, 3 |
 | EVtivity mode | Applies |
 | Universal mode | Applies |
 
@@ -30,17 +30,18 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 | 1 | Goes offline: refused. RS-OFF reached by a StatusNotificationRequest probe of S1. | S1, S2 and S3 in turn each send StatusNotificationRequest EVSE 1 Available, TransactionEventRequest Started (seqNo 0), NotifyEventRequest (variable Problem), StatusNotificationRequest EVSE 1 Occupied, TransactionEventRequest Updated (seqNo 1), TransactionEventRequest Ended (seqNo 2), interleaved station by station. | Each answered with an empty response {}. |
 | 2 |  | S3 closes its socket. | S3 is closed before the CSMS returns. |
 | 3 | Comes back; the LC reopens /S1 and /S2. | S1 and S2 each send a NotifyEventRequest drain barrier. | On /S1 and /S2 before the barrier: the station's last StatusNotificationRequest (EVSE 1 Occupied) once, and its TransactionEvent and NotifyEvent requests in the order sent, none twice, none missing, none on another station's socket. |
-| 4 |  | S3 reconnects with pwX (the CSMS is online and accepts it); sends a drain barrier. | The same for S3 on its new /S3, at the latest after it reconnected (interpretation item). |
+| 4 |  | S3 reconnects (profile 2 with pwX, profile 3 with its client certificate; the CSMS is online and accepts it) and sends a drain barrier. | The same for S3 on its new /S3, at the latest after it reconnected (interpretation item). |
 
 **Validations**
 
 - No frame on any connection breaks the strict schema of its version.
-- The run ends within its time budget (410 s in EVtivity mode, 530 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (560 s in EVtivity mode, 680 s in Universal mode) plus 50 percent.
 
 **Notes**
 
+- Interpretation item: for S3, which left before the CSMS returned, the stored messages arrive at the latest when S3 reconnects. LC.200 names no such exception, so it is published as Partly met with the reason (docs/conformance/oca-v1.0.md).
 - Order reading: the order is checked among the messages the note says to store in full (TransactionEvent, NotifyEvent, LC.121, LC.122). A StatusNotificationRequest is kept as the most recent per EVSE and connector (LC.120); the note gives it no position among the others, so only its presence, once, is checked.
-- OCPP 2.1 Edition 2 Part 2, E04.FR.02 and E12.FR.02: "The Charging Station MUST send queued TransactionEventRequest messages" (no order across message types). Part 2, E. Transactions 1.3.2 Sequence numbers: "TransactionEventRequest messages may arrive in the CSMS in a different order from the one in which the transaction events occurred at the Charging Station", which the seqNo field resolves. The per-station order among stored TransactionEvent and NotifyEvent messages is still checked.
+- Texts relied on for the order reading (strict order only if the note or OCPP asks for it; neither does): the note, LC.200 (4.3, p. 26): "LC SHALL send all stored and unsent CS messages to CSMS." (no order). OCPP 2.1 Edition 2 Part 2, E04.FR.02 and E12.FR.02: "The Charging Station MUST send queued TransactionEventRequest messages" (no order across message types). Part 2, E. Transactions 1.3.2 Sequence numbers: "TransactionEventRequest messages may arrive in the CSMS in a different order from the one in which the transaction events occurred at the Charging Station", which the seqNo field resolves. The per-station order among stored TransactionEvent and NotifyEvent messages is still checked.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_F_02 TransactionEvent retried after a CALLERROR
@@ -56,7 +57,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09); OCPPCommCtrlr.MessageAttempts[TransactionEvent] 3, MessageAttemptInterval[TransactionEvent] 2, MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageAttempts 3, MessageAttemptInterval 60 s, MessageTimeout 30 s): the waits below scale with them.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache; OCPPCommCtrlr.MessageAttempts[TransactionEvent] 3, MessageAttemptInterval[TransactionEvent] 2, MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageAttempts 3, MessageAttemptInterval 60 s, MessageTimeout 30 s): the waits below scale with them.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -78,7 +79,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 - Waits are measured from the time the CSMS sent its CALLERROR: 1 x interval, then 2 x interval (E13.FR.03).
 - Timing allowances: "not before" 150 ms (timer granularity); "not much later" 3 s + 10 percent of the wait.
-- docs/architecture.md (Offline Queue) keeps a refused TransactionEvent held instead of discarding it and sends it again only when the CSMS asks; black box, a held event is not sent again, so step 4 checks only what the CSMS sees.
+- After the last attempt the LC takes the message out of the queue (E13.FR.04). It keeps a copy for the operator and sends it again only when the CSMS or the operator asks for it: a new request, not a retry.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_F_03 TransactionEvent retried after a timeout
@@ -94,7 +95,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09); OCPPCommCtrlr.MessageAttempts[TransactionEvent] 3, MessageAttemptInterval[TransactionEvent] 2, MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageAttempts 3, MessageAttemptInterval 60 s, MessageTimeout 30 s): the waits below scale with them.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache; OCPPCommCtrlr.MessageAttempts[TransactionEvent] 3, MessageAttemptInterval[TransactionEvent] 2, MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageAttempts 3, MessageAttemptInterval 60 s, MessageTimeout 30 s): the waits below scale with them.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -116,7 +117,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 - Waits are measured from the previous send: the timeout, then the E13.FR.03 wait of interval x transmissions so far. The Updated may follow once the third send timed out (EVtivity 3 s, Universal 30 s).
 - Timing allowances: "not before" 150 ms (timer granularity); "not much later" 3 s + 10 percent of the wait.
-- docs/architecture.md (Offline Queue) keeps a refused TransactionEvent held instead of discarding it and sends it again only when the CSMS asks; black box, a held event is not sent again, so step 4 checks only what the CSMS sees.
+- After the last attempt the LC takes the message out of the queue (E13.FR.04). It keeps a copy for the operator and sends it again only when the CSMS or the operator asks for it: a new request, not a retry.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_F_04 Other requests dropped after a timeout
@@ -132,7 +133,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09); OCPPCommCtrlr.MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageTimeout 30 s).
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache; OCPPCommCtrlr.MessageTimeout[Default] 3, WebSocketPingInterval 5. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageTimeout 30 s).
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -167,7 +168,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (offline admission with cached credentials and offline answers; with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (offline admission with cached credentials and offline answers). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -189,4 +190,4 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 - No requirement of v1.0 covers persistence across a restart; the result is an extension result.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
-[F-restoring.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/F-restoring.md)
+[F-restoring.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/F-restoring.md)

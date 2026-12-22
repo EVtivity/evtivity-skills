@@ -97,7 +97,7 @@ Offline, the CSMS stores the hash, writes the same password and URL to the simul
 
 - Log: `Started simulator: SIM-001`. No line for minutes: check `enabled` and `targetUrl` on `GET /v1/css/stations/SIM-001`.
 - `GET /v1/stations/$STA` shows `isOnline: true` and `onboardingStatus: "accepted"`. The station page shows a **Simulate** tab.
-- Still offline: the **Security** tab and `GET /v1/stations/$STA/security-logs` show `auth_failed` with the reason. Then evtivity-troubleshoot.
+- Still offline: the **Security** tab shows **Authentication Failed** and `GET /v1/stations/$STA/security-logs` shows `auth_failed`, each with the reason. Then evtivity-troubleshoot.
 
 ## 3. Prepare a driver token and pricing
 

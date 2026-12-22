@@ -12,13 +12,9 @@ EVtivity does not auto-create station records when an unknown station tries to c
 
 - The station's **identifier** (the OCPP charge point ID, often printed on a label, e.g. `CS-001`).
 - The station's **OCPP version**: 1.6, 2.0.1 or 2.1.
-- The **security profile** the station is configured for:
-  - No Auth: no auth (lab/dev only)
-  - Basic Auth: HTTP Basic auth over plain WebSocket
-  - TLS + Basic Auth: HTTP Basic auth over WSS (TLS)
-  - Mutual TLS: client certificate
+- The **security profile** the station is configured for: No Auth, Basic Auth, TLS + Basic Auth or Mutual TLS. See [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles).
 - For Basic Auth and TLS + Basic Auth: a **password** for the station to authenticate with.
-- For Mutual TLS: a **client certificate** signed by the CSMS's trusted CA.
+- For Mutual TLS: a **client certificate** that the CSMS has registered for the station. A new station gets it after it first connects with TLS + Basic Auth.
 - The site you want the station assigned to (optional but recommended for site-level pricing, load management, and reports).
 
 ## Step 1: Create the station record
@@ -91,16 +87,9 @@ Open the **Security** tab on the station detail page, click **Change Password**,
 
 You can also click **Rotate Credentials** on the same tab while the station is online. The CSMS generates a fresh 20-character random password and sends it to the station: `SetVariables(SecurityCtrlr.BasicAuthPassword)` for OCPP 2.1, `ChangeConfiguration(AuthorizationKey)` for OCPP 1.6. It waits up to 35 seconds for the station to accept and saves the new hash only on success. The Security Event Log on the same tab records the rotation.
 
-To move a connected station to a higher security profile later, see [Changing the security profile](https://www.evtivity.com/docs/csms/stations#changing-the-security-profile).
+To move a connected station to a higher security profile later, see [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change).
 
-For Mutual TLS:
-
-1. Issue a client certificate signed by the CSMS's trusted CA.
-2. Install the cert and private key on the station.
-3. The station presents the certificate at the WSS handshake.
-4. The CSMS's auth middleware validates the cert against the configured CA chain.
-
-The station record needs `securityProfile: 3` and the cert info appears under **Certificates** on the station detail page after the first successful connection.
+For Mutual TLS, start the station with TLS + Basic Auth. The CSMS accepts only a client certificate that it has registered for the station, and the station requests it over that first connection. Then follow [For Mutual TLS](https://www.evtivity.com/docs/csms/security-profile-change#for-mutual-tls).
 
 ## Step 3: Point the station at the CSMS
 
@@ -147,7 +136,7 @@ If another operator changed the station first (for example rejected it while you
 
 ## Common issues
 
-**Station retries forever, never connects.** The auth middleware is rejecting it. Check the **Security Event Log** on the station's **Security** tab (after creation) for `auth_failed` events. The most common causes:
+**Station retries forever, never connects.** The auth middleware is rejecting it. Check the **Security Event Log** on the station's **Security** tab (after creation) for **Authentication Failed** entries. The most common causes:
 
 - Station ID mismatch — the URL path doesn't match what you registered. The path is case-sensitive.
 - Wrong password — for Basic Auth and TLS + Basic Auth.
@@ -165,5 +154,5 @@ If another operator changed the station first (for example rejected it while you
 ## Next steps
 
 - [Station Management](https://www.evtivity.com/docs/guides/station-management) for the connector status model and operational state.
-- [Security profiles](https://www.evtivity.com/docs/configuration/authentication) for choosing between No Auth through Mutual TLS.
+- [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) for choosing between No Auth through Mutual TLS.
 - [Load management](https://www.evtivity.com/docs/csms/load-management) and [Pricing](https://www.evtivity.com/docs/csms/pricing) for site-level configuration that applies once the station is online.

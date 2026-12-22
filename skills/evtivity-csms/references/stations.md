@@ -23,7 +23,7 @@ The list shows each station's connectors as icons. For a station with [units](#u
 3. Enter the station ID (must match the identity the station uses when connecting via OCPP).
 4. Select the OCPP protocol version (1.6, 2.0.1 or 2.1). It must match the version the station offers when it connects. See [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings#ocpp-201-stations) for what OCPP 2.0.1 stations do not support.
 5. Assign a site, vendor, and model.
-6. Set the security profile (No Auth through Mutual TLS).
+6. Set the [security profile](https://www.evtivity.com/docs/csms/security-profiles).
 7. Add EVSEs and connectors with their power ratings and connector types.
 8. For one OCPP station built from several charger boxes, such as a master with extenders, check **This station has multiple physical units** (see [Units](#units)). The checkbox shows only while **Enable Station Units** is on in [Settings](https://www.evtivity.com/docs/csms/settings).
 9. Click **Create**.
@@ -117,14 +117,7 @@ When the whole station is unavailable (disabled, installing firmware, failed fir
 
 ## Security Profiles
 
-| Profile | Authentication | Transport |
-|---------|---------------|-----------|
-| No Auth | None | ws:// (unencrypted) |
-| Basic Auth | Basic Auth (password) | ws:// |
-| TLS + Basic Auth | Basic Auth (password) | wss:// (TLS) |
-| Mutual TLS | Client certificate | wss:// (mutual TLS) |
-
-Mutual TLS stations do not require a password. The station presents a client certificate for authentication.
+The security profile sets how a station proves who it is, whether its connection is encrypted, and whether it checks the CSMS. The four profiles are No Auth, Basic Auth, TLS + Basic Auth and Mutual TLS. See [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) for what each one protects and which one to use.
 
 ### Station passwords
 
@@ -144,23 +137,11 @@ The CSMS keeps station passwords out of its logs. The OCPP message log (requests
 
 ### Failed login throttling
 
-After 5 wrong passwords for one station within 60 seconds, the OCPP server refuses that station for 60 seconds. It answers HTTP 429 with a `Retry-After` header and does not check the password. A station with a wrong password therefore cannot slow down the connections of other stations. The connection log on the station **Security** tab records each refusal as `auth_failed` with the reason `Too many failed password attempts`. A station whose last successful login is still cached connects during the lockout. A successful login clears the count. Each OCPP server process keeps its own count.
+After 5 wrong passwords for one station within 60 seconds, the OCPP server refuses that station for 60 seconds. It answers HTTP 429 with a `Retry-After` header and does not check the password. A station with a wrong password therefore cannot slow down the connections of other stations. The connection log on the station **Security** tab records each refusal as **Authentication Failed** with the reason `Too many failed password attempts`. A station whose last successful login is still cached connects during the lockout. A successful login clears the count. Each OCPP server process keeps its own count.
 
 ### Changing the security profile
 
-For an offline station, the new profile is saved directly. Configure the station to match on site.
-
-For an online station, the CSMS upgrades the station over OCPP:
-
-- **OCPP 2.1:** the CSMS writes a new network connection profile with the higher profile (`SetNetworkProfile`), puts it first in `NetworkConfigurationPriority`, and resets the station when idle. Moving from `ws://` to TLS uses the CSMS TLS address in `OCPP_STATION_TLS_URL`. The station must already trust the CSMS server certificate, and for Mutual TLS it must hold a client certificate, or it rejects the change.
-- **OCPP 2.0.1:** the CSMS asks for the **Network Interface** the station uses for the new profile: **Wired 0** (the default) to **Wired 3**, or **Wireless 0** to **Wireless 3**. It then writes a new network connection profile (`SetNetworkProfile`) with the address the station connects on now, or with `OCPP_STATION_TLS_URL` when moving from `ws://` to TLS, and with the station's message timeout (30 seconds when the station does not report one). From No Auth, the CSMS first sets the station password. It puts the new profile first in `NetworkConfigurationPriority` and resets the station when idle. The same certificate requirements as for OCPP 2.1 apply.
-- **OCPP 1.6:** the CSMS sets `SecurityProfile` with `ChangeConfiguration` and resets the station.
-
-The new profile shows as pending until the station reconnects with it. Until then the station can still connect with its current profile, so a failed upgrade does not lock it out. A station that cannot connect with the new settings falls back to its previous connection, and the upgrade stays pending. After the station connects with the new profile, the CSMS rejects the old one. Select the current profile to cancel a pending upgrade.
-
-Through the API, an upgrade of a connected OCPP 2.0.1 station needs `ocppInterface` (`Wired0` to `Wired3`, `Wireless0` to `Wireless3`) in `PATCH /v1/stations/{id}` or `PATCH /v1/css/stations/{stationId}`. Without it the API answers `400 VALIDATION_ERROR`. The CSMS records the address a station connects on at each connection. Until it has one, the upgrade answers `400 STATION_ENDPOINT_URL_UNKNOWN` (see [Error Codes](https://www.evtivity.com/api-reference/error-codes#sites-stations)).
-
-OCPP does not allow lowering the security profile of a connected station. Lower profiles are disabled while the station is online. To downgrade, take the station offline, change the profile, and reconfigure the station on site.
+Change the profile under **Change profile** on the station's **Security** tab. A connected station takes the new profile over OCPP. An offline station must be set to match on site. See [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change) for the preparation, the steps, the differences between OCPP versions, and what to do when the station does not come back.
 
 ## Units
 
@@ -231,7 +212,7 @@ The header shows the online badge, the station status badge, and the **Enable St
 
 ### Details
 
-Edit station metadata: name, vendor, model, site assignment, security profile, and password. The station's OCPP connection URL is displayed for configuration reference.
+Edit station metadata: name, vendor, model, and site assignment. Change the security profile and the password on the **Security** tab. The station's OCPP connection URL is displayed for configuration reference.
 
 After the station first boots, its model is the one it reports and cannot be edited here, and so is its serial number when the station reports one. A station that boots without a serial number keeps the field editable, so you can type it from the label. Before the first boot both are editable. The edit form says when the station reports these values. The API answers a change with 409 `STATION_REPORTED_FIELD_LOCKED`.
 

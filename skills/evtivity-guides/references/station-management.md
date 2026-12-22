@@ -103,16 +103,7 @@ Images are stored in S3.
 
 ## Security Profiles
 
-EVtivity supports four OCPP security profiles:
-
-| Profile | Description |
-|---|---|
-| No Auth | No security. Plain WebSocket (`ws://`). |
-| Basic Auth | Basic authentication. Station sends a password in the WebSocket handshake. |
-| TLS + Basic Auth | TLS with server certificate. Encrypted connection (`wss://`). |
-| Mutual TLS | Both server and station present certificates. |
-
-Configure the security profile per station. TLS + Basic Auth and Mutual TLS require certificate management.
+Every station has one of four OCPP security profiles: No Auth, Basic Auth, TLS + Basic Auth or Mutual TLS. See [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) to choose one, and [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change) to move a station to another one.
 
 Change a station password on the station's **Security** tab, or with `POST /v1/stations/{id}/credentials`. For a connected station, the CSMS stores the new password only after the station accepts it. See [Station passwords](https://www.evtivity.com/docs/csms/stations#station-passwords).
 

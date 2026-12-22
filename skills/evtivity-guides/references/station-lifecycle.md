@@ -54,4 +54,4 @@ The connector stays at `Occupied` the entire time the cable is plugged in. After
 
 - [Station Management](https://www.evtivity.com/docs/guides/station-management) - full status enum reference and connector state model.
 - [Station Onboarding](https://www.evtivity.com/docs/guides/station-onboarding) - registering a new station so it can join the network.
-- [Authentication](https://www.evtivity.com/docs/configuration/authentication) - security profiles from No Auth through Mutual TLS.
+- [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) - what No Auth through Mutual TLS protect, and which one to use.

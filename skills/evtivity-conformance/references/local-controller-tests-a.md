@@ -15,7 +15,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "LC IS RECOMMENDED to create a websocket connection to CSMS with its own identity that CSMS can use to configure and control the LC. (LC.010, p. 20)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "LC IS RECOMMENDED to create a websocket connection to CSMS with its own identity that CSMS can use to configure and control the LC. (LC.010, p. 20)" |
 
 **Before**
 
@@ -48,7 +48,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "LC.011 condition: "LC.010 AND ..." (p. 21): the rows that build on LC.010." |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "LC.011 condition: "LC.010 AND ..." (p. 21): the rows that build on LC.010." |
 
 **Before**
 
@@ -114,7 +114,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "LC.010 AND If LC receives a BootNotificationResponse with status = Rejected on its own connection to CSMS: LC SHALL disconnect all websocket connections to CSMS and not open any new websockets to CSMS until a BootNotificationResponse has been received that is not Rejected. (LC.015, p. 21)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "LC.010 AND If LC receives a BootNotificationResponse with status = Rejected on its own connection to CSMS: LC SHALL disconnect all websocket connections to CSMS and not open any new websockets to CSMS until a BootNotificationResponse has been received that is not Rejected. (LC.015, p. 21)" |
 
 **Before**
 
@@ -127,20 +127,20 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Step | CSMS | Local Controller | Charging Station | Expected result |
 |---|---|---|---|---|
 | 1 | Restarts the controller (docker restart) and holds its answer to the own BootNotificationRequest until S1 and S2 are relayed (RS-ON), then answers Rejected (interval 10). | Reconnects after the restart and sends BootNotificationRequest. |  | The LC closes /S1 and /S2 at the CSMS. |
-| 2 |  |  | S3 connects to the LC. | No upgrade for any station path reaches the CSMS until the next own BootNotificationRequest (window: the 10 s interval, bounded at 30 s). |
-| 3 | Answers Accepted. | Sends BootNotificationRequest again. | S1, S2 and S3 reconnect where their sockets closed. | An upgrade per station path with its own Authorization header; each is relayed. |
+| 2 | Answers the next own BootNotificationRequest Rejected again. |  | S3 connects to the LC, and again after the second Rejected. | No upgrade for any station path reaches the CSMS until the third own BootNotificationRequest (two windows of the 10 s interval, each bounded at 30 s). |
+| 3 | Answers Pending, now and later. | Sends BootNotificationRequest again. | S1, S2 and S3 reconnect where their sockets closed. | An upgrade per station path with its own Authorization header; each is relayed. |
 | 4 | A fresh container whose first own boot is answered Rejected, then Accepted; the member list follows the Accepted boot (RS-EV). |  | S1 connects during the Rejected window, and again after Accepted where its socket closed. | As steps 2 and 3. |
 
 **Validations**
 
-- The run ends within its time budget (330 s in EVtivity mode, 330 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (360 s in EVtivity mode, 360 s in Universal mode) plus 50 percent.
 
 **Notes**
 
 - Window arithmetic, steps 2 and 4: the window opens at the Rejected answer and ends at the next own BootNotificationRequest, due after the 10 s interval; the bound is 10 s + 20 s for the reconnect.
 - LC.015 makes the LC close its CSMS sockets; whether the station sockets stay open is not stated, so step 3 reconnects a station only where its socket closed.
-- The LC boots once per process start (as a charging station does after power-up, OCPP B01) and only continues after a reconnect, so the case restarts the container instead and holds the boot answer until the stations are relayed, which keeps the expected result of step 1 meaningful (the boot is sent once per start, OCPP B01).
-- The own connection itself is how the LC sends the next boot; it is not counted as a "new websocket" of step 2.
+- The LC boots once per process start (as a charging station does after power-up, OCPP B01) and only continues after a reconnect, so closing the own connection triggers no new boot. The case restarts the container instead and holds the boot answer until the stations are relayed, which keeps the expected result of step 1 meaningful.
+- The own connection itself is how the LC sends the next boot; it is not counted as one of the CSMS sockets the LC closes or a "new websocket" of step 2 (interpretation register, LC.015).
 
 ## TC_LC_A_05 Own BootNotification Pending
 
@@ -151,7 +151,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "LC.010 AND If LC receives a BootNotificationResponse with status = Pending on its own connection to CSMS: This SHALL NOT affect connections from CSs to LC or from LC to CSMS other than LC’s own connection to CSMS. (LC.016, p. 21)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "LC.010 AND If LC receives a BootNotificationResponse with status = Pending on its own connection to CSMS: This SHALL NOT affect connections from CSs to LC or from LC to CSMS other than LC’s own connection to CSMS. (LC.016, p. 21)" |
 
 **Before**
 
@@ -175,7 +175,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- The LC boots once per process start (OCPP B01) and only continues after a reconnect, so the case restarts the container and holds the boot answer until S1 is relayed (the boot is sent once per start, OCPP B01).
+- The LC boots once per process start (OCPP B01) and only continues after a reconnect, so closing the own connection triggers no new boot. The case restarts the container and holds the boot answer until S1 is relayed.
 - The CSMS keeps answering Pending (each boot follows the 10 s interval) until steps 2 to 4 are done, so they run while the own connection is Pending.
 
 ## TC_LC_A_06 Active management: updates and credentials
@@ -183,7 +183,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Field | Value |
 |---|---|
 | Requirements | LC.017 (4.1, p. 21); Section 3, second assumption (3, p. 3) |
-| Purpose | Security updates reach the LC and its credentials can be changed, through the own connection (EVtivity mode) or the separate channel, the admin page (Universal mode). |
+| Purpose | An update request reaches the LC and goes to the host updater, and the LC credentials can be changed. EVtivity mode: the update over the own connection, the credentials in the bootstrap file on the host with a restart. Universal mode: both on the admin page. |
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
@@ -209,6 +209,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
+- The case checks the update request and its status report. It installs no update.
 - The host updater (a host service outside the container, docs/operators/updates.md) is played by the runner: it reads request.json and appends a status line to status.jsonl.
 
 ## TC_LC_A_07 Protection of keys and stored secrets
@@ -276,6 +277,10 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 - The run ends within its time budget (200 s in EVtivity mode, 200 s in Universal mode) plus 50 percent.
 
+**Notes**
+
+- LC.019 asks for a DNS name that matches OcppLcUrl and is unique to this LC. The case checks the match. Uniqueness depends on the address the operator assigns and is not tested.
+
 ## TC_LC_A_09 Smart charging reporting
 
 | Field | Value |
@@ -285,7 +290,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "When LC supports local load-balancing AND LC receives a GetBaseReportRequest on its own websocket connection to CSMS: LC SHALL report SmartChargingCtrlr.Enabled as true and LocalController.Functions SHALL contain "LocalLoadBalancing". (LC01.FR.010, p. 27)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "When LC supports local load-balancing AND LC receives a GetBaseReportRequest on its own websocket connection to CSMS: LC SHALL report SmartChargingCtrlr.Enabled as true and LocalController.Functions SHALL contain "LocalLoadBalancing". (LC01.FR.010, p. 27)" |
 
 **Before**
 
@@ -306,6 +311,8 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
+- Interpretation item: step 1 reads "supports" as "the build supports it", so Enabled is true and the function is offered while it is not active.
+
 ## TC_LC_A_10 Authorization Cache reporting
 
 | Field | Value |
@@ -315,7 +322,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "When LC receives a GetBaseReportRequest on its own websocket connection to CSMS AND LC supports an authorization cache: LC SHALL report AuthCacheCtrlr.Available as true. (LC02.FR.010, p. 28)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "When LC receives a GetBaseReportRequest on its own websocket connection to CSMS AND LC supports an authorization cache: LC SHALL report AuthCacheCtrlr.Available as true. (LC02.FR.010, p. 28)" |
 
 **Before**
 
@@ -344,7 +351,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1 |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "When LC receives a GetBaseReportRequest on its own websocket connection to CSMS AND LC supports a local authorization list: LC SHALL report LocalAuthListCtrlr.Available as true. (LC02.FR.100, p. 28)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "When LC receives a GetBaseReportRequest on its own websocket connection to CSMS AND LC supports a local authorization list: LC SHALL report LocalAuthListCtrlr.Available as true. (LC02.FR.100, p. 28)" |
 
 **Before**
 
@@ -364,4 +371,4 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 - The run ends within its time budget (210 s in EVtivity mode, 210 s in Universal mode) plus 50 percent.
 
-[A-own-connection.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/A-own-connection.md)
+[A-own-connection.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/A-own-connection.md)

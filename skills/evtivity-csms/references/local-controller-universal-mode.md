@@ -24,7 +24,7 @@ A new controller starts in Universal mode. The other mode, **EVtivity mode**, le
 | Panel layout | Entered on the admin page: the full tree with phases | The delegated panel, sent by the CSMS |
 | Budget | Fixed: the capacity of the top of the layout | Sent by the CSMS, following the rest of the site |
 | Offline RFID cards | Authorization Cache | Authorization Cache and Local Authorization List |
-| Messages the CSMS refuses | Kept, to retry or export on the admin page | Kept, reported to the CSMS and retried from there |
+| Messages the CSMS refuses | Kept, to send again, export or delete on the admin page | Kept, reported to the CSMS and retried from there |
 | Controller updates | Started on the admin page | Sent by the CSMS |
 | What the CSMS sees | Only the stations | The stations and the controller |
 
@@ -106,13 +106,17 @@ On the same page, **Profile 3 stations** names the stations that sign in only wi
 
 ![The Members page showing admission by the stations of the panel layout, four station identities and two profile 3 stations.](https://www.evtivity.com/screenshots/csms/lc-admin-members.png)
 
-## Turn On Offline Authorization
+## Set Offline Authorization
 
-A new controller only relays messages: its **Controller functions** are `Proxy`. To authorize RFID cards while the CSMS is unreachable:
+A new controller starts with the **Controller functions** set to `AuthorizationCache`: an RFID card that the CSMS accepted at any station of the site also works while the CSMS is unreachable. It works until the expiry date the CSMS gave, or for 24 hours. A card blocked during that time still works until then. Other cards are refused.
+
+To change it:
 
 1. Click **Offline**.
-2. In **Controller functions**, enter `AuthorizationCache`. When a panel layout is stored, `LocalLoadBalancing` is already there: keep it.
+2. In **Controller functions**, enter `AuthorizationCache`, or `Proxy` for no answer to RFID cards during an outage. When a panel layout is stored, `LocalLoadBalancing` is already there: keep it.
 3. Click **Save**.
+
+With each function, the controller stores the transaction messages and sends them later. See [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline).
 
 ![The Offline page with the controller functions and the offline settings.](https://www.evtivity.com/screenshots/csms/lc-admin-offline.png)
 
@@ -281,7 +285,7 @@ For the most power on each station, have your CSMS send station maximums below t
 | Page | What it does |
 |---|---|
 | **Certificate** | Uploads a new server certificate and key. It must match, be valid now and name the controller's station address host. A second form takes an RSA certificate: see [Add an RSA Server Certificate](#add-an-rsa-server-certificate). The same page sets up certificate sign-in for stations: see [Set Up Certificate Sign-In for Stations](#set-up-certificate-sign-in-for-stations). |
-| **Held Messages** | Lists the transaction messages the CSMS refused. **Retry** sends them again, **Export JSON** saves them. They are never deleted. |
+| **Refused Messages** | Lists the transaction messages the CSMS refused after every attempt. **Send Again** sends them again, **Export JSON** saves them. After an export, **Delete Exported Messages** deletes the exported ones. |
 | **Updates** | Requests a controller update by image digest (`repository@sha256:digest`). It installs when no station charges, through the update helper on the gateway. |
 | **Mode** | Switches to EVtivity mode. The controller restarts once no station charges, or at once when you force it. A `mode` in the bootstrap file fixes the mode, and the page then cannot switch it. |
 | **Audit Log** | Lists the newest 10,000 sign-ins and changes, and the newest 2,000 failed sign-ins. |

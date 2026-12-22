@@ -138,7 +138,7 @@ Confirm: the station list shows the station online after the charger connects. O
 - **Disable Station** sends ChangeAvailability(Inoperative). Running sessions continue. It survives reboots until **Enable Station**, which also clears a failed firmware install.
 - API: `POST /v1/stations/<id>/approve`, `PATCH /v1/stations/<id>` with `{"availability":"unavailable"}` or `"available"` (`faulted` is computed and rejected with 400). Read `statusReason` and `reportedStatus` to learn why a station is unavailable or faulted.
 - A critical security event auto-disables a station when `security.autoDisableOnCritical` is on (default). Commands to an offline station return `202 COMMAND_QUEUED` and run on reconnect.
-- Security tab: rotate the password or raise the security profile. Lowering the profile of an online station is refused.
+- Security profiles and how to change one: `references/security-profiles.md`, `references/security-profile-change.md`. Lowering the profile of an online station is refused.
 
 ```bash
 curl -s "$EVTIVITY_API/v1/stations?onboardingStatus=pending" "${auth[@]}"
@@ -195,7 +195,7 @@ Confirm: push history per station (Accepted, Rejected, Failed), the Load Mgmt po
 
 ### Other pages (`references/more-workflows.md`)
 
-Maintenance windows, reservations, Local Controllers, notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read `references/more-workflows.md` for the steps and the rules that trip agents, then the page reference from the Router.
+Maintenance windows, reservations, Local Controllers, notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read that file for the steps and rules, then the page reference from the Router.
 
 ## References
 

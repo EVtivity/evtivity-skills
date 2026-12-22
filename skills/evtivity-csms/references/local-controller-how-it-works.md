@@ -33,10 +33,10 @@ Example: a panel with a 200 A breaker at 230 V per phase, three-phase, at 80 per
 
 ![The CSMS link drops, the stations keep charging with RFID cards checked by the controller and power shared within the last budget, the controller stores each station's transaction messages in order, and when the link is back it sends them in their original order and keeps any message the CSMS refuses.](https://www.evtivity.com/images/docs-lc-offline.png)
 
-1. The connection to the CSMS drops. The stations stay connected to the controller.
+1. The connection to the CSMS drops. OCPP 2.0.1 and 2.1 stations stay connected to the controller. OCPP 1.6 stations continue on their own.
 2. Drivers start with their RFID cards. The controller checks each card against its Authorization Cache and, in EVtivity mode, its Local Authorization List. Power sharing goes on within the last budget.
 3. The controller stores every transaction message of each station, in order.
-4. When the connection is back, the controller sends the stored messages of each station in their original order, with the station's own times. A message the CSMS refuses three times is held, never deleted.
+4. When the connection is back, the controller sends the stored messages of each station in their original order, with the station's own times. A message the CSMS refuses three times is held until you send it again.
 
 ## Session Limits From the CSMS
 
@@ -164,8 +164,8 @@ Never let a weak sign-in through. These rules apply to stations that sign in wit
 Keep charging and keep every message.
 
 - **Charging goes on.** RFID cards are checked on site, and power sharing goes on within the last budget.
-- **No message is lost.** Transaction messages are stored and sent in their original order, per station. A restart, an update or a mode switch drops none.
-- **Refused messages are held.** A message the CSMS refuses three times is kept until you retry it. In EVtivity mode the CSMS shows it. See [Held Transaction Messages](https://www.evtivity.com/docs/csms/local-controller-offline#held-transaction-messages). In Universal mode the admin page shows it, to retry or export.
+- **Every start and end of a transaction is kept.** Transaction messages are stored and sent in their original order, per station. A restart, an update or a mode switch drops none. Only when the store is full does the controller drop some meter updates. See [When the Controller's Storage Fills Up](https://www.evtivity.com/docs/csms/local-controller-offline#when-the-controllers-storage-fills-up).
+- **Refused messages are held.** A message the CSMS refuses three times is kept until you retry it. In EVtivity mode the CSMS shows it. See [Held Transaction Messages](https://www.evtivity.com/docs/csms/local-controller-offline#held-transaction-messages). In Universal mode the admin page shows it, to send again, export or delete.
 
 ### Power Sharing
 

@@ -19,7 +19,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Defaults (Functions Proxy). Per row the runner CSMS speaks only the versions the row names and selects the highest of them the LC offers; with none it answers 400.
+- Configuration: Defaults (Functions: Proxy in EVtivity mode, AuthorizationCache in Universal mode). Per row the runner CSMS speaks only the versions the row names and selects the highest of them the LC offers; with none it answers 400.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN
 
@@ -39,6 +39,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
+- One run per row; the rows run one after the other in one bench, each with its own station connection, so the station rate limit (10 upgrades a minute per address) is kept.
 - Interpretation item: how the LC learns the CSMS versions is open in the note (p. 18). The test checks only the header and the outcome: retried upgrades with another single version are allowed.
 - The station versions are set per row, so the case runs once (station version column 2.1); row 3 ends with a 1.6 session.
 
@@ -55,7 +56,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (an offline function: with Proxy the LC has no offline mode, IS-09), AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN
 
@@ -86,8 +87,8 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (an offline function, so step 2 checks offline admission and not the Proxy close of IS-09), AcceptConnectionWithoutAuthentication false. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
-- Memory: RS-EV or RS-UN with members S1 to S4, each known to the CSMS with password pwA.
+- Configuration: Functions AuthorizationCache, AcceptConnectionWithoutAuthentication false (true in steps 5 and 6). EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Memory: RS-EV or RS-UN with members S1 to S6, each known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-OFF(refused)
 
 **Scenario**
@@ -98,17 +99,21 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 | 2 | Refuses /S2 with HTTP 403. | S2 connects with pwA. | S2's upgrade fails (no 101), or the LC closes it before any OCPP frame is answered. |
 | 3 | Refuses /S3 with HTTP 404. | S3 connects with pwA. | S3's upgrade fails (no 101), or the LC closes it before any OCPP frame is answered. |
 | 4 | Refuses /S4 with a TCP close before the HTTP answer. | S4 connects with pwA. | S4's upgrade fails (no 101), or the LC closes it before any OCPP frame is answered. |
-| 5 | Goes offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | S1 to S4 connect with pwA, one after the other. | Each is refused (no 101): nothing was cached. |
+| 5 | Refuses /S5 with HTTP 401. | S5 connects with pwA, with AcceptConnectionWithoutAuthentication true. | S5's upgrade fails (no 101), or the LC closes it before any OCPP frame is answered. |
+| 6 | Refuses /S6 with HTTP 403. | S6 connects with pwA, with AcceptConnectionWithoutAuthentication true. | S6's upgrade fails (no 101), or the LC closes it before any OCPP frame is answered. |
+| 7 | Goes offline (RS-OFF refused). AcceptConnectionWithoutAuthentication is false. | S1 to S6 connect with pwA, one after the other. | Each is refused (no 101): nothing was cached. |
 
 **Validations**
 
-- The run ends within its time budget (180 s in EVtivity mode, 180 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (260 s in EVtivity mode, 260 s in Universal mode) plus 50 percent.
 
 **Notes**
 
-- The runs then share one bench and stay under 10 upgrades a minute.
-- Step 2 of each run is checked for all four runs together after the CSMS went offline once.
-- An accepted upgrade passes step 1 only when the LC closes it before answering an OCPP frame: S1 then sends a BootNotificationRequest and the run waits 5 s for an answer or a close.
+- Each run uses its own member id (S1 to S6) so the refused password check limit (3 per station id and address) cannot turn a later refusal into a 429 lockout. The runs share one bench and are paced under 10 upgrades a minute.
+- Step 4 is not a refused login: a CSMS that closes the connection without an answer is not available (LC.060). The station is refused because AcceptConnectionWithoutAuthentication is false.
+- Steps 5 and 6: AcceptConnectionWithoutAuthentication applies only while the CSMS is not available (LC.061), so a login the CSMS refuses stays refused.
+- Step 7 checks all runs together after the CSMS went offline once.
+- An accepted upgrade passes step 1 only when the LC closes it before answering an OCPP frame: the station then sends a BootNotificationRequest and the run waits 5 s for an answer or a close.
 
 ## TC_LC_B_04 Credentials cache holds only a salted hash
 
@@ -123,8 +128,8 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Defaults (Functions Proxy): the cache does not depend on the function.
-- Memory: RS-EV or RS-UN with members S1 and S2, both known to the CSMS with the same password pwA. the runner opens the encrypted store with its own key material (the store key file it wrote to /config and the passphrase it chose), as an attacker with physical access and the key would.
+- Configuration: Defaults (Functions: Proxy in EVtivity mode, AuthorizationCache in Universal mode): the cache does not depend on the function.
+- Memory: RS-EV or RS-UN with members S1 and S2, both known to the CSMS with the same password pwA. The runner opens the encrypted store with its own key material (the store key file it wrote to /config and the passphrase it chose), as an attacker with physical access and the key would.
 - Reusable state: RS-EV, RS-UN, RS-ON
 
 **Scenario**
@@ -160,27 +165,29 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: CredentialsCacheLifeTime 60 (the smallest value the LC accepts), AcceptConnectionWithoutAuthentication false, LocalBootNotificationResponse Pending, Functions AuthorizationCache (offline admission needs an offline function, IS-09). EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
+- Configuration: CredentialsCacheLifeTime 60 (the smallest value the LC accepts), AcceptConnectionWithoutAuthentication false, LocalBootNotificationResponse Pending, Functions AuthorizationCache. EVtivity: SetVariables on the own connection. Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
 **Scenario**
 
-| Step | CSMS | Charging Station | Expected result |
-|---|---|---|---|
-| 1 | Accepts /S1 at T0. Then goes offline (refused). | S1 connects with pwA and boots, then closes (RS-CACHED). | RS-CACHED reached; T0 is the time the CSMS completed the upgrade. |
-| 2 |  | At T0 + 30 s S1 connects with pwA, then closes. | Accepted (101). |
-| 3 |  | At T0 + 65 s S1 connects with pwA. | Refused (no 101): removed after the lifetime. |
-| 4 | Online; accepts /S1 at T0 and again at T1. Then goes offline. | Second run: S1 connects online and is accepted at T0, closes, and connects again at T1 = T0 + 40 s. | Both connections accepted; the CSMS accepted /S1 again at T1. |
-| 5 |  | At T0 + 70 s S1 connects with pwA, then closes. | Accepted: the lifetime counts from the last acceptance (T1). |
-| 6 |  | At T1 + 65 s S1 connects with pwA. | Refused (no 101). |
+| Step | CSMS | Local Controller | Charging Station | Expected result |
+|---|---|---|---|---|
+| 1 | Accepts /S1 at T0. Then goes offline (refused). |  | S1 connects with pwA and boots, then closes (RS-CACHED). | RS-CACHED reached; T0 is the time the CSMS completed the upgrade. The decrypted store holds the credentials of S1. |
+| 2 |  |  | At T0 + 30 s S1 connects with pwA, then closes. | Accepted (101). |
+| 3 |  |  | At T0 + 65 s S1 connects with pwA. | Refused (no 101): removed after the lifetime. |
+| 4 | Online; accepts /S1 at T0 and again at T1. Then goes offline. |  | Second run: S1 connects online and is accepted at T0, closes, and connects again at T1 = T0 + 40 s. | Both connections accepted; the CSMS accepted /S1 again at T1. |
+| 5 |  |  | At T0 + 70 s S1 connects with pwA, then closes. | Accepted: the lifetime counts from the last acceptance (T1). |
+| 6 |  |  | At T1 + 65 s S1 connects with pwA. | Refused (no 101). |
+| 7 |  | Removes the expired credentials. |  | The decrypted store holds no credentials of S1, at the latest one more lifetime (60 s) and 5 s after step 6. |
 
 **Validations**
 
-- The run ends within its time budget (330 s in EVtivity mode, 330 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (400 s in EVtivity mode, 400 s in Universal mode) plus 50 percent.
 
 **Notes**
 
+- Step 7: the note gives no time limit for the removal, so the case allows one more lifetime. The store is read as in TC_LC_B_04.
 - Time windows are the stimulus (LC.054 is about time): 30 s is half the 60 s lifetime; 65 s is the lifetime plus 5 s for the hashing delay of the cache write (argon2id) and clock granularity. T0 and T1 are the times the CSMS completed the upgrade; the LC stamps its entry no earlier, so a refusal at T + 65 s shows the entry expired, and an acceptance at T0 + 70 s (30 s after T1) shows the refresh at T1.
 - The table's "if the variable does not exist" branch is not testable: the LC always has the variable.
 - A local offline acceptance (steps 2 and 5) is not a CSMS acceptance and does not refresh the entry; step 3 checks that.
@@ -199,7 +206,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (offline admission needs an offline function, IS-09), AcceptConnectionWithoutAuthentication false. EVtivity: the MemberList DataTransfer names S1 and S2. Universal: the admin page member list names S1 and S2.
+- Configuration: Functions AuthorizationCache, AcceptConnectionWithoutAuthentication false. EVtivity: the MemberList DataTransfer names S1 and S2. Universal: the admin page member list names S1 and S2.
 - Memory: RS-EV or RS-UN with members S1 (known to the CSMS with pwA) and S2 (a member that never connects online).
 - Reusable state: RS-EV, RS-UN, RS-CACHED, RS-OFF(refused)
 
@@ -303,7 +310,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions AuthorizationCache (step 4 needs offline admission, IS-09), AcceptConnectionWithoutAuthentication false, LocalBootNotificationResponse Pending. EVtivity: SetVariables (also ping 5 s, MessageTimeout 10 s). Universal: the admin page Offline form.
+- Configuration: Functions AuthorizationCache, AcceptConnectionWithoutAuthentication false, LocalBootNotificationResponse Pending. EVtivity: SetVariables (also ping 5 s, MessageTimeout 10 s). Universal: the admin page Offline form.
 - Memory: RS-EV or RS-UN with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-CACHED, RS-OFF(refused)
 
@@ -325,4 +332,4 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 - Step 4 window: the answer of S1 is relayed within milliseconds when it is relayed at all; 5 s is a wide bound for a frame that must never come.
 - The station plays "CS will" (F06.FR.17): its last boot answer was the local Pending, so it accepts the trigger.
 
-[B-online-relay.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/B-online-relay.md)
+[B-online-relay.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/B-online-relay.md)

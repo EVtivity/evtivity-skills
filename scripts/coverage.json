@@ -81,6 +81,8 @@
     "csms/reservations",
     "csms/roaming",
     "csms/route-aware-charging",
+    "csms/security-profile-change",
+    "csms/security-profiles",
     "csms/sessions",
     "csms/settings",
     "csms/sims",

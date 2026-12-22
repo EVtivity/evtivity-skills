@@ -16,17 +16,17 @@ No release has published results yet. The results appear here with the next rele
 
 | Test ID | Name | Status |
 |---|---|---|
-| TC_LC_A_01 | Own connection with its own identity (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
-| TC_LC_A_02 | Device model report shows a Local Controller (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
+| TC_LC_A_01 | Own connection with its own identity (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
+| TC_LC_A_02 | Device model report shows a Local Controller (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
 | TC_LC_A_03 | LocalController variables (IS-02: No own connection; the same settings are on the admin page.) | Not applicable |
-| TC_LC_A_04 | Own BootNotification Rejected (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
-| TC_LC_A_05 | Own BootNotification Pending (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
+| TC_LC_A_04 | Own BootNotification Rejected (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
+| TC_LC_A_05 | Own BootNotification Pending (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
 | TC_LC_A_06 | Active management: updates and credentials | Applies |
 | TC_LC_A_07 | Protection of keys and stored secrets | Applies |
 | TC_LC_A_08 | LCCertificate signing request (IS-15: No own connection: the station-facing certificate comes from the bootstrap file or the admin page, never from a SignCertificateRequest.) | Not applicable |
-| TC_LC_A_09 | Smart charging reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
-| TC_LC_A_10 | Authorization Cache reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
-| TC_LC_A_11 | Local Authorization List reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
+| TC_LC_A_09 | Smart charging reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
+| TC_LC_A_10 | Authorization Cache reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
+| TC_LC_A_11 | Local Authorization List reporting (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
 
 ### B - Station connection while the CSMS is online, and relay
 
@@ -71,14 +71,14 @@ No release has published results yet. The results appear here with the next rele
 | Test ID | Name | Status |
 |---|---|---|
 | TC_LC_E_01 | Sockets stay open with load balancing | Applies |
-| TC_LC_E_02 | Without load balancing the LC MAY close sockets | Applies |
+| TC_LC_E_02 | Functions Proxy: sockets stay open and stations are served | Applies |
 | TC_LC_E_03 | Status and availability: only the latest kept | Applies |
 | TC_LC_E_04 | TransactionEvent answered empty and stored | Applies |
 | TC_LC_E_05 | Other NotifyEvents within OfflineQueuingSeverity | Applies |
 | TC_LC_E_06 | Messages the LC handles locally | Applies |
 | TC_LC_E_07 | Everything else is not answered | Applies |
 | TC_LC_E_08 | Station replies to CSMS calls are not stored | Applies |
-| TC_LC_E_09 | Store full: only droppable events dropped (IS-10: The MAY of LC.140 is not taken. At the store quota the controller protects the messages it has stored: it drops none, refuses new offline stations and closes the stations it answers locally, so they keep their own messages.) | Not applicable |
+| TC_LC_E_09 | Store full: only droppable events dropped (IS-02: No own connection; the same settings are on the admin page.) | Not applicable |
 | TC_LC_E_10 | Availability sent after a long outage | Applies |
 
 ### F - Restoring the CSMS connection
@@ -95,7 +95,7 @@ No release has published results yet. The results appear here with the next rele
 
 | Test ID | Name | Status |
 |---|---|---|
-| TC_LC_G_01 | CSMS ChargingStationMaxProfile on the LC (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection.) | Not applicable |
+| TC_LC_G_01 | CSMS ChargingStationMaxProfile on the LC (IS-01: Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection.) | Not applicable |
 | TC_LC_G_02 | Configured maximum capacity | Applies |
 | TC_LC_G_03 | External constraints from an EMS (IS-12: The controller has no EMS input; no ChargingStationExternalConstraints profile.) | Not applicable |
 | TC_LC_G_04 | CSMS Tx(Default)Profile for a member | Applies |

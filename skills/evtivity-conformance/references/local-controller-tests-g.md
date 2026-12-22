@@ -15,7 +15,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
-| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode stays without an own connection. Note: "When EMS sets a ChargingStationExternalConstraints on LC OR: When CSMS sets a ChargingStationMaxProfile on LC OR: When LC is configured with a maximum capacity: LC allocates this capacity among CSs as Tx(Default)Profiles. (LC01.FR.020, p. 27)" |
+| Universal mode | Not applicable (IS-01): Configuration through the admin page, the separate channel the note allows (section 2, p. 3). Universal mode has no own connection. Note: "When EMS sets a ChargingStationExternalConstraints on LC OR: When CSMS sets a ChargingStationMaxProfile on LC OR: When LC is configured with a maximum capacity: LC allocates this capacity among CSs as Tx(Default)Profiles. (LC01.FR.020, p. 27)" |
 
 **Before**
 
@@ -42,11 +42,12 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- Each member share goes out as the controller TxProfile, with the station maximum at the top stack level as the backstop.
+- Not judged: the first 30 s after each budget change, period start and session start (IS-17). A sum above the budget in that time does not fail the case.
+- Interpretation item: the purpose check of step 2 is the literal reading of LC01.FR.020. Each member share goes out as the controller TxProfile, with the station maximum at the top stack level as the backstop.
 - OCPP 1.6 extension: the note covers 2.x; the purpose check is not applied to 1.6 members, whose documented allocation is the ChargePointMaxProfile (docs/architecture.md, Shares as Tx profiles), and only the sum is judged.
 - Interpretation (step 2): every charging member gets a share above 0 W. Basis, LC01.FR.020 (5.1.1, p. 27): "LC allocates this capacity among CSs as Tx(Default)Profiles." A sum of 0 W would meet the budget without allocating anything.
 - Runner stations of the G cases: EVSEs rated 15.9 A (10.97 kW) under an 11 kW station maximum (the admin page refuses an EVSE above its station maximum); a charging station sends a 0 W power reading at its start and every 30 s; the runner CSMS gives each OCPP 1.6 StartTransaction its own transactionId.
-- The CSMS budget is sent as the EVtivity CSMS load management profile (ChargingStationMaxProfile, id 1000000000, stack level 1): the controller takes only that profile as its budget (IS-20). A CSMS that sends the budget under another id or stack level is not tested.
+- The CSMS budget is sent as the EVtivity CSMS load management profile (ChargingStationMaxProfile, id 1000000000, stack level 1, IS-20).
 - Station behavior: a charging runner station sends a 0 W power reading at the start and every 30 s (2.x TransactionEvent Updated, 1.6 MeterValues).
 - Window arithmetic: each judged window is 2 x the allowance (60 s); the two-period step lasts 60 s + 60 s.
 
@@ -81,9 +82,10 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
+- Not judged: the first 30 s after each capacity change and session start (IS-17). A sum above the capacity in that time does not fail the case.
 - Interpretation item: the literal purpose check, as TC_LC_G_01 step 2; not applied to OCPP 1.6 members (extension, see TC_LC_G_01).
 - Window arithmetic: each judged window is 2 x the allowance (60 s).
-- Basis, LC01.FR.020 (5.1.1, p. 27): "LC allocates this capacity among CSs as Tx(Default)Profiles."
+- Every charging member gets a share above 0 W, as TC_LC_G_01. Basis, LC01.FR.020 (5.1.1, p. 27): "LC allocates this capacity among CSs as Tx(Default)Profiles."
 
 ## TC_LC_G_03 External constraints from an EMS
 
@@ -125,7 +127,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: Functions LocalLoadBalancing and a ZoneConfig with S1 under a 22 kW root. Step 5: a second controller with Functions Proxy (no zone). Universal mode: A panel layout with S1 under a 22 kVA transformer. Step 5: a second controller without a layout (Functions Proxy).
+- Configuration: EVtivity mode: Functions LocalLoadBalancing and a ZoneConfig with S1 under a 22 kW root. Step 5: a second controller with Functions Proxy (no zone). Universal mode: A panel layout with S1 under a 22 kVA transformer. Step 5: a second controller without a layout, Functions Proxy.
 - Memory: RS-LB with member S1 charging (transaction T1).
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-LB
 
@@ -146,7 +148,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- Step 1 expects Accepted because the LC "SHALL ensure" adherence.
+- Interpretation item: the note defines no answer status and no later Clear or Get. Step 1 expects Accepted because the LC "SHALL ensure" adherence.
 - Step 4: a later CSMS clear of that profile is forwarded and applied to the LC store, answered Accepted when the store removed it. The clear goes by criteria: docs/architecture.md (Deviations from the OCA note, LC.030) answers a clear that names a held id from the store without forwarding it (OCPP 2.1 K10.FR.03), so a clear by id would not test the forward.
 - OCPP 1.6 extension: the same steps with the 1.6 messages (csChargingProfiles, connectorId).
 
@@ -154,7 +156,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 | Field | Value |
 |---|---|
-| Requirements | LC01.FR.040 (5.1.1, p. 27); IS-11 |
+| Requirements | LC01.FR.040 (5.1.1, p. 27); IS-11 (implementation statement, p. -) |
 | Purpose | Where the LC takes the MAY of LC01.FR.040, it sets a TxDefaultProfile on EVSE 0 at or below the declared safe minimum before any transaction. |
 | Station versions | 2.1, 2.0.1 |
 | Security profiles | 2 |
@@ -185,7 +187,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 | Field | Value |
 |---|---|
-| Requirements | LC01.FR.020 (5.1.1, p. 27); LC.110 (4.4, p. 25); Section 5.1 (5.1, p. 26) |
+| Requirements | LC01.FR.020 (5.1.1, p. 27); LC.110 (4.2, p. 25); Section 5.1 (5.1, p. 26) |
 | Purpose | Local load balancing keeps allocating within the last budget while the CSMS is offline. |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
@@ -213,7 +215,8 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- Load balancing is not Proxy, so the LC keeps the member sockets offline (IS-09, LC.110).
-- OCPP 1.6 extension: the run stops Pending before the offline step.
+- Not judged: the first 30 s after each session start (IS-17). A sum above the budget in that time does not fail the case.
+- The LC keeps the member sockets open offline (LC.110).
+- OCPP 1.6 extension: the run stops Pending before the offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[G-load-balancing.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/G-load-balancing.md)
+[G-load-balancing.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/G-load-balancing.md)

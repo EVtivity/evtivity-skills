@@ -43,12 +43,12 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 - Silent detection bound: (3 x ping + MessageTimeout) s + 15 s (EVtivity 33 s, Universal 135 s).
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
-## TC_LC_E_02 Without load balancing the LC MAY close sockets
+## TC_LC_E_02 Functions Proxy: sockets stay open and stations are served
 
 | Field | Value |
 |---|---|
-| Requirements | LC.100 (4.2, p. 25) |
-| Purpose | Without local load balancing the LC MAY close the websocket connections of its stations when the CSMS is unreachable (LC.100). The case checks the behavior the implementation statement declares (IS-09). |
+| Requirements | LC.100 (4.2, p. 25); LC.110 (4.2, p. 25); LC.121 (4.2, p. 25); LC.200 (4.3, p. 26) |
+| Purpose | An LC without local load balancing MAY close the websocket connections of its stations when the CSMS is unreachable (LC.100). This LC supports load balancing and does not use that (IS-09): also with Functions Proxy it keeps the sockets open (LC.110), answers and stores (LC.121), and delivers when the CSMS is back (LC.200). |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
@@ -56,24 +56,26 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions Proxy (the default, nothing set). EVtivity: OCPPCommCtrlr.WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal: defaults.
+- Configuration: Functions Proxy (EVtivity: SetVariables; Universal: the admin page Offline form). EVtivity: OCPPCommCtrlr.WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal: timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
 **Scenario**
 
-| Step | CSMS | Expected result |
-|---|---|---|
-| 1 | Goes offline: refused (every socket reset, new connections refused). | As IS-09 declares. IS-09 value close-in-proxy: the LC closes S1's socket within the refused loss bound (20 s). IS-09 value keep-open: S1's socket stays open for 3 ping intervals. Any other behavior fails. |
+| Step | CSMS | Local Controller | Charging Station | Expected result |
+|---|---|---|---|---|
+| 1 | Goes offline: refused (every socket reset, new connections refused). | Answers a StatusNotificationRequest of S1 locally (RS-OFF reached). | S1 sends a websocket ping at the start of every ping interval, for 3 intervals. | S1's socket stays open and every ping gets its pong within its interval. |
+| 2 |  |  | S1 sends TransactionEventRequest Started and Ended of one transaction. | Each answered with TransactionEventResponse {}. |
+| 3 | Comes back; the LC reopens /S1. |  |  | Both requests arrive on /S1 in the order sent, each payload byte for byte. |
 
 **Validations**
 
 - No frame on any connection breaks the strict schema of its version.
-- The run ends within its time budget (185 s in EVtivity mode, 380 s in Universal mode) plus 50 percent.
+- The run ends within its time budget (325 s in EVtivity mode, 670 s in Universal mode) plus 50 percent.
 
 **Notes**
 
-- With Proxy the LC has no offline answers (LC03 forwards without inspection), so RS-OFF is reached when the gate reset the sockets; there is no local answer to probe.
+- The other offline cases run with AuthorizationCache; TC_LC_H_01 step 3 covers an AuthorizeRequest with Proxy.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_E_03 Status and availability: only the latest kept
@@ -109,7 +111,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- The AvailabilityState event is on the EVSE (no connector), so it is a key of its own beside EVSE 1 connector 1.
+- Interpretation item: "only keep the most recent request" is read per EVSE and connector. The AvailabilityState event is on the EVSE (no connector), so it is a key of its own beside EVSE 1 connector 1.
 - Reconnect bound: 2 x outage + 30 s (the LC retries with a doubling backoff).
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
@@ -126,7 +128,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (an offline function: with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused), RS-OFF(silent)
 
@@ -165,7 +167,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -174,7 +176,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 | Step | CSMS | Charging Station | Expected result |
 |---|---|---|---|
 | 1 | EVtivity: GetVariablesRequest MonitoringCtrlr.OfflineQueuingSeverity on the own connection. Universal: IS-13 states it (no own connection). |  | The answer matches IS-13. IS-13 not supported: attributeStatus UnknownComponent or UnknownVariable (the variable does not exist). |
-| 2 | Goes offline: refused. RS-OFF reached by a StatusNotificationRequest probe of S1. | S1 sends 10 NotifyEventRequests, component ChargingStation, variable Problem, seqNo 0 to 9; on 2.1 with severity 0 to 9 (2.0.1 has no severity field). | Variable absent: every one answered with NotifyEventResponse {}. Variable present with value s: those with severity &lt;= s answered, the others not answered (LC.125). |
+| 2 | Goes offline: refused. RS-OFF reached by a StatusNotificationRequest probe of S1. | S1 sends 10 NotifyEventRequests, component ChargingStation, variable Problem, seqNo 0 to 9; on 2.1 with severity 0 to 9 (2.0.1 has no severity field). Then one with two events: AvailabilityState of EVSE 1 and Problem with severity 0 (seqNo 10). | Variable absent: every one answered with NotifyEventResponse {}. Variable present with value s: those with severity &lt;= s answered, the others not answered (LC.125). The mixed one is answered {} too. |
 | 3 | Comes back; the LC reopens /S1 and answers each NotifyEventRequest with its default. | Sends a drain barrier NotifyEventRequest. | The queued ones arrive on /S1 in order, payloads byte-equal; S1 receives none of their answers. |
 | 4 | EVtivity: SetVariablesRequest MonitoringCtrlr.OfflineQueuingSeverity = 3. |  | Runs the repeat only when the variable exists and is writable. Variable absent (IS-13): the SetVariables item is answered UnknownComponent or UnknownVariable, and the repeat does not apply. Universal: no channel sets it; the repeat does not apply. |
 
@@ -185,6 +187,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
+- The mixed NotifyEventRequest holds an event LC.120 names and one LC.122 names. It is stored and forwarded whole: LC.122 asks to store the message (interpretation register).
 - Versions 2.x only: OCPP 1.6 has no NotifyEvent.
 - OCPP 2.0.1 EventDataType has no severity; with the variable absent every NotifyEvent is queued regardless.
 
@@ -201,7 +204,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -234,15 +237,15 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (MessageTimeout 30 s).
+- Configuration: EVtivity mode: RS-LB with S1 to S10: LocalLoadBalancing is the only function, so the LC has no Authorization Cache and no Local Authorization List to answer AuthorizeRequest from. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: RS-LB with S1 to S10 (panel layout), then Functions LocalLoadBalancing alone on the admin page Offline form (a new controller also has AuthorizationCache). Timers keep their defaults (MessageTimeout 30 s).
 - Memory: RS-EV or RS-UN with members S1 to S10 (one password each) known to the CSMS, connected one after another (10 upgrades, the controller's limit per minute and address).
-- Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
+- Reusable state: RS-EV, RS-UN, RS-LB, RS-ON, RS-OFF(refused)
 
 **Scenario**
 
 | Step | CSMS | Charging Station | Expected result |
 |---|---|---|---|
-| 1 | Goes offline: refused. RS-OFF reached by a StatusNotificationRequest probe of S1. | Every CS to CSMS request action of the version that is not StatusNotification, TransactionEvent, NotifyEvent or listed in IS-14 (BootNotification, Heartbeat, Authorize) is sent once with its minimal schema-valid payload, spread over S1 to S10 in rounds so each station has one open call at a time (2.1: 33 actions, 2.0.1: 19). | No CALLRESULT or CALLERROR for any of them within the station call timeout of 3 s per round, nor within one MessageTimeout of the LC after the last round. |
+| 1 | Goes offline: refused. RS-OFF reached by a StatusNotificationRequest probe of S1. | Every CS to CSMS request action of the version that is not StatusNotification, TransactionEvent, NotifyEvent, BootNotification or Heartbeat (IS-14) is sent once with its minimal schema-valid payload, spread over S1 to S10 in rounds so each station has one open call at a time (2.1: 34 actions, 2.0.1: 20, AuthorizeRequest among them). | No CALLRESULT or CALLERROR for any of them within the station call timeout of 3 s per round, nor within one MessageTimeout of the LC after the last round. |
 
 **Validations**
 
@@ -267,7 +270,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults.
 - Memory: RS-EV or RS-UN with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused)
 
@@ -296,12 +299,12 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 | Purpose | When the LC runs low on memory it MAY drop TransactionEventRequest(Updated) messages that do not have triggerReason LimitSet, CostLimitReached, EnergyLimitReached, TimeLimitReached or SoCLimitReached, as E12.FR.04 and J02.FR.12 allow a station (LC.140). Everything else is still answered, kept and delivered. |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
-| EVtivity mode | Not applicable (IS-10): The MAY of LC.140 is not taken. At the store quota the controller protects the messages it has stored: it drops none, refuses new offline stations and closes the stations it answers locally, so they keep their own messages. Note: "When LC is running low on memory: The LC MAY drop TransactionEventRequest (eventType = Updated) messages that do not have triggerReason LimitSet, CostLimitReached, EnergyLimitReached, TimeLimitReached or SoCLimitReached in the same way as described for charging stations in E12.FR.04 and J02.FR.12. (LC.140, p. 25)" |
-| Universal mode | Not applicable (IS-10): The MAY of LC.140 is not taken. At the store quota the controller protects the messages it has stored: it drops none, refuses new offline stations and closes the stations it answers locally, so they keep their own messages. Note: "When LC is running low on memory: The LC MAY drop TransactionEventRequest (eventType = Updated) messages that do not have triggerReason LimitSet, CostLimitReached, EnergyLimitReached, TimeLimitReached or SoCLimitReached in the same way as described for charging stations in E12.FR.04 and J02.FR.12. (LC.140, p. 25)" |
+| EVtivity mode | Applies |
+| Universal mode | Not applicable (IS-02): No own connection; the same settings are on the admin page. Note: "When LC is running low on memory: The LC MAY drop TransactionEventRequest (eventType = Updated) messages that do not have triggerReason LimitSet, CostLimitReached, EnergyLimitReached, TimeLimitReached or SoCLimitReached in the same way as described for charging stations in E12.FR.04 and J02.FR.12. (LC.140, p. 25)" |
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables EVtivityLocalController.StoreQuotaMB = 64 (its smallest value, IS-10) and LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09). WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Not applicable: IS-10 (the LC.140 MAY is not taken; stored messages are protected at the quota).
+- Configuration: EVtivity mode: SetVariables EVtivityLocalController.StoreQuotaMB = 64 (its smallest value, IS-10) and LocalController.Functions = AuthorizationCache. WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Not applicable: IS-02 (the store quota is a device model variable, set over the own connection).
 - Memory: RS-EV with member S1 (pwA) known to the CSMS.
 - Reusable state: RS-EV, RS-ON, RS-OFF(refused)
 
@@ -338,7 +341,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache (with Proxy the LC has no offline mode, IS-09); OCPPCommCtrlr.OfflineThreshold 10, WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (OfflineThreshold 60 s, ping 30 s).
+- Configuration: EVtivity mode: SetVariables LocalController.Functions = AuthorizationCache; OCPPCommCtrlr.OfflineThreshold 10, WebSocketPingInterval 5, MessageTimeout[Default] 3. Universal mode: Admin page Offline form: Functions AuthorizationCache. Timers keep their defaults (OfflineThreshold 60 s, ping 30 s).
 - Memory: RS-EV or RS-UN with members S1 (pwA, 2 EVSE) and S2 (pwB, 1 EVSE) known to the CSMS.
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-OFF(refused), RS-OFF(silent)
 
@@ -363,4 +366,4 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 - Reconnect bound: 2 x outage + 30 s. Silent detection bound: (3 x ping + MessageTimeout) s + 15 s.
 - OCPP 1.6 (extension): the run stops Pending before step 1 goes offline (PENDING_16_OFFLINE).
 
-[E-offline.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/E-offline.md)
+[E-offline.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/E-offline.md)

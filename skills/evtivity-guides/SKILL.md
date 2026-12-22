@@ -57,7 +57,7 @@ Ask the user before any of these, and say what drivers will notice:
 
 7. Set max power on 1.6 connectors (Connectors tab, Edit EVSE). Without it, load management caps the connector at an equal share.
 
-When it does not connect, use the Common issues table of the page: `auth_failed` in the Security Event Log, HTTP 403 (blocked), BootNotification stuck `Pending` (not approved), drops after connecting (heartbeat interval), missing connectors. Stack-level failures: evtivity-troubleshoot.
+When it does not connect, use the Common issues table of the page: **Authentication Failed** in the Security Event Log, HTTP 403 (blocked), BootNotification stuck `Pending` (not approved), drops after connecting (heartbeat interval), missing connectors. Stack-level failures: evtivity-troubleshoot.
 
 ## 2. Run stations day to day (`references/station-management.md`, `references/station-lifecycle.md`)
 

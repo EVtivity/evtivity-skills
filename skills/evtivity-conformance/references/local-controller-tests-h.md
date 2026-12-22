@@ -29,7 +29,7 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 |---|---|---|---|---|
 | 1 | A: Accepted with cacheExpiryDateTime (1.6: expiryDate) in one hour. B: Blocked. C: Accepted with cacheExpiryDateTime 5 s ahead. |  | Online (RS-ON): sends AuthorizeRequest for tokens A, B and C. | Each request and each answer is forwarded unchanged. |
 | 2 | Goes offline (RS-OFF refused). |  | Sends AuthorizeRequest for A, B, C (after C expired) and D (never seen). | A answered Accepted by the LC, B answered Blocked, C not answered Accepted, D answered per IS-14 without accepting it (Unknown) or not answered (LC.125). |
-| 3 |  | Functions set to Proxy (EVtivity: with the CSMS back online, then offline again; Universal: on the admin page). | With the CSMS offline, S1 (kept open or reconnected) sends AuthorizeRequest for A, B, C and D. | No answer: Proxy has no local function. With Proxy the LC may close the member socket when its CSMS socket closes (IS-09) or refuse it offline; a closed or refused S1 gets no answer either. |
+| 3 |  | Functions set to Proxy (EVtivity: with the CSMS back online, then offline again; Universal: on the admin page). | With the CSMS offline, S1 (kept open or reconnected) sends AuthorizeRequest for A, B, C and D. | No answer: Proxy has no list and no cache (LC.125). S1 stays connected. |
 
 **Validations**
 
@@ -40,7 +40,7 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 - A local answer expected from the cache or list is probed once a second for up to 5 s: the LC stores the entry asynchronously after it relayed the CSMS answer (like the credentials cache write, lab.connectWithin). A probe that accepts a refused token fails at once.
 - No-answer window: 3000 ms per token, sent right after an answered one on the same socket (the LC answers local calls in milliseconds).
 - C expires 5 s after the CSMS answered; the offline probe for C is sent 1 s after that expiry.
-- OCPP 1.6 (extension): step 1 runs; the run stops before the first offline step.
+- OCPP 1.6 (extension): step 1 runs; the run stops before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_H_02 One cache for the cluster
 
@@ -73,7 +73,7 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - A local answer expected from the cache or list is probed once a second for up to 5 s: the LC stores the entry asynchronously after it relayed the CSMS answer (like the credentials cache write, lab.connectWithin). A probe that accepts a refused token fails at once.
-- S1 is a 2.1 station in every run, so the 1.6 extension run is the variant "a token accepted through a 2.x station and then presented at a 1.6 station". That run stops before its offline step.
+- S1 is a 2.1 station in every run, so the 1.6 extension run covers a token accepted through a 2.x station and then presented at a 1.6 station. That run stops before its offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_H_03 Authorization Cache while online
 
@@ -107,13 +107,14 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - A local answer expected from the cache or list is probed once a second for up to 5 s: the LC stores the entry asynchronously after it relayed the CSMS answer (like the credentials cache write, lab.connectWithin). A probe that accepts a refused token fails at once.
+- The offline check of B runs last (step 3) so the online steps come first and the 1.6 run (extension) stops only before it, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_H_04 Local Authorization List offline
 
 | Field | Value |
 |---|---|
-| Requirements | LC02.FR.120 (5.2.1, p. 28); LC.124 (4.2, p. 25) |
-| Purpose | With a Local Authorization List, the LC answers AuthorizeRequest from the list while the CSMS is offline, as described in use case C13 (LC02.FR.120, LC.124); a token not on the list is never accepted (answered per IS-14 or not answered, LC.125). |
+| Requirements | LC02.FR.120 (5.2.1, p. 28); LC.124 (4.2, p. 25); OCPP 2.1 C13.FR.01 (Part 2 C13, p. 117) |
+| Purpose | With a Local Authorization List, the LC answers AuthorizeRequest from the list while the CSMS is offline, as described in use case C13 (LC02.FR.120, LC.124); a token not on the list is never accepted (answered per IS-14 or not answered, LC.125). With an Authorization Cache active too, the list has priority (C13.FR.01). |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
@@ -121,7 +122,7 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: Functions LocalAuthorizationList, OfflineTxForUnknownIdEnabled false (SetVariables). The CSMS sends SendLocalListRequest(versionNumber 1, updateType Full, list: A Accepted, B Blocked, E Expired) on the own connection.
+- Configuration: Functions AuthorizationCache,LocalAuthorizationList, OfflineTxForUnknownIdEnabled false (SetVariables). The CSMS sends SendLocalListRequest(versionNumber 1, updateType Full, list: A Accepted, B Blocked, E Expired) on the own connection.
 - Memory: RS-EV with member S1 known to the CSMS with password pwA.
 - Reusable state: RS-EV, RS-ON, RS-OFF(refused)
 
@@ -129,8 +130,8 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 
 | Step | CSMS | Charging Station | Expected result |
 |---|---|---|---|
-| 1 | SendLocalListRequest(1, Full, A Accepted, B Blocked, E Expired) on the own connection. | S1 reaches RS-ON. | SendLocalListResponse Accepted. |
-| 2 | Goes offline (RS-OFF refused). | Sends AuthorizeRequest for A, B, E and D. | A answered Accepted, B Blocked, E Expired; D answered per IS-14 without accepting it (Unknown) or not answered (LC.125). |
+| 1 | Answers AuthorizeRequest for A Blocked, for B and C Accepted. Then SendLocalListRequest(1, Full, A Accepted, B Blocked, E Expired) on the own connection. | S1 reaches RS-ON and sends AuthorizeRequest for A, B and C. | The answers are forwarded, so the cache holds A Blocked, B Accepted and C Accepted. SendLocalListResponse Accepted. |
+| 2 | Goes offline (RS-OFF refused). | Sends AuthorizeRequest for C, A, B, E and D. | C answered Accepted (from the cache), A Accepted, B Blocked, E Expired (from the list, against the cache for A and B); D answered per IS-14 without accepting it (Unknown) or not answered (LC.125). |
 
 **Validations**
 
@@ -140,7 +141,7 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 
 - A local answer expected from the cache or list is probed once a second for up to 5 s: the LC stores the entry asynchronously after it relayed the CSMS answer (like the credentials cache write, lab.connectWithin). A probe that accepts a refused token fails at once.
 - No-answer window: 3000 ms for D, sent after an answered token.
-- OCPP 1.6 (extension): step 1 runs; the run stops before the offline step.
+- OCPP 1.6 (extension): step 1 runs; the run stops before the offline step, because the OCPP 1.6 offline behavior is not documented.
 
 ## TC_LC_H_05 Local Authorization List online
 
@@ -208,6 +209,6 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 - Step 6 is the offline check of step 4 ("list empty"); it runs after step 5 so one more offline phase also shows the forwarded station list did not reach the LC list.
 - Step 3 checks "list unchanged" through the version: the list content after step 3 is checked offline only at step 6 (after step 4 replaced it).
 - No-answer window: 3000 ms per token. The own connection returns within 120 s after a short outage (reconnect backoff).
-- OCPP 1.6 (extension): step 1 runs; the run stops before the first offline step.
+- OCPP 1.6 (extension): step 1 runs; the run stops before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[H-local-authorization.md](https://github.com/EVtivity/evtivity-local-controller/blob/dfa896b78cc08d5a92025563baea43ad43385926/docs/conformance/test-cases/H-local-authorization.md)
+[H-local-authorization.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/H-local-authorization.md)
