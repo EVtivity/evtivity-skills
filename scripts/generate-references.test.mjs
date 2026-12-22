@@ -175,3 +175,66 @@ test('helpers', () => {
   assert.equal(referenceName('mobile-app/guide/payments'), 'guide-payments.md');
   assert.deepEqual(splitFrontmatter('---\ntitle: "T"\n---\nbody\n'), { meta: { title: 'T' }, body: 'body\n' });
 });
+
+test('converts imported content in place and renders the Local Controller conformance components', () => {
+  const page =
+    'import Cases from "~/content/lc-conformance/a.mdx";\nimport { LcRequirementMatrix } from "~/components/docs/lc-conformance";\n\n<Cases />\n\n<LcRequirementMatrix />\n\n<LcConformanceResults mode="universal" />\n';
+  const octtLabels = {
+    testId: 'Test ID',
+    name: 'Name',
+    statusLabel: 'Status',
+    status: { passed: 'Passed', failed: 'Failed', pending: 'Pending', notApplicable: 'Not applicable' },
+  };
+  const labels = {
+    noResults: 'No results yet.',
+    resultsOf: 'Results of {{tag}}, run on {{date}}.',
+    applies: 'Applies',
+    noDuty: 'No duty',
+    dependsOn: 'Depends on {{item}}',
+    version16: 'OCPP 1.6 (beyond)',
+    modes: { evtivity: 'EVtivity mode', universal: 'Universal mode' },
+  };
+  const na = { universal: { item: 'IS-01', reason: 'No link.' } };
+  const data = {
+    modules: [
+      {
+        id: 'A',
+        label: 'A - Own',
+        tests: [
+          { id: 'T1', name: 'One', notApplicable: na },
+          { id: 'T2', name: 'Two', notApplicable: {} },
+        ],
+      },
+    ],
+    requirements: [
+      { id: 'LC.010', where: '4.1', kind: 'SHALL', cases: 'A_01', applicability: { evtivity: 'applies', universal: 'IS-01' } },
+      { id: 'LC.100', where: '4.2', kind: 'MAY', cases: 'E_02', applicability: { evtivity: 'per IS-09', universal: 'noDuty' } },
+    ],
+    items: { 'IS-01': 'No link.' },
+    results: null,
+  };
+  const readContent = (file) => {
+    assert.equal(file, 'lc-conformance/a.mdx');
+    return '{/* generated */}\n\n## T1 One\n\nSends &#123;x&#125;.\n';
+  };
+  const convert = (d) =>
+    convertMdx(page, { page: 'x/y', lc: { data: d, labels, octt: octtLabels }, readContent });
+  const none = convert(data);
+  assert.match(none, /## T1 One\n\nSends \{x\}\./);
+  assert.match(none, /\| LC\.010 \| 4\.1 \| SHALL \| A_01 \| Applies \| Not applicable \(IS-01\) \|/);
+  assert.match(none, /\| LC\.100 .* \| Depends on IS-09 \| No duty \|/);
+  assert.match(none, /No results yet\./);
+  assert.match(none, /\| T2 \| Two \| Applies \|/);
+  assert.doesNotMatch(none, /Passed/);
+
+  const mode = {
+    runDate: '2026-12-30',
+    tests: { T1: { status: 'notApplicable', versions: {} }, T2: { status: 'failed', versions: { 2.1: 'failed' } } },
+    requirements: { 'LC.010': 'passed', 'LC.100': 'pending' },
+  };
+  const withResults = convert({ ...data, results: { tag: 'v1.2.3', modes: { evtivity: mode, universal: mode } } });
+  assert.match(withResults, /Results of v1\.2\.3, run on 2026-12-30\./);
+  assert.match(withResults, /\| T2 \| Two \| Failed \| - \| - \|/);
+  assert.match(withResults, /\| LC\.100 .* \| Pending \(Depends on IS-09\) \| No duty \|/);
+  assert.throws(() => convertMdx('<LcConformanceSummary />\n', { page: 'x/y' }), /needs the Local Controller conformance data/);
+});

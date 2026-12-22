@@ -73,7 +73,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Local Controllers, what and when, the switch | `references/local-controllers.md` | Settings > Integrations & Features > Station | `settings.system:write` |
-| Local Controller CA, automatic signing, Replace Certificate, Install CA on Members | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
+| Local Controller CA, signing, EC and RSA certificates, Station Certificate Organization | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
 | Register a controller, its tabs, functions, Clear Flag | `references/local-controller-register.md` | Local Controllers | `stations:write` (+ `certificates:write` with a CA) |
 | Members, Connect Through Local Controller, Connect Directly | `references/local-controller-members.md` | Controller > Members, Station | `stations:write`, `settings.stationConfig:write` |
 | Delegated panel, local power sharing | `references/local-controller-power-sharing.md` | Controller > Load Management | `loadManagement:write`, `stations:write` |

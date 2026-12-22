@@ -19,6 +19,8 @@ EVtivity speaks OCPP 1.6, 2.0.1 and 2.1 on one WebSocket server. The OCTT CSMS s
 - Manual: send single OCPP commands to a station and read the answer and the message log.
 - Automated: run the built-in OCTT conformance runner, which follows the Open Charge Alliance OCTT test cases. Its results are not an OCA certification.
 
+The EVtivity Local Controller has its own suite, for the OCA note "Local Controllers in OCPP 2.x". It lives in the controller repository, not in the CSMS. Start at `references/local-controller-overview.md`. Never state a pass count unless `references/local-controller-evtivity-mode.md` or `references/local-controller-universal-mode.md` shows results of a release.
+
 The OCTT result references are large (hundreds of test cases). Grep them for a test case or module instead of reading them whole, for example `grep -n 'TC_E_04' references/csms-ocpp21.md` or `grep -n -i 'not applicable' references/charging-station-ocpp21.md`.
 
 ## 0. Before you start
@@ -195,3 +197,6 @@ Generated from the website docs. Never edit them. The first line of each file is
 - `references/ocpp-testing.md`: manual testing with the OCPP Commands and Configurations tabs.
 - `references/csms-ocpp21.md`, `references/csms-ocpp201.md`, `references/csms-ocpp16.md`: published CSMS results per module and test case, and for 2.0.1 per certification profile (grep them).
 - `references/charging-station-ocpp21.md`, `references/charging-station-ocpp201.md`, `references/charging-station-ocpp16.md`: published simulator results, PICS and not applicable cases (grep them).
+- `references/local-controller-overview.md`, `references/local-controller-requirements.md`: the Local Controller suite, how to run it, and each requirement (`LC.060`) with its cases.
+- `references/local-controller-evtivity-mode.md`, `references/local-controller-universal-mode.md`: cases and release results per mode.
+- `references/local-controller-tests-a.md`, `references/local-controller-tests-b.md`, `references/local-controller-tests-c.md`, `references/local-controller-tests-d.md`, `references/local-controller-tests-e.md`, `references/local-controller-tests-f.md`, `references/local-controller-tests-g.md`, `references/local-controller-tests-h.md`, `references/local-controller-tests-i.md`: the steps of each case (grep `TC_LC_C_02`).

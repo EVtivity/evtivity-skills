@@ -217,6 +217,38 @@ On the **Status** page, the **Profile 3** row names a CA or the controller's cli
 
 Values from the bootstrap file (`stationTls.clientCaFile` and `security.profile` 3) win over the admin page. The page then shows them with **Set by the bootstrap file** and no form.
 
+## Add an RSA Server Certificate
+
+Most stations need only one server certificate on the controller, an EC certificate. Add an RSA certificate only for stations that support nothing else: they offer only the cipher suites `TLS_RSA_WITH_AES_128_GCM_SHA256` and `TLS_RSA_WITH_AES_256_GCM_SHA384` when they connect. Ask the station maker when you are not sure.
+
+The controller then serves both certificates. Each station gets the one it supports, and newer stations keep getting the EC certificate.
+
+1. Click **Certificate**.
+2. Under **Station-Facing RSA Server Certificate**, paste the **RSA certificate chain**, the station-facing certificate first. It must be valid now and name the controller's station address host. Issue it with the key usage `keyEncipherment`, which these cipher suites need.
+3. Paste the **RSA private key**, at least 2048 bits. Enter the **Key passphrase** only when the key is encrypted.
+4. Enter the **Admin password** and click **Upload**.
+
+The certificate applies at once. The stations must trust the CA that signed it.
+
+### What the Controller Serves
+
+**Served Server Certificates** at the top of the page lists what the stations get now, with the **Key type**, **Subject** and **Valid until**. The certificate you started the controller with is in the bootstrap file. Only a certificate under **Station-Facing Server Certificate** replaces it:
+
+| You uploaded | Stations get |
+|---|---|
+| Nothing | The bootstrap certificate |
+| Only an RSA certificate, under **Station-Facing RSA Server Certificate** | The bootstrap certificate, or the RSA certificate when the station supports only RSA |
+| Only a certificate under **Station-Facing Server Certificate** | The uploaded certificate. The bootstrap certificate is no longer used. |
+| Both | The first uploaded certificate, or the RSA certificate when the station supports only RSA |
+
+The table assumes an EC certificate in the bootstrap file. The controller serves one certificate of each key type, so an uploaded RSA certificate takes the place of a bootstrap RSA certificate.
+
+> **Warning:**
+>
+> Upload an EC certificate under **Station-Facing Server Certificate**, never an RSA one. An RSA certificate there replaces the bootstrap EC certificate, and stations that support only EC certificates can no longer connect.
+
+To stop serving the RSA certificate, open **Remove the RSA server certificate**, check **I want to remove the RSA server certificate.**, enter the **Admin password** and click **Remove**. Stations that support only RSA can then no longer connect.
+
 ## Point the Stations at the Controller
 
 On each station, set the CSMS address to the controller's station address, for example `wss://lc01.depot.example.com:8443/ocpp`. The station keeps its identity and its password at the CSMS. It must trust the CA that signed the controller's server certificate.
@@ -248,7 +280,7 @@ For the most power on each station, have your CSMS send station maximums below t
 
 | Page | What it does |
 |---|---|
-| **Certificate** | Uploads a new server certificate and key. It must match, be valid now and name the controller's station address host. The same page sets up certificate sign-in for stations: see [Set Up Certificate Sign-In for Stations](#set-up-certificate-sign-in-for-stations). |
+| **Certificate** | Uploads a new server certificate and key. It must match, be valid now and name the controller's station address host. A second form takes an RSA certificate: see [Add an RSA Server Certificate](#add-an-rsa-server-certificate). The same page sets up certificate sign-in for stations: see [Set Up Certificate Sign-In for Stations](#set-up-certificate-sign-in-for-stations). |
 | **Held Messages** | Lists the transaction messages the CSMS refused. **Retry** sends them again, **Export JSON** saves them. They are never deleted. |
 | **Updates** | Requests a controller update by image digest (`repository@sha256:digest`). It installs when no station charges, through the update helper on the gateway. |
 | **Mode** | Switches to EVtivity mode. The controller restarts once no station charges, or at once when you force it. A `mode` in the bootstrap file fixes the mode, and the page then cannot switch it. |

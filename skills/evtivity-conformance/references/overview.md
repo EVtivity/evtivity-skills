@@ -159,3 +159,4 @@ The output prints one line per test: `[PASS]`, `[FAIL]`, `[SKIP]`, `[ERR ]`, or 
 - [OCPP 2.1 Charging Station](https://www.evtivity.com/docs/conformance/charging-station-ocpp21)
 - [OCPP 2.0.1 Charging Station](https://www.evtivity.com/docs/conformance/charging-station-ocpp201)
 - [OCPP 1.6 Charging Station](https://www.evtivity.com/docs/conformance/charging-station-ocpp16)
+- [Local Controller](https://www.evtivity.com/docs/conformance/local-controller-overview): our own suite for the EVtivity Local Controller, not part of the OCTT

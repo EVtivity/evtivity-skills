@@ -197,6 +197,28 @@ All environment variables have shell defaults defined in `docker-compose.yml`. O
 DATABASE_URL=postgres://user:pass@localhost:5433/evtivity docker compose up
 ```
 
+## Mail Server
+
+The `api`, `ocpp` and `worker` containers send email to the mail server named by `SMTP_HOST`. Without a value, they use `mailpit`, a test mail server that delivers nothing. It belongs to the [tools profile](#tools), takes mail on port 1025 and shows every message at `http://localhost:7108`.
+
+To send real email:
+
+1. Set the host name of your mail server in `.env`:
+
+   ```bash
+   SMTP_HOST=smtp.example.com
+   ```
+
+2. Run `docker compose up -d` again. Docker Compose recreates the three containers with the new value.
+3. In the dashboard, open **Settings > Notification > SMTP Email** and enter the **Port**, **Username**, **Password** and **From Address**. These always come from the dashboard.
+4. Click **Send Test**.
+
+In Docker Compose, the **Host** on that card has no effect, because `SMTP_HOST` replaces it.
+
+> **Warning:**
+>
+> Do not set `SMTP_HOST=localhost`. Inside a container, `localhost` is the container itself, so every email fails. Use a host name or address the containers can reach.
+
 ## Storage Image Origins
 
 The CSMS and portal containers allow images from Amazon S3 (`https://*.amazonaws.com`). With an S3-compatible storage provider (MinIO or Wasabi), set `STORAGE_IMG_SRC` in `.env` to the origins stored images load from. Docker Compose passes it to the `csms` and `portal` services. At startup, each container adds the origins to the `img-src` of its Content Security Policy.

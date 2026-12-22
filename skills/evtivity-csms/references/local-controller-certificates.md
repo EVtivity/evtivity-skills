@@ -68,9 +68,22 @@ Automatic signing is held for a controller after:
 - Its **DNS Name** changes.
 - A new Local Controller CA is generated or uploaded while the controller exists.
 
-The **Details** tab then says that the next certificate request waits for you. Click **Sign Certificate** once. The CSMS signs the request with the Local Controller CA, and signing is automatic again.
+The **Details** tab then says that the next certificate request waits for you. Click **Sign Certificate** on each waiting request, usually one for the EC and one for the RSA certificate. The CSMS signs them with the Local Controller CA, and signing is automatic again.
 
 While a Local Controller CA is set up, registering a controller and changing its DNS name need `certificates:write` too.
+
+## EC and RSA Certificates
+
+The controller requests two server certificates, one for each key type:
+
+- An **EC** certificate (P-256). Most stations use it, and every station that supports both gets this one.
+- An **RSA** certificate (3072 bits), for stations that support only RSA.
+
+With a Local Controller CA, you do nothing: the CSMS signs both requests at once, and the controller installs both. Without one, two requests wait on the **Details** tab. Sign each of them.
+
+Until its EC certificate is installed, the controller serves the certificate of its bootstrap file. The installed EC certificate then replaces it. An installed RSA certificate alone does not replace it: the controller serves both.
+
+Each certificate is renewed on its own. **Expires** shows the earlier of the two dates, and the expiry alerts follow that date.
 
 ## Sign a Request by Hand
 
@@ -80,7 +93,7 @@ Without a Local Controller CA, sign each request yourself.
 2. On the **Details** tab, find **Server Certificate**. It shows **Request waiting for signature** with the time it arrived.
 3. Sign the request with the CA your stations trust, outside the CSMS.
 4. Click **Sign Certificate**.
-5. Paste the **Certificate Chain (PEM)**, leaf first. It must name only the controller's DNS name, must not be a CA and must be valid for at most 90 days.
+5. Paste the **Certificate Chain (PEM)**, leaf first. It must name only the controller's DNS name, must not be a CA and must be valid for at most 90 days. For the RSA request, include the key usage `keyEncipherment`.
 6. Click **Sign Certificate**.
 
 Signing needs `stations:write` and `certificates:write`. The station history records who signed.
@@ -110,6 +123,29 @@ To move to a new Local Controller CA without breaking member connections:
 3. On each controller page, click **Sign Certificate** for the waiting request, or **Replace Certificate** first if none waits.
 
 Certificates the old CA signed stay valid until they expire, at most 90 days. The CSMS publishes no revocation list.
+
+## Station Certificate Organization
+
+Members with security profile 3 sign in to the controller with a client certificate. You can have the controller check which company the certificate names. The check is off by default.
+
+When you set an organization, the controller admits a security profile 3 station only when its client certificate names exactly this organization (O), once, with the same upper and lower case. Stations that sign in with a password are not affected. OCPP A00.FR.404 describes this check.
+
+1. Open the controller page from **Local Controllers**.
+2. On the **Details** tab, find **Station Certificate Organization** and click **Edit Organization**.
+3. Enter the **Organization (O)** exactly as the station client certificates name it, for example `Example CPO`. It takes at most 64 printable ASCII characters. Leave it empty for no check.
+4. Click **Save**.
+
+Changing it needs `stations:write` and `settings.stationConfig:write`. Without both, the button does not show.
+
+> **Warning:**
+>
+> The change applies to open connections too. The controller closes the connection of each security profile 3 station whose certificate names another organization, and refuses it until it gets a new certificate. Check the certificates of your stations before you save.
+
+### What You'll See
+
+**Set by the CSMS** shows the value you saved. **Reported by the Controller** shows the value the controller checks. An offline controller gets the change at its next boot. Until the controller confirms the value, a warning says that it does not check the certificates against it.
+
+In Universal mode, you set the same check on the admin page as the **CSO name**. See [Set the Member Certificate Rules](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-the-member-certificate-rules).
 
 ## Expiry Alerts
 

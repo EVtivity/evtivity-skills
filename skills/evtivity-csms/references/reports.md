@@ -14,7 +14,7 @@ The Reports page needs the `reports:read` permission. Generating, scheduling, an
 
 ## Report Types
 
-The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site or station. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, Tariff Usage, and NEVI Compliance, and the [finance exports](#finance-exports): Invoices, Outstanding Invoices, Invoice Revenue, Invoice Tax, Invoice PDFs, Received Payments, and Refunds.
+The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report period or a date range and an optional site, station or driver. The **Generated Reports** tab lists past runs, and the **Schedules** tab sends a report by email daily, weekly, or monthly. The **History** tab lists schedule changes and the reports generated, downloaded, and deleted, with who did it. Report types: Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity, Tariff Usage, and NEVI Compliance, and the [finance exports](#finance-exports): Invoices, Outstanding Invoices, Invoice Revenue, Invoice Tax, Invoice PDFs, Received Payments, and Refunds.
 
 ![Reports History tab](https://www.evtivity.com/screenshots/csms/reports-history-tab.png)
 
@@ -45,6 +45,22 @@ The **Generate** tab and the schedule form have a **Report Period** select. **Cu
 - NEVI Compliance reports keep their quarter and year and take only **Custom**.
 - Schedules created before this setting existed are **Custom** and keep their dates.
 - The API takes the period as `reportPeriod` on report generation and on schedules. It refuses fixed dates together with any period other than Custom.
+
+### Site, station and driver filters
+
+The **Generate** tab and the schedule form offer the same filters. A filter left on **All** covers everything you have access to.
+
+| Filter | Reports |
+|---|---|
+| **Site** | Revenue, Utilization, Energy, Station Health, Sessions, Sustainability, Driver Activity and Tariff Usage |
+| **Station** | The same reports. With a site selected, the list shows only the stations of that site. |
+| **Driver** | Sessions and Driver Activity |
+
+- The **Driver** filter needs `drivers:read`. Without it, the filter does not show.
+- You can combine the filters. For example, **Sessions** with a site and a driver lists the sessions of that driver at that site.
+- A session counts at the site where it happened, also after its station moved to another site. Station Health and the per-station table of Utilization use the site the station is at now.
+- A schedule with a driver runs with the access of its owner. When the owner loses `drivers:read`, the schedule skips its runs until the owner has it again.
+- The API takes the filters as `siteId`, `stationId` and `driverId`. It refuses `driverId` on any other report type.
 
 ### Money columns
 

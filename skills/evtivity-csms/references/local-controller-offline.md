@@ -92,7 +92,7 @@ Cause: the controller could not read the session limits it stored for its statio
 
 ### A Station Is Refused With Its Client Certificate
 
-This applies in Universal mode. Cause: the station's certificate failed one of the controller's checks, so the controller refused the connection (401). Check: on the admin page **Status** page, the **Refused certificates** row shows how many station certificates were refused since the controller started, the time of the last one and its reason. The container log has every refusal as `station credential refused`, with the station identity and the reason. Fix: by the reason.
+In Universal mode, you fix it on the admin page. In EVtivity mode, the station client CA is in the bootstrap file, and you set the organization on the controller page. Cause: the station's certificate failed one of the controller's checks, so the controller refused the connection (401). Check: on the admin page **Status** page, the **Refused certificates** row shows how many station certificates were refused since the controller started, the time of the last one and its reason. The container log has every refusal as `station credential refused`, with the station identity and the reason. Fix: by the reason.
 
 | Reason | Fix |
 |---|---|
@@ -101,11 +101,22 @@ This applies in Universal mode. Cause: the station's certificate failed one of t
 | `certificate not issued by the station client CA` | The chain ends at a CA no longer uploaded, or uses more than 3 intermediates. Upload the CA again, or issue the station a new certificate. |
 | `certificate CN is not the station id` | Issue a certificate whose only CN is the station identity, with the same upper and lower case. |
 | `certificate not for client authentication` | Issue a certificate that allows client authentication (`clientAuth`). |
-| `certificate O is not the CSO name` | Issue a certificate with the **CSO name** as its organization (O), or clear the **CSO name**. |
+| `certificate O is not the CSO name` | Issue a certificate with the **CSO name** as its organization (O), or clear the **CSO name**. In EVtivity mode, change it under [Station Certificate Organization](https://www.evtivity.com/docs/csms/local-controller-certificates#station-certificate-organization). |
 | `certificate denied` | The fingerprint is in **Denied certificates**. Issue the station a new certificate. |
 | `profile 3 member without a valid certificate` | No station client CA is uploaded. Upload it on the **Certificate** page. |
 
 A profile 3 station that sends no certificate at all is refused too, and only the container log shows it. The counter starts again at 0 after a controller restart.
+
+### A Station Is Refused After You Upload a Server Certificate
+
+This applies in Universal mode. Cause: the controller no longer serves a certificate the station supports or trusts, so the secure connection fails before the station signs in. Check: **Served Server Certificates** on the admin page **Certificate** page. Fix: by what it shows.
+
+| It shows | Cause | Fix |
+|---|---|---|
+| Only `RSA` | An RSA certificate was uploaded under **Station-Facing Server Certificate** and replaced the EC certificate of the bootstrap file | Upload an EC certificate under **Station-Facing Server Certificate** and the RSA certificate under **Station-Facing RSA Server Certificate** |
+| Only `EC`, and the station supports only RSA | The controller has no RSA certificate | [Add an RSA server certificate](https://www.evtivity.com/docs/csms/local-controller-universal-mode#add-an-rsa-server-certificate) |
+| `EC` and `RSA`, and only the stations that support only RSA fail | The RSA certificate lacks the key usage `keyEncipherment`, or the stations do not trust its CA | Issue it again with `keyEncipherment`, or install its CA certificate on the stations |
+| The new certificate, and every station fails | The stations do not trust the CA that signed the new certificate | Install that CA certificate on the stations, or upload a certificate from the CA they trust |
 
 ### The CSMS Gets InternalError for a Station Command
 

@@ -46,6 +46,7 @@ const OCTT = new Set([
   'OcttPics',
   'OcttResultsDate',
 ]);
+const LC = new Set(['LcConformanceSummary', 'LcConformanceResults', 'LcRequirementMatrix']);
 
 /** Parse `key="value"` and `key='value'` attributes of a JSX tag. */
 export function parseAttrs(text) {
@@ -84,7 +85,7 @@ export function absolutizeLinks(line) {
 
 /** Decode the HTML entities the MDX uses for quotes. Leaves &lt; &gt; &amp; alone. */
 export function decodeEntities(line) {
-  return line.replace(/&#39;|&apos;/g, "'").replace(/&#34;|&quot;/g, '"');
+  return line.replace(/&#39;|&apos;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/&#123;/g, '{').replace(/&#125;/g, '}');
 }
 
 /** Apply inline rewrites outside inline code spans. */
@@ -101,14 +102,18 @@ function indent(lines, prefix) {
 
 /**
  * Convert MDX body text to Markdown. `octt` renders the OCTT result components
- * (pass null when a page uses none). Throws on an unknown component.
+ * (pass null when a page uses none), `lc` the Local Controller conformance components, and
+ * `readContent` returns the text of an MDX file a page imports from `~/content/`, which is
+ * converted in place of its component. Throws on an unknown component.
  */
-export function convertMdx(body, { page = '', octt = null } = {}) {
+export function convertMdx(body, { page = '', octt = null, lc = null, readContent = null } = {}) {
   const lines = body.split('\n');
   const out = [];
   // Stack of open block components: { name, attrs, lines }
   const stack = [];
   let fence = null;
+  // Component name to file, for MDX text a page imports from ~/content/.
+  const imported = new Map();
 
   const emit = (line) => {
     if (stack.length > 0) stack[stack.length - 1].lines.push(line);
@@ -205,6 +210,8 @@ export function convertMdx(body, { page = '', octt = null } = {}) {
       continue;
     }
 
+    const content = trimmed.match(/^import (\w+) from ["']~\/content\/([^"']+\.mdx)["'];?$/);
+    if (content) imported.set(content[1], content[2]);
     // MDX imports and exports at the top level.
     if (/^(import|export)\s/.test(trimmed) && stack.length === 0) continue;
     // JSX comments.
@@ -228,6 +235,18 @@ export function convertMdx(body, { page = '', octt = null } = {}) {
         if (!selfClose) throw new Error(`${page}: <${name}> must be self-closing`);
         if (!octt) throw new Error(`${page}: <${name}> needs the OCTT results data`);
         for (const l of renderOctt(name, attrs, octt)) emit(l);
+        continue;
+      }
+      if (LC.has(name)) {
+        if (!selfClose) throw new Error(`${page}: <${name}> must be self-closing`);
+        if (!lc) throw new Error(`${page}: <${name}> needs the Local Controller conformance data`);
+        for (const l of renderLc(name, attrs, lc)) emit(l);
+        continue;
+      }
+      if (selfClose && imported.has(name)) {
+        const file = imported.get(name);
+        if (!readContent) throw new Error(`${page}: <${name}> needs ${file}`);
+        for (const l of convertMdx(readContent(file), { page: file }).split('\n')) emit(l);
         continue;
       }
       if (!KNOWN_BLOCKS.has(name)) throw new Error(`${page}: unknown component <${name}>`);
@@ -439,6 +458,101 @@ export function renderOctt(name, attrs, { data, labels }) {
   }
 }
 
+// ------------------------------------------------------------------ Local Controller conformance
+
+/** Render one Local Controller conformance component as Markdown, mirroring the website component. */
+export function renderLc(name, attrs, { data, labels: L, octt: O }) {
+  const modes = ['evtivity', 'universal'];
+  const { results } = data;
+  const note = (mode) =>
+    results === null
+      ? ['', L.noResults, '']
+      : [
+          '',
+          L.resultsOf.replace('{{tag}}', results.tag).replace('{{date}}', results.modes[mode].runDate),
+          '',
+        ];
+  switch (name) {
+    case 'LcConformanceSummary': {
+      const tests = data.modules.flatMap((m) => m.tests).filter((t) => t.extension !== true);
+      const head = results === null ? [L.applies] : [O.status.passed];
+      if (results !== null) head.push(O.status.pending, O.status.failed);
+      return [
+        ...note('evtivity'),
+        ...table(
+          [L.mode, O.total, O.status.notApplicable, ...head],
+          modes.map((mode) => {
+            const na = tests.filter((t) => t.notApplicable[mode]).length;
+            if (results === null) return [L.modes[mode], tests.length, na, tests.length - na];
+            const c = counts(tests.map((t) => results.modes[mode].tests[t.id]));
+            return [L.modes[mode], tests.length, c.notApplicable, c.passed, c.pending, c.failed];
+          }),
+        ),
+      ];
+    }
+    case 'LcConformanceResults': {
+      const { mode } = attrs;
+      const versions = ['2.1', '2.0.1', '1.6'];
+      const out = note(mode);
+      for (const m of data.modules) {
+        out.push('', `### ${m.label}`);
+        out.push(
+          ...table(
+            [
+              O.testId,
+              O.name,
+              ...(results === null ? [O.statusLabel] : ['OCPP 2.1', 'OCPP 2.0.1', L.version16]),
+            ],
+            m.tests.map((t) => {
+              const na = t.notApplicable[mode];
+              const notes = [na && `${na.item}: ${na.reason}`, t.extension && L.extension].filter(Boolean);
+              const text = notes.length > 0 ? `${t.name} (${notes.join(' ')})` : t.name;
+              if (results === null) return [t.id, text, na ? O.status.notApplicable : L.applies];
+              const run = results.modes[mode].tests[t.id].versions;
+              return [
+                t.id,
+                text,
+                ...versions.map((v) => (na ? O.status.notApplicable : (O.status[run[v]] ?? '-'))),
+              ];
+            }),
+          ),
+        );
+      }
+      return out;
+    }
+    case 'LcRequirementMatrix': {
+      const state = (r, mode) => {
+        const value = r.applicability[mode];
+        if (value === 'noDuty') return L.noDuty;
+        if (/^IS-\d+$/.test(value)) return `${O.status.notApplicable} (${value})`;
+        const status = results === null ? null : O.status[results.modes[mode].requirements[r.id]];
+        if (value === 'applies') return status ?? L.applies;
+        const depends = value.match(/^per (IS-\d+)$/);
+        const text = depends ? L.dependsOn.replace('{{item}}', depends[1]) : value;
+        return status ? `${status} (${text})` : text;
+      };
+      return [
+        ...note('evtivity'),
+        ...table(
+          [L.requirement, L.where, L.kind, L.cases, ...modes.map((mode) => L.modes[mode])],
+          data.requirements.map((r) => [
+            r.id,
+            r.where,
+            r.kind,
+            r.cases,
+            ...modes.map((mode) => state(r, mode)),
+          ]),
+        ),
+        ...Object.entries(data.items)
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([item, reason]) => `- ${item}: ${reason}`),
+      ];
+    }
+    default:
+      throw new Error(`unknown Local Controller component ${name}`);
+  }
+}
+
 // ------------------------------------------------------------------ page rendering
 
 /** Reference file name for a page id: csms/stations -> stations.md, mobile-app/guide/x -> guide-x.md */
@@ -448,13 +562,13 @@ export function referenceName(pageId) {
 
 // The header names the page, not the website commit: a reference changes only when its page
 // content changes. scripts/references-source.json records the commit for every reference.
-export function renderPage(pageId, source, { octt }) {
+export function renderPage(pageId, source, { octt, lc = null, readContent = null }) {
   const { meta, body } = splitFrontmatter(source);
   const url = `${SITE}/docs/${pageId}`;
   const lines = [`Generated from ${url}. Do not edit.`, ''];
   if (meta.title) lines.push(`# ${decodeEntities(meta.title)}`, '');
   if (meta.description) lines.push(decodeEntities(meta.description), '');
-  lines.push(convertMdx(body, { page: pageId, octt }));
+  lines.push(convertMdx(body, { page: pageId, octt, lc, readContent }));
   return collapseBlank(lines.join('\n').split('\n')).join('\n').trim() + '\n';
 }
 
@@ -519,6 +633,17 @@ function main() {
       labels: JSON.parse(fs.readFileSync(i18nPath, 'utf8')).octt,
     };
   }
+  let lc = null;
+  const lcPath = path.join(website, 'app/data/lc-conformance.json');
+  if (fs.existsSync(lcPath) && fs.existsSync(i18nPath)) {
+    const i18n = JSON.parse(fs.readFileSync(i18nPath, 'utf8'));
+    lc = {
+      data: JSON.parse(fs.readFileSync(lcPath, 'utf8')),
+      labels: i18n.lcConformance,
+      octt: i18n.octt,
+    };
+  }
+  const readContent = (file) => fs.readFileSync(path.join(website, 'app/content', file), 'utf8');
 
   const coverage = {};
   const add = (skill, pageId) => {
@@ -547,7 +672,7 @@ function main() {
       keep.add(name);
       const source = fs.readFileSync(path.join(docsRoot, `${pageId}.mdx`), 'utf8');
       const file = path.join(refDir, name);
-      const rendered = renderPage(pageId, source, { octt });
+      const rendered = renderPage(pageId, source, { octt, lc, readContent });
       if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== rendered) {
         fs.writeFileSync(file, rendered);
         changed += 1;

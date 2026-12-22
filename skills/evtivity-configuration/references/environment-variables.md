@@ -159,7 +159,9 @@ Integrations (Stripe, S3, SMTP, Twilio, reCAPTCHA, Google Maps, Plug and Charge)
 
 | Variable | Default | Description |
 |---|---|---|
-| `SMTP_HOST` | - | Overrides the SMTP host setting from the database when set |
+| `SMTP_HOST` | - (`mailpit` in Docker Compose) | Host name of the mail server for the API, OCPP server and worker. When set, it replaces the **Host** of the dashboard. |
+
+The port, username, password and sender address always come from **Settings > Notification > SMTP Email**. In Docker Compose, set `SMTP_HOST` in `.env` to send real email. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose#mail-server).
 
 ## Charging Station Simulator
 

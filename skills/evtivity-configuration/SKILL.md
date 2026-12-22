@@ -23,7 +23,7 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Dashboard settings (database) | Integrations (Stripe, Adyen, S3, SMTP, Twilio, reCAPTCHA, Google Maps, Plug and Charge), MFA methods, the data plan values (heartbeat, meter values, CSMS ping), offline command queue TTL, company currency | Settings page, or `PUT /v1/settings/:key` | Without a restart (readers cache briefly) |
 | Helm or CDK `appSettings` | Seed values for selected dashboard settings at install or upgrade | Chart values or CDK config | When the settings job runs |
 
-- Integration credentials are never environment variables. They are dashboard settings, stored AES-256-GCM encrypted. The only integration variable is `SMTP_HOST`, which overrides the SMTP host setting.
+- Integration credentials are never environment variables. They are dashboard settings, stored AES-256-GCM encrypted. The only integration variable is `SMTP_HOST`, which overrides the SMTP host setting. Docker Compose sets it to `mailpit` for the api, ocpp and worker containers, so the dashboard **Host** has no effect there: put the mail server's host name in `.env`, never `localhost` (inside a container that is the container itself). Port, username, password and sender always come from the dashboard.
 - Frontend variables need the `VITE_` prefix. In Helm and Docker images the frontends read the API URL at runtime from `/runtime-config.js` (evtivity-deployment).
 
 ## Goal to setting map

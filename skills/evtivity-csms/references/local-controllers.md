@@ -73,3 +73,4 @@ While Local Controllers are on, the [Dashboard](https://www.evtivity.com/docs/cs
 8. [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware): update stations and the controller.
 9. [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode): run the controller with any OCPP CSMS.
 10. [Controllers From Other Vendors](https://www.evtivity.com/docs/csms/local-controller-other-vendors): connect another vendor's controller.
+11. [Local Controller Conformance](https://www.evtivity.com/docs/conformance/local-controller-requirements): see each requirement of the Open Charge Alliance (OCA) document on Local Controllers and the tests that cover it.
