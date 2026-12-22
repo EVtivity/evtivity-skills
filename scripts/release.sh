@@ -150,7 +150,8 @@ trap restore ERR
 
 # Regenerate the references from the website docs at the ref, without touching
 # the website checkout's working tree.
-git -C "$website" archive "$website_commit" app/content/docs/en app/data/octt-results.json app/i18n/en.json |
+git -C "$website" archive "$website_commit" app/content/docs/en app/content/lc-conformance \
+  app/data/octt-results.json app/data/lc-conformance.json app/i18n/en.json |
   tar -x -C "$export_dir"
 node scripts/generate-references.mjs --website "$export_dir" --commit "$website_commit"
 rm -rf "$export_dir"
