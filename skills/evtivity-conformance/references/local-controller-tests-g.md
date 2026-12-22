@@ -118,8 +118,8 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 | Field | Value |
 |---|---|
-| Requirements | LC01.FR.030 (5.1.1, p. 27); LC03.FR.010 (5.3.1, p. 29) |
-| Purpose | A CSMS Tx(Default)Profile for a member of a load balancing LC is not forwarded, and the LC keeps the power allocation of that member within it. |
+| Requirements | LC01.FR.030 (5.1.1, p. 27); LC.030 (4.1, p. 21); LC.040 (4.1, p. 22); LC03.FR.010 (5.3.1, p. 29) |
+| Purpose | A CSMS Tx(Default)Profile for a member of a load balancing LC is not forwarded, and the LC keeps the power allocation of that member within it. A CSMS read of the profiles goes to the station and shows every profile it holds, those of the LC included (LC.030, LC.040), and the held one. |
 | Station versions | 2.1, 2.0.1, 1.6 (extension) |
 | Security profiles | 2 |
 | EVtivity mode | Applies |
@@ -127,7 +127,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Before**
 
-- Configuration: EVtivity mode: Functions LocalLoadBalancing and a ZoneConfig with S1 under a 22 kW root. Step 5: a second controller with Functions Proxy (no zone). Universal mode: A panel layout with S1 under a 22 kVA transformer. Step 5: a second controller without a layout, Functions Proxy.
+- Configuration: EVtivity mode: Functions LocalLoadBalancing and a ZoneConfig with S1 under a 22 kW root. Step 6: a second controller with Functions Proxy (no zone). Universal mode: A panel layout with S1 under a 22 kVA transformer. Step 6: a second controller without a layout, Functions Proxy.
 - Memory: RS-LB with member S1 charging (transaction T1).
 - Reusable state: RS-EV, RS-UN, RS-ON, RS-LB
 
@@ -138,8 +138,9 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 | 1 | On /S1: SetChargingProfileRequest(evseId 1, TxProfile id 501, transactionId T1, 5000 W). |  | S1 never receives this request or a profile with id 501. The CSMS receives SetChargingProfileResponse(Accepted). |
 | 2 |  |  | S1's effective limit from the LC's profiles stays at or below 5000 W for the rest of T1. |
 | 3 | SetChargingProfileRequest(evseId 0, TxDefaultProfile id 502, 7000 W). | S1 ends T1 and starts T2. | Not forwarded, Accepted. S1's effective limit at or below 7000 W. |
-| 4 | ClearChargingProfileRequest(chargingProfileCriteria {chargingProfilePurpose TxDefaultProfile}) (1.6: chargingProfilePurpose TxDefaultProfile). |  | Forwarded to S1, answered Accepted (the LC's store removed it); S1's effective limit rises above 7000 W within the allowance. |
-| 5 | Steps 1 and 3 against a controller with Functions Proxy. |  | Each SetChargingProfileRequest forwarded unaltered and its answer forwarded unaltered (LC03.FR.010). |
+| 4 | GetChargingProfilesRequest three times: without criteria, with chargingProfilePurpose TxDefaultProfile, and with ChargingStationMaxProfile (1.6: Not applicable). | S1 answers and reports the profiles it holds. | Each request forwarded to S1. The CSMS receives Accepted and every profile S1 reported, those of the LC included. The held profile 502 follows in the first two reads; the last report has tbc false. |
+| 5 | ClearChargingProfileRequest(chargingProfileCriteria {chargingProfilePurpose TxDefaultProfile}) (1.6: chargingProfilePurpose TxDefaultProfile). |  | Forwarded to S1, answered Accepted (the LC's store removed it); S1's effective limit rises above 7000 W within the allowance. |
+| 6 | Steps 1 and 3 against a controller with Functions Proxy. |  | Each SetChargingProfileRequest forwarded unaltered and its answer forwarded unaltered (LC03.FR.010). |
 
 **Validations**
 
@@ -149,7 +150,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - Interpretation item: the note defines no answer status and no later Clear or Get. Step 1 expects Accepted because the LC "SHALL ensure" adherence.
-- Step 4: a later CSMS clear of that profile is forwarded and applied to the LC store, answered Accepted when the store removed it. The clear goes by criteria: docs/architecture.md (Deviations from the OCA note, LC.030) answers a clear that names a held id from the store without forwarding it (OCPP 2.1 K10.FR.03), so a clear by id would not test the forward.
+- Step 5: a later CSMS clear of that profile is forwarded and applied to the LC store, answered Accepted when the store removed it. The clear goes by criteria: docs/architecture.md (Deviations from the OCA note, LC.030) answers a clear that names a held id from the store without forwarding it (OCPP 2.1 K10.FR.03), so a clear by id would not test the forward.
 - OCPP 1.6 extension: the same steps with the 1.6 messages (csChargingProfiles, connectorId).
 
 ## TC_LC_G_05 Safe minimum TxDefaultProfile
@@ -219,4 +220,4 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 - The LC keeps the member sockets open offline (LC.110).
 - OCPP 1.6 extension: the run stops Pending before the offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[G-load-balancing.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/G-load-balancing.md)
+[G-load-balancing.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/G-load-balancing.md)

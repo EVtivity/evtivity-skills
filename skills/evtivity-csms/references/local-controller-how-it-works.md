@@ -53,7 +53,7 @@ Example: a station has two EVSEs, each rated 16 A x 230 V x 3 phases = 11 kW. Th
 What else the controller does with session limits:
 
 - **Remote start.** A limit the CSMS sends with a remote start (`RequestStartTransaction`, OCPP 1.6 `RemoteStartTransaction`) goes to the station. Once the session starts, the controller keeps it as a session limit too.
-- **Reads and clears.** `GetChargingProfiles` goes to the station. The reply leaves out the controller's own limits and adds the kept session limits. A `ClearChargingProfile` by the id of a kept limit is answered from the kept limits. Any other clear goes to the station, and the controller also removes the kept limits it matches.
+- **Reads and clears.** `GetChargingProfiles` goes to the station. The CSMS gets every limit the station reports, the controller's own limits included, and then the kept session limits. A `ClearChargingProfile` by the id of a kept limit is answered from the kept limits. Any other clear goes to the station, and the controller also removes the kept limits it matches.
 - **Schedules.** A lower limit later in a schedule counts shortly before it starts. The start of each session is stored with the limits, so a schedule goes on after a controller restart.
 - **Expiry.** A limit past its end time or duration is removed. The EVSE then follows the budget alone until the session ends.
 - **Offline duration.** On OCPP 2.1, a limit with a maximum offline duration (`maxOfflineDuration`) stops applying when the station's CSMS connection is down longer than that. With `invalidAfterOfflineDuration` set, the controller removes it.

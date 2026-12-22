@@ -27,8 +27,8 @@ No release has published results yet. The results appear here with the next rele
 | LC.019 | 4.1, p. 21; 3.4, p. 9 | SHALL | A_08 | Applies | Not applicable (IS-15) |
 | LC.020 | 4.1, p. 21 | RECOMMENDED | B_01 | Applies | Applies |
 | LC.022 | 4.1, p. 21 | SHALL | B_07 | Applies | Applies |
-| LC.030 | 4.1, p. 21 | SHALL | B_08 | Partly met | Partly met |
-| LC.040 | 4.1, p. 22 | SHALL | B_09 | Partly met | Partly met |
+| LC.030 | 4.1, p. 21 | SHALL | B_08, G_04 | Applies | Applies |
+| LC.040 | 4.1, p. 22 | SHALL | B_09, G_04 | Applies | Applies |
 | LC.050 | 4.1, p. 22 | SHALL | B_02 | Applies | Applies |
 | LC.051 | 4.1, p. 22 | SHALL | B_03 | Applies | Applies |
 | LC.052 | 4.1, p. 22 | SHALL | B_02 | Applies | Applies |
@@ -69,7 +69,7 @@ No release has published results yet. The results appear here with the next rele
 | LC.130 | 4.2, p. 25 | SHALL NOT | E_08 | Applies | Applies |
 | LC.140 | 4.2, p. 25 | MAY | E_09 | Depends on IS-10 | Not applicable (IS-02) |
 | LC.150 | 4.2, p. 26 | SHALL | E_10 | Applies | Applies |
-| LC.200 | 4.3, p. 26 | SHALL | F_01 (also E_02 to E_05) | Partly met | Partly met |
+| LC.200 | 4.3, p. 26 | SHALL | F_01 (also E_02 to E_05) | Applies | Applies |
 | LC.220 | 4.3, p. 26 | SHALL | F_02, F_03 | Applies | Applies |
 | LC.230 | 4.3, p. 26 | SHALL | F_04 | Applies | Applies |
 | LC01.FR.010 | 5.1.1, p. 27 | SHALL | A_09 | Applies | Not applicable (IS-01) |
@@ -104,9 +104,6 @@ The controller meets these requirements only in part. When all their test cases 
 | Requirement | Reason |
 |---|---|
 | LC.018 | The controller encrypts its store and needs encrypted key files. It does not check secure boot and does not keep its keys in a TPM or secure element. |
-| LC.030 | While it shares power, the controller keeps its own profiles out of the ReportChargingProfiles requests a station sends for a CSMS read. A CSMS that cleans up profiles it did not set would remove the limit again and again. |
-| LC.040 | While it shares power, the controller keeps its own profiles out of a GetChargingProfiles answer. A CSMS that cleans up profiles it did not set would remove the limit again and again. The answer to a ClearChargingProfile also covers the CSMS profiles the controller holds. |
-| LC.200 | The stored messages of a station that is not connected are sent when it connects again. The CSMS cannot tell the connection of the controller from the station itself: it would show the station as online and send it commands that are lost. |
 
 ## Implementation Statement
 

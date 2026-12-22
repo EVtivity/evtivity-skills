@@ -375,4 +375,4 @@ These are the test cases of module D. See [Read a Test Case](https://www.evtivit
 - One run covers both CSMS answers (Rejected, Pending) as steps 1 to 4. Each round starts with RS-CACHED (the CSMS online), because the previous round removed the credentials.
 - OCPP 1.6 (extension, Reset type Hard): RS-CACHED runs, then the run stops Pending before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[D-cached-credentials-profile-3.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/D-cached-credentials-profile-3.md)
+[D-cached-credentials-profile-3.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/D-cached-credentials-profile-3.md)

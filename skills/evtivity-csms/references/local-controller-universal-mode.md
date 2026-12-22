@@ -276,7 +276,7 @@ Your CSMS can keep sending charging profiles and settings to the stations. The c
 - A station maximum below that stack level goes out at once. The controller never gives the station more than it.
 - A command that could lift the controller's limit, for example a station maximum at the top stack level or a clear of every charging profile, can take up to your CSMS timeout to be answered. It waits until the other stations leave room for the station at its full rating.
 - When room does not come in time, your CSMS gets the OCPP error `InternalError`. Send the command again later.
-- `GetChargingProfiles` replies leave out the controller's own profiles. `GetCompositeSchedule` replies come from the station and include them.
+- Replies to `GetChargingProfiles` and `GetCompositeSchedule` come from the station and include the controller's own profiles.
 
 For the most power on each station, have your CSMS send station maximums below the station's top stack level, leave smart charging on and clear only the charging profiles it set. See [How the Controller Keeps Its Limit](https://www.evtivity.com/docs/csms/local-controller-how-it-works#how-the-controller-keeps-its-limit).
 

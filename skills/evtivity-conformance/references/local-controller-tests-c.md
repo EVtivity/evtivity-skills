@@ -153,4 +153,4 @@ These are the test cases of module C. See [Read a Test Case](https://www.evtivit
 
 - OCPP 1.6 (extension): stops Pending before the prerequisite (its first step is offline), because the OCPP 1.6 offline behavior is not documented.
 
-[C-offline-admission.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/C-offline-admission.md)
+[C-offline-admission.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/C-offline-admission.md)

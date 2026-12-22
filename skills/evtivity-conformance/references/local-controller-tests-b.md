@@ -332,4 +332,4 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 - Step 4 window: the answer of S1 is relayed within milliseconds when it is relayed at all; 5 s is a wide bound for a frame that must never come.
 - The station plays "CS will" (F06.FR.17): its last boot answer was the local Pending, so it accepts the trigger.
 
-[B-online-relay.md](https://github.com/EVtivity/evtivity-local-controller/blob/89df67330d775bd0f870901a99d479225f7c3831/docs/conformance/test-cases/B-online-relay.md)
+[B-online-relay.md](https://github.com/EVtivity/evtivity-local-controller/blob/cdb5f1e5487127ed3a3fe6c11f4bfecafa477b71/docs/conformance/test-cases/B-online-relay.md)
