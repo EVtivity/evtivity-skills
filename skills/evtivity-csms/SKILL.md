@@ -66,22 +66,22 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | OCPP 2.1 variable reference | `references/station-configurations-ocpp21.md` | Station > Configurations | `stations:read` |
 | Firmware campaigns, signed firmware | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
 | Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
-| How load management works, an overview | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
-| Panels, circuits, power allocation, station limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
+| How load management works | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
+| Panels, circuits, limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
 | Sharing, pausing and resuming charging, idle points | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
 | Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Local Controllers: when, switch | `references/local-controllers.md` | Settings > Integrations & Features > Station | `settings.system:write` |
-| Local Controller CA, signing, EC and RSA certificates, Station Certificate Organization | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
-| Register a controller, its tabs, functions, Clear Flag, password | `references/local-controller-register.md` | Local Controllers | `stations:write` (+ `certificates:write` with a CA) |
+| Local Controller CA, signing, certificates | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
+| Register a controller, tabs, Clear Flag, password | `references/local-controller-register.md` | Local Controllers | `stations:write` (+ `certificates:write` with a CA) |
 | Members, Connect Through Local Controller, Connect Directly | `references/local-controller-members.md` | Controller > Members, Station | `stations:write`, `settings.stationConfig:write` |
 | Delegated panel, local power sharing | `references/local-controller-power-sharing.md` | Controller > Load Management | `loadManagement:write`, `stations:write` |
 | Controller offline, held messages, alerts | `references/local-controller-offline.md` | Controller > Details | `stations:write` |
 | Serve From Local Controller, Update Controller | `references/local-controller-firmware.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
 | Protect the controller, stolen gateway | `references/local-controller-site-security.md` | Site network | None |
-| Controller setup: files, keys, start, test without a charger | `references/local-controller-gateway.md`, `-try.md` | Gateway | None |
-| How it works, Universal mode, hardware, other vendors | `references/local-controller-how-it-works.md`, `-universal-mode.md`, `-hardware.md`, `-other-vendors.md` | Controller admin page | `stations:write` |
+| Controller setup: files, keys, start, test without a charger | `references/local-controller-gateway.md`, `references/local-controller-try.md` | Gateway | None |
+| How it works, Universal mode, hardware, other vendors | `references/local-controller-how-it-works.md`, `references/local-controller-universal-mode.md`, `references/local-controller-hardware.md`, `references/local-controller-other-vendors.md` | Controller admin page | `stations:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
 | Station screen messages | `references/display-messages.md` | Station > Display Messages | `stations:write` |
 | Planned maintenance windows | `references/maintenance.md` | Site > Maintenance | `maintenance:write` |
