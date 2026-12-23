@@ -44,7 +44,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 - Not judged: the first 30 s after each budget change, period start and session start (IS-17). A sum above the budget in that time does not fail the case.
 - Interpretation item: the purpose check of step 2 is the literal reading of LC01.FR.020. Each member share goes out as the controller TxProfile, with the station maximum at the top stack level as the backstop.
-- OCPP 1.6 extension: the note covers 2.x; the purpose check is not applied to 1.6 members, whose documented allocation is the ChargePointMaxProfile (docs/architecture.md, Shares as Tx profiles), and only the sum is judged.
+- OCPP 1.6 extension: the note covers 2.x; the purpose check is not applied to 1.6 members, whose documented allocation is the ChargePointMaxProfile (the architecture notes, Shares as Tx profiles), and only the sum is judged.
 - Interpretation (step 2): every charging member gets a share above 0 W. Basis, LC01.FR.020 (5.1.1, p. 27): "LC allocates this capacity among CSs as Tx(Default)Profiles." A sum of 0 W would meet the budget without allocating anything.
 - Runner stations of the G cases: EVSEs rated 15.9 A (10.97 kW) under an 11 kW station maximum (the admin page refuses an EVSE above its station maximum); a charging station sends a 0 W power reading at its start and every 30 s; the runner CSMS gives each OCPP 1.6 StartTransaction its own transactionId.
 - The CSMS budget is sent as the EVtivity CSMS load management profile (ChargingStationMaxProfile, id 1000000000, stack level 1, IS-20).
@@ -150,7 +150,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - Interpretation item: the note defines no answer status and no later Clear or Get. Step 1 expects Accepted because the LC "SHALL ensure" adherence.
-- Step 5: a later CSMS clear of that profile is forwarded and applied to the LC store, answered Accepted when the store removed it. The clear goes by criteria: docs/architecture.md (Deviations from the OCA note, LC.030) answers a clear that names a held id from the store without forwarding it (OCPP 2.1 K10.FR.03), so a clear by id would not test the forward.
+- Step 5: a later CSMS clear of that profile is forwarded and applied to the LC store, answered Accepted when the store removed it. The clear goes by criteria: the architecture notes (Deviations from the OCA note, LC.030) answers a clear that names a held id from the store without forwarding it (OCPP 2.1 K10.FR.03), so a clear by id would not test the forward.
 - OCPP 1.6 extension: the same steps with the 1.6 messages (csChargingProfiles, connectorId).
 
 ## TC_LC_G_05 Safe minimum TxDefaultProfile
@@ -182,7 +182,7 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- OCPP 1.6 members are not run: IS-11 and docs/architecture.md (Shares as Tx profiles) declare the safe minimum for OCPP 2.x members only, and the note covers 2.x.
+- OCPP 1.6 members are not run: IS-11 and the architecture notes (Shares as Tx profiles) declare the safe minimum for OCPP 2.x members only, and the note covers 2.x.
 
 ## TC_LC_G_06 Allocation continues offline
 
@@ -220,4 +220,4 @@ These are the test cases of module G. See [Read a Test Case](https://www.evtivit
 - The LC keeps the member sockets open offline (LC.110).
 - OCPP 1.6 extension: the run stops Pending before the offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[G-load-balancing.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/G-load-balancing.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

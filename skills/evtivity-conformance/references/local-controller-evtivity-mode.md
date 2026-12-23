@@ -10,7 +10,7 @@ These are the test cases for the EVtivity Local Controller in EVtivity mode, whe
 
 ## Test Cases
 
-Results of release v0.1.55-beta.2, run on 2026-12-22.
+Results of release v0.1.55, run on 2026-12-23.
 
 ### A - Own connection, device model and management
 

@@ -294,7 +294,7 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 
 - Step numbers: run r (1 to 4) records step 10r+1 (CS to CSMS), 10r+2 (CSMS to CS), 10r+3 onward (the sub-steps of the LocalLoadBalancing run) and 10r+9 (the over-the-run check).
 - Each fixture waits for its reply before the next is sent, so no CSMS call overlaps another (OCPP-J 4.1.1). The bound per fixture is 15 s, and in the LocalLoadBalancing run MessageTimeout + 10 s (a guarded forward may wait up to the CSMS message timeout, IS-18).
-- OCPP 1.6 run (extension), LocalLoadBalancing: Not applicable: OCPP 1.6 is outside the note ("Relevant for OCPP version: 2.0.1 and 2.1", p. 1), and the 1.6 member guard answers ChangeConfiguration, SetChargingProfile and RemoteStartTransaction with a charging profile itself on a limited member, as documented in docs/architecture.md (Universal mode additions, Member command guard: "OCPP 1.6 members keep the earlier guard"). The 1.6 fixtures of these actions are left out of step 2 and step 3 is recorded Not applicable.
+- OCPP 1.6 run (extension), LocalLoadBalancing: Not applicable: OCPP 1.6 is outside the note ("Relevant for OCPP version: 2.0.1 and 2.1", p. 1), and the 1.6 member guard answers ChangeConfiguration, SetChargingProfile and RemoteStartTransaction with a charging profile itself on a limited member, as documented in the architecture notes (Universal mode additions, Member command guard: "OCPP 1.6 members keep the earlier guard"). The 1.6 fixtures of these actions are left out of step 2 and step 3 is recorded Not applicable.
 - Universal mode cannot set LocalAuthorizationList (IS-05), so its runs are Proxy, AuthorizationCache and LocalLoadBalancing.
 
 ## TC_LC_B_09 Responses forwarded both ways, replies to the LC's own calls kept
@@ -332,4 +332,4 @@ These are the test cases of module B. See [Read a Test Case](https://www.evtivit
 - Step 4 window: the answer of S1 is relayed within milliseconds when it is relayed at all; 5 s is a wide bound for a frame that must never come.
 - The station plays "CS will" (F06.FR.17): its last boot answer was the local Pending, so it accepts the trigger.
 
-[B-online-relay.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/B-online-relay.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

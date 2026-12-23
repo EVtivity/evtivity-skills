@@ -211,4 +211,4 @@ These are the test cases of module H. See [Read a Test Case](https://www.evtivit
 - No-answer window: 3000 ms per token. The own connection returns within 120 s after a short outage (reconnect backoff).
 - OCPP 1.6 (extension): step 1 runs; the run stops before the first offline step, because the OCPP 1.6 offline behavior is not documented.
 
-[H-local-authorization.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/H-local-authorization.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

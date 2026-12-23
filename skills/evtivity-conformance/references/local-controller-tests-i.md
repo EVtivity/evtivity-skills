@@ -112,4 +112,4 @@ These are the test cases of module I. See [Read a Test Case](https://www.evtivit
 - Step 4 checks the reports this case requests itself. TC_LC_A_02 and TC_LC_A_03 own the other reports.
 - Versions: one run, the function setting does not depend on the station version.
 
-[I-proxy.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/I-proxy.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

@@ -10,7 +10,7 @@ The Open Charge Alliance (OCA) publishes the application note **Local Controller
 
 The OCA publishes no test cases for Local Controllers. EVtivity wrote its own suite for the note, in the style of the OCTT. It tests the EVtivity Local Controller in [both modes](https://www.evtivity.com/docs/csms/local-controller-how-it-works#two-modes):
 
-Results of release v0.1.55-beta.2, run on 2026-12-22.
+Results of release v0.1.55, run on 2026-12-23.
 
 | Mode | Total | Not applicable | Passed | Pending | Failed |
 |---|---|---|---|---|---|
@@ -80,4 +80,4 @@ npm run conformance -- --mode evtivity
 npm run conformance -- --mode universal
 ```
 
-Each run prints one line per test case and writes a result file per mode. The [conformance documents](https://github.com/EVtivity/evtivity-local-controller/blob/next/docs/conformance/README.md) in the repository list every option.
+Each run prints one line per test case and writes a result file per mode. Each [release](https://github.com/EVtivity/evtivity-local-controller/releases/latest) carries its results and the test case documents.

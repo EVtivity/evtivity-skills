@@ -39,7 +39,7 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 
 **Notes**
 
-- Interpretation item: for S3, which left before the CSMS returned, the stored messages arrive at the latest when S3 reconnects. LC.200 gives no deadline, and LC.022 has the LC close the CSMS connection of a station that is gone (docs/conformance/README.md, Interpretation register).
+- Interpretation item: for S3, which left before the CSMS returned, the stored messages arrive at the latest when S3 reconnects. LC.200 gives no deadline, and LC.022 has the LC close the CSMS connection of a station that is gone (the conformance guide, Interpretation register).
 - Order reading: the order is checked among the messages the note says to store in full (TransactionEvent, NotifyEvent, LC.121, LC.122). A StatusNotificationRequest is kept as the most recent per EVSE and connector (LC.120); the note gives it no position among the others, so only its presence, once, is checked.
 - Texts relied on for the order reading (strict order only if the note or OCPP asks for it; neither does): the note, LC.200 (4.3, p. 26): "LC SHALL send all stored and unsent CS messages to CSMS." (no order). OCPP 2.1 Edition 2 Part 2, E04.FR.02 and E12.FR.02: "The Charging Station MUST send queued TransactionEventRequest messages" (no order across message types). Part 2, E. Transactions 1.3.2 Sequence numbers: "TransactionEventRequest messages may arrive in the CSMS in a different order from the one in which the transaction events occurred at the Charging Station", which the seqNo field resolves. The per-station order among stored TransactionEvent and NotifyEvent messages is still checked.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
@@ -190,4 +190,4 @@ These are the test cases of module F. See [Read a Test Case](https://www.evtivit
 - No requirement of v1.0 covers persistence across a restart; the result is an extension result.
 - OCPP 1.6 (extension): the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
-[F-restoring.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/F-restoring.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

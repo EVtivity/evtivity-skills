@@ -210,7 +210,7 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 **Notes**
 
 - The case checks the update request and its status report. It installs no update.
-- The host updater (a host service outside the container, docs/operators/updates.md) is played by the runner: it reads request.json and appends a status line to status.jsonl.
+- The host updater (a host service outside the container, docker/updater/README.md) is played by the runner: it reads request.json and appends a status line to status.jsonl.
 
 ## TC_LC_A_07 Protection of keys and stored secrets
 
@@ -371,4 +371,4 @@ These are the test cases of module A. See [Read a Test Case](https://www.evtivit
 
 - The run ends within its time budget (210 s in EVtivity mode, 210 s in Universal mode) plus 50 percent.
 
-[A-own-connection.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/A-own-connection.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)

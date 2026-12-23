@@ -152,7 +152,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 
 - OCPP 2.0.1 has no LimitSet trigger reason (TriggerReasonEnumType); its run uses ChargingRateChanged for the limit event.
 - Silent detection bound: (3 x ping + MessageTimeout) s + 15 s (EVtivity 33 s, Universal 135 s). Reconnect bound: 2 x outage + 30 s.
-- OCPP 1.6 (extension: StartTransaction, MeterValues, StopTransaction): docs/architecture.md does not state the 1.6 offline transaction behavior, so the run stops Pending before step 1 (PENDING_16_OFFLINE).
+- OCPP 1.6 (extension: StartTransaction, MeterValues, StopTransaction): the architecture notes does not state the 1.6 offline transaction behavior, so the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_E_05 Other NotifyEvents within OfflineQueuingSeverity
 
@@ -326,7 +326,7 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 - Fill arithmetic: 1.2 x 64 MiB / 256 KiB = 308 frames (customData is the schema's open extension object, so every frame stays schema-valid).
 - The note conditions LC.140 on the LC "running low on memory", which the LC detects on its own schedule. The 12 s tail window lets a detector that checks at least every 10 s act while step 1 still sends.
 - OCPP 2.0.1 has no LimitSet, CostLimitReached or SoCLimitReached; its run uses the two kept reasons it has.
-- OCPP 1.6 (extension, the documented mapping): docs/architecture.md does not state it; the run stops Pending before step 1 (PENDING_16_OFFLINE).
+- OCPP 1.6 (extension, the documented mapping): the architecture notes does not state it; the run stops Pending before step 1 (PENDING_16_OFFLINE).
 
 ## TC_LC_E_10 Availability sent after a long outage
 
@@ -366,4 +366,4 @@ These are the test cases of module E. See [Read a Test Case](https://www.evtivit
 - Reconnect bound: 2 x outage + 30 s. Silent detection bound: (3 x ping + MessageTimeout) s + 15 s.
 - OCPP 1.6 (extension): the run stops Pending before step 1 goes offline (PENDING_16_OFFLINE).
 
-[E-offline.md](https://github.com/EVtivity/evtivity-local-controller/blob/v0.1.55-beta.2/docs/conformance/test-cases/E-offline.md)
+[conformance-test-cases.tar.gz](https://github.com/EVtivity/evtivity-local-controller/releases/tag/v0.1.55)
