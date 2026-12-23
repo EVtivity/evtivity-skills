@@ -10,7 +10,30 @@ Load management shares power within the limits you enter. It does not replace br
 
 ## Electrical Hierarchy
 
-![Load management hierarchy: utility, service transformer, switchboard, circuits and stations, a step-down transformer feeding a panelboard, an unmanaged load, and a battery and solar array with their connection points](https://www.evtivity.com/images/load-management-hierarchy.png)
+**Power Flow and Limits of a Site**
+
+- Utility
+- Service Transformer: kVA × power factor × loading limit
+- Battery: feeds in at the transformer
+- Unmanaged Load: fixed kW draw
+- Switchboard (Panel): 80% of the breaker rating
+- Solar: feeds in at the switchboard
+- Circuit: 80% of the breaker, DC stations
+- Step-Down Transformer: kVA × power factor × loading limit
+- Sub-Panel: 80% of the breaker rating
+- Circuits: 80% of each breaker, AC stations
+
+Connections:
+
+- Utility -> Service Transformer
+- Battery -> Service Transformer
+- Service Transformer -> Switchboard (Panel)
+- Solar -> Switchboard (Panel)
+- Switchboard (Panel) -> Unmanaged Load
+- Switchboard (Panel) -> Circuit
+- Switchboard (Panel) -> Step-Down Transformer
+- Step-Down Transformer -> Sub-Panel
+- Sub-Panel -> Circuits
 
 The system models the physical electrical tree:
 

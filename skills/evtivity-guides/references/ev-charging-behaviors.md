@@ -25,7 +25,7 @@ The CSMS distinguishes `SuspendedEV` (vehicle declined power) from `SuspendedEVS
 
 **Scheduled charging in the car app/screen.** When the driver has set a scheduled start time on the vehicle (Charging → Schedule), the car sits in standby with a **blue charge-port LED** and refuses to draw current until the scheduled window. Over OCPP this looks like a connector that authorized successfully and immediately reports `SuspendedEV`. The session can sit in this state for hours and is normal. It will start at the scheduled time without operator intervention. Confusingly, drivers often forget the timer is set in the car (vs. the wallbox or backend) and report the station as broken.
 
-**Hard stop below the EV's minimum current.** On AC, most vehicles refuse to charge below **6 A** per phase. On DC, some vehicles, Teslas among them, stop below about **6 kW**. When OCPP load management or smart-charging schedules drop the offered current under that threshold, the vehicle does not scale down. It **stops** and shows `SuspendedEV`. Worse, when power is restored the vehicle does **not auto-resume**; the driver must unplug and replug to start a new session. Avoid limits below 6 A per phase on AC, or below 6 kW on DC sites with many Teslas.
+**Hard stop below the EV's minimum current.** On AC, most vehicles refuse to charge below **6 A** per phase. When OCPP load management or smart-charging schedules drop the offered current under that threshold, the vehicle does not scale down. It **stops** and shows `SuspendedEV`. Worse, when power is restored the vehicle does **not auto-resume**; the driver must unplug and replug to start a new session. Avoid limits below 6 A per phase on AC.
 
 **Scheduled Precondition.** If the driver enabled Scheduled Precondition (separate from Scheduled Charging), the car runs cabin and battery preconditioning immediately before the scheduled departure time. During preconditioning the car may briefly draw power for HVAC even outside the charging window, visible as a short `Charging` window followed by `SuspendedEV` again.
 
@@ -74,7 +74,7 @@ The CSMS distinguishes `SuspendedEV` (vehicle declined power) from `SuspendedEVS
 | Symptom | Most likely cause | Operator action |
 |---|---|---|
 | Connector in `SuspendedEV` for hours, no fault | EV scheduled charging timer is waiting | None — will start at scheduled time. Confirm with driver. |
-| Charging stopped within seconds of start, won't resume | Limit below the vehicle's minimum (6 A per phase on AC, about 6 kW on DC for some vehicles) | Unplug + replug to restart. On a DC station, raise **Min Power (kW)** to 6 kW. |
+| Charging stopped within seconds of start, won't resume | Limit below the vehicle's minimum (6 A per phase on AC) | Unplug + replug to restart. |
 | Long `Preparing` / `Occupied` with no `Authorize` | EV-side fault (12V battery, BMS, isolation) | Suggest driver check vehicle warning lights. |
 | Charging starts at high power then drops repeatedly | Older Leaf rapidgate, or thermal throttling on DC fast charger | Vehicle-side; no CSMS action. |
 | `SuspendedEV` only on cold mornings | Battery preconditioning not active | Suggest driver use nav routing to fast charger to trigger preconditioning. |
@@ -86,7 +86,7 @@ When a driver reports a session that "didn't work" but the station logs show `Su
 
 1. Is the EV reporting itself as charging or waiting? (Driver checks the in-car charge screen.)
 2. Is there a scheduled timer set in the car or the manufacturer's app?
-3. What was the offered current/power at the time of the suspend? If it was under 6 A per phase on AC, or under about 6 kW on DC, the vehicle's minimum is the likely cause.
+3. What was the offered current/power at the time of the suspend? If it was under 6 A per phase on AC, the vehicle's minimum is the likely cause.
 4. What's the ambient temperature? If under 0 °C / 32 °F and the car wasn't preconditioned, the slow start is normal.
 5. Is the 12V auxiliary battery healthy? (Leaf-specific; ask if any dashboard warnings.)
 
@@ -94,4 +94,4 @@ When a driver reports a session that "didn't work" but the station logs show `Su
 
 - [Stations](https://www.evtivity.com/docs/csms/stations) for the full connector status enum and `chargingState` mapping.
 - [Charging Session Lifecycle](https://www.evtivity.com/docs/basics/station-lifecycle) for the OCPP 1.6 vs 2.1 state machines.
-- [Load Management](https://www.evtivity.com/docs/csms/load-management) for setting the minimum power of a DC station to avoid the Tesla hard-floor issue.
+- [Load Management](https://www.evtivity.com/docs/csms/load-management) for how EVtivity shares power between stations.

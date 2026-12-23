@@ -8,7 +8,20 @@ The EVtivity mobile app is an open-source driver application built with Expo and
 
 This section has two parts. The [End User Guide](https://www.evtivity.com/docs/mobile-app/guide/overview) is for drivers and walks through using the app: finding chargers, starting sessions, paying, reserving, and getting support. The developer guides that follow cover running the app, changing it, building it, testing it on real devices, and shipping it to the app stores, plus white-labeling so a network operator can publish the app under its own brand.
 
-![EVtivity mobile app architecture](https://www.evtivity.com/images/mobile-app-architecture.png)
+**Mobile App Architecture**
+
+- Driver
+- Mobile App: iOS and Android
+- EVtivity API: over the mobile network
+- OCPP Server: sends the commands
+- Charging Stations
+
+Connections:
+
+- Driver -> Mobile App
+- Mobile App -> EVtivity API
+- EVtivity API -> OCPP Server
+- OCPP Server -> Charging Stations
 
 ## What It is
 
