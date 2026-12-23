@@ -1,6 +1,6 @@
 # EVtivity API routes: Fleet Operations
 
-Generated from EVtivity CSMS v0.1.55 (https://github.com/EVtivity/evtivity-csms, commit 1eb36b965850) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.56-beta.1 (https://github.com/EVtivity/evtivity-csms, commit d52171f285d1) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no

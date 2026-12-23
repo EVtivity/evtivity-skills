@@ -40,21 +40,23 @@ For each secret, it stores the value set in `.env` or the shell. Without one, it
 
 - A value set later in `.env` or the shell that differs from the stored one replaces it. This applies to the JWT secret, the Redis passwords and the MinIO root password. To sign in to the MinIO console with a password you know, set `MINIO_ROOT_PASSWORD` in `.env`.
 - `SETTINGS_ENCRYPTION_KEY` in `.env` must equal the stored key. Otherwise the services refuse to start, because the stored credentials were encrypted with the stored key.
-- `docker compose down -v` deletes the secrets together with the database.
+- `docker compose down -v` deletes the secrets together with the database. The secrets stay while a service of a [profile](#profiles) still runs. To remove everything, name the profiles: `docker compose --profile tools --profile ocpi --profile monitoring down -v`.
 
 `scripts/docker-build.sh` and `npm run dev:infra` also create `.env` from `.env.example` when it is missing. They write random values for the secrets into it when a value is missing or a published example value. Values that are already set stay. When the stack's secrets volume exists, they leave the settings key out of `.env`. They keep `.env` readable by its owner only (mode 600), because it holds secrets.
 
-Programs you start on the host (`npm run dev:*`) need the stored settings key and the Redis admin password. This script writes both into `.env`:
+Programs you start on the host (`npm run dev:*`) need the stored settings key and the Redis admin password. They read their other settings from `.env` too, so create the file from `.env.example` when it is missing. The script then writes both values into it:
 
 ```bash
+[ -f .env ] || cp .env.example .env
 ./scripts/compose-secrets-env.sh
 ```
 
 ## Redis Users
 
-Each service signs in to Redis as its own user. The Redis `default` user is off, so nothing reaches Redis without a password. Host tools (`npm run dev:*`, `redis-cli`, the integration tests) sign in as the development-only `admin` user with `REDIS_ADMIN_PASSWORD`:
+Each service signs in to Redis as its own user. The Redis `default` user is off, so nothing reaches Redis without a password. Host tools (`npm run dev:*`, `redis-cli`, the integration tests) sign in as the development-only `admin` user with `REDIS_ADMIN_PASSWORD`. `.env` holds this password after you run `scripts/docker-build.sh`, `npm run dev:infra` or `scripts/compose-secrets-env.sh`. Load it into your shell first:
 
 ```bash
+set -a; . ./.env; set +a
 redis-cli --user admin --pass "$REDIS_ADMIN_PASSWORD" ping
 ```
 
@@ -162,7 +164,7 @@ docker compose --profile ocpi up
 
 ## Development Infrastructure Only
 
-To start only the infrastructure services (useful for local development where you run application services directly):
+To start only the infrastructure services (useful for local development where you run application services directly), run this command. It needs Node.js 26 or later on your machine:
 
 ```bash
 npm run dev:infra
@@ -204,14 +206,14 @@ The mail server is set on the settings page: **Settings > Notification > SMTP Em
 To read the emails in Mailpit:
 
 1. Start the tools profile with `docker compose --profile tools up -d`.
-2. In the dashboard, open **Settings > Notification > SMTP Email** and click **Send Test**.
+2. In the dashboard, open **Settings > Notification > SMTP Email**. Enter an email address, such as `me@example.com`, in the field beside **Send Test** and click **Send Test**.
 3. Open `http://localhost:7108`.
 
 To send real email:
 
 1. In the dashboard, open **Settings > Notification > SMTP Email**.
 2. Enter the **Host**, **Port**, **Username**, **Password** and **From Address** of your mail server, then save. A blank port means 587.
-3. Click **Send Test**.
+3. Enter your email address in the field beside **Send Test** and click **Send Test**.
 
 To go back to Mailpit, set **Host** to `mailpit` and **Port** to `1025`, and leave the username and password empty.
 

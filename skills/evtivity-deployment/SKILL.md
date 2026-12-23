@@ -4,9 +4,9 @@ description: "Deploy and upgrade EVtivity in production: Docker images and tags,
 license: MIT
 compatibility: Docker Compose targets need Docker with Compose v2. Kubernetes targets need kubectl, Helm 3, Kubernetes 1.27+ and a Gateway API implementation (Istio or Envoy Gateway), plus minikube and optionally istioctl for local clusters. AWS needs Node.js with npm, the AWS CLI and the AWS CDK, run against your own account.
 metadata:
-  evtivity-version: "0.1.55"
-  evtivity-release: "v0.1.55"
-  evtivity-commit: "1eb36b9658507c2cace14514b187cedaf58874d5"
+  evtivity-version: "0.1.56"
+  evtivity-release: "v0.1.56-beta.1"
+  evtivity-commit: "d52171f285d16b794c786ad49ee82bc8b96bd2e2"
   evtivity-docs-section: deployment
 ---
 

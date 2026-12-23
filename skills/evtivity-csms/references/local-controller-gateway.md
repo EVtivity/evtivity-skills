@@ -144,7 +144,7 @@ Read the last line of the log. Its message names the cause:
 | Message | Fix |
 |---|---|
 | `cannot read the ...`, `cannot write to the data folder ...` or `cannot write to the store file ...` | The end of the message names the problem: the file does not exist, the folder is mounted read-only, or the user 1000 has no permission. See [File Ownership](#file-ownership) |
-| `is not an encrypted PKCS#8 key` | The key file is not encrypted or has an older format. The first line of the file must be `-----BEGIN ENCRYPTED PRIVATE KEY-----`. Create it again as in step 2 or 3, or convert it with the command the message shows |
+| `is not an encrypted PKCS#8 key` | The key file is not encrypted or has an older format. The first line of the file must say `BEGIN ENCRYPTED PRIVATE KEY`. Create it again as in step 2 or 3, or convert it with the command the message shows |
 | `does not open with the key passphrase` | The key was made with another passphrase than the one in `lc_key_passphrase` |
 | `the bootstrap file ... is invalid` | The message names the field to correct |
 

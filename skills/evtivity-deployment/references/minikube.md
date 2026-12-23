@@ -12,8 +12,8 @@ Run the full EVtivity CSMS stack on a local Kubernetes cluster. Useful for testi
 
 - [minikube](https://minikube.sigs.k8s.io/docs/start/)
 - [kubectl](https://kubernetes.io/docs/tasks/tools/)
-- [Helm 3](https://helm.sh/docs/intro/install/)
-- [istioctl](https://istio.io/latest/docs/setup/getting-started/#download) (if using Istio)
+- [Helm 3](https://helm.sh/docs/intro/install/), version 3.14 or later
+- [istioctl](https://istio.io/latest/docs/setup/getting-started/#download) (only if you install Istio yourself)
 
 ## Start minikube
 
@@ -25,7 +25,7 @@ minikube start --cpus=4 --memory=8192
 
 ## Install Gateway API CRDs
 
-Gateway API CRDs are required before installing any gateway implementation:
+The install script below installs the Gateway API CRDs when they are missing. To install them yourself, for example to use another version, run this command before you install a gateway implementation:
 
 ```bash
 kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.1/standard-install.yaml
@@ -33,13 +33,12 @@ kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/downloa
 
 ## Install a Gateway Implementation
 
-Choose one. Istio is recommended for a production-like environment.
+The install script also installs the gateway implementation you choose. To install it yourself, choose one. Istio is recommended for a production-like environment. The script uses an implementation that is already in the cluster.
 
 ### Istio (Recommended)
 
 ```bash
 istioctl install --set profile=minimal -y
-kubectl label namespace default istio-injection=enabled
 ```
 
 ### Envoy Gateway
@@ -61,49 +60,48 @@ cd evtivity-csms-helm
 ./scripts/install.sh
 ```
 
-The script prompts for:
+The script asks these questions. Press Enter to accept a default:
 
-1. **Gateway implementation** - select Istio or Envoy Gateway
+1. **Gateway implementation** - 1 for Istio (default) or 2 for Envoy Gateway
 2. **Bundled PostgreSQL** - accept the default (yes)
 3. **Bundled Redis** - accept the default (yes)
+4. **Redis over TLS** - accept the default (no)
+5. **Monitoring** - accept the default (no)
 
-The script auto-generates secrets, TLS certificates, and database passwords. It installs PostgreSQL, Redis, and the CSMS chart in order.
+The script auto-generates secrets, TLS certificates, and database passwords. It installs the gateway implementation, PostgreSQL, Redis, and the CSMS chart in order.
+
+The last step waits until the LoadBalancer Services have an address, and `minikube tunnel` gives them one. When the script asks for the tunnel, open it in a separate terminal (see [Access Services](#access-services)). Without the tunnel, the script stops after 15 minutes with `context deadline exceeded`. Start the tunnel, then run the script again.
 
 After completion, the script prints the admin email and password.
 
 ## Access Services
 
-Open a tunnel in a separate terminal to expose the Gateway's LoadBalancer:
+The tunnel exposes the Gateway and the OCPP TLS LoadBalancer. Open it in a separate terminal:
 
 ```bash
 minikube tunnel
 ```
 
-Keep this terminal open. The tunnel assigns an external IP (typically `127.0.0.1`) to the Gateway's LoadBalancer Service.
+Keep this terminal open. The tunnel can ask for your password, because it changes network routes or uses port 80.
 
 ## DNS Setup
 
-Get the Gateway's external IP:
+Get the address of the Gateway. It is in the `ADDRESS` column:
 
 ```bash
-kubectl get svc -n evtivity | grep LoadBalancer
+kubectl get gateway evtivity -n evtivity
 ```
 
-Add entries to `/etc/hosts` pointing to the tunnel IP:
+On Linux it is an address such as `10.107.189.44`. With Docker Desktop it is usually `127.0.0.1`.
+
+Add the host names with this address to `/etc/hosts`:
 
 ```bash
-127.0.0.1 csms.evtivity.local
-127.0.0.1 portal.evtivity.local
-127.0.0.1 api.evtivity.local
-127.0.0.1 ocpp.evtivity.local
-127.0.0.1 ocpi.evtivity.local
+ADDRESS=$(kubectl get gateway evtivity -n evtivity -o jsonpath='{.status.addresses[0].value}')
+echo "$ADDRESS csms.evtivity.local portal.evtivity.local api.evtivity.local ocpp.evtivity.local ocpi.evtivity.local" | sudo tee -a /etc/hosts
 ```
 
-On macOS:
-
-```bash
-sudo nano /etc/hosts
-```
+After a new install the address can change. Remove the old line from `/etc/hosts` first.
 
 ## Verify
 
@@ -143,7 +141,7 @@ helm list -n evtivity
 The latest CSMS release is published in three places:
 
 - The [GitHub releases page](https://github.com/EVtivity/evtivity-csms/releases)
-- `https://evtivity.com/csms-version.txt` - a plain-text file the CSMS worker reads once a day for the dashboard notice. Only the server's IP address reaches evtivity.com; browsers never contact it. Turn it off with **Check for New Releases** in Settings > Company Info ([Update check](https://www.evtivity.com/docs/csms/settings#update-check)).
+- `https://evtivity.com/csms-version.txt` - a plain-text file the CSMS worker reads once a day for the dashboard notice. Only the server's IP address reaches evtivity.com; browsers never contact it. Turn it off with **Check for New Releases** in Settings > System ([Update check](https://www.evtivity.com/docs/csms/settings#update-check)).
 - The CSMS dashboard itself shows an "Update available" toast to admin users when a newer version exists
 
 Prereleases (tags such as `v0.1.38-alpha.1` or `v0.1.38-beta.1`) are marked **Pre-release** on the GitHub releases page and publish images under their exact version only. They are not announced: `csms-version.txt` and the dashboard toast only name stable releases, and the chart's `appVersion` does not move to a prerelease. A dashboard running a prerelease is told when the stable release of that version ships.
@@ -152,6 +150,7 @@ Prereleases (tags such as `v0.1.38-alpha.1` or `v0.1.38-beta.1`) are marked **Pr
 
 ```bash
 cd evtivity-csms-helm
+git checkout main
 git pull
 ```
 
@@ -160,20 +159,22 @@ The release pipeline bumps `appVersion` in `Chart.yaml` whenever a new CSMS vers
 ### Run the upgrade
 
 ```bash
-helm upgrade evtivity . -n evtivity --reuse-values
+helm upgrade evtivity . -n evtivity --reset-then-reuse-values
 ```
 
-`--reuse-values` preserves your existing configuration (database URLs, secrets, TLS certs, gateway hostnames) and applies only the changes from the new chart. The image tag is taken from `Chart.yaml`'s `appVersion`, which the release pipeline updates automatically.
+`--reset-then-reuse-values` keeps the values you set yourself (database URLs, secrets, TLS certs, gateway hostnames) and takes the defaults of the new chart for all others. It needs Helm 3.14 or later. The image tag is taken from the `appVersion` in `Chart.yaml`, which the release pipeline updates automatically.
 
 ### Pin to a specific version
 
-To upgrade to a version other than the chart's default `appVersion`:
+To run a version other than the newest one, check out the chart of that version. Chart and images then match:
 
 ```bash
-helm upgrade evtivity . -n evtivity --reuse-values --set image.tag=0.1.2
+git fetch --tags
+git checkout v0.1.56
+helm upgrade evtivity . -n evtivity --reset-then-reuse-values
 ```
 
-Image tags have no `v` prefix. The release `v0.1.2` publishes images tagged `0.1.2`, and the chart uses `image.tag` as given.
+Replace `v0.1.56` with the version you want. The images of the release `v0.1.56` have the tag `0.1.56`, without the `v`. Do not set only `image.tag` to another version: each chart needs the images of its own version.
 
 ### Verify
 
@@ -234,10 +235,10 @@ Helm rollback does NOT touch:
 ```bash
 kubectl rollout status deployment -n evtivity
 helm list -n evtivity
-helm history evtivity -n evtivity | head -3
+helm history evtivity -n evtivity | tail -1
 ```
 
-`helm list` should report `STATUS: deployed`. `helm history` shows a new revision entry (rollbacks create a new revision rather than deleting the bad one). Pod images should match the rolled-back chart's `appVersion`.
+`helm list` should show `deployed` in the `STATUS` column. The last line of `helm history` is the new revision (rollbacks create a new revision rather than deleting the bad one). Pod images should match the rolled-back chart's `appVersion`.
 
 ## Teardown
 
@@ -248,7 +249,7 @@ cd evtivity-csms-helm
 ./scripts/uninstall.sh
 ```
 
-The script prompts to delete PVCs and the namespace.
+The script asks you to confirm, then asks whether to delete the PVCs. It keeps the namespace. To delete the namespace, run `kubectl delete namespace evtivity`.
 
 Delete the minikube cluster:
 

@@ -23,6 +23,8 @@ All images are published to `ghcr.io/evtivity/evtivity-csms`. Each service has i
 | OCPI      | `ghcr.io/evtivity/evtivity-csms/ocpi` | 7104          |
 | Migrate   | `ghcr.io/evtivity/evtivity-csms/migrate` | -             |
 
+Each image listens on the port you give it. Set `API_PORT`, `OCPP_PORT` and `OCPI_PORT` on the containers to the ports in the table. These services do not start without their port.
+
 ## Build Context
 
 Each image uses a multi-stage Dockerfile. The first stage installs dependencies and builds. The final stage copies only the production output, keeping images small.

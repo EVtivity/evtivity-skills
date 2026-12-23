@@ -4,9 +4,9 @@ description: "Fix EVtivity failures: a station cannot connect or stays offline, 
 license: MIT
 compatibility: Requires bash, Docker with Docker Compose v2 and curl. Written for Docker Compose installs; the symptoms and fixes also apply to Helm and AWS deployments.
 metadata:
-  evtivity-version: "0.1.55"
-  evtivity-release: "v0.1.55"
-  evtivity-commit: "1eb36b9658507c2cace14514b187cedaf58874d5"
+  evtivity-version: "0.1.56"
+  evtivity-release: "v0.1.56-beta.1"
+  evtivity-commit: "d52171f285d16b794c786ad49ee82bc8b96bd2e2"
 ---
 
 # EVtivity troubleshooting

@@ -4,9 +4,9 @@ description: "Report an EVtivity bug to the maintainers: gather the version, dep
 license: MIT
 compatibility: Requires the GitHub CLI (gh) signed in to a GitHub account. The diagnostics step needs bash, Docker and curl.
 metadata:
-  evtivity-version: "0.1.55"
-  evtivity-release: "v0.1.55"
-  evtivity-commit: "1eb36b9658507c2cace14514b187cedaf58874d5"
+  evtivity-version: "0.1.56"
+  evtivity-release: "v0.1.56-beta.1"
+  evtivity-commit: "d52171f285d16b794c786ad49ee82bc8b96bd2e2"
 ---
 
 # Report an EVtivity issue

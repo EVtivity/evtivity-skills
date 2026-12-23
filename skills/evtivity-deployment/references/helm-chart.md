@@ -26,20 +26,32 @@ PostgreSQL and Redis are not bundled as subcharts. They are installed separately
 The interactive install script handles dependency installation, secret generation, TLS certificate creation, and chart deployment.
 
 ```bash
+git clone https://github.com/EVtivity/evtivity-csms-helm.git
 cd evtivity-csms-helm
 ./scripts/install.sh
 ```
 
-The script prompts for three choices:
+The script asks these questions. Press Enter to accept a default:
 
-1. **Gateway implementation** - Istio (default, service mesh with mTLS and authorization policies) or Envoy Gateway (lightweight ingress-only routing)
-2. **Bundled PostgreSQL** - yes (default, installs Bitnami PostgreSQL via Helm) or no (provide external connection details)
-3. **Bundled Redis** - yes (default, installs Bitnami Redis via Helm with one ACL user per service) or no (provide the external host, port, and the password of each service user)
+1. **Gateway implementation** - Istio (default) or Envoy Gateway (lightweight ingress-only routing). The script uses an implementation that is already in the cluster and installs it otherwise.
+2. **Bundled PostgreSQL** - yes (default, installs Bitnami PostgreSQL via Helm) or no (the script asks for the host, port, database, user and password)
+3. **Bundled Redis** - yes (default, installs Bitnami Redis via Helm with one ACL user per service) or no (the script asks for the host, port, and the password of each service user)
+4. **Redis over TLS** - no (default) or yes, for the bundled Redis only (see [Redis TLS](#redis-tls))
+5. **Monitoring** - no (default) or yes (Prometheus and Grafana). After a yes, the script also asks about log aggregation with Loki and Alloy.
 
 The script auto-generates random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, and database passwords. Override any value with environment variables:
 
 ```bash
-POSTGRES_PASSWORD=mypass JWT_SECRET=mysecret ./scripts/install.sh
+JWT_SECRET="$(openssl rand -hex 32)" SETTINGS_ENCRYPTION_KEY="$(openssl rand -hex 32)" \
+  POSTGRES_PASSWORD=mypass ./scripts/install.sh
+```
+
+`JWT_SECRET` and `SETTINGS_ENCRYPTION_KEY` need at least 32 characters. Use only letters and digits in the passwords, because they become part of a connection URL.
+
+With `POSTGRES_HOST` or `REDIS_HOST` set, the script uses that external server and skips the question about the bundled one. For an external Redis, create its users first (see [Redis Access Control](#redis-access-control)):
+
+```bash
+POSTGRES_HOST=db.example.com POSTGRES_PASSWORD=mypass REDIS_HOST=redis.example.com ./scripts/install.sh
 ```
 
 Supported env var overrides: `POSTGRES_PASSWORD`, `REDIS_PASSWORD` (the Redis admin user), `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`, `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `REDIS_HOST`, `REDIS_PORT`.
@@ -48,17 +60,20 @@ After installation, the script prints the default admin credentials. The admin u
 
 The script installs the chart with `--wait --timeout 15m` (set `CSMS_WAIT_TIMEOUT` to change it) and returns once every Deployment is ready. Helm also waits for the address of the OCPP TLS LoadBalancer, so on a cluster without a LoadBalancer provider (kind, or minikube without `minikube tunnel`) set `CSMS_WAIT=false`.
 
+If the script stops with an error, correct the cause and run it again. A second run keeps the keys and the PostgreSQL password of the first one, and it does not change the password of an existing admin user.
+
 ## Services
 
-The chart deploys six microservices, each with an independent enable toggle:
+The chart deploys seven microservices, each with an independent enable toggle:
 
 | Service | Port | Image | Health Probe | Description |
 |---------|------|-------|-------------|-------------|
-| API | 7102 | api | HTTP /health | Fastify REST API |
+| API | 7102 | api | HTTP /v1/health | Fastify REST API |
 | OCPP | 7103, 8443 | ocpp | HTTP / on 8081 | OCPP WebSocket server |
 | OCPI | 7104 | ocpi | TCP 7104 | OCPI roaming server |
 | CSMS | 7100 | csms | HTTP /health (nginx) | Operator dashboard |
 | Portal | 7101 | portal | HTTP /health (nginx) | Driver portal |
+| Worker | - | worker | - | Background job processor |
 | CSS | - | css | HTTP / on 8082 | Charging station simulator |
 
 Two OCPI simulator services are also available for testing:
@@ -84,12 +99,12 @@ Default hostnames:
 
 ### Istio (Default)
 
-Istio provides both north-south ingress and east-west service mesh capabilities. When `istio.enabled: true`, the chart creates:
+Istio routes the outside traffic to the services and can also run as a service mesh between them. The install script sets `istio.enabled: true` when you choose Istio. The chart then creates:
 
 - **PeerAuthentication** - namespace-wide mTLS (default STRICT)
 - **AuthorizationPolicy** - per-service rules allowing traffic only from the Istio gateway service account
 
-Use Istio for production deployments that need inter-service encryption, traffic policies, and distributed tracing.
+These rules apply only to pods that run the Istio sidecar proxy. The install script does not add it. The traffic between the services inside the cluster is therefore neither encrypted nor restricted. From outside the cluster, the services are reachable only through the Gateway and the OCPP TLS LoadBalancer.
 
 ### Envoy Gateway
 
@@ -107,7 +122,7 @@ Turn the interface on in the CSMS settings (off on a fresh install). See [Bus De
 
 ## OCPP TLS
 
-OCPP TLS is enabled by default for station connections on port 8443. The chart creates a separate LoadBalancer Service for direct TLS access, supporting both Mutual TLS (client certificate validation) and No Auth through TLS + Basic Auth (no client certificate) on the same port.
+The install script turns on OCPP TLS for station connections on port 8443. In the chart itself it is off (`ocpp.tls.enabled: false`). When it is on, the chart creates a separate LoadBalancer Service for direct TLS access, supporting both Mutual TLS (client certificate validation) and No Auth through TLS + Basic Auth (no client certificate) on the same port.
 
 The install script generates self-signed certificates automatically:
 
@@ -123,7 +138,7 @@ Stations connect through up to three entry points:
 |---|---|---|---|
 | 0 and 1 | `ws://<ocpp route host>/<stationId>` | The OCPP route in `gatewayAPI.routes` and an `HTTP` gateway listener | On |
 | 2 | `wss://<ocpp route host>/<stationId>` | An `HTTPS` gateway listener with `tls.certificateRefs`, and `ocpp.env.trustedProxyCidrs` | Off |
-| 3 (mutual TLS) | `wss://<tls-lb-ip>:8443/<stationId>` | `ocpp.tls.enabled`, `ocpp.tls.certSecret`, `ocpp.tls.port` | On |
+| 3 (mutual TLS) | `wss://<tls-lb-ip>:8443/<stationId>` | `ocpp.tls.enabled`, `ocpp.tls.certSecret`, `ocpp.tls.port` | Off (on with the install script) |
 
 The gateway terminates TLS for security profile 2 and forwards `X-Forwarded-Proto`. The OCPP server trusts that header only from the CIDRs in `ocpp.env.trustedProxyCidrs`, so set them to the gateway pod range. Security profile 2 stations can also connect to the LoadBalancer on port 8443 without a client certificate. A server certificate must name the host stations connect to exactly: stations refuse a wildcard certificate by default.
 
@@ -148,14 +163,20 @@ Required keys:
 
 ```bash
 helm install evtivity ./evtivity-csms-helm \
+  --namespace evtivity --create-namespace \
+  --set fullnameOverride=evtivity \
+  --set dependencies.postgresHost="db.example.com" \
+  --set dependencies.redisHost="redis.example.com" \
   --set secrets.databaseUrl="postgres://..." \
   --set secrets.redisUrls.api="redis://api:..." \
   --set secrets.redisUrls.ocpp="redis://ocpp:..." \
   --set secrets.redisUrls.worker="redis://worker:..." \
-  --set secrets.redisUrls.css="redis://css:..." \
   --set secrets.jwtSecret="..." \
-  --set secrets.settingsEncryptionKey="..."
+  --set secrets.settingsEncryptionKey="..." \
+  --set initialAdmin.password="..."
 ```
+
+Run it in the folder that holds `evtivity-csms-helm`. Istio must already run in the cluster: this command installs only the chart. `secrets.jwtSecret` and `secrets.settingsEncryptionKey` need at least 32 characters. `fullnameOverride` gives the Services the short names that this page uses, such as `evtivity-api`.
 
 ### External Secrets
 
@@ -395,6 +416,7 @@ monitoring:
     storage:
       size: 10Gi
   grafana:
+    adminPassword: "<password>"
     storage:
       size: 5Gi
   loki:
@@ -404,22 +426,24 @@ monitoring:
     enabled: true
 ```
 
+`grafana.adminPassword` is required, and the chart refuses `admin`. The install script generates a password and prints it.
+
 Components:
 
 - **Prometheus** - scrapes two targets: the API metrics port (9091, job `evtivity-api`) and the worker metrics port (`worker.env.metricsPort`, default 9092, job `evtivity-worker`). The worker port is set and its `ClusterIP` Service exists only while `monitoring.enabled` is true. The worker endpoint reports the jobs in each worker queue by state (waiting, delayed, active and failed). This queue depth shows in Grafana only, not on the CSMS Dashboard.
-- **Grafana** - provisions Prometheus and Loki datasources with three pre-built dashboards (system metrics, business metrics, logs). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status). The system metrics dashboard also shows the worker jobs, cron jobs and queue depth, and the alert rules **Worker Jobs Unfinished**, **Cron Job Overdue** and **Worker Queue Backlog** watch them (see [Docker Compose monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring)). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
+- **Grafana** - provisions Prometheus and Loki datasources with four pre-built dashboards (system metrics, business metrics, alerts, and logs when Loki is on). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status). The system metrics dashboard also shows the worker jobs, cron jobs and queue depth, and the alert rules **Worker Jobs Unfinished**, **Cron Job Overdue** and **Worker Queue Backlog** watch them (see [Docker Compose monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring)). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
 - **Loki** - log aggregation (sub-toggled under monitoring)
 - **Alloy** - ships container logs to Loki (sub-toggled under monitoring)
 
 All monitoring services are deployed as `ClusterIP` only - not exposed via the Gateway and not reachable from outside the cluster. Access them with `kubectl port-forward`:
 
 ```bash
-kubectl port-forward -n evtivity svc/evtivity-grafana 3000:3000     # http://localhost:3000 (admin / admin)
+kubectl port-forward -n evtivity svc/evtivity-grafana 3000:3000     # http://localhost:3000 (admin / <password>)
 kubectl port-forward -n evtivity svc/evtivity-prometheus 9090:9090
 kubectl port-forward -n evtivity svc/evtivity-loki 3100:3100
 ```
 
-This is deliberate: Grafana ships with `admin/admin` defaults and Prometheus/Loki have no built-in auth. Expose them through the Gateway only after rotating credentials and adding access controls.
+This is deliberate: Prometheus and Loki have no built-in auth. Expose them through the Gateway only after adding access controls.
 
 ## Image Resolution
 
@@ -505,7 +529,7 @@ From v0.2.0, the chart refuses a values file that sets a dashboard setting.
 ```yaml
 api:
   env:
-    webauthnRpId: "example.com"
+    webauthnRpId: "example.com"  # csms.example.com, portal.example.com
 ```
 
 Set the multi-factor authentication policy in Settings > Security > MFA. See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/authentication#multi-factor-authentication).
@@ -564,4 +588,8 @@ cd evtivity-csms-helm
 ./scripts/uninstall.sh
 ```
 
-The script prompts to delete PVCs and the namespace.
+The script asks you to confirm, then asks whether to delete the PVCs. It keeps the namespace and the gateway implementation. To delete the namespace:
+
+```bash
+kubectl delete namespace evtivity
+```

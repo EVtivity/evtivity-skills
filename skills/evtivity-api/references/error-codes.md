@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.55 (https://github.com/EVtivity/evtivity-csms, commit 1eb36b965850) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.56-beta.1 (https://github.com/EVtivity/evtivity-csms, commit d52171f285d1) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -444,7 +444,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `STATION_ONLINE` | 409 | The station is online. Stop the session at the station instead. |
 | `STATION_REJECTED` | 502 | Station rejected start: ... |
 | `STATION_REPORTED_FIELD_LOCKED` | 409 | The station reports this value when it boots, so it cannot be changed here. |
-| `STATION_SECURITY_CHANGE_REJECTED` | 502 | The station did not accept the security change; its current settings are unchanged |
+| `STATION_SECURITY_CHANGE_REJECTED` | 502 | The station did not accept the security change; its current settings are unchanged. To move it to TLS, install the CA certificate of the server on the station first |
 | `STATION_SECURITY_ROUTE_REQUIRED` | 400 | Station security profiles and network profiles are changed with PATCH /v1/stations/:id, not with a configuration template |
 | `STATION_SITE_SUPPRESSED` | 409 | The AI insights of the station's site are suppressed. Resume the site to resume its stations |
 | `STATION_TIMEOUT` | 504 | Station did not respond |
