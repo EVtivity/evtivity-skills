@@ -25,7 +25,7 @@ Available variables depend on the event type. Common variables include:
 {{companyName}}
 ```
 
-## Money in templates
+## Money in Templates
 
 Money variables are formatted in the recipient's language and the record's currency, for example `$12.50` in English or `12,50 €` in German. The raw cents and currency stay available for custom templates.
 
@@ -42,9 +42,9 @@ Money variables are formatted in the recipient's language and the record's curre
 | `fleet.CreditLimitWarning`, `fleet.CreditLimitReached` | `exposureFormatted` (open amount on account), `limitFormatted` | `exposureCents`, `limitCents`, `currency` |
 | `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` | `total` (the invoice total or the amount credited) | `totalCents`, `currency` |
 
-Session costs always include tax. `costIncludesTax` is true when the cost contains tax, as stored with the session cost, and the default templates add "incl. tax" only inside `{{#if costIncludesTax}}`. A session whose tariffs charged no tax never reads "incl. tax". In `session.IdlingStarted`, `idleFeeFormatted` shows the idle fee as the recipient sees prices (with or without tax, see [Settings](https://www.evtivity.com/docs/csms/settings)), and `idleFeeIncludesTax` says which. Test fee text with `{{#if idleFeeFormatted}}`.
+Session costs always include tax. `costIncludesTax` is true when the cost contains tax, as stored with the session cost, and the default templates add "incl. tax" only inside `{{#if costIncludesTax}}`. A session whose tariffs charged no tax never reads "incl. tax". In `session.IdlingStarted`, `idleFeeFormatted` shows the idle fee as the recipient sees prices (with or without tax, see [Settings](https://www.evtivity.com/docs/csms/settings-company#price-display)), and `idleFeeIncludesTax` says which. Test fee text with `{{#if idleFeeFormatted}}`.
 
-## Receipt variables
+## Receipt Variables
 
 `session.Completed` and `session.Receipt` carry the tax and tariff lines stored with the final cost. Amounts are formatted like the other money variables.
 

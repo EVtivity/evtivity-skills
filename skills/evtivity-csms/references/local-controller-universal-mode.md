@@ -106,7 +106,7 @@ The code expires after 24 hours. The next start writes a new one.
 
 ![The Set Up the Local Controller page with the First-run code and Admin password fields.](https://www.evtivity.com/screenshots/csms/lc-admin-setup.png)
 
-A session ends after 15 idle minutes, after 8 hours, at a password change and at a restart. Changing the CSMS, uploading or changing a certificate, changing the certificate rules or the profile 3 stations, starting an update and switching the mode each ask for the password again.
+A session ends after 15 idle minutes, after 8 hours, at a password change and at a restart. Changing the CSMS, uploading or changing a certificate, changing the certificate rules or the profile 3 stations, starting an update, switching the mode and deleting exported messages each ask for the password again.
 
 ## Set the CSMS
 
@@ -230,7 +230,7 @@ For the most power on each station, have your CSMS send station maximums below t
 | Page | What it does |
 |---|---|
 | **Certificate** | Uploads a new server certificate and key. It must match, be valid now and name the controller's station address host. A second form takes an RSA certificate: see [Add an RSA Server Certificate](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#add-an-rsa-server-certificate). The same page sets up certificate sign-in for stations: see [Set Up Certificate Sign-In for Stations](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#set-up-certificate-sign-in-for-stations). |
-| **Refused Messages** | Lists the transaction messages the CSMS refused after every attempt. **Send Again** sends them again, **Export JSON** saves them. After an export, **Delete Exported Messages** deletes the exported ones. |
+| **Refused Messages** | Lists the transaction messages the CSMS refused after every attempt. **Send Again** sends them again, **Export JSON** saves them. After an export, **Delete Exported Messages** deletes the exported ones. It asks for the admin password. Deleted messages cannot be sent to the CSMS any more. |
 | **Updates** | Requests a controller update by image digest (`repository@sha256:digest`). It installs when no station charges, through the update helper on the gateway. |
 | **Mode** | Switches to EVtivity mode. The controller restarts once no station charges, or at once when you force it. A `mode` in the bootstrap file fixes the mode, and the page then cannot switch it. |
 | **Audit Log** | Lists the newest 10,000 sign-ins and changes, and the newest 2,000 failed sign-ins. |

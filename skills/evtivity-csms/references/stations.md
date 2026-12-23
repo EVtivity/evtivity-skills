@@ -12,6 +12,17 @@ Stations represent physical charging hardware that communicates with the CSMS ov
 
 The search matches any part of a station's station ID, internal ID, model, serial number, site name or vendor name. It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
 
+Filter the list with these fields. A station must match all the filters you set.
+
+| Filter | Choices |
+|---|---|
+| **Sites** | One of your sites |
+| **Status** | **Charging**, **Reserved**, **Available**, **Faulted**, **Unavailable** |
+| **Connectivity** | **Online**, **Offline** |
+| **Onboarding Status** | **Pending**, **Accepted**, **Blocked** |
+| **Type** | **Simulators**, **Real Stations** |
+| **AI Insights** | **In Scope**, **Suppressed** |
+
 The list shows each station's connectors as icons. For a station with [units](https://www.evtivity.com/docs/csms/station-units), the icons are grouped by unit and the unit count, such as **8 Units**, shows under the model.
 
 ![Stations list with a station divided into units](https://www.evtivity.com/screenshots/csms/stations-list-units.png)
@@ -21,6 +32,9 @@ The list shows each station's connectors as icons. For a station with [units](ht
 - [Station Status](https://www.evtivity.com/docs/csms/station-status): What the onboarding status and the station status mean, and how to approve, block and disable a station.
 - [Station Units](https://www.evtivity.com/docs/csms/station-units): Split one OCPP station into the charger boxes that drivers see.
 - [Station QR Codes](https://www.evtivity.com/docs/csms/station-qr-codes): Print static QR codes and set up dynamic QR codes for a station.
+- [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles): What each OCPP security profile protects and which one to choose.
+- [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change): Move a station to another security profile.
+- [OCPP Commands](https://www.evtivity.com/docs/csms/ocpp-commands): Send OCPP commands to a station and read the answers.
 
 ## Create a Station
 
@@ -43,7 +57,7 @@ Each new station gets an empty configuration template bound to it, also when the
 
 The security profile sets how a station proves who it is, whether its connection is encrypted, and whether it checks the CSMS. The four profiles are No Auth, Basic Auth, TLS + Basic Auth and Mutual TLS. See [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) for what each one protects and which one to use.
 
-### Station passwords
+### Station Passwords
 
 Basic Auth passwords are 16 to 40 characters for OCPP 2.0.1 and 2.1 and 16 to 20 characters for OCPP 1.6. Allowed characters are letters, digits, and `* - _ = : + | @ .`. **Rotate Credentials** on the **Security** tab sets a new random 20-character password that works for every version.
 
@@ -57,13 +71,13 @@ Change a station password only with **Change Password** or **Rotate Credentials*
 
 [Configuration templates](https://www.evtivity.com/docs/csms/station-configurations) cannot hold these variables either.
 
-The CSMS keeps station passwords out of its logs. The OCPP message log (requests and responses, in both directions) and the API access log show the password as `[redacted]`. A station configuration value that holds a password is stored as `[redacted]`. Passwords stored by earlier releases are replaced with `[redacted]` when the database is migrated.
+The CSMS keeps station passwords out of its logs. The OCPP message log (requests and responses, in both directions) and the API access log show the password as `[redacted]`. A station configuration value that holds a password is stored as `[redacted]`.
 
-### Failed login throttling
+### Failed Login Throttling
 
 After 5 wrong passwords for one station within 60 seconds, the OCPP server refuses that station for 60 seconds. It answers HTTP 429 with a `Retry-After` header and does not check the password. A station with a wrong password therefore cannot slow down the connections of other stations. The connection log on the station **Security** tab records each refusal as **Authentication Failed** with the reason `Too many failed password attempts`. A station whose last successful login is still cached connects during the lockout. A successful login clears the count. Each OCPP server process keeps its own count.
 
-### Changing the security profile
+### Changing the Security Profile
 
 Change the profile under **Change profile** on the station's **Security** tab. A connected station takes the new profile over OCPP. An offline station must be set to match on site. See [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change) for the preparation, the steps, the differences between OCPP versions, and what to do when the station does not come back.
 
@@ -142,7 +156,7 @@ The CSMS keeps an EVSE or connector that has charging history. Deleting one that
 
 On a simulator station, the paired simulator follows these changes: an added, edited or deleted EVSE or connector is changed in the simulator too, so a deleted plug does not come back with the simulator's next status report.
 
-#### OCPP 1.6 stations
+#### OCPP 1.6 Stations
 
 An OCPP 1.6 station has no EVSEs. The CSMS stores connector N as EVSE N with a single connector N.
 
@@ -150,7 +164,7 @@ An OCPP 1.6 station has no EVSEs. The CSMS stores connector N as EVSE N with a s
 - The **Create Connector** button is hidden, because a 1.6 EVSE holds exactly one connector.
 - `POST /v1/stations/:id/evses` and `POST /v1/stations/:id/evses/:evseId/connectors` return `400 CONNECTOR_ID_MISMATCH` when the request breaks this rule.
 
-#### Max power
+#### Max Power
 
 A connector the CSMS creates automatically, because the station reported a connector it did not know, starts without a max power. OCPP 2.0.1 and 2.1 stations fill it in from their configuration report (`NotifyReport`, the `maxLimit` of the `EVSE` component's `Power` variable). The report never replaces a value an operator set. OCPP 1.6 has no equivalent report.
 
@@ -268,11 +282,19 @@ View and manage OCPP charging profiles on the station. Refresh profiles from the
 
 ![Station charging profiles tab](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
 
+### Charging Needs and Monitors
+
+Shows what EVs ask for over ISO 15118, the charging schedules they answer with, and the variable monitors set on the station. The tab does not show for OCPP 1.6 stations. See [EV Charging Needs and Variable Monitors](https://www.evtivity.com/docs/csms/smart-charging#ev-charging-needs-and-variable-monitors).
+
 ### Pricing
 
 View the active tariff resolved for this station, the pricing formula breakdown, and the full schedule of tariffs that apply at different times. Assign or remove a pricing group.
 
 ![Station pricing tab](https://www.evtivity.com/screenshots/csms/station-pricing.png)
+
+### QR Codes
+
+Print the QR code of each EVSE and turn on dynamic QR codes. See [Station QR Codes](https://www.evtivity.com/docs/csms/station-qr-codes).
 
 ### Local Auth List
 
@@ -282,7 +304,7 @@ Manage the station's local authorization list. Add driver tokens, remove entries
 
 ### Authorize Log
 
-Visible to operators with the `tokens:read` permission. Cross-token forensic view filtered to this station: every Authorize attempt (and OCPP 1.6 StartTransaction without prior Authorize) the station has produced, with the matched token, matched driver, outcome (accepted / blocked / expired / concurrent_tx / no_credit / db_error), OCPP version, and a reason tag. Useful for diagnosing why a card was rejected at a specific station.
+Visible to operators with the `tokens:read` permission. Cross-token forensic view filtered to this station: every Authorize attempt (and OCPP 1.6 StartTransaction without prior Authorize) the station has produced, with the matched token, matched driver, outcome (accepted / blocked / expired / concurrent_tx / no_credit / invalid / unknown / not_at_this_location / not_at_this_time / db_error), OCPP version, and a reason tag. Useful for diagnosing why a card was rejected at a specific station.
 
 ![Station authorize log tab](https://www.evtivity.com/screenshots/csms/station-authorize-log-tab.png)
 

@@ -102,12 +102,12 @@ Test statuses:
 ## Quick Failures vs. Timeouts
 
 - **Quick failure** (under 1 second): Usually a validation issue. The CSMS returned a wrong field value or status.
-- **10-second error**: The test waited for a message that never arrived. Missing handler, wrong message flow, or a drain pattern consumed the needed message.
+- **10-second error**: The test waited for a message that never arrived. The CSMS did not send the message, sent it in another order, or the test read it too early.
 - **30+ second error**: Timeout on a feature that requires timer behavior, power cycle simulation, or offline queue processing.
 
 ## Testing Workflow
 
-A recommended workflow for verifying station compliance:
+A recommended workflow after a change to the CSMS:
 
 1. **Run conformance tests** to check baseline OCPP compliance.
 2. **Review failures** by module. Fix handler or configuration issues.

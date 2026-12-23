@@ -61,6 +61,7 @@ Fleets access is only for the Fleet Manager role, and the Fleet Manager role tak
 4. Set **Access** (see below): **All sites**, **Sites** with at least one site, or **Fleets** for a [fleet user](https://www.evtivity.com/docs/csms/fleet-users). With **Sites** and no site added, **Create** shows "At least one site must be selected". **Access** stays disabled until you pick a role, because the role decides which access the user can have.
 
 ![Site access required](https://www.evtivity.com/screenshots/csms/users-create-site-required.png)
+
 5. Click **Create**. The role's default permissions are copied to the new user. EVtivity emails the user an invitation with a link to set a password. The link expires after 24 hours.
 
 ## Avatars
@@ -75,6 +76,7 @@ The **Security** tab of a user page shows the user's password reset, single sign
 
 ![User detail, Security tab](https://www.evtivity.com/screenshots/csms/user-detail-security.png)
 
+- **Reset Password** - enter a **New Password** or click **Generate**, enter your own **Current Password** and click **Reset Password**. The password takes effect at once, and the user must change it at the next login. Share it with the user through a secure channel.
 - **Multi-Factor Authentication** - shows whether the user signs in with a second factor. **Reset MFA** turns the second factor off, removes the user's passkeys and recovery codes, and signs the user out everywhere, after a confirmation. API keys keep working. The user then signs in with the password alone and can set up MFA again. When [Require MFA](https://www.evtivity.com/docs/csms/settings-security#mfa) covers the user's role, the user sets up MFA at the next sign-in. The user gets a security notice by email. You confirm it is you before the reset, with your own second factor, or your password when you have none.
 - **API Keys** - lists the user's active API keys with their name, key suffix, created, last used, and expiry dates. **Revoke** ends a key the user no longer needs or that may have leaked, after a confirmation.
 

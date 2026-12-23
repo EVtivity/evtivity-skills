@@ -25,7 +25,7 @@ Set the same password in the CSMS and on the station. The rules are in [Station 
 1. Set `OCPP_TLS_CA` to the CA that signs the station certificates. Without it, the OCPP server refuses every Mutual TLS station.
 2. Connect the station with TLS + Basic Auth first.
 3. Let the station ask for its certificate. On the **OCPP Commands** tab, send `TriggerMessage` with `SignChargingStationCertificate`. For OCPP 1.6, use the API: `POST /v1/ocpp/commands/v16/ExtendedTriggerMessage` with `SignChargePointCertificate`.
-4. Sign the request under **CSR Requests** on the **Certificates** page. See [Certificates](https://www.evtivity.com/docs/csms/certificates#csr-requests).
+4. Sign the request under **CSR Requests** on the **Certificates** page. See [Certificates](https://www.evtivity.com/docs/csms/certificates#csr-requests). The page shows only while **Enable Plug & Charge (ISO 15118)** is on.
 
 When the station accepts the signed certificate, the CSMS registers it for that station. The station can then move to Mutual TLS. A certificate that you only copy to the station by hand is not registered, so the CSMS refuses it.
 

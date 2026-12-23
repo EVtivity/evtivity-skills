@@ -25,7 +25,7 @@ The CSMS compares ids in one form: a MAC address in any case, with or without `:
 Every start that carries a vehicle id stores it on the session, refused starts included:
 
 - **Sessions** list: the **Vehicle** column shows the linked vehicle, or the id the charger sent with "(captured)".
-- Session detail: the **Vehicle** row shows the linked vehicle, an **Autocharge** badge when the vehicle started the session, and the id with "Captured from the charger".
+- Session detail: the **Vehicle** row shows the linked vehicle, an **Autocharge** badge when the vehicle started the session, and the id with "Captured from the station".
 - **Authorize Log**: the **Vehicle ID** column shows the id of every start, so a refused Autocharge start is visible. The **ID Token** filter also finds it.
 
 A session is linked to the driver's vehicle that holds the captured id.

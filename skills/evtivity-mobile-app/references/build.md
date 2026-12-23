@@ -6,7 +6,7 @@ Development, preview, and production builds of the EVtivity mobile app with EAS 
 
 There are two ways to build: EAS (Expo's cloud build service) and local builds on your machine. EAS is the path to shareable artifacts and store submission; local builds are fast for testing on a connected device.
 
-## Build profiles
+## Build Profiles
 
 `eas.json` defines the profiles:
 
@@ -14,7 +14,7 @@ There are two ways to build: EAS (Expo's cloud build service) and local builds o
 - `preview` - an internal-distribution build (an installable APK or an ad-hoc iOS build) for testers.
 - `production` - the store build. The build number is not auto-incremented: it comes from `app.config.ts`, which `scripts/release.sh` sets from the release version.
 
-## EAS builds
+## EAS Builds
 
 Sign in once, then build per platform and profile:
 
@@ -42,7 +42,7 @@ Two things differ from a local build:
 }
 ```
 
-## Local builds
+## Local Builds
 
 A local build compiles the native project on your machine and installs it on a connected device or simulator.
 
@@ -63,11 +63,11 @@ A release build embeds the JavaScript bundle, so the resulting app runs untether
 >
 > If the API is plain HTTP, the release build must allow cleartext traffic, or every request fails with "Network request failed". The `withAndroidCleartext` plugin and the iOS ATS exception handle this automatically when the API host is a non-local HTTP remote. For production, use HTTPS.
 
-## What goes into a build
+## What Goes into a Build
 
 `expo run` and `eas build` evaluate `app.config.ts` at build time, so the active brand, identifiers, icons, environment variables, and the EAS project id are all captured then. A change to a brand or to the environment requires a new build to take effect.
 
-## Next steps
+## Next Steps
 
 - [Push notifications](https://www.evtivity.com/docs/mobile-app/push) before a production build if you want push to work.
 - [Submit to the app stores](https://www.evtivity.com/docs/mobile-app/app-store).

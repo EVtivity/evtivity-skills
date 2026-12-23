@@ -25,6 +25,8 @@ Every card in a Dashboard row has the height of the tallest card in that row, so
 
 **Financials**: **Total Revenue (incl. tax)** and **Today's Revenue (incl. tax)**, transaction count, **Revenue/Session**, **Total Revenue (excl. tax)**, **Total Tax Collected**, total electricity cost, and **Total Profit**, each with a today value. This row shows only to users with the payments permission. A [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager) does not see it. It gets its own revenue cards in the [Finance](https://www.evtivity.com/docs/csms/dashboard#finance) block. On a phone, the financial cards scroll sideways, one group at a time. Electricity cost and profit are populated from the per-site electricity rate periods configured on each site's Electricity Rates tab. See [Sites](https://www.evtivity.com/docs/csms/sites) for how to configure rate periods.
 
+In Live mode, two more cards, **Billed on Account** and **Unpaid Account Sessions**, join the financial row while at least one account session at your sites waits for its fleet invoice to be paid. **Unpaid Account Sessions** counts these sessions and **Billed on Account** adds up their cost with tax. The amount counts as revenue once the invoice is paid.
+
 ### Card States
 
 Every card and chart shows a loading state while its data loads, an error with a **Retry** button when the data fails to load, or an empty state when there is no data. A card never shows a zero or 100% for data that did not load.
@@ -63,7 +65,7 @@ The dashboard includes these chart panels:
 - **Site Layout** - A 3D view of one site, its stations and their surroundings (a parking lot, an office or retail site, a curbside street, a depot or a custom site), above the Site Map (see [Site Layout](https://www.evtivity.com/docs/csms/dashboard#site-layout))
 - **Site Map** - Geographic map of your site locations
 
-Four more charts are hidden by default. Show them in [customize mode](https://www.evtivity.com/docs/csms/dashboard#customize-the-live-dashboard):
+These four charts are hidden by default, like the Security Events, Local Controller, SIM and worker charts described on the [Dashboard](https://www.evtivity.com/docs/csms/dashboard) page. Show them in [customize mode](https://www.evtivity.com/docs/csms/dashboard#customize-the-live-dashboard):
 
 - **Locations by City** - Accepted stations per city of your sites, most stations first. The tooltip shows the number of sites. Cities are matched without case or extra spaces. Sites without a city are grouped as **Unknown City**, and the cities past the top 20 as **Other Cities**.
 - **EVSEs by Connector Type** - EVSEs in service per connector type at your accepted stations. An EVSE with connectors of two types counts under each type. The tooltip also shows the number of connectors.

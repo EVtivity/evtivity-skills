@@ -25,7 +25,7 @@ Pending counts every applicable test that does not pass yet. Open a suite for th
 >
 > These results come from the EVtivity test runner, which follows the OCTT test case specifications. They are a self-run conformance check, not an Open Charge Alliance certification.
 
-## What gets tested
+## What Gets Tested
 
 | Suite | Runner acts as | System under test |
 |-------|----------------|-------------------|
@@ -38,7 +38,7 @@ The OCPP 2.0.1 suites run the OCPP 2.0.1 test cases. Each one has an OCPP 2.1 te
 
 In the charging station suites, the runner checks every message in both directions against the strict OCPP JSON schemas of the version under test. A message with a field or value the version does not define, or without a required field, fails the test case.
 
-## How results are counted
+## How Results Are Counted
 
 | Status | Meaning |
 |--------|---------|
@@ -49,7 +49,7 @@ In the charging station suites, the runner checks every message in both directio
 | Error | The test could not finish, for example a connection error or a timeout. |
 | Skipped | The test case applies but could not run in this setup, for example a TLS step without a TLS server URL. |
 
-### Not applicable for the charging station
+### Not Applicable for the Charging Station
 
 Real OCTT runs only the test cases that the vendor's PICS (Protocol Implementation Conformance Statement) makes applicable. The EVtivity runner does the same with the simulator's PICS. OCPP 2.1 and 2.0.1 items use the IDs from Part 5 (Certification Profiles), such as `ISO15118Support`, `C-13`, or `SC-6`. OCPP 1.6 items follow the rows of the OCPP 1.6 PICS.
 
@@ -57,11 +57,11 @@ A test case lists the PICS items it needs. Some test cases need a product withou
 
 An item is only declared unsupported when the simulator lacks the feature. The PICS tables on the [OCPP 2.1 charging station](https://www.evtivity.com/docs/conformance/charging-station-ocpp21), [OCPP 2.0.1 charging station](https://www.evtivity.com/docs/conformance/charging-station-ocpp201) and [OCPP 1.6 charging station](https://www.evtivity.com/docs/conformance/charging-station-ocpp16) pages list every item and why it is or is not supported.
 
-### Not applicable for the CSMS
+### Not Applicable for the CSMS
 
 A CSMS test case is not applicable when it needs a feature EVtivity does not include. Each one names the missing feature on the results page.
 
-## Test isolation
+## Test Isolation
 
 - Each CSMS test gets its own test station and its own ID tokens (valid, blocked, expired, prepaid, and others). Tests that run in parallel never share a token.
 - After each test, the runner stops any transaction the test left open, as the OCTT test procedure requires.
@@ -72,7 +72,7 @@ A CSMS test case is not applicable when it needs a feature EVtivity does not inc
 >
 > Run conformance tests against a development or test deployment. The runner writes test stations, tokens, and settings to the CSMS database while it runs.
 
-## Run tests from the dashboard
+## Run Tests from the Dashboard
 
 1. Open **Settings** in the CSMS sidebar and select the **Conformance** tab.
 2. In **System Under Test**, choose **CSMS** or **Charging Station Simulator**.
@@ -84,7 +84,7 @@ A CSMS test case is not applicable when it needs a feature EVtivity does not inc
 
 The dashboard runs the CSMS suites without a TLS server URL. Tests that need one report the affected steps as skipped. The OCSP tests run while `OCTT_OCSP_RESPONDER_URL` is set on the worker, as in Docker Compose. Use the command line for a full CSMS run. A charging station run needs no running CSMS: the worker starts its own test servers and simulator stations. See [Conformance Testing](https://www.evtivity.com/docs/csms/conformance-testing) for the dashboard pages.
 
-## Run CSMS tests from the command line
+## Run CSMS Tests from the Command Line
 
 Run these commands from the CSMS repository root, after `npm install`. The runner needs the OCPP server, API, and database running. The `npm run` commands read `DATABASE_URL` from `.env`. The `npx` commands read it from your shell, and use port 5433 without it.
 
@@ -123,7 +123,7 @@ The runner starts the OCSP responder on your machine. For the run, it allows the
 docker network inspect evtivity_default -f '{{(index .IPAM.Config 0).Gateway}}'
 ```
 
-## Run charging station tests from the command line
+## Run Charging Station Tests from the Command Line
 
 The charging station runner starts its own test servers and Charging Station Simulator instances. It needs the database but not a running CSMS. It uses the built simulator package, so build it after you change the simulator.
 
@@ -155,7 +155,7 @@ npx tsx packages/octt/src/cs-cli.ts --version ocpp2.1 --test-ids TC_E_01_CS,TC_E
 
 The output prints one line per test: `[PASS]`, `[FAIL]`, `[SKIP]`, `[ERR ]`, or `[N/A ]` with the PICS reason. The summary adds a `Not applicable (PICS)` count.
 
-## Results pages
+## Results Pages
 
 - [OCPP 2.1 CSMS](https://www.evtivity.com/docs/conformance/csms-ocpp21)
 - [OCPP 2.0.1 CSMS](https://www.evtivity.com/docs/conformance/csms-ocpp201)

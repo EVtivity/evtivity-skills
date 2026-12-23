@@ -76,9 +76,9 @@ If you choose **Send to the team**, the case goes to the support team at once an
 
 ![Automatic answer](https://www.evtivity.com/screenshots/portal/support-ai-answer.png)
 
-With **Ask AI first**, the case shows the status **Automatic answer** and the line **Analyzing your issue** while the AI works. The page updates by itself when the answer arrives. You also get a notification through the channels you chose in your notification preferences.
+With **Ask AI first**, the case shows the status **Automatic Answer** and the line **Analyzing your issue** while the AI works. The page updates by itself when the answer arrives. You also get a notification through the channels you chose in your notification preferences.
 
-The answer appears in the thread as **Automatic answer**, sometimes with suggested steps such as **Try another connector** or **Check the payment method**. The AI gives one answer per case. It does not hold a conversation.
+The answer appears in the thread as **Automatic Answer**, sometimes with suggested steps such as **Try another connector** or **Check the payment method**. The AI gives one answer per case. It does not hold a conversation.
 
 Below the answer, the case asks **Did this solve your issue?**:
 
@@ -134,8 +134,6 @@ Internal operator notes are hidden from drivers.
 2. Tap **Send**.
 
 The operator is notified of your reply via email.
-
-### Attached Sessions
 
 ## Close a Case
 

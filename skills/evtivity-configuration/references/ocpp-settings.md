@@ -8,7 +8,7 @@ OCPP protocol configuration, security profiles, TLS, and horizontal scaling.
 
 EVtivity supports OCPP 1.6, OCPP 2.0.1 and OCPP 2.1. All three subprotocols (`ocpp1.6`, `ocpp2.0.1`, `ocpp2.1`) are accepted on the same WebSocket server. The server picks the protocol version from the subprotocol header during the WebSocket handshake. When a station offers more than one, the server prefers 2.1, then 2.0.1, then 1.6.
 
-### OCPP 2.0.1 stations
+### OCPP 2.0.1 Stations
 
 OCPP 2.0.1 stations share the OCPP 2.x model with 2.1 stations: EVSEs, `TransactionEvent`, the device model, display messages, monitoring, certificates and smart charging work the same way. Every message the CSMS sends to a 2.0.1 station is checked against the OCPP 2.0.1 schema before it is sent.
 
@@ -97,7 +97,7 @@ The server certificate decides which TLS 1.2 suites a station can use. With an E
 
 Connections from one IP that are still authenticating count toward `OCPP_MAX_CONNECTIONS_PER_IP`. Over the limit, the server answers 429 before it looks up the station.
 
-### Connection admission
+### Connection Admission
 
 The OCPP server admits a reconnect wave, such as one after a restart, without starving the stations already connected:
 
@@ -108,7 +108,7 @@ The OCPP server admits a reconnect wave, such as one after a restart, without st
 
 To admit more stations at once, raise `DB_POOL_MAX` rather than `OCPP_AUTH_MAX_CONCURRENT`. The rest of the pool serves the messages of connected stations.
 
-### Failed login throttling
+### Failed Login Throttling
 
 After 5 wrong passwords for one station within 60 seconds, the server refuses that station for 60 seconds with HTTP 429 and a `Retry-After` header. See [Stations](https://www.evtivity.com/docs/csms/stations#failed-login-throttling).
 
@@ -133,9 +133,9 @@ Inbound OCPP messages pass through a middleware pipeline:
 
 1. **Rate limit** - enforces the message rate per station and per IP address
 2. **Log** - records the raw message
-   Then **Boot check** refuses other messages until the BootNotification of the station is accepted.
-3. **Validate** - validates against the OCPP JSON schema
-4. **Route** - dispatches to the appropriate handler
+3. **Boot check** - refuses other messages until the BootNotification of the station is accepted
+4. **Validate** - validates against the OCPP JSON schema
+5. **Route** - dispatches to the appropriate handler
 
 ## Command Flow
 
@@ -161,7 +161,7 @@ To run multiple OCPP server instances:
 
 Each instance subscribes to both the global `ocpp_commands` channel and its own instance-specific channel.
 
-### Per-process health
+### Per-Process Health
 
 Each OCPP server process reports its own health: its connected stations and its ping figures. The Dashboard **OCPP Connections**, **Ping Latency** and **Ping Success Rate** cards combine all processes, so the connected station count covers every OCPP server. A process that stops drops out of the totals.
 

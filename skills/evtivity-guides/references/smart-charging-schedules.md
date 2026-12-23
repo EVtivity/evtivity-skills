@@ -8,17 +8,13 @@ Choose between scheduling in the car and a charging profile, and know what each 
 
 Smart charging in EVtivity uses OCPP `SetChargingProfile` to enforce time-of-day power limits on connected stations. Profiles do not start charging on their own. They constrain the energy a station is allowed to deliver during an active session. To make a session honor a profile, either the EV or the operator has to start the session first.
 
-This guide covers three things:
-
-- Batch push: send one template to many stations at once
-- Per-station push and delete: target a single station
-- How scheduling actually works: EV-side schedulers vs. session-active-and-suspended
+This page explains how scheduling works. To push a template to many stations or to one station, see [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging).
 
 ## How a Charging Schedule Actually Takes Effect
 
 A charging profile by itself does nothing. It is a power ceiling that applies during an active session. There are two paths a session uses to honor a schedule, and the right path depends on whether you are running residential or fleet operations.
 
-### Path A: EV-Side Scheduling (most common for residential)
+### Path A: EV-Side Scheduling (Most Common for Residential)
 
 Most modern EVs have a built-in charging scheduler. The driver sets a time window in the car or the OEM app (Tesla, BMW, VW, Ford, etc.).
 
@@ -34,7 +30,7 @@ EVtivity does nothing during the wait beyond keeping the session open. No profil
 
 If you want to nudge drivers toward off-peak charging without forcing it, pair this with **time-of-use pricing** (different `$/kWh` rates per time block). Drivers see the cost difference in their session receipt and adjust their EV scheduler accordingly.
 
-### Path B: Charging Profile Gates the Energy (operator-controlled)
+### Path B: Charging Profile Gates the Energy (Operator-Controlled)
 
 This is what the Smart Charging feature does. Use it when the operator decides the schedule, not the driver.
 
@@ -54,7 +50,7 @@ Caveats for Path B:
 - **EV may sleep.** Many cars go to sleep after 10 to 30 minutes of inactivity and stop responding to wake-up signals. Some never restart charging when the limit lifts. Tesla and recent VW MEB platforms handle this fine. Older cars often do not.
 - **Station idle timeout.** Some stations have an internal "no energy for N minutes, end transaction" rule. Check the station manual before relying on long suspended windows.
 
-### Path C: CSMS-Driven Scheduled Remote Start (advanced)
+### Path C: CSMS-Driven Scheduled Remote Start (Advanced)
 
 If you want EVtivity itself to start a transaction at a scheduled time without the EV or the driver doing anything, you need a CSMS-side cron job sending `RequestStartTransaction` at the scheduled time. The cable still has to be physically connected when the command fires; the station ends the start attempt otherwise. This is not built into EVtivity today. Open a request if you need it.
 

@@ -14,17 +14,9 @@ The Activity tab is the third item in the portal's bottom navigation (Home, Char
 
 The page is organized top to bottom:
 
-### Monthly Statement Banner
-
-A card above the session list linking to the itemized statement page for the selected month.
-
 ### Month Selector
 
 Left and right arrows with an uppercase month label (for example, JANUARY 2026). Tap the arrows to move between months. You cannot move past the current month.
-
-### Bar Chart
-
-A bar chart of six months for the selected metric, with the total of the selected month above it. Tap a bar to select that month.
 
 ### Metric Toggle
 
@@ -35,6 +27,18 @@ Three segments above the bar chart: **Cost**, **Energy**, and **Distance**. Tap 
 - **Distance** - estimated miles or km driven, calculated from energy using your vehicle's efficiency (mi/kWh)
 
 If you have not added a vehicle, the Distance metric uses a default efficiency of 3.5 mi/kWh. See [Vehicles](https://www.evtivity.com/docs/portal/vehicles) for details on how miles are calculated.
+
+### Bar Chart
+
+A bar chart of six months for the selected metric, with the total of the selected month above it. Tap a bar to select that month.
+
+### CO₂ Card
+
+A card with the CO₂ you avoided in the selected month by charging an EV instead of using gasoline.
+
+### Monthly Statement Banner
+
+A card above the session list linking to the itemized statement page for the selected month.
 
 ### Session List
 
@@ -79,5 +83,5 @@ A totals row at the bottom sums energy, distance and cost for the month.
 - Activity data is only available for authenticated drivers. Guest sessions do not appear here.
 - Distance calculations depend on your vehicle efficiency setting. See [Vehicles](https://www.evtivity.com/docs/portal/vehicles).
 - Sessions are grouped by the month in which they started, in your timezone.
-- A faulted or failed session at no cost shows **Not Charged**.
+- The session detail of a faulted or failed session at no cost shows **Not Charged**.
 - The Activity page loads session data for the selected month on each navigation.

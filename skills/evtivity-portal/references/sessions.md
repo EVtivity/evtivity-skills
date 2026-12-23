@@ -1,6 +1,6 @@
 Generated from https://www.evtivity.com/docs/portal/sessions. Do not edit.
 
-# Activity and Sessions
+# Sessions and Receipts
 
 View your monthly charging dashboard, session history, monthly statements, and session detail receipts.
 
@@ -46,9 +46,10 @@ Below the dashboard, your sessions for the selected month are listed with:
 - Estimated distance driven, in miles or km
 - Session duration
 - Total cost, followed by "incl. tax" when the session's tariff has tax
-- The fleet and the billing state, when the session is billed to your fleet. When your fleet invoices you, the line reads "Billed to you via" and the fleet name, then the state.
 
 Tap a session to open the session detail page.
+
+Tap **View All** on the home page to open **Charging Sessions**, the list of all your sessions. A session billed to your fleet also shows the fleet and the billing state there. When your fleet invoices you, the line reads "Billed to you via" and the fleet name, then the state.
 
 ![Session list](https://www.evtivity.com/screenshots/portal/sessions.png)
 
@@ -80,7 +81,7 @@ The session detail page shows:
 
 ![Session detail with fleet billing](https://www.evtivity.com/screenshots/portal/session-detail-account-billing.png)
 
-### Cost and tax
+### Cost and Tax
 
 Session costs always include tax. When the tariff has tax, the cost row reads **Total cost (incl. tax)** (or **Estimated cost (incl. tax)** while charging) and the page also shows the tax, as your **Show prices** choice in [Account settings](https://www.evtivity.com/docs/portal/account) sets:
 

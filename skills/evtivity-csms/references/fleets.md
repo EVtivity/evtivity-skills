@@ -32,6 +32,8 @@ Click any fleet in the list to open the detail page. The default Details view ed
 
 ![Fleet detail](https://www.evtivity.com/screenshots/csms/fleet-detail.png)
 
+The **Metrics** card covers the sessions started in the last 12 months: **Total Sessions**, **Total Energy**, **Avg Session Duration**, **Active Drivers** (drivers with at least one session) and **Session Success** (the share of completed sessions). **Total Vehicles** counts the vehicles the fleet's drivers have now.
+
 ### Sessions
 
 View the charging sessions of the fleet's drivers and of its RFID cards across all stations. Filter the list by **Member**, by **RFID Card** (with the `fleetCards:read` permission) and by the start date with **From** and **To**. A member filter lists only sessions of that member of the fleet, and an RFID card filter only sessions of that fleet card.
@@ -101,9 +103,21 @@ Invitations need **Enable Fleet** on. While it is off, the CSMS refuses them wit
 
 Assign a pricing group to the fleet. Fleet-level pricing applies to all fleet drivers at all stations, unless the driver has a driver-specific pricing override.
 
+The tariff resolution priority is:
+
+1. Driver-specific pricing (highest priority)
+2. Fleet pricing
+3. Station pricing
+4. Site pricing
+5. Default pricing group (lowest priority)
+
+See [Pricing](https://www.evtivity.com/docs/csms/pricing) for full details on tariff resolution.
+
 ![Fleet pricing](https://www.evtivity.com/screenshots/csms/fleet-pricing-tab.png)
 
 ### Billing
+
+Operators see the **Billing** tab only with access to all sites.
 
 The **Billing** tab groups the fleet's billing in four sub-tabs:
 
@@ -129,6 +143,8 @@ A new fleet manager gets the fleet manager invitation email: what a fleet manage
 ### Bulk Reservations
 
 Create and manage batch reservations for fleet vehicles across multiple stations in one go.
+
+The tab shows to operators with `reservations:read`. Creating and cancelling bulk reservations needs `reservations:write`. Fleet users do not see the tab.
 
 #### Create a Bulk Reservation
 
@@ -168,15 +184,5 @@ The status follows the slots. `completed`, `expired` and `cancelled` are final: 
 #### Cancellation
 
 Click the trash icon on any row to cancel all slots in that bulk reservation. This sends `CancelReservation` to every station holding an active slot and marks the bulk reservation as `cancelled`. When some slots cannot be cancelled, the status shows `partial`. Slots already used by an in-progress charging session are unaffected.
-
-The tariff resolution priority is:
-
-1. Driver-specific pricing (highest priority)
-2. Fleet pricing
-3. Station pricing
-4. Site pricing
-5. Default pricing group (lowest priority)
-
-See [Pricing](https://www.evtivity.com/docs/csms/pricing) for full details on tariff resolution.
 
 ![Fleet bulk reservations](https://www.evtivity.com/screenshots/csms/fleet-reservations-tab.png)

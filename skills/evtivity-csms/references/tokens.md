@@ -100,7 +100,7 @@ Enter a whole number from 1 to 100. The **Details** tab shows the card's value, 
 - An Autocharge vehicle runs one session at a time.
 - A start past the limit is refused with `ConcurrentTx`, and the Authorize Log records the outcome `concurrent_tx`.
 - A station that starts a session from its local authorization list or while offline is not checked against the limit. On OCPP 2.1 a postpaid card can therefore run more sessions than its value when it is authorized at several stations before they start, or when a station starts it from its local list.
-- Every session is billed as before: to the card's driver, or to the fleet account for a fleet RFID card.
+- Every session is billed to the card's driver, or to the fleet account for a fleet RFID card.
 
 ## Fleet RFID Cards
 
@@ -143,7 +143,7 @@ Three surfaces expose this log:
 
 - **/tokens/authorize-log** - the global cross-token forensic page, reachable from the Authorize Log button on the Tokens list. Filter by id token and outcome.
 - **Token detail &rarr; Authorize Log tab** - the same data filtered to the matched token.
-- **Driver detail &rarr; Authorize Log tab** and **Station detail &rarr; Authorize Log tab** - the same data filtered by matched driver or by reporting station. The Station tab is permission-gated on `drivers:read`.
+- **Driver detail &rarr; Authorize Log tab** and **Station detail &rarr; Authorize Log tab** - the same data filtered by matched driver or by reporting station. The Station tab needs the `tokens:read` permission.
 
 ## Import and Export
 

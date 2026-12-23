@@ -14,7 +14,7 @@ The interface serves buses only. A request for a vehicle that is not a bus is re
 
 ## How It Works
 
-1. The bus depot system opens a WebSocket to the API and signs in with its presystem ID and password.
+1. The bus depot system opens a WebSocket to the API and signs in with its System ID and password.
 2. It sends its whole list of charging requests. Each request names a bus, a departure time and the state of charge the bus needs.
 3. EVtivity turns each request into a departure of that bus at the depot. The planner meets the departure inside the site power limits, as for every departure.
 4. At a fixed interval EVtivity sends the charging information of the depots: the status of each charging station, charging point and charging process, the power and energy, and the predicted state of charge over time.
@@ -30,13 +30,13 @@ Turn on **Fleet Charging** and choose the **Departure Aware** strategy on the de
 
 ### Step 2: Turn On the Bus Depot Interface
 
-Open **Settings** > **Integrations & Features** > **Bus Depot Systems** and turn on the bus depot interface. It is off by default. While it is off, EVtivity refuses every bus depot system connection. Turning it off closes the open connections at once.
+Open **Settings** > **Integrations & Features** > **Bus Depot Systems** and turn on **Accept Bus Depot Connections**. It is off by default. While it is off, EVtivity refuses every bus depot system connection. Turning it off closes the open connections at once.
 
 ![Bus Depot Systems tab with the Bus Depot Interface and the list of depot systems](https://www.evtivity.com/screenshots/csms/settings-depot-systems.png)
 
 ### Step 3: Create a Depot System
 
-On the same tab, create a depot system:
+On the same tab, click **Add Bus Depot System** and fill in the fields:
 
 | Field | Description |
 |-------|-------------|
@@ -44,7 +44,6 @@ On the same tab, create a depot system:
 | Name | The name shown in the CSMS |
 | Type | BMS (depot management system) or ITCS |
 | Depots | The Depot sites it sends requests for |
-| Accept Connections | Accept its connections. Off by default. |
 
 EVtivity generates the password and shows it once, after the create. Copy it then. EVtivity stores only a hash of it, so nobody can read it later. When the password is lost, set a new one: the old password stops working and the open connection closes.
 
@@ -54,10 +53,12 @@ EVtivity generates the password and shows it once, after the create. Copy it the
 |--------|-------|
 | URL | `wss://<api host>/vdv463` |
 | WebSocket subprotocol | `v1.463.vdv.de` |
-| User name | The presystem ID |
+| User name | The **System ID** |
 | Password | The password shown at the create |
 
 The depot system signs in with HTTP Basic authentication. One connection per depot system is live at a time: a new connection replaces the older one.
+
+When the vendor is ready, open the depot system and turn on **Accept Connections**. A new depot system starts turned off, and EVtivity refuses its connection until you turn it on.
 
 ### Step 5: Tune the Timings
 
@@ -65,7 +66,7 @@ Each depot system has its own timings. The defaults suit most systems.
 
 | Timing | Range | Default | Meaning |
 |--------|-------|---------|---------|
-| Information interval | 10 to 600 s | 30 s | Time between two charging information messages |
+| Information Interval (Seconds) | 10 to 600 s | 30 s | Time between two charging information messages |
 | Confirmation Timeout (Seconds) | 5 to 120 s | 30 s | Time EVtivity waits for a confirmation before it sends a message again |
 | Retries | 0 to 10 | 3 | Times a message is sent again before the connection closes |
 | Silence Timeout (Seconds) | 30 to 900 s | 180 s | Silence after which the connection closes |

@@ -14,27 +14,31 @@ The Account tab is the hub for everything about you: your profile, security, pay
 
 Your avatar shows at the top of the Account hub. Without one, your initials show. Tap it to open the **Avatar** screen. You have one avatar at a time, and the driver portal and the operator see the same one.
 
-- **Create** - pick the hair or headwear, glasses, eyebrows, eyes, mouth, facial hair, clothes, colors, background and direction, or tap **Random**. Hair or headwear, glasses and facial hair also offer **None**. Tap **Save** to keep it.
+- **Create** - pick the hair or headwear, glasses, eyebrows, eyes, mouth, facial hair, clothes, colors, background and direction, or tap **Random**. Hair or headwear, glasses and facial hair start with an option for none (**No Hair or Headwear**, **No Glasses**, **No Facial Hair**). Tap **Save** to keep it.
 - **Upload** - tap **Choose Image** and pick a photo from your library. Crop it to a square in the picker. The image must be a JPEG, PNG or WebP smaller than 1 MB. It is saved as soon as it uploads, scaled to at most 512 x 512 pixels. **Upload** shows only when the operator has set up file storage.
 - **Remove Avatar** - deletes an uploaded image and shows your initials again.
 
 An operator with the permission can also set or remove your avatar in the CSMS.
 
-## Personal info
+## Personal Info
 
 ![Personal info screen](https://www.evtivity.com/screenshots/mobile/personal.png)
 
-Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. When your account uses two-factor authentication, the app tells you to change the phone number in the driver portal, where you confirm the change. Below that, set your preferences: Your phone number is formatted the same way: a number without a country code takes the code of the operator's country.
+Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. When your account uses two-factor authentication, the app tells you to change the phone number in the driver portal, where you confirm the change. A phone number without a country code takes the code of the operator's country. Below that, set your preferences:
 
-- **Language** - the app updates immediately when you change it.
+- **Language** - the app changes its language when you save.
 - **Theme** - **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile#themes). The app follows the light or dark setting of your phone.
-- **Distance unit** - miles or kilometers.
+- **Distance unit** - miles or kilometers. The driver portal uses this setting. The app shows miles.
 - **Timezone** - used for session and statement times.
 - **Show prices** - **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It sets whether charger prices and session costs are shown with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too.
 
 Save to apply your changes.
 
-## Invoices and billing address
+## Home Screen
+
+Tap **Home Screen** to choose the 2 to 4 cards the home screen shows.
+
+## Invoices and Billing Address
 
 Tap **Invoices** to see your invoices and credit notes and share their PDFs. When your fleet invoices you for your sessions, add your billing address so it prints on your invoices. See [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments#invoices).
 
@@ -47,7 +51,7 @@ While your operator has fleet management turned off, the Billing Address row is 
 Tap **Security** to protect your account. Here you can:
 
 - Change your password.
-- Set up two-factor authentication, using an authenticator app or email. Turning it off needs a code of your second factor or a recovery code, which the app cannot send, so the app tells you to turn it off in the driver portal.
+- Set up two-factor authentication, using an authenticator app, email or SMS. Turning it off needs a code of your second factor or a recovery code, which the app cannot send, so the app tells you to turn it off in the driver portal.
 - Turn on **Require Face ID / fingerprint** so the app opens only with biometrics.
 
 ## Notifications
@@ -62,13 +66,13 @@ These choices control delivery. The bell in the header always keeps an in-app co
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
 
-## Legal information
+## Legal Information
 
 ![Legal Information screen](https://www.evtivity.com/screenshots/mobile/legal-information.png)
 
 Tap **Legal Information** to read the legal documents of your operator at any time, in the operator's order. For each document the screen shows the current version and its date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
 
-## Your data and account
+## Your Data and Account
 
 ![Your Data and Account screen](https://www.evtivity.com/screenshots/mobile/account-data.png)
 
@@ -85,6 +89,6 @@ A charging session in progress, an open payment, an unpaid invoice or charges th
 
 Tap **About** for the app and CSMS version numbers, the Terms of Service and Privacy Policy links, and your operator contact details: address, email, and phone.
 
-## Sign out
+## Sign Out
 
 Tap **Sign Out** at the bottom of the Account hub to sign out of the app. You will need your email and password, plus any MFA code, to sign back in.

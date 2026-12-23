@@ -87,7 +87,7 @@ The URL must be public HTTPS with a host name that resolves on the internet. Ady
 
 The webhook is switched on only after the credentials are stored, so no event arrives that EVtivity cannot verify.
 
-EVtivity manages only the webhook at the URL you enter (same host and path). If a webhook already exists at that URL, EVtivity asks before it replaces it. Replacing updates the same webhook in place, and leaves it switched on, with a new username, password, and HMAC key. The previous HMAC key stays accepted (`adyen.hmacKeyPreviousEnc`), so events Adyen signed before the change still verify. An event that arrives during the change and fails the credential check is retried by Adyen. Several EVtivity deployments can share one merchant account: the EVtivity webhooks of another deployment, at another URL, are listed under **Other EVtivity deployments** and are never changed. If your deployment moves to a new URL, delete its old webhook in the Customer Area.
+EVtivity manages only the webhook at the URL you enter (same host and path). If a webhook already exists at that URL, EVtivity asks before it replaces it. Replacing updates the same webhook in place, and leaves it switched on, with a new username, password, and HMAC key. The previous HMAC key stays accepted (`adyen.hmacKeyPreviousEnc`), so events Adyen signed before the change still verify. An event that arrives during the change and fails the credential check is retried by Adyen. Several EVtivity deployments can share one merchant account: the EVtivity webhooks of another deployment, at another URL, are listed under **Other EVtivity Deployments** and are never changed. If your deployment moves to a new URL, delete its old webhook in the Customer Area.
 
 | Answer | Cause | Fix |
 |---|---|---|
@@ -161,7 +161,7 @@ Adyen cannot reach `localhost`. Expose the local API through a public HTTPS tunn
 2. Copy the `https://<random>.trycloudflare.com` address it prints.
 3. In Settings > Payment > Adyen, set the **Webhook URL** to `https://<random>.trycloudflare.com/v1/webhooks/payments/adyen` and click **Create Webhook**. The test event result appears in the card.
 
-A quick tunnel gets a new address each time it starts. Click **Create Webhook** again after each restart. EVtivity creates a webhook for the new address and leaves the old one, which then appears under **Other EVtivity deployments**. Delete it in the Customer Area. Use a named Cloudflare tunnel for a stable address.
+A quick tunnel gets a new address each time it starts. Click **Create Webhook** again after each restart. EVtivity creates a webhook for the new address and leaves the old one, which then appears under **Other EVtivity Deployments**. Delete it in the Customer Area. Use a named Cloudflare tunnel for a stable address.
 
 ## 8. Going Live
 

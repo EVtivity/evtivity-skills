@@ -4,13 +4,13 @@ Generated from https://www.evtivity.com/docs/troubleshooting/driver-ai-support. 
 
 Drivers do not see the AI option, or a case went straight to the support team.
 
-## Drivers do not see the AI option on a new support case
+## Drivers Do Not See the AI Option on a New Support Case
 
 ### Symptom
 
 You turned on driver AI support, but drivers who open a new support case in the portal or the mobile app go straight to the case form. They never see **Ask AI first** and **Send to the team**.
 
-### Why it happens
+### Why It Happens
 
 The portal and the app offer the AI analysis only when the CSMS reports it as available. That needs all of these:
 
@@ -27,18 +27,18 @@ The app or portal build must also know the consent notice the CSMS reports. An o
 3. Save, then reload the portal page. Saved AI settings take up to a minute to apply, and an open portal page checks the features again after a few minutes.
 4. Ask drivers who use the mobile app to update it.
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **The settings read fails.** When the CSMS cannot read the AI settings, it reports the option as off and logs a warning in the API log. Check the API log for `Driver AI settings could not be read`.
 - **The driver saw the choice, but the form asks again.** The consent notice changed while the form was open. The portal or app shows the new notice, and the driver chooses once more.
 
-## A driver support case went straight to the support team
+## A Driver Support Case Went Straight to the Support Team
 
 ### Symptom
 
 A driver chose **Ask AI first**, but the case reached your team without an automatic answer. The **Driver Consent** card on the case shows the AI state **AI Analysis Skipped** or **AI Analysis Failed**.
 
-### Why it happens
+### Why It Happens
 
 The CSMS sends a case to your team instead of the AI when the AI step cannot run. The reason under the AI state tells you which check stopped it:
 
@@ -59,7 +59,7 @@ Handle the case as any other case. The driver already sees **We sent your reques
 
 To let more cases through, raise the limits in **Settings > AI > Driver Support**, or the monthly budgets in **Settings > AI > Usage and Limits**. See [Driver AI Support](https://www.evtivity.com/docs/csms/support-cases#driver-ai-support) for the defaults.
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **Many cases fail with AI provider error.** Check the API key and the provider status, and look for provider errors in the worker log.
 - **Budgets look unused.** Check **Settings > AI > Usage and Limits** for the company and site totals of the month. See [AI Usage and Budgets](https://www.evtivity.com/docs/csms/ai-usage).

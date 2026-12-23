@@ -80,7 +80,7 @@ A limit in watts (W) bounds the total power only. A single-phase car may draw al
 
 ## Stations That Do Not Answer
 
-A station whose limit is not in force counts at its full rating until it answers. Not in force means offline, refused, timed out, not answered, rebooted or unknown. The rating is the highest connector rating of each EVSE, added up. An EVSE without a rating counts at the continuous capacity of its circuit, so enter every circuit at the rating of the real branch breaker.
+A station that is offline, or did not answer its limit in time, counts at the higher of its old and new limit, and never below its last reading. A station counts at its full rating when it refused the limit, when it restarted, or when the CSMS knows no earlier limit of it. The rating is the highest connector rating of each EVSE, added up. An EVSE without a rating counts at the continuous capacity of its circuit, so enter every circuit at the rating of the real branch breaker.
 
 After a refusal or a timeout, load management waits before it sends the limit again: 30 seconds, doubling up to 5 minutes. The station shows **Limit Refused, Retrying** or **No Reply, Retrying** as its limit status, and **Offline, Power Kept** while it is offline. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status).
 
@@ -149,6 +149,6 @@ The Min Power values of all DC stations under a circuit, panel, transformer or D
 
 ## Next Steps
 
-- [Load Management](https://www.evtivity.com/docs/csms/load-management): set up the electrical hierarchy and turn load management on.
+- [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup): create the electrical hierarchy and turn load management on.
 - [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): choose how each station receives its limit.
 - [Single-Phase and Three-Phase Charging](https://www.evtivity.com/docs/csms/load-management-phases): how phases change what a car can draw.

@@ -150,7 +150,7 @@ After a successful push the CSMS automatically refreshes the station's configura
 
 ### Drift Detection
 
-A station's live configuration can drift away from a template, either because someone set a variable directly on the station or because a firmware update reset defaults. EVtivity compares the station's current configuration against the most recently pushed template and flags any variable whose value no longer matches. For an OCPP 2.0.1 station, a template variable that OCPP 2.0.1 does not define and the station never reported does not count as drift. You can re-push the template to bring drifted stations back into compliance. The values the data plan sets at every boot never count as template drift; the **Configurations** tab marks them as coming from the data plan.
+A station's live configuration can drift away from a template, either because someone set a variable directly on the station or because a firmware update reset defaults. EVtivity compares the station's current configuration with every template that targets the station. The API returns each variable whose value differs: `GET /v1/stations/{id}/config-drift` (permission `settings.stationConfig:read`). The dashboard does not show drift. For an OCPP 2.0.1 station, a template variable that OCPP 2.0.1 does not define and the station never reported does not count as drift. You can re-push the template to bring drifted stations back into compliance. The values the data plan sets at every boot never count as template drift; the **Configurations** tab marks them as coming from the data plan.
 
 ### Station Detail: Configurations
 

@@ -6,7 +6,7 @@ How OCPP 1.6 and OCPP 2.1 stations move through their connector states from plug
 
 This guide walks through the connector state machine an OCPP charging station goes through during a single session, and how OCPP 1.6 and 2.1 differ in how they report it.
 
-## How status is reported (1.6 vs 2.1)
+## How Status is Reported (1.6 vs 2.1)
 
 OCPP 1.6 and 2.1 expose connector state through different fields. This is the most common source of confusion when reading raw OCPP traffic.
 
@@ -83,6 +83,6 @@ After a stop, the last chargingState the station reports is usually `EVConnected
 
 ## Related
 
-- [Station Management](https://www.evtivity.com/docs/csms/stations) - full status enum reference and connector state model.
+- [Stations](https://www.evtivity.com/docs/csms/stations) - full status enum reference and connector state model.
 - [Station Onboarding](https://www.evtivity.com/docs/setup/station-onboarding) - registering a new station so it can join the network.
 - [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) - what No Auth through Mutual TLS protect, and which one to use.

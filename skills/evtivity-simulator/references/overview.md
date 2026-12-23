@@ -81,9 +81,9 @@ Action pool (defined in `packages/css/src/chaos-orchestrator.ts`):
 | `sendStatusNotification` | State=available, unavailable |
 | `sendBootNotification`, `sendHeartbeat`, `sendMeterValues`, `sendNotifyEvent`, `sendDataTransfer` | All states (notifications, do not mutate connector state) |
 
-When a connector is in `Finishing`, the filter restricts the chaos pool to `{unplug, goOffline, injectFault}` — the only spec-plausible actions on a post-stop cable-still-connected connector. This prevents a brief `charging → preparing → finishing` UI flash that would otherwise happen if chaos picked `authorize` while the post-stop StatusNotification was still in flight.
+When a connector is in `Finishing`, the filter restricts the chaos pool to `{unplug, goOffline, injectFault}`, the only spec-plausible actions on a post-stop cable-still-connected connector. This prevents a brief `charging → preparing → finishing` UI flash that would otherwise happen if chaos picked `authorize` while the post-stop StatusNotification was still in flight.
 
-A typical end-to-end session emerges as: an early tick picks `plugIn` → some later tick picks `authorize` → another tick picks `startCharging` → much later a tick picks `stopCharging` → eventually a tick picks `unplug`. The intervals between these are random — driven by the journey waits, `CSS_ACTION_INTERVAL_MS` and the state filter.
+A typical end-to-end session emerges as: an early tick picks `plugIn` → some later tick picks `authorize` → another tick picks `startCharging` → much later a tick picks `stopCharging` → eventually a tick picks `unplug`. The intervals between these are random, driven by the journey waits, `CSS_ACTION_INTERVAL_MS` and the state filter.
 
 Use chaos mode for load testing and demos.
 
@@ -111,9 +111,10 @@ A run starts only on a site that has simulated stations only and is not publishe
 ### Start a Run
 
 1. Open the site, then its **Load Management** tab, then the **Live View** tab.
-2. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations, and at most the number of the driver's usable RFID cards.
-3. Pick the **Run Length**: 15 minutes, 30 minutes, 1 hour, 2 hours (the default), 4 hours, 8 hours or 24 hours.
-4. Click **Start Simulation**.
+2. Pick the **Driver** whose RFID cards the simulated cars use. The driver needs at least one usable RFID card.
+3. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations, and at most the number of the driver's usable RFID cards.
+4. Pick the **Run Length**: 15 minutes, 30 minutes, 1 hour, 2 hours (the default), 4 hours, 8 hours or 24 hours.
+5. Click **Start Simulation**.
 
 While the run lasts, the card shows how many cars charge and until when. One run at a time can run at a site.
 
@@ -136,19 +137,22 @@ Click **Stop Simulation** and confirm. No new car starts, and the cars that char
 The card names the reason and **Start Simulation** stays off:
 
 - No simulated station of the site is online. Start the simulator, then try again.
+- The site has a real station.
+- The site is published to roaming partners.
+- The driver has no usable RFID card.
 - The payment provider takes real payments. A run starts only with no payment provider, the simulated provider, a Stripe test key or the Adyen test environment. When the payment provider switches to real payments during a run, the simulator stops the run's cars.
 
 The API refuses a start with 409 `SITE_SIMULATION_UNAVAILABLE` (its `details.reason` is `no_simulator_stations`, `real_stations`, `roaming_published`, `simulator_offline`, `live_payments`, `no_driver_cards` or `too_many_cars`), and with 409 `SITE_SIMULATION_RUNNING` while a run already runs at the site. The routes are `GET /v1/sites/{siteId}/simulation`, `POST /v1/sites/{siteId}/simulation` and `POST /v1/sites/{siteId}/simulation/stop`. See [Error Codes](https://www.evtivity.com/api-reference/error-codes#load-management).
 
 ## Meter Value Generation
 
-Once a transaction is active, the simulator emits realistic meter values on a periodic timer. The same formula runs in both standby and chaos modes — chaos only differs by triggering transactions automatically. The values are deterministic physics, not random walks; the only stochastic element is a small per-tick jitter on the power level.
+Once a transaction is active, the simulator emits realistic meter values on a periodic timer. The same formula runs in both standby and chaos modes. Chaos only differs by triggering transactions automatically. The values are deterministic physics, not random walks; the only stochastic element is a small per-tick jitter on the power level.
 
-### Tick interval
+### Tick Interval
 
 The meter loop fires every `MeterValueSampleInterval` (1.6) or `SampledDataCtrlr.TxUpdatedInterval` (2.1) seconds, default **10 s**. Each tick advances internal simulation state and emits `MeterValues` (1.6) or `TransactionEvent(Updated, triggerReason=MeterValuePeriodic)` (2.1) carrying the configured measurands.
 
-### Power formula
+### Power Formula
 
 **AC connectors** (Type1, Type2):
 
@@ -173,7 +177,7 @@ Constant ~95% up to 80% SoC, then linear taper from 95% down to 20% as SoC climb
 
 **Idle** (no current flow during a transaction): `power = 0`. Energy does not accumulate that tick.
 
-### Power capping
+### Power Capping
 
 If a charging profile (`SetChargingProfile`) or a site-level load-management limit is in effect, the computed power is clipped:
 
@@ -183,7 +187,7 @@ power = min(power, powerLimitW)
 
 This is how the simulator participates in smart charging and site-level load management.
 
-### Energy integration
+### Energy Integration
 
 Energy is the integral of power over time. With a 10-second tick:
 
@@ -193,7 +197,7 @@ meterWh += power × 10 / 3600          // Wh = W × hours
 
 A 7 kW charger adds ~19.4 Wh per tick. The energy register is cumulative across the session and reported as `Energy.Active.Import.Register` on each meter value message.
 
-### Other simulated state
+### Other Simulated State
 
 The same generator computes voltage, current, SoC, temperature, and frequency on each tick using the formulas below. None of these affect the energy register directly; they exist so the meter value report carries a realistic full set of measurands.
 
@@ -210,7 +214,7 @@ voltage = 350 + random × 150
 voltage = 300 + random × 150
 ```
 
-The DC range models the EV-controlled CCDS pack voltage as it shifts during the charge.
+The DC range models the battery pack voltage, which the EV controls, as it shifts during the charge.
 
 **Current** (A): derived from power, not random.
 
@@ -234,7 +238,7 @@ soc = min(100, soc + tickWh / (batteryKwh × 10))
 
 The battery is 60 kWh by default, 400 kWh for a bus, 500 kWh for a semi truck and 200 kWh for a box truck. SoC therefore rises with the energy delivered, and slows during the high-SoC taper. At 100% the car draws nothing.
 
-**Temperature** (°C): warms while charging, cools while idle. Bounded 25–45 °C.
+**Temperature** (°C): warms while charging, cools while idle. Bounded 25 to 45 °C.
 
 ```
 // Charging tick
@@ -244,7 +248,7 @@ temperature = min(45, 25 + tickCount × 0.5)     // climbs 0.5 °C/tick
 temperature = max(25, temperature - 0.2)        // cools 0.2 °C/tick
 ```
 
-Reported as `Temperature` (1.6 only — not in the OCPP 2.1 measurand enum).
+Reported as `Temperature` (1.6 only, not in the OCPP 2.1 measurand enum).
 
 **Frequency** (Hz): random grid frequency around 50 Hz.
 
@@ -264,16 +268,16 @@ Only emitted if `Power.Reactive.Import` is in the configured measurand list.
 
 **Energy.Active.Export.Register / Power.Active.Export / Current.Export**: always `0`. The simulator does not currently model V2G export. Discharging events are reported via OCPP 2.1 `chargingState=Discharging` for status display only.
 
-**Power.Offered**: always reported as `maxPowerW` (the connector's nameplate ceiling), regardless of any active charging profile cap. This matches real station behavior — `Power.Offered` is what the connector *can* deliver, not what it is currently delivering.
+**Power.Offered**: always reported as `maxPowerW` (the connector's nameplate ceiling), regardless of any active charging profile cap. This matches real station behavior: `Power.Offered` is what the connector *can* deliver, not what it is currently delivering.
 
-### Standby vs chaos behavior
+### Standby vs Chaos Behavior
 
 | Mode | When meter values flow | What starts a transaction |
 |---|---|---|
 | `standby` | While a transaction is active | Operator clicks Start in the dashboard or portal, or the CSMS sends RemoteStart |
 | `chaos` | While a transaction is active | Operator/CSMS commands, plus the ChaosOrchestrator's random action picks (see [Chaos Mode](#chaos-mode) above for the full action list and state filter) |
 
-In both modes, once a transaction is running, the same loop produces the same physics-shaped curve. Chaos mode does not add randomness to the meter values themselves — only to when sessions start and stop.
+In both modes, once a transaction is running, the same loop produces the same physics-shaped curve. Chaos mode does not add randomness to the meter values themselves, only to when sessions start and stop.
 
 ## Mutual TLS (mTLS) Support
 

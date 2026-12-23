@@ -19,7 +19,7 @@ Below it come the **Invoice Seller Details** and **Invoice Payment Information**
 
 ![Payment settings, Invoices tab](https://www.evtivity.com/screenshots/csms/settings-payment-terms.png)
 
-## Invoice seller details
+## Invoice Seller Details
 
 The **Invoice Seller Details** section sets what invoices print as the seller, in the "From" block under the company name and address of [Company Info](https://www.evtivity.com/docs/csms/settings-company). This covers driver invoices, credit notes, fleet invoices, and member invoices. Many countries require the seller's address and tax number on an invoice, for example the VAT ID on an EU invoice.
 
@@ -44,7 +44,7 @@ Every invoice keeps the seller details it was issued with. A change applies to i
 
 ![Invoice seller details](https://www.evtivity.com/screenshots/csms/settings-invoice-seller.png)
 
-## Invoice payment information
+## Invoice Payment Information
 
 The **Invoice Payment Information** section sets the bank details that invoices print in a "Payment information" block below the totals. The block appears only when an IBAN is set, on driver invoices, fleet invoices, member invoices, and credit notes.
 

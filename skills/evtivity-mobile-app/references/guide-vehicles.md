@@ -6,11 +6,11 @@ Add your electric vehicles and assign them to sessions for accurate range estima
 
 ## Overview
 
-Adding your vehicles lets the app estimate the range each session adds and feed the Distance trend on the Activity tab. You manage vehicles under **Account &gt; Vehicles**.
+With a vehicle, the app can estimate the range each session adds. You manage vehicles under **Account &gt; Vehicles**.
 
 ![Vehicles screen](https://www.evtivity.com/screenshots/mobile/vehicles.png)
 
-## Add a vehicle
+## Add a Vehicle
 
 1. Open the **Account** tab and tap **Vehicles**.
 2. Tap **Add Vehicle**.
@@ -21,17 +21,17 @@ Adding your vehicles lets the app estimate the range each session adds and feed 
 
 The vehicle appears in your list with its make, model, and year.
 
-## Change the color or body type
+## Change the Color or Body Type
 
 Tap the pencil icon next to a vehicle, choose a color and a body type (**Sedan**, **Hatchback**, **SUV**, **Pickup Truck**, **Van**, **Box Truck**, **Bus** or **Semi Truck**), or **Not Set** to remove one, and tap **Save**. The list shows each vehicle's year, color and body type.
 
-## Remove a vehicle
+## Remove a Vehicle
 
-Tap the trash icon next to a vehicle and confirm. Removing a vehicle does not change past sessions it was already assigned to.
+Tap the trash icon next to a vehicle and confirm. Past sessions stay in your history, but they no longer show the removed vehicle, and their range estimate uses the default of 3.5 miles per kWh.
 
-## Assign a vehicle to a session
+## Assign a Vehicle to a Session
 
-When you open a charging session, you can assign one of your vehicles to it. The session then uses that vehicle efficiency to estimate the range added and the distance figures in your trends and statements. You can change the assigned vehicle on the session detail at any time.
+When you open a charging session, you can assign one of your vehicles to it. The session detail then uses that vehicle's efficiency to estimate the range added. You can change the assigned vehicle on the session detail at any time.
 
 > **Tip:**
 >

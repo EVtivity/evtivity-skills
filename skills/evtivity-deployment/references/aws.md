@@ -153,7 +153,7 @@ The Helm chart offers the same three entry points. See [Helm Chart](https://www.
 
 - `loadManagement.allowSimulatedEnergyAssets` (default `false`) allows simulated battery and solar readings, which credit supply that no real equipment gives. It sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker and is refused in the `prod` environment. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar).
 
-### Settings in appSettings
+### Settings in AppSettings
 
 The database job writes only deployment settings from `appSettings`:
 

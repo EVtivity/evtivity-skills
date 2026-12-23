@@ -15,7 +15,7 @@ A few protocol facts to keep in mind:
 - Components can be _instanced_ per EVSE or per connector via `evse.id` and `evse.connectorId`. Station-wide components leave both fields unset.
 - Each variable has a `dataType` (`boolean`, `integer`, `decimal`, `string`, `dateTime`, `OptionList`, `SequenceList`, `MemberList`).
 - Each variable has a `mutability`: `ReadOnly`, `WriteOnly`, or `ReadWrite`.
-- `SetVariables` returns a per-variable status (`Accepted`, `Rejected`, `RebootRequired`, `NotSupported`, `UnknownComponent`, `UnknownVariable`).
+- `SetVariables` returns a per-variable status (`Accepted`, `Rejected`, `RebootRequired`, `NotSupportedAttributeType`, `UnknownComponent`, `UnknownVariable`).
 
 The catalog below covers the standard components and the variables most operators actually touch. The full list runs to several hundred variables; the OCPP 2.1 specification is the authoritative reference.
 
@@ -26,13 +26,13 @@ Master controls for how the station authorizes tokens.
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
 | `Enabled` | boolean | RW | Master switch for authorization (free-vending sets this to `false`) |
-| `AdditionalInfoItemsPerMessage` | integer | RW | Max entries in `additionalInfo` per `AuthorizeRequest` |
+| `AdditionalInfoItemsPerMessage` | integer | R | Max entries in `additionalInfo` per `AuthorizeRequest` |
 | `AuthorizeRemoteStart` | boolean | RW | Authorize tokens from `RequestStartTransaction` against backend |
 | `LocalAuthorizeOffline` | boolean | RW | Authorize against local list while offline |
 | `LocalPreAuthorize` | boolean | RW | Skip backend authorization when token is in local list |
 | `MasterPassGroupId` | string | RW | Token group permitted to stop transactions started by other tokens |
 | `OfflineTxForUnknownIdEnabled` | boolean | RW | Allow transactions for unknown tokens while offline |
-| `DisableRemoteAuthorization` | boolean | RW | Reject all `RequestStartTransaction` from CSMS |
+| `DisableRemoteAuthorization` | boolean | RW | When `true`, the station sends no `AuthorizeRequest` and authorizes only from its authorization cache and local list |
 
 ## Transaction Control (`TxCtrlr`)
 
@@ -44,8 +44,8 @@ When transactions start, when they stop, and timeouts.
 | `MaxEnergyOnInvalidId` | integer (Wh) | RW | Energy ceiling when the ID becomes invalid mid-charge |
 | `StopTxOnEVSideDisconnect` | boolean | RW | Stop transaction when EV is unplugged |
 | `StopTxOnInvalidId` | boolean | RW | Stop transaction when the ID becomes invalid |
-| `TxStartPoint` | SequenceList | RW | Events that start a transaction (`PowerPathClosed`, `EVConnected`, `Authorized`, etc.) |
-| `TxStopPoint` | SequenceList | RW | Events that stop a transaction |
+| `TxStartPoint` | MemberList | RW | Events that start a transaction (`PowerPathClosed`, `EVConnected`, `Authorized`, etc.) |
+| `TxStopPoint` | MemberList | RW | Events that stop a transaction |
 
 ## Sampled Data (`SampledDataCtrlr`)
 
@@ -71,7 +71,7 @@ Clock-aligned meter values (independent of transactions).
 | `Enabled` | boolean | RW | Master switch for clock-aligned sampling |
 | `Interval` | integer (s) | RW | Alignment interval (e.g. 900 = on the quarter hour) |
 | `Measurands` | MemberList | RW | Measurands sampled at each alignment |
-| `SendDuringIdle` | boolean | RW | Send aligned samples even when no transaction is active |
+| `SendDuringIdle` | boolean | RW | When `true`, the station sends no clock-aligned meter values while a transaction is ongoing |
 
 ## OCPP Communications Controller (`OCPPCommCtrlr`)
 
@@ -82,10 +82,10 @@ CSMS communication parameters.
 | `HeartbeatInterval` | integer (s) | RW | Heartbeat send interval |
 | `MessageAttempts` | integer | RW | Retries on transaction message failure |
 | `MessageAttemptInterval` | integer (s) | RW | Wait between retries |
-| `MessageTimeout` | integer (s) | RW | OCPP message response timeout |
+| `MessageTimeout` | integer (s) | R | OCPP message response timeout |
 | `WebSocketPingInterval` | integer (s) | RW | WebSocket ping interval |
-| `OfflineThreshold` | integer (s) | RW | Time without successful CSMS contact before declaring offline |
-| `ResetRetries` | integer | RW | Soft-reset retries before hard reset |
+| `OfflineThreshold` | integer (s) | RW | Offline time after which the station sends a `StatusNotification` for every connector when it is back online |
+| `ResetRetries` | integer | RW | Times the station retries a reset that did not succeed |
 | `NetworkConfigurationPriority` | SequenceList | RW | Order in which network profiles are tried |
 
 ## Reservation (`ReservationCtrlr`)
@@ -97,14 +97,14 @@ CSMS communication parameters.
 
 ## Smart Charging (`SmartChargingCtrlr`)
 
-Tariff-aware power scheduling.
+Charging profiles and charging limits.
 
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
 | `Enabled` | boolean | RW | Master switch for `SetChargingProfile` |
 | `ACPhaseSwitchingSupported` | boolean | R | Whether the station can switch between 1-phase and 3-phase mid-charge |
-| `EntriesChargingProfiles` | integer | R | Max charging profiles installed at once |
-| `LimitChangeSignificance` | decimal | RW | Min change (kW) before the station notifies the CSMS |
+| `Entries` (instance `ChargingProfiles`) | integer | R | Charging profiles installed now. The maximum is the variable's `maxLimit` |
+| `LimitChangeSignificance` | decimal | RW | Change of a charging limit, in percent, from which the station notifies the CSMS |
 | `PeriodsPerSchedule` | integer | R | Max periods per charging schedule |
 | `ProfileStackLevel` | integer | R | Max stack level supported |
 | `RateUnit` | MemberList | R | `A`, `W`, or both |
@@ -114,8 +114,7 @@ Tariff-aware power scheduling.
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
 | `Enabled` | boolean | RW | Master switch |
-| `NumberOfDisplayMessages` | integer | R | Max messages stored at once |
-| `PersonalMessageSize` | integer | R | Max length of a single message |
+| `DisplayMessages` | integer | R | Messages configured now. The maximum is the variable's `maxLimit` |
 | `SupportedFormats` | MemberList | R | `ASCII`, `HTML`, `URI`, `UTF8` |
 | `SupportedPriorities` | MemberList | R | Priorities the station respects |
 
@@ -125,8 +124,8 @@ In-session pricing display.
 
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
-| `TariffEnabled` | boolean | RW | Whether the station displays tariff information |
-| `CostEnabled` | boolean | RW | Whether the station displays running cost |
+| `Enabled` (instance `Tariff`) | boolean | RW | Whether tariff support is on |
+| `Enabled` (instance `Cost`) | boolean | RW | Whether cost support is on |
 | `Currency` | string (ISO 4217) | RW | Currency for displayed amounts |
 
 ## Local Authorization List (`LocalAuthListCtrlr`)
@@ -136,7 +135,7 @@ In-session pricing display.
 | `Enabled` | boolean | RW | Master switch |
 | `Entries` | integer | R | Current entry count |
 | `ItemsPerMessage` | integer | R | Max entries per `SendLocalList` message |
-| `Storage` | integer | R | Max entries the station can store |
+| `Storage` | integer | R | Bytes used now. The maximum is the variable's `maxLimit` |
 
 ## Authorization Cache (`AuthCacheCtrlr`)
 
@@ -144,7 +143,7 @@ In-session pricing display.
 |----------|------|------------|---------|
 | `Enabled` | boolean | RW | Master switch |
 | `LifeTime` | integer (s) | RW | Cache entry TTL |
-| `Storage` | integer | R | Max cache entries |
+| `Storage` | integer | R | Bytes used now. The maximum is the variable's `maxLimit` |
 
 ## Security Controller (`SecurityCtrlr`)
 
@@ -176,35 +175,32 @@ These are component _instances_ - one per physical part - with their own variabl
 
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
-| `Available` | boolean | RW | Whether the EVSE is operational |
+| `Available` | boolean | RW | Whether the EVSE exists on the station |
 | `AvailabilityState` | OptionList | R | Current availability status |
-| `Power` | decimal (W) | R | Current power being delivered |
+| `Power` | decimal (W) | R | Power of the EVSE. The maximum is the variable's `maxLimit` |
 | `SupplyPhases` | integer | R | Number of supply phases (1 or 3) |
 | `AllowReset` | boolean | R | Whether `Reset` is supported on this EVSE |
 
-### `Connector` (per connector)
+### `Connector` (per Connector)
 
 | Variable | Type | Mutability | Purpose |
 |----------|------|------------|---------|
-| `Available` | boolean | RW | Whether the connector is operational |
+| `Available` | boolean | RW | Whether the connector exists on the station |
 | `AvailabilityState` | OptionList | R | Current availability |
-| `ConnectorType` | OptionList | R | `cType1`, `cType2`, `cCCS1`, `cCCS2`, `cCHAdeMO`, `cTesla`, etc. |
+| `ConnectorType` | string | R | `cType1`, `cType2`, `cCCS1`, `cCCS2`, `cCHAdeMO`, `cTesla`, etc. |
 | `SupplyPhases` | integer | R | Phases on this connector |
 
 ## Mutability Cheat Sheet
 
 - **R** (ReadOnly): Read with `GetVariables`, write returns `Rejected`.
 - **RW** (ReadWrite): Read and write.
-- **WO** (WriteOnly): Write only. Reads return the variable in the `unknown` array (avoids leaking secrets like `BasicAuthPassword`).
+- **WO** (WriteOnly): Write only. Reads return the status `Rejected`, so secrets like `BasicAuthPassword` do not leak.
 
 ## Per-EVSE Scope
 
-Component instances let you configure differently per EVSE. For example:
+OCPP can address a component of one EVSE or connector with `evse.id` and `evse.connectorId` in `SetVariables`. A configuration template sets station-wide values only. To set a value on one EVSE, send `SetVariables` with `evse` through the API (`POST /v1/ocpp/commands/v21/SetVariables`).
 
-- `SampledDataCtrlr.TxUpdatedInterval` set station-wide to 60s, but on EVSE 1 set to 10s for a high-priority customer
-- `Connector.Available = false` to take a single connector out of service while the rest of the station keeps running
-
-The CSMS encodes this via `evse.id` and `evse.connectorId` in `SetVariables`. EVtivity templates support per-EVSE values when authoring the component path.
+To take a single connector out of service, send **Change Availability** on the **OCPP Commands** tab.
 
 ## Vendor Variables
 

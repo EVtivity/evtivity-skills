@@ -67,7 +67,7 @@ A value of 0 keeps the data forever for the settings whose range starts at 0. Se
 
 The **System** tab holds the settings of the CSMS installation itself.
 
-### List page size
+### List Page Size
 
 The **List Page Size** card sets how many rows each paged list shows per page, in the CSMS and in the driver portal. The size follows the width of the screen:
 
@@ -83,7 +83,7 @@ Example: with **Desktop** 25 and **Mobile** 10, a list of 60 sessions has 3 page
 
 Changing these settings needs `settings.system:write` and access to all sites.
 
-### Update check
+### Update Check
 
 The **Update Check** card tells admins when a newer EVtivity CSMS release is out. While **Check for New Releases** is on (the default), the worker reads `https://evtivity.com/csms-version.txt` once a day and when it starts, at most once in 23 hours, and users with `users:write` see a notice on the dashboard when a newer stable release exists. The request comes from the server and sends only its IP address: the browsers of your staff never contact evtivity.com, and no details of your installation are sent. Turn the switch off to stop the request; the dashboard then shows no notice. Deployments can set it with the `system.updateCheckEnabled` deployment setting (Helm `appSettings.system.updateCheckEnabled`, AWS CDK `appSettings['system.updateCheckEnabled']`).
 

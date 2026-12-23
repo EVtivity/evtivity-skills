@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/troubleshooting/sessions-and-connec
 
 A session does not end, shows the wrong state, gives no power or was not billed.
 
-## Phantom or stuck charging session won't end
+## Phantom or Stuck Charging Session Won't End
 
 ### Symptom
 
@@ -15,7 +15,7 @@ A charging session shows as **active** in the dashboard but has clearly ended in
 - A new driver tries to start on the same EVSE and gets `409 EVSE_IN_USE` even though the connector is empty.
 - A test or simulator session never received a proper stop and is still listed as active.
 
-### Why it happens
+### Why It Happens
 
 A charging session is normally closed in the CSMS when one of these arrives from the station:
 
@@ -38,13 +38,13 @@ On the station's **EVSE & Connectors** tab, click the red **Stop Active Session*
 
 The button is enabled while the station is online. If the EVSE has no active session, it reports that there is nothing to stop.
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **Station offline.** The button is disabled while the station is offline. Bring the station online, or open the session and click **End Session**. The CSMS then ends and bills it at its last metered energy, without the station.
 - **Station rejected the stop.** Some firmware refuses `RequestStopTransaction` if it has already cleared its own transaction state. When the station answers `Rejected` with reason `TxNotFound`, the CSMS ends the session the normal way (completed at its last metered energy, with final cost and receipt). Any other rejection leaves the session active, and the dashboard still shows **Stop request sent**: check the station's OCPP message log for the reply. Power-cycle the station; on reconnect it usually emits a fresh `StatusNotification` and the missing end event.
 - **No active session on this EVSE.** The button reports `No active session on this EVSE`. The session you're seeing might belong to a different EVSE on the same station - check the Sessions tab and locate the EVSE the session was started on.
 
-## Connector status is stuck or stale
+## Connector Status is Stuck or Stale
 
 ### Symptom
 
@@ -54,7 +54,7 @@ The **EVSE & Connectors** tab on a station shows a status that doesn't match phy
 - A connector shows **Occupied** or **EVConnected** long after the cable was unplugged.
 - After a CSMS restart, every station's connector status looks frozen at whatever it was at restart time.
 
-### Why it happens
+### Why It Happens
 
 The connector badge on the dashboard reads `connectors.status` in the database. That field is only written when the station sends one of:
 
@@ -75,23 +75,23 @@ The CSMS picks the right `requestedMessage` based on protocol and whether a tran
 
 The result lands in the same projection path as a spontaneous status update, so the dashboard refreshes the same way it would if the station had reported on its own.
 
-### Even if the badge is wrong, two drivers cannot start on the same connector
+### Even If the Badge is Wrong, Two Drivers Cannot Start on the Same Connector
 
 The CSMS enforces a server-side guard: starting a session is refused with `409 EVSE_IN_USE` whenever an active session already exists on that EVSE, regardless of what the connector badge currently says. So if the badge is briefly stale, a second driver attempting to start will still be rejected - the door stays closed.
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **Station offline.** The button is disabled when the station isn't connected. Get the station back online first; the badge will refresh automatically once it sends its first status report after reconnect.
 - **Station rejected the trigger** (rare). The dashboard shows an error. Some firmware answers `NotImplemented` to `TriggerMessage`: no error shows and the badge keeps the cached value.
 - **Status truly hasn't changed yet** - the station's actual state is what the badge says. Check the OCPP message log on the station detail page for recent inbound `StatusNotification` and `TransactionEvent` entries.
 
-## Session starts but no power is delivered (SuspendedEV)
+## Session Starts but No Power is Delivered (SuspendedEV)
 
 ### Symptom
 
 A session starts cleanly but no energy flows. The OCPP message log on the station detail page shows a `TransactionEvent` shortly after the session starts with `triggerReason: ChargingStateChanged` and `transactionInfo.chargingState: SuspendedEV`. The cable is connected, the contactor never closes, and meter values stay flat at zero.
 
-### Why it happens
+### Why It Happens
 
 `SuspendedEV` is the OCPP 2.1 charging state the station reports when the EV refuses to draw current. In most field cases this is a real EV-side condition: battery already at the configured charge limit, the car's scheduled-charging feature is active, or the vehicle simply needs to be woken up.
 
@@ -106,7 +106,7 @@ Open the station detail page and go to the **Smart Charging** tab. You have two 
 
 After clearing, ask the driver to unplug and replug. Some EVs cache the previous offer and won't retry until the session restarts.
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **Profiles stack.** A station can have several active profiles at once and applies the most restrictive limit at each point in time. Clearing one isn't enough if a second profile still caps the offer. Click **View Composite Schedule** to see the merged schedule the station is actually using; that is the offer the EV is reacting to.
 - **Load management is the source.** EVtivity load management sets a `ChargingStationMaxProfile` on the whole station and a `TxProfile` on charging EVSEs. If the site is over its power budget, the allocation can drop the per-EVSE limit low enough to trigger `SuspendedEV`. Check the site's load management status.
@@ -114,7 +114,7 @@ After clearing, ask the driver to unplug and replug. Some EVs cache the previous
 - **Real EV-side cause.** If no profile is restricting the offer and load management is not active, the cause is on the vehicle: battery full or near the configured charge limit, a scheduled-charging feature is on (Tesla Scheduled Departure, Ford or GM off-peak schedule), or the EV needs to be woken up by opening a door or touching the manufacturer app.
 - **Cable not fully latched.** A loose CP signal can present the same way to the CSMS. Re-seat the connector and listen for the contactor click.
 
-## Session faulted with stopped reason EndRequestFailed
+## Session Faulted with Stopped Reason EndRequestFailed
 
 ### Symptom
 
@@ -123,7 +123,7 @@ After clearing, ask the driver to unplug and replug. Some EVs cache the previous
 - The pre-authorization hold of the session is cancelled, so the driver was not charged.
 - The **Billing** card on the **Details** tab of the session shows the **Not Billed** badge.
 
-### Why it happens
+### Why It Happens
 
 The CSMS ends some sessions itself, for example when a new transaction starts on the same EVSE or the station no longer knows the transaction. When ending such a session fails 5 times, the CSMS gives up. It faults the session, sets its cost to 0, and cancels any pre-authorization hold, so the driver is not charged for a session the CSMS could not close. The energy the driver received stays unbilled until an operator bills it.
 
@@ -137,7 +137,7 @@ Bill the session from the session detail page:
 
 The CSMS recomputes the cost from the tariff up to the last meter value of the session. It then debits the balance of a prepaid token, or charges the driver's default saved card without the driver present. The session becomes completed and the driver receives a session receipt. See [Billing a Session the CSMS Could Not End](https://www.evtivity.com/docs/csms/sessions#billing-a-session-the-csms-could-not-end).
 
-### If it doesn't work
+### If It Doesn't Work
 
 - **The card cannot be charged.** When the card is declined or needs 3D Secure, the driver has no saved card, the session is a guest session, or the prepaid balance cannot be debited, the CSMS marks the session for manual billing. The session becomes completed with its recomputed cost and shows the **Manual Billing** badge. Collect the amount shown in the **Billing** card outside the platform, for example by invoice or bank transfer. Select **Manual Billing** in the status filter of the Sessions page to list these sessions.
 - **No Bill Session button.** The button requires both the `sessions:write` and `payments:write` permissions.

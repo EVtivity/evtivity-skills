@@ -77,7 +77,7 @@ Click an invoice number to open the detail page, which shows the billed driver, 
 
 ![Invoice detail](https://www.evtivity.com/screenshots/csms/invoice-detail.png)
 
-#### Mark paid and credit notes
+#### Mark Paid and Credit Notes
 
 An issued invoice is never changed. You record a payment or correct the invoice with these actions on the detail page:
 
@@ -92,7 +92,7 @@ The **History** section at the bottom of the detail page lists every change made
 
 Invoice and credit note numbers have no gaps: a number is used only when the invoice is saved. The running number (NNNN) continues across months and does not restart each month.
 
-#### Amounts and tax
+#### Amounts and Tax
 
 Invoice amounts are stated net, with the tax per rate, as EU invoices require:
 
@@ -203,4 +203,4 @@ Driver emails are case-insensitive and globally unique. `Alice@example.com` and 
 
 ## Timezone
 
-The timezone field accepts any IANA timezone name (`America/New_York`, `Europe/Berlin`, `Asia/Tokyo`). Unknown values are rejected with `400 VALIDATION_ERROR`. A driver created without a timezone, distance unit, or language (in the CSMS, through `POST /v1/drivers`, or by portal or app registration) gets the defaults of Settings > Company: `system.timezone`, `system.distanceUnit` and `system.driverLanguage`. `GET /v1/drivers/defaults` returns them. Portal and app registration send the language the visitor uses, so the company language applies only to a registration that sends none.
+The timezone field accepts any IANA timezone name (`America/New_York`, `Europe/Berlin`, `Asia/Tokyo`). Unknown values are rejected with `400 VALIDATION_ERROR`. A driver created without a timezone, distance unit, or language (in the CSMS, through `POST /v1/drivers`, or by portal or app registration) gets the defaults of Settings > Company Info: `system.timezone`, `system.distanceUnit` and `system.driverLanguage`. `GET /v1/drivers/defaults` returns them. Portal and app registration send the language the visitor uses, so the company language applies only to a registration that sends none.

@@ -4,9 +4,7 @@ Generated from https://www.evtivity.com/docs/deployment/docker. Do not edit.
 
 Docker images for each EVtivity service, registry details, and resource recommendations.
 
-> **Upgrading to a New Minor Version:**
->
-> Each new minor version upgrades directly from any release of the minor version just before it. For example, you can upgrade any 0.2.x release straight to 0.3.0. If you run an older version, such as 0.1.x, upgrade to any 0.2.x release first, then to 0.3.0.
+EVtivity publishes one Docker image per service. This page lists the images, their ports and how to build them.
 
 ## Image Registry
 
@@ -25,6 +23,10 @@ All images are published to `ghcr.io/evtivity/evtivity-csms`. Each service has i
 | Migrate   | `ghcr.io/evtivity/evtivity-csms/migrate` | -             |
 
 Each image listens on the port you give it. Set `API_PORT`, `OCPP_PORT` and `OCPI_PORT` on the containers to the ports in the table. These services do not start without their port. The OCPI simulator uses port 3003 unless you set `OCPI_SIM_PORT=7105`.
+
+> **Upgrading to a New Minor Version:**
+>
+> Each new minor version upgrades directly from any release of the minor version just before it. For example, you can upgrade any 0.2.x release straight to 0.3.0. If you run an older version, such as 0.1.x, upgrade to any 0.2.x release first, then to 0.3.0.
 
 ## Build Context
 

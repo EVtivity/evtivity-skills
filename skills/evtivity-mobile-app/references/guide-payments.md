@@ -12,14 +12,14 @@ Charging is paid through a card you save in the app. Cards are stored by your op
 
 Each saved card shows the brand, the last four digits, and a **Default** badge on the one in use.
 
-## Add a card
+## Add a Card
 
 1. Open the **Account** tab and tap **Payment Methods**.
 2. Tap **Add a Card**.
 3. Enter your card number, expiry, and security code in the provider's secure card form.
 4. Save. The app shows "Card saved" and the card appears in your list.
 
-### Card verification (3D Secure)
+### Card Verification (3D Secure)
 
 Your bank can ask you to confirm the card:
 
@@ -28,11 +28,11 @@ Your bank can ask you to confirm the card:
 
 If the bank refuses the card or the verification fails, the card is not saved and the app shows the reason.
 
-### Test mode
+### Test Mode
 
 When the operator runs the test payment provider, the app shows a **Test mode** badge ("No real card is charged. The test card you pick decides the outcome.") and a **Choose a test card** list instead of the card form. A card that requires authentication asks you to **Confirm the card** with **Approve** or **Fail authentication**.
 
-### Older app versions
+### Older App Versions
 
 If your app version does not support the operator's payment provider, the screen shows a message instead of the card form:
 
@@ -41,15 +41,15 @@ If your app version does not support the operator's payment provider, the screen
 
 Install the latest version from your app store. Cards you saved earlier keep working for charging in every version.
 
-## Set a default card
+## Set a Default Card
 
 The default card is the one used when you start a session. To change it, tap **Set default** on another card. The **Default** badge moves to it.
 
-## Remove a card
+## Remove a Card
 
 Tap **Remove** on a card to delete it. If you remove your only card, add another before you start your next session.
 
-## Pay through your fleet
+## Pay Through Your Fleet
 
 If your fleet bills your charging on account, the Payment Methods screen shows a note above your cards: "Your charging is billed to (your fleet). You need no payment method to charge." Your fleet pays these sessions, so you can charge without a saved card.
 
@@ -63,7 +63,7 @@ Each session billed to your fleet shows its billing state in [Activity](https://
 
 If you are opted out of your fleet's account billing, the note does not show and you pay with a card like any other driver.
 
-## Invoiced to you by your fleet
+## Invoiced to You by Your Fleet
 
 Some fleets invoice each member for their own sessions instead of paying the sessions themselves. You still charge without a card. The note on the Payment Methods screen then reads "Your charging is invoiced to you monthly via (your fleet). You need no payment method to charge." The station shows "Billed to you via" and your fleet, and your sessions show the state Not invoiced yet, Invoiced to you, or Paid.
 
@@ -73,7 +73,7 @@ Once a month you receive your invoice by email with the PDF attached and as a pu
 
 Open the **Account** tab and tap **Invoices** to see your invoices and credit notes. Your monthly member invoices show the fleet they come through. Invoices the operator issued to you directly show too. Tap an invoice to see its period, dates, bill-to block, items and total. Tap **Download PDF** to open the PDF in the share sheet, where you can save or send it. See [Invoices](https://www.evtivity.com/docs/portal/invoices) for what each field means.
 
-## Billing address
+## Billing Address
 
 Your member invoices print your billing address. Add it on the billing address screen in the **Account** tab: **Name on Invoice**, **Street**, **City**, **State or Region**, **Postal Code** and **Country**. Leave **Name on Invoice** empty to use your first and last name. When your fleet invoices you and the address is empty, the app asks you to add it. Without an address, your invoices show your name and email. The driver portal shows and edits the same address.
 
@@ -81,4 +81,4 @@ Older versions of the app show only "Billed to" and your fleet for these session
 
 > **Note:**
 >
-> If your operator runs a free network, the Payment Methods screen may show that no card is required. When the operator has not set up payments, the screen shows "Payments are not set up for this operator."
+> When the operator has not set up payments, the screen shows "Payments are not set up for this operator."

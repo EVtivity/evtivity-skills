@@ -46,7 +46,7 @@ Ask the user before any of these, and say what drivers will notice:
 
    409 `STATION_ID_EXISTS` means the identity is taken. Pre-populate EVSEs with `POST /v1/stations/{id}/evses` (`evseId`, `connectors` with `connectorId`, `connectorType`, `maxPowerKw`). Bulk: Sites page CSV import (`GET /v1/sites/export/template`, `POST /v1/sites/import`).
 3. Password length: 2.1 allows 16 to 40 characters, 1.6 allows 16 to 20. Rotate Credentials creates 20 characters, valid for both.
-4. Station URL: `ws://<host>/<stationId>` for No Auth and Basic Auth, `wss://<host>:8443/<stationId>` for TLS profiles. The path is case-sensitive.
+4. Station URL: `ws://<host>:7103/<stationId>` for No Auth and Basic Auth, `wss://<host>:8443/<stationId>` for TLS profiles. The path is case-sensitive.
 5. Registration policy (`ocpp.registrationPolicy`): the default `approval-required` leaves the station `pending`. Approve it with `POST /v1/stations/{id}/approve`. `open` accepts on creation (lab only).
 6. Confirm: the station shows Online, the OCPP log has `BootNotification`, `Heartbeat` and `StatusNotification`, and a round trip works:
 
@@ -162,9 +162,9 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 - Site access is default-deny: set `hasAllSiteAccess` or `siteIds` (`PATCH /v1/users/{id}`).
 - Audit (`audit:read`, plus each resource's own read permission for its history, such as `sessions:read`): `GET /v1/audit/{entityType}/{entityId}` for one entity, `GET /v1/audit?entityType=station&actor=api_key&from=...&to=...` across entities. Retention: `audit.retentionDays` in Settings > Data Retention (default 1095, 0 disables pruning).
 
-## 10. White labeling and portal setup (`references/white-labeling.md`, `references/portal-setup.md`)
+## 10. Brand your network and the driver portal (`references/white-labeling.md`, `references/portal-setup.md`)
 
-Follow the order on the white-labeling page: domains and TLS (station QR codes and email links use the deployment's portal host, so fix domains before printing signage), Company Info branding, SMTP and From address (SPF, DKIM, DMARC), Twilio, legal content per language, email layout, station display messages, marketing IDs, then an end-to-end test (register a driver, guest session, password reset).
+Follow the order on the Brand Your Network page: domains and TLS (station QR codes and email links use the deployment's portal host, so fix domains before printing signage), Company Info branding, SMTP and From address (SPF, DKIM, DMARC), Twilio, legal content per language, email layout, station display messages, marketing IDs, then an end-to-end test (register a driver, guest session, password reset).
 
 Each EVSE has a QR code to `/charge/:stationId/:evseId`. Guest charging is free at free-vend sites and otherwise takes a card through the active payment provider (evtivity-integrations). Driver-side detail: evtivity-portal and evtivity-mobile-app.
 

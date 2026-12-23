@@ -84,7 +84,7 @@ Each station in the campaign progresses through these statuses:
 
 The campaign detail page shows a summary of station statuses and a per-station breakdown. Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
 
-When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). Cancel the campaign to stop waiting for it.
+When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station.
 
 Cancelling cannot stop an update a station already received, because OCPP has no firmware cancel. Updates still queued for an offline station are dropped: they are never sent, and their stations show Failed.
 

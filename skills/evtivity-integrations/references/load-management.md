@@ -10,7 +10,7 @@ Start with [How Load Management Works](https://www.evtivity.com/docs/csms/load-m
 
 Load management prevents electrical infrastructure overload by dynamically distributing available power across charging stations at a site. It models your physical electrical hierarchy (transformers, panels, circuits, unmanaged loads, batteries and solar) and runs a 10-second control loop that sends each station its limit as an OCPP charging profile. The station's [limit method](https://www.evtivity.com/docs/csms/load-management-limit-methods) decides which profile carries it.
 
-Load management is configured per site from the site detail page. This page sets it up. [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing) explains the rules it follows, and [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) shows how to test a station and pick the profile it follows.
+Load management is configured per site from the site detail page. [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup) shows the steps. [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing) explains the rules it follows, and [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) shows how to test a station and pick the profile it follows.
 
 Load management shares power within the limits you enter. It does not replace breakers or correctly sized wiring, so make sure every panel and circuit rating matches the installed equipment. The Load Management tab shows this warning while load management is on.
 
@@ -24,6 +24,9 @@ Load management shares power within the limits you enter. It does not replace br
 - [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar): Add batteries and solar arrays, and report their readings from an energy management system.
 - [Tariffs and Load Management](https://www.evtivity.com/docs/csms/load-management-tariffs): How the max current and the priority of a tariff change the power a car gets.
 - [Monitor Load Management](https://www.evtivity.com/docs/csms/load-management-monitor): Read the live view, the allocation status, the chart, the log and the station limit status.
+- [How Load Management Works](https://www.evtivity.com/docs/csms/load-management-how-it-works): The limits it protects, the loop it runs and the rules it follows.
+- [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing): Why a car gets its limit, pauses and resumes.
+- [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): Test a station and pick the OCPP profile that carries its limit.
 
 ## Page Tabs
 

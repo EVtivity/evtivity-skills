@@ -64,6 +64,6 @@ Act clearly, fix what ignores the rules.
 
 ## Next Steps
 
-- [Load Management](https://www.evtivity.com/docs/csms/load-management): set up the electrical hierarchy and turn load management on.
+- [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup): create the electrical hierarchy and turn load management on.
 - [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing): every sharing rule in detail.
 - [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): how the limit reaches each station.

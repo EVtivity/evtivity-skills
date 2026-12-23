@@ -31,7 +31,7 @@ You hand one panel of the site's electrical tree to the controller. The CSMS kee
 
 ## Before You Start
 
-- Load management is set up for the site, with the panel and its circuits. See [Load Management](https://www.evtivity.com/docs/csms/load-management).
+- Load management is set up for the site, with the panel and its circuits. See [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup).
 - The site uses **Equal Share** or **Priority Based**. **Departure Aware** is not supported with a delegated panel.
 - Every station on the panel and the circuits below it is a member of the controller, and every member of the controller is on that panel. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members).
 - No panel above or below it is delegated to another controller.

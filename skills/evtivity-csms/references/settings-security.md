@@ -10,7 +10,7 @@ Set up reCAPTCHA, MFA, single sign-on, password rules, sessions and API keys.
 
 Security settings with four sub-tabs.
 
-### reCAPTCHA
+### ReCAPTCHA
 
 Google reCAPTCHA v3 bot protection for login pages.
 
@@ -23,7 +23,7 @@ When enabled, login pages and guest charging starts require a passing reCAPTCHA 
 
 While reCAPTCHA is off, the tab shows a warning: driver portal sign-up, sign-in and password reset are protected only by IP rate limits. Turn it on when anyone can register in the portal.
 
-![Security settings, reCAPTCHA tab with the warning](https://www.evtivity.com/screenshots/csms/settings-security.png)
+![Security settings, reCAPTCHA tab](https://www.evtivity.com/screenshots/csms/settings-security.png)
 
 ### MFA
 

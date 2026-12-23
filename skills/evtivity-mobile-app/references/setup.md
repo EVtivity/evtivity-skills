@@ -26,7 +26,7 @@ cd evtivity-mobile-app
 npm install
 ```
 
-## Configure the environment
+## Configure the Environment
 
 Create a `.env` file with the API URL of the CSMS the app should talk to:
 
@@ -40,7 +40,7 @@ ACTIVE_BRAND=default
 
 A CSMS on Docker Compose answers only on its own machine unless you open it to your network. Set `BIND_IP=0.0.0.0` in the `.env` of the CSMS and run `docker compose up -d` there. See [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
 
-## Run the development build
+## Run the Development Build
 
 The first run compiles the native app and installs it on a simulator or device. After that, only JavaScript reloads through Metro.
 
@@ -71,7 +71,7 @@ The app launches, connects to Metro, downloads the JavaScript bundle, and shows 
 >
 > A development build loads JavaScript from Metro at launch, so your computer must be reachable. To run the app standalone, make a release build (see [Build](https://www.evtivity.com/docs/mobile-app/build)).
 
-## Next steps
+## Next Steps
 
 - [Configure Expo](https://www.evtivity.com/docs/mobile-app/configure) to set identifiers, icons, and brands.
 - [Run on a real device](https://www.evtivity.com/docs/mobile-app/real-device) for USB and Wi-Fi testing.

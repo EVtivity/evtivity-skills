@@ -68,7 +68,7 @@ The **Exemption Note for 0% Tax** names why a line carries no tax. The European 
 
 - While an active tariff bills at 0% tax or has no tax rate, the template save is refused when the note is empty in any invoice language and the profile requires it. Under every profile, one warning also names each language with an empty note.
 - Without such a tariff, the save does not check the note. The issue checks it for the invoice language.
-- An invoice or credit note with a 0% line and no note is still issued. EVtivity logs a warning and raises an operator alert, and the Invoice Templates page shows the **Exemption Note Missing** banner.
+- An invoice or credit note with a 0% line and no note is still issued. EVtivity logs a warning, the Grafana alert **Invoice Issued Without Exemption Note** fires, and the Invoice Templates page shows the **Exemption Note Missing** banner.
 
 ## Reverse Charge
 
@@ -84,9 +84,9 @@ When an invoice or credit note misses a **Required** item at issue:
 
 - No invoice is created, no session is marked as billed, and the invoice number is given back.
 - The API answers `409 INVOICE_RULES_MISSING` with the profile and the missing items and their sources.
-- EVtivity raises an operator alert.
+- The Grafana alert **Invoice Issue Refused** fires. The error logs of the API and the worker name the template and what to fix.
 
-Fix: open the template named in the alert, fix the items marked **Missing**, save it, and issue the invoice again.
+Fix: open the template named in the log, fix the items marked **Missing**, save it, and issue the invoice again.
 
 ## Next Steps
 

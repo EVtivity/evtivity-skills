@@ -19,7 +19,7 @@ Smart charging lets you define charging profile templates with time-based power 
 | ChargingStationMaxProfile | Entire station (evseId=0) | Caps the station's total power output |
 | TxDefaultProfile | All sessions (evseId=0) | Default power limit for every charging session |
 | PriorityCharging | Per EVSE (2.1 only) | Priority override for specific EVSEs |
-| LocalGeneration | Station (2.1 only) | Limits based on local energy generation |
+| LocalGeneration | Station (2.1 only) | Extra power from local generation, added on top of the other limits |
 
 Two purposes are excluded from templates: `TxProfile` (requires an active transaction ID per station) and `ChargingStationExternalConstraints` (only a station or an external energy management system sets it; a CSMS never sends it).
 
@@ -34,7 +34,7 @@ Two purposes are excluded from templates: `TxProfile` (requires an active transa
 
 ### Profile Stacking
 
-A station can have multiple active profiles simultaneously. Different purposes coexist (e.g., a station max profile plus a default transaction profile). Within the same purpose, higher stack levels take precedence. The station computes a composite schedule from all profiles and applies the most restrictive limit.
+A station can have multiple active profiles simultaneously. Different purposes coexist (e.g., a station max profile plus a default transaction profile). Within the same purpose, higher stack levels take precedence. The station computes a composite schedule from all profiles and applies the most restrictive limit. Two purposes of OCPP 2.1 differ: PriorityCharging replaces TxProfile and TxDefaultProfile while it is active, and LocalGeneration adds its power on top of the limit.
 
 On a station under [load management](https://www.evtivity.com/docs/csms/load-management), the CSMS refuses a `ChargingStationMaxProfile` at stack level 1 or higher, a `TxProfile`, a `TxDefaultProfile` at stack level 1 or higher, a `PriorityCharging` or `LocalGeneration` profile, and any profile with a reserved profile ID (1000000000 or higher), so nothing lifts the breaker limit. A station push or a `SetChargingProfile` command returns `CHARGING_PROFILE_LOAD_MANAGED`, and a template push marks the station Failed.
 
@@ -59,6 +59,13 @@ On a station under [load management](https://www.evtivity.com/docs/csms/load-man
 | Stack Level | Priority level for profile stacking (higher wins within same purpose) |
 | Start Schedule | Start date/time for the schedule |
 | Recurrence | Daily or Weekly (Recurring kind only) |
+| Description | Optional note about the template |
+| OCPP Version | 2.1 or 1.6. The template goes only to stations of a matching version |
+| Profile ID | The OCPP ID of the profile on each station, 100 by default. No two templates can share one. Pushing the same ID again replaces the profile |
+| EVSE ID | 0 for the entire station (the default), or the number of one EVSE |
+| Rate Unit | W (watts) or A (amps), the unit of the power limits |
+| Valid From, Valid To | Optional start and end of the time the profile applies |
+| Duration (seconds) | Optional length of the schedule in seconds, for example 86400 for one day |
 
 ![Create smart charging template](https://www.evtivity.com/screenshots/csms/smart-charging-create.png)
 
@@ -81,7 +88,8 @@ Use the **Schedule Periods** editor to define power limit periods:
 1. Click **Add Time Slot** to create a time slot.
 2. Set the **Start Time** for the period as a clock time.
 3. Set the **Power Limit** in watts or amps.
-4. Add additional periods to create a multi-step schedule.
+4. Set **Phases** to the number of phases, 1 to 3. A new time slot starts with 3.
+5. Add additional periods to create a multi-step schedule.
 
 Example: a recurring daily schedule with off-peak (22:00-06:00) at 22 kW and peak (06:00-22:00) at 11 kW.
 
@@ -106,19 +114,22 @@ Filters can be combined. Leave all filters empty to target all stations.
 
 One push or clear runs per template at a time. Pushing or clearing again while one is still running opens the running one instead of starting a second. A push whose stations stopped reporting progress for 10 minutes is closed, and its remaining stations show Failed with the reason Interrupted.
 
+### Clear a Template from Stations
+
+On the template page, click **Clear from Stations** and confirm. The CSMS sends `ClearChargingProfile` to every online station that matches the target filter. It removes the profiles with the template's purpose, stack level and EVSE, including ones that another template or tool set. The template itself stays. You need `smartCharging:write`.
+
 ### Track Push Results
 
-After pushing, the Pushes list shows:
+The **Pushes** list shows every push and clear with its counts of accepted, rejected and failed stations. Click a row to see the state of each station and any error details:
 
 | Status | Meaning |
 |--------|---------|
 | Accepted | Station accepted the charging profile |
 | Rejected | Station rejected the profile (check error info) |
 | Failed | Communication failure or station offline, or the profile conflicts with load management |
+| Pending | The CSMS has not sent the command to this station yet, or waits for its answer |
 
-Click a push record to see per-station results with error details.
-
-### What you should see after a successful batch push
+### What You Should See After a Successful Batch Push
 
 For OCPP 2.1 stations, EVtivity automatically refreshes each station's reported profile list (sends `GetChargingProfiles` in the background). After the push completes, the station detail page's **Smart Charging** tab will show both the CSMS-pushed row (`Source: CSMS`) and a station-reported row (`Source: Station, Limit Source: CSO`) confirming the profile is installed.
 
@@ -138,7 +149,7 @@ OCPP 1.6 uses `ChargePointMaxProfile` instead of `ChargingStationMaxProfile`. Th
 
 On the station detail page, the **Charging Profiles** card on the **Smart Charging** tab provides:
 
-![Station Charging Profiles tab](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
+![Charging Profiles card on the Smart Charging tab](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
 
 - **Refresh from Station**: Pull current profiles from the station via `GetChargingProfiles` (OCPP 2.0.1 and 2.1).
 - **View Composite Schedule**: Request the station's composite schedule showing the merged result of all active profiles. It sends the OCPP command `GetCompositeSchedule`.
@@ -149,9 +160,7 @@ On the station detail page, the **Charging Profiles** card on the **Smart Chargi
 
 Use this for one-off targeted changes on a single station: a test push, a customer-specific override, removing a stale factory profile.
 
-![Charging Profiles tab on a station](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
-
-### Push to one station
+### Push to One Station
 
 1. Open the station detail page and select the **Smart Charging** tab. The tab needs `smartCharging:read`.
 2. Click **Push Charging Profile**.
@@ -160,7 +169,7 @@ Use this for one-off targeted changes on a single station: a test push, a custom
 
 EVtivity dispatches the same Clear-then-Set sequence as a batch push, but only to this station. After Accepted, a `GetChargingProfiles` runs in the background (2.1 only) so the table refreshes automatically.
 
-### Delete a single profile
+### Delete a Single Profile
 
 1. On the **Smart Charging** tab, find the row to remove.
 2. Click the trash icon at the right of the row.
@@ -168,11 +177,11 @@ EVtivity dispatches the same Clear-then-Set sequence as a batch push, but only t
 
 EVtivity sends `ClearChargingProfile` with the row's OCPP profile id. After Accepted, the matching DB row is removed and (for 2.1) `GetChargingProfiles` re-mirrors the station's remaining profiles.
 
-### Clear all profiles on a station
+### Clear All Profiles on a Station
 
 Click **Clear All Profiles** at the top of the tab to remove every profile the CSMS may clear. On an OCPP 2.1 station the CSMS sends one `ClearChargingProfile` per purpose it may clear, because a 2.1 clear must name a profile or a criterion. On an OCPP 1.6 station it sends one `ClearChargingProfile` with no filter. The station keeps its `ChargingStationExternalConstraints` and `LocalGeneration` profiles, which a CSMS may not clear (OCPP 2.1 K10). Use this carefully on production stations: it also removes factory or locally set profiles of the other purposes.
 
-### Refresh from station
+### Refresh from Station
 
 Click **Refresh from Station** to send `GetChargingProfiles` on demand. The station's reply repopulates the `Source: Station` rows with whatever profiles are actually installed. This is the only way to see profiles set outside EVtivity (factory defaults, prior CSMS, the station's local UI).
 
@@ -210,4 +219,4 @@ A variable monitor makes the station report an event when a device model variabl
 2. Enter the **Component** and **Variable** (for example `EVSE` and `Power`), the **Monitor Type**, the **Value** and the **Severity** (0 to 9).
 3. Click **Create**.
 
-The CSMS sends the monitor to the station and stores its answer: Active with the station's **Monitor ID**, or Error with the reason. Delta and periodic monitors need a value above 0. **Clear Monitor** removes an active monitor from the station first; the station must be online, and a monitor the station refuses to clear stays Active. Adding and clearing monitors needs the stations write permission.
+The CSMS sends the monitor to the station and stores its answer: Active with the station's **Monitor ID**, or Error with the reason. Delta and periodic monitors need a value above 0. **Clear Monitor** removes an active monitor from the station first; the station must be online, and a monitor the station refuses to clear stays Active. Adding and clearing monitors needs `stations:write` and `settings.stationConfig:write`.

@@ -16,7 +16,7 @@ NEVI requires **97% uptime** for funded stations. The report shows the uptime of
 
 ### Per-Station Uptime
 
-Uptime is calculated from `port_status_log` data for each EVSE and month. The formula:
+Uptime is calculated from the connector status history of each EVSE and month. The formula:
 
 ```
 uptime = (total_minutes - (outage_minutes - excluded_minutes)) / total_minutes * 100
@@ -25,6 +25,8 @@ uptime = (total_minutes - (outage_minutes - excluded_minutes)) / total_minutes *
 Outage minutes are the time the EVSE was faulted or unavailable. Excluded minutes are taken off the outage minutes, so approved downtime does not count against the uptime. They never exceed the outage minutes.
 
 ### Excluded Downtime
+
+Open **Reports** > **NEVI Compliance** > **Excluded Downtime**.
 
 Operators can manage excluded downtime periods for each station. The reasons are:
 
@@ -35,6 +37,8 @@ Operators can manage excluded downtime periods for each station. The reasons are
 - Vehicle Caused
 
 ### NEVI Station Data
+
+Open **Reports** > **NEVI Compliance** > **Station Data**.
 
 Track additional station data required for NEVI reporting:
 

@@ -69,7 +69,7 @@ Operators and drivers get an email when the security of their account changes. A
 
 Each notice tells the user what to do if they did not make the change. These notices are always on. Edit their templates under **Notifications > System Events**, in the **Account Security** group. When drivers turn off two-factor authentication themselves, they get the `driver.MfaDisabled` notice.
 
-## reCAPTCHA
+## ReCAPTCHA
 
 EVtivity uses Google reCAPTCHA v3 for bot protection.
 
@@ -80,7 +80,7 @@ EVtivity uses Google reCAPTCHA v3 for bot protection.
 - Turn it on when anyone can sign up in the driver portal. It protects the portal sign-in, sign-up, forgot password and reset password forms, and the guest charging start. The mobile apps prove themselves with device attestation instead.
 - While it is off, those forms are protected only by IP rate limits, and Settings > Security shows a warning.
 
-### Driver sign-up limits
+### Driver Sign-Up Limits
 
 These limits apply whether reCAPTCHA is on or off, on top of the IP rate limits:
 

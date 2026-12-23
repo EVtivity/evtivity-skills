@@ -1,12 +1,12 @@
 Generated from https://www.evtivity.com/docs/basics/reservations. Do not edit.
 
-# Charging Reservations
+# How Reservations Work
 
 How EV charger reservations work across the industry, what OCPP standardizes, and how EVtivity implements scheduled and immediate reservations.
 
 This guide explains how a driver claims a charger ahead of time and what has to happen on the CSMS, the network, and the station for that claim to actually hold up when the driver arrives. It starts with the industry pattern that most networks share, then describes the EVtivity-specific implementation.
 
-## Why reservations are hard
+## Why Reservations Are Hard
 
 Reservations look simple on the surface - the driver picks a charger and a time window, and nobody else can use it during that window. The actual implementation has to handle a stack of edge cases that don't exist in regular charging:
 
@@ -19,7 +19,7 @@ Reservations look simple on the surface - the driver picks a charger and a time 
 
 What follows is the design that emerged once these cases got hammered out over a few years of OCPI and operator-network experience.
 
-## How EV reservations work in the industry
+## How EV Reservations Work in the Industry
 
 Most production charging networks model a reservation with the same five primitives:
 
@@ -29,7 +29,7 @@ Most production charging networks model a reservation with the same five primiti
 4. **Token-based access control on the station side.** The station only accepts authorization from the reserved token (RFID UID, ISO 15118 contract, or whatever the driver presented when reserving). All other tokens get rejected with a "reserved" error until the reservation expires.
 5. **A scheduler that fires `ReserveNow` at the right time and `CancelReservation` when something changes.** The CSMS doesn't hold a thread for every future reservation; it queues them and dispatches when the start time arrives.
 
-### The lifecycle
+### The Lifecycle
 
 **EV Charging Reservation Lifecycle**
 
@@ -50,7 +50,7 @@ Connections:
 - scheduled -> cancelled
 - active -> cancelled
 
-The reservation ends in one of three terminal states:
+A reservation has one of these states. `used`, `cancelled` and `expired` are final:
 
 | State        | Meaning                                                                                              |
 |--------------|------------------------------------------------------------------------------------------------------|
@@ -63,7 +63,7 @@ The reservation ends in one of three terminal states:
 
 Networks typically charge a no-show or cancellation fee when the reservation transitions to `cancelled` or `expired`. The fee is captured against the payment method the driver provided when they made the reservation.
 
-### Where networks differ
+### Where Networks Differ
 
 The five primitives above are common, but the surface area around them varies. The big variables:
 
@@ -73,11 +73,11 @@ The five primitives above are common, but the surface area around them varies. T
 - **Token binding.** Strictest implementations bind the reservation to a single RFID UID. Looser ones accept any token belonging to the reserving driver. The looser variant is friendlier when drivers forget which card they used.
 - **Roaming reservations.** OCPI 2.2.1 defines `RESERVE_NOW` and `CANCEL_RESERVATION` commands so an eMSP can reserve on a CPO's station the same way they can request a remote start. Networks that participate in roaming must accept these inbound commands and emit them outbound to peer CPOs.
 
-## How EVtivity implements reservations
+## How EVtivity Implements Reservations
 
 EVtivity uses the industry-standard model above, with a few specific design choices that make scheduled reservations work cleanly in a multi-pod deployment.
 
-### Storage model
+### Storage Model
 
 Reservations live in `reservations` with the OCPP-style integer `reservation_id` plus the EVtivity nanoid PK. Status is the enum described above (`scheduled` -> `active` -> `in_use`/`used`/`cancelled`/`expired`). Every reservation references the station, the optional EVSE, the optional driver, the time window, and the optional `session_id` once the driver actually arrives and starts charging.
 
@@ -92,11 +92,11 @@ Operators manage reservations from the dashboard, drivers manage their own from 
 - `DELETE /v1/reservations/:id` - cancel. Sends `CancelReservation` to the station only when the row is `active` (scheduled rows never reached the station).
 - Driver portal mirrors above under `/v1/portal/reservations`. The driver can only see and cancel their own.
 
-### Bulk reservations
+### Bulk Reservations
 
 Fleet operators sometimes want to reserve a row of stations for a yard or a delivery hub. EVtivity exposes a bulk reservation endpoint on a Fleet that accepts a list of up to 100 `(stationId, evseId, driverId)` slots and the same `startsAt` / `expiresAt` window. Each slot is processed independently - failures in one slot don't roll back the others - and the bulk row stays alive carrying whichever slots succeeded. The response lists each rejected slot with its reason.
 
-### The scheduler
+### The Scheduler
 
 A `scheduled` reservation can't just live in the database hoping the API process notices when its start time arrives. It needs a durable scheduler that survives pod restarts and fires once per reservation across a horizontally scaled cluster.
 
@@ -114,7 +114,7 @@ An immediate reservation (start time now) sends `ReserveNow` from the API and wa
 
 `ReserveNow` carries the token bound to the reservation (`idToken` and its type in 2.1, `idTag` in 1.6), by default the driver's most recently used active token. A driver without a token is reserved under the driver id as a `Central` token, the id the portal remote start sends. The overlap check and the insert of a new reservation run under a per-station lock, so two concurrent creates for one window cannot both succeed.
 
-### Cancellation and expiry
+### Cancellation and Expiry
 
 These paths take a reservation out of `active`:
 
@@ -123,7 +123,7 @@ These paths take a reservation out of `active`:
 - **Station outage.** A station that goes offline, or a connector that reports Faulted, during an `active` hold cancels it as `system` with `station_unavailable_during_hold`. No fee is charged, `CancelReservation` goes to the station, and the driver is notified.
 - **No-show.** The worker's `reservation-expiry-check` job runs every minute. It marks `active` and `scheduled` reservations whose `expires_at` has passed as `expired`, and sends `CancelReservation` to the station for the ones that were `active`. A `reservation.Expired` notification is dispatched if the reservation had a driver attached and email/SMS was enabled.
 
-#### Cancel actor and reason
+#### Cancel Actor and Reason
 
 Every cancel - regardless of which path triggered it - writes four audit columns on the row: `cancelled_by` (`driver` / `operator` / `system`), `cancel_reason` (typed enum), `cancel_note` (operator free-text), and `cancellation_fee_cents` (the amount actually captured, `0` when waived).
 

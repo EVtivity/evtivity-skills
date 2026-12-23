@@ -44,7 +44,7 @@ The [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager
 
 Click a column header to sort by it. Click it again to reverse the order.
 
-### Search and filters
+### Search and Filters
 
 The search field matches the start of an invoice number or part of the recipient, driver or fleet name.
 
@@ -61,7 +61,7 @@ The search field matches the start of an invoice number or part of the recipient
 
 The filters and the search stay in the page address, so a reload, the browser Back button and a shared link keep them. The finance cards on the [Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) open this page with their filters set.
 
-### Export the list
+### Export the List
 
 1. Set the filters you need.
 2. Click **Export CSV**.

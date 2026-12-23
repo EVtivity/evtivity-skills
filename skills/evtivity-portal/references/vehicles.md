@@ -12,7 +12,7 @@ Adding a vehicle to your account enables the Portal to estimate miles driven fro
 
 ## Why Add a Vehicle
 
-Without a vehicle, the Portal cannot estimate distance driven from your charging data. Adding a vehicle unlocks:
+Without a vehicle, the Portal estimates distance with a default of 3.5 mi/kWh. With your vehicle, it uses the efficiency of that model. The estimate shows in:
 
 - **Activity page** - the Distance metric in the bar chart shows the estimated distance for the selected month, in miles or km
 - **Session list** - each session row displays the estimated distance alongside duration and cost
@@ -41,7 +41,7 @@ The Portal multiplies session energy by vehicle efficiency to estimate miles dri
 
 The formula is: `energy (kWh) x efficiency (mi/kWh) = estimated miles`.
 
-If you have more than one vehicle on your account, the Portal uses the most-recently-added one for the distance estimate. To switch to a different vehicle, delete the older one and re-add it; the new entry becomes the most recent and starts driving the estimate.
+If you have more than one vehicle on your account, the Portal uses the most-recently-added one for the distance estimate. To use another vehicle for the estimate, delete that vehicle and add it again. It is then the most recently added one.
 
 ## Where Miles Appear
 

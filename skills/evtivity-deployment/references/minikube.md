@@ -144,9 +144,9 @@ List all Helm releases in the namespace:
 helm list -n evtivity
 ```
 
-## Upgrade to the latest version
+## Upgrade to the Latest Version
 
-### Check the latest version
+### Check the Latest Version
 
 The latest CSMS release is published in three places:
 
@@ -156,7 +156,7 @@ The latest CSMS release is published in three places:
 
 Prereleases (tags such as `v0.1.38-alpha.1` or `v0.1.38-beta.1`) are marked **Pre-release** on the GitHub releases page and publish images under their exact version only. They are not announced: `csms-version.txt` and the dashboard toast only name stable releases, and the chart's `appVersion` does not move to a prerelease. A dashboard running a prerelease is told when the stable release of that version ships.
 
-### Run the upgrade
+### Run the Upgrade
 
 Use the chart package. Replace `0.1.56` with the version you want:
 
@@ -167,7 +167,7 @@ helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.
 
 `--reset-then-reuse-values` keeps the values you set yourself (database URLs, secrets, TLS certs, gateway hostnames) and takes the defaults of the new chart for all others. It needs Helm 3.14 or later. Each release has one chart version with the same number, and the chart uses the images of its own version. Do not set only `image.tag` to another version.
 
-### Upgrade from a checkout
+### Upgrade from a Checkout
 
 With a clone of the chart repository, pull the newest chart and upgrade from its folder:
 
@@ -193,58 +193,9 @@ kubectl get pods -n evtivity -o jsonpath='{range .items[*]}{.spec.containers[*].
 
 All deployments use rolling updates, so the dashboard, portal, OCPP, and API stay reachable during the upgrade. Stations stay connected to the existing OCPP pod until that pod terminates; they reconnect to a new pod automatically.
 
-## Roll back
+## Roll Back
 
-If an upgrade introduces a regression, revert the Helm release to a previous revision.
-
-### View history
-
-```bash
-helm history evtivity -n evtivity
-```
-
-Lists every revision with its chart version, app version, deployment status, and timestamp. Use this to pick a rollback target.
-
-### Roll back to the previous revision
-
-```bash
-helm rollback evtivity -n evtivity
-```
-
-With no revision number, Helm reverts to the immediately previous revision.
-
-### Roll back to a specific revision
-
-```bash
-helm rollback evtivity 5 -n evtivity
-```
-
-Replace `5` with the revision number from `helm history`. Use this when you need to skip past several recent revisions to a known-good one.
-
-### What rollback does and doesn't change
-
-Helm rollback re-applies the manifests from the target revision. This affects:
-
-- Image tags (pods restart with the older images)
-- Helm-managed resources (Deployments, Services, ConfigMaps, HTTPRoutes, AuthorizationPolicies)
-- Values stored in the release at the target revision
-
-Helm rollback does NOT touch:
-
-- **Database schema.** Migrations that ran during the upgrade are not reversed. If the upgrade included a breaking schema change, the older application code may be incompatible with the newer schema. Plan a forward fix or restore from a `pg_dump` snapshot instead.
-- **PersistentVolumeClaims.** Data on persistent volumes is preserved across rollback.
-- **Secrets managed outside the chart** (Vault, ExternalSecrets, Sealed Secrets).
-- **Connected charging stations.** They reconnect to the rolled-back OCPP pod automatically as it cycles.
-
-### Verify
-
-```bash
-kubectl rollout status deployment -n evtivity
-helm list -n evtivity
-helm history evtivity -n evtivity | tail -1
-```
-
-`helm list` should show `deployed` in the `STATUS` column. The last line of `helm history` is the new revision (rollbacks create a new revision rather than deleting the bad one). Pod images should match the rolled-back chart's `appVersion`.
+If an upgrade causes a problem, return to an earlier revision. See [Roll Back](https://www.evtivity.com/docs/deployment/helm-chart#roll-back).
 
 ## Teardown
 

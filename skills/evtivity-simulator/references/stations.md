@@ -20,7 +20,7 @@ Simulated stations are paired with a real `charging_stations` record in the CSMS
 
 There are two paths. Both result in the same paired-row state.
 
-### Toggle an existing station
+### Toggle an Existing Station
 
 In the CSMS dashboard, open any station detail page, click **Edit** on the **Details** tab, check **Simulator station**, and click **Save**. The PATCH on `/v1/stations/:id` creates a `css_stations` row (or re-enables an existing one) with sensible defaults pulled from the `charging_stations` row. The simulator connects within five seconds.
 
@@ -28,7 +28,7 @@ When the station is a real station, **Save** first opens **Use This Station for 
 
 Unchecking **Simulator station** sets `enabled = false` on the `css_stations` row. The SimulatorManager reaps the running simulator on its next sync cycle. The `css_stations` row is preserved so a re-enable keeps the previous targetUrl, password, and certs.
 
-### Create directly via the simulator API
+### Create Directly via the Simulator API
 
 Use `POST /v1/css/stations` to create both rows in a single request. If the station ID is new, the endpoint inserts a `charging_stations` row with `is_simulator = true`. If a non-simulator row already exists, the endpoint flips the flag instead. The body accepts:
 
@@ -124,7 +124,7 @@ The simulator supports OCPP 1.6, 2.0.1 and 2.1. The version is determined by the
 | Heartbeat | Supported | Supported |
 | Reset | Hard / Soft | Immediate / OnIdle |
 
-### OCPP 2.0.1 mode
+### OCPP 2.0.1 Mode
 
 An OCPP 2.0.1 simulated station runs the same station logic as a 2.1 station and sends only what OCPP 2.0.1 defines:
 

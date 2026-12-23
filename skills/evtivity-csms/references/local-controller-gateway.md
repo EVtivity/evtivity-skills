@@ -139,7 +139,7 @@ When your own user has another ID, use `sudo` to change a file afterwards, for e
 
 ## Troubleshooting
 
-### The container stops right after the start
+### The Container Stops Right After the Start
 
 Read the last line of the log. Its message names the cause:
 
@@ -151,7 +151,7 @@ Read the last line of the log. Its message names the cause:
 | `the bootstrap file ... is invalid` | The message names the field to correct |
 | `the bootstrap file ... is not valid JSON` | Often a comma is missing or one too many. The message gives the position |
 
-### The log says own CSMS connection failed
+### The Log Says Own CSMS Connection Failed
 
 This line appears in EVtivity mode. Its `reason` and `error` tell you where to look:
 

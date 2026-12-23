@@ -16,7 +16,7 @@ For a master and extender system, name the master's unit so it is clear which bo
 
 Units are available only while **Enable Station Units** is on in **Settings > Integrations & Features > Station**. It is off for a new install. While it is off, no station can use units: nobody can check the checkbox, create a unit or put an EVSE in a unit. The setting can be turned off only while no station uses units: uncheck **This station has multiple physical units** on every station first.
 
-## Manage units
+## Manage Units
 
 Open the station's **EVSE & Connectors** tab. The tab header shows **Create Unit** before **Create EVSE**. With units, each unit is a card that holds the cards of its EVSEs and shows the unit's status and EVSE count. The EVSEs without a unit are in the **EVSEs Without a Unit** card, shown while there are any. A unit shows offline while its station is offline. You need `stations:write` to change units. Without it, **Create Unit** and the unit buttons are hidden.
 
@@ -38,7 +38,7 @@ On a station with units, put every EVSE in a unit. The EVSEs without a unit show
 
 ![Remove EVSE dialog of a unit](https://www.evtivity.com/screenshots/csms/station-unit-remove-evse.png)
 
-## What drivers and partners see
+## What Drivers and Partners See
 
 - In the [portal](https://www.evtivity.com/docs/portal/charging#search-for-a-station) and the [mobile app](https://www.evtivity.com/docs/mobile-app/guide/find-a-charger), each unit is its own charger in search, nearby, the station page, the location page, favorites and Station Watch. The EVSEs without a unit of a station with units form one more charger, named by the station. A unit without an EVSE in service does not show. A box with its own position shows at that position, and the nearby list measures its distance from it.
 - Roaming partners receive each EVSE's unit name as its physical reference, and the unit position as the EVSE coordinates when the box has its own (see [Roaming](https://www.evtivity.com/docs/csms/roaming#evse-identifiers)).

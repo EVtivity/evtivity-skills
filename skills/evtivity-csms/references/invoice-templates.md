@@ -134,7 +134,7 @@ The live preview shows the exact PDF the server renders for the unsaved template
 
 ## Exemption Note Missing Banner
 
-The Invoice Templates page shows a red **Exemption Note Missing** banner when an active tariff bills at 0% tax and a template that issues invoices lacks the exemption note its invoice rules require in at least one language. A template issues invoices when it is the default or assigned to a fleet or driver. The banner names each template. Invoices still issue, and each one raises an operator alert. Open each template and add the note in every invoice language.
+The Invoice Templates page shows a red **Exemption Note Missing** banner when an active tariff bills at 0% tax and a template that issues invoices lacks the exemption note its invoice rules require in at least one language. A template issues invoices when it is the default or assigned to a fleet or driver. The banner names each template. Invoices still issue, and each one fires the Grafana alert **Invoice Issued Without Exemption Note**. Open each template and add the note in every invoice language.
 
 ## Next Steps
 

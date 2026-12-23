@@ -1,8 +1,8 @@
 Generated from https://www.evtivity.com/docs/setup/portal-setup. Do not edit.
 
-# Portal Setup
+# Driver Portal Overview
 
-Driver-facing portal features, QR code charging, guest flow, and account management.
+What drivers see in the portal: charging, QR codes, guest checkout and their account.
 
 ## Overview
 
@@ -15,8 +15,9 @@ The portal uses a bottom navigation bar with four tabs, and a **Reserve** tab wh
 | Tab | Purpose |
 |---|---|
 | Home | Shortcut cards, active session, recent sessions |
-| Activity | Monthly dashboard, session history, statements |
 | Charge | Station search and start of a session |
+| Activity | Monthly dashboard, session history, statements |
+| Reserve | Reservations, while reservations are on |
 | Account | Profile, security, payments, preferences |
 
 ## QR Code Charging
@@ -48,7 +49,7 @@ Both QR code types accept the limits a station adds to the URL: `maxcost`, `maxe
 
 Guests can start a session without creating an account. Two modes:
 
-- **Free** - If the site has free vend enabled, the guest plugs in and taps **Start Charging**, with no payment.
+- **Free** - If the site has free vend enabled or the tariff is free, the guest plugs in and taps **Start Charging**, with no payment.
 - **Paid** - The active payment provider (Stripe or Adyen) handles payment. The portal collects the card details and starts the session after payment authorization.
 
 ## Authenticated Charging
@@ -68,7 +69,7 @@ The Account tab contains these sections:
 
 | Section | Features |
 |---|---|
-| Profile | Name, email, phone number |
+| Profile | Name and phone number. The email address is shown and cannot be changed. |
 | Security | Password change, MFA setup (email, SMS or authenticator app), passkeys |
 | Notifications | Email and SMS checkbox per event type |
 | Payment Methods | Add, remove, set default card through the active payment provider (Stripe or Adyen) |

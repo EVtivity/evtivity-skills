@@ -68,7 +68,7 @@ Money reaches an invoice in three ways:
 2. **Recorded payment** - you record money that arrived and assign it to one or more invoices. See [Record a Payment](https://www.evtivity.com/docs/csms/payments#record-a-payment).
 3. **Mark Paid** - a shortcut on the invoice that records one **Bank Transfer** payment of the outstanding amount. See [Mark an Invoice Paid](https://www.evtivity.com/docs/csms/invoices#mark-an-invoice-paid).
 
-### Worked example
+### Worked Example
 
 A fleet invoice totals 1,190.00 EUR (1,000.00 net plus 19% tax of 190.00). It is due on March 31.
 
@@ -100,7 +100,7 @@ A Finance Manager with the `payments:read` permission also sees seven revenue ca
 | Electricity Cost | Electricity cost of the billed sessions in the revenue, from the site electricity rates. A paid account session counts on its invoice payment date, with its revenue. |
 | Profit | Revenue without tax minus the electricity cost. Sessions without an electricity cost, and unpaid account sessions until their invoice is paid, are left out. |
 
-The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency and include tax. Invoices and payments in another currency are left out of the figures.
+The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency. They include tax, except **Revenue (excl. tax)**, **Electricity Cost** and **Profit**. Invoices and payments in another currency are left out of the figures.
 
 | Card | Shows | Period |
 |---|---|---|
@@ -127,7 +127,7 @@ The Historical and Trend views do not show the finance cards.
 
 **Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no **Sites** or **Stations** pages and no access to station details or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, drivers' saved credit cards, driver or fleet memberships, settings, or user accounts and permissions.
 
-The role always covers every site, because invoices and payments span the whole network. See [Users](https://www.evtivity.com/docs/csms/finance-manager) to create a Finance Manager and for its permissions.
+The role always covers every site, because invoices and payments span the whole network. See [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager) to create a Finance Manager and for its permissions.
 
 A Finance Manager sees these sidebar entries:
 
@@ -154,4 +154,4 @@ The sidebar has no **Sites** or **Stations** entry. A Finance Manager can still 
 
 - [Invoices](https://www.evtivity.com/docs/csms/invoices): find an invoice, record a payment and correct an invoice.
 - [Payments](https://www.evtivity.com/docs/csms/payments): record and assign incoming money.
-- [Users](https://www.evtivity.com/docs/csms/finance-manager): create a Finance Manager.
+- [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager): create a Finance Manager.

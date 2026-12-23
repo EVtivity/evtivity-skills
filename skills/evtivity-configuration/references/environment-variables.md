@@ -6,8 +6,6 @@ All environment variables for EVtivity CSMS, organized by service.
 
 Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it generates the secrets on the first start. For services you start on your machine, run `npm run dev:infra`. It creates `.env` from `.env.example` and fills in the secrets. Production deployments require you to set secrets and URLs explicitly.
 
-When adding a new environment variable, update all 5 locations: Zod config schema, `.env.example`, `docker-compose.yml`, Helm `values.yaml`, and Helm `configmap.yaml`.
-
 ## Network
 
 | Variable | Default | Description |

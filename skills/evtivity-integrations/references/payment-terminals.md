@@ -65,7 +65,7 @@ Enter this URL on your API host at the gateway, and enter the signing secret of 
 ## Add and Pair a Terminal
 
 1. Add the terminal to the CSMS. Pick it from the devices the provider lists for your merchant account, or enter it by its device ID. Give it a label.
-2. Pair it to a station. By default a terminal is paired to one connector. A station-wide terminal serves every connector of the station: the driver picks the connector on the terminal screen, or on the station display for a VP7200.
+2. Pair it to a station. By default a terminal is paired to one connector. A station-wide terminal serves every connector of the station: the driver picks the connector on the terminal screen. For a VP7200, which has no screen, the driver plugs in at any connector.
 3. A terminal with its own cellular SIM can have the SIM attached, as a station can. See [SIMs](https://www.evtivity.com/docs/csms/sims).
 
 The **Payment Terminals** tab of a station lists the terminals paired to it. **Pair** pairs an active unpaired terminal, and **New Payment Terminal** adds a terminal for that station.

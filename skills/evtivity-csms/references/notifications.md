@@ -80,7 +80,7 @@ SMS texts, push messages and email subjects are plain text: variables are insert
 
 Dates in a notification use the recipient's time zone. An operator's profile accepts only a valid time zone. A recipient without one gets the system time zone.
 
-Template variables use Handlebars syntax (e.g., `{{firstName}}`, `{{stationId}}`, `{{costFormatted}}`). Available variables are shown in the click-to-insert panel and vary by event type. Money variables such as `costFormatted` and `amountFormatted` are formatted in the recipient's language and the record's currency. See [Notifications](https://www.evtivity.com/docs/csms/notification-templates) for the full list.
+Template variables use Handlebars syntax (e.g., `{{firstName}}`, `{{stationId}}`, `{{costFormatted}}`). Available variables are shown in the click-to-insert panel and vary by event type. Money variables such as `costFormatted` and `amountFormatted` are formatted in the recipient's language and the record's currency. See [Notification Template Variables](https://www.evtivity.com/docs/csms/notification-templates) for the full list.
 
 ## System Events
 
@@ -101,7 +101,7 @@ The **System Events** tab groups them:
 - **Account Security**: the `security.*` events, such as a new second factor or a changed password
 - **Local Controller Alerts**: `localController.Offline`, `localController.Online`, `localController.CertificateExpiring`, `localController.Unregistered`
 - **Fleet Invoices**: `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` (email only)
-- **AI**: `ai.ProposalDigest`, `ai.ProviderQuotaExceeded`, `ai.BudgetWarning`, `ai.BudgetExhausted` (email only)
+- **AI**: `ai.ProposalDigest` (email only), `ai.ProviderQuotaExceeded`, `ai.BudgetWarning`, `ai.BudgetExhausted`
 
 The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amount on account reaches the warning percent of the fleet's credit limit (`fleet.CreditLimitWarning`) or the limit (`fleet.CreditLimitReached`), each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit). `fleet.UsageLimitWarning` and `fleet.UsageLimitReached` go to the fleet's fleet users with `payments:read` and to every active operator with `fleets:write` when a usage limit nears or is reached. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleet-limits#usage-alerts).
 
@@ -113,7 +113,7 @@ The **Local Controller Alerts** go to every active user with the `stations:write
 
 The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleet-invoices#fleet-invoice).
 
-`fleet.InvoiceRunFailed`, `fleet.BillingTaxIdChanged` goes to every active operator with the `invoices:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-invoices#monthly-run).
+`fleet.InvoiceRunFailed` goes to every active operator with the `invoices:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-invoices#monthly-run). `fleet.BillingTaxIdChanged` goes out when someone changes the VAT ID, tax number or billing country of a fleet. It goes to every active user with access to all sites and the `payments:write` or `fleetBilling:write` permission, except the user who made the change.
 
 The **Session End Failed** alert, in the **Session Alerts** group, goes to every active operator with the `sessions:write` permission and access to the session's site when the CSMS gives up ending a session after repeated failed end requests. It names the session and the station, so you can search the session ID on the Sessions page and bill the session. See [Billing a Session the CSMS Could Not End](https://www.evtivity.com/docs/csms/sessions#billing-a-session-the-csms-could-not-end). Each operator receives it in their language and time zone, and the SMS opt-out on their Profile page applies.
 
@@ -160,6 +160,8 @@ Channels: email and webhook.
 
 ## Sent Notifications
 
+The tab shows only to users with `notifications:read` and access to all sites, because the log covers the whole company.
+
 The Sent Notifications tab shows a log of all sent notifications with three sub-tabs:
 
 - **Email** - Sent email notifications with delivery status.
@@ -182,7 +184,7 @@ The dispatcher writes a row for every dispatch attempt, including the ones it ha
 | Webhook returned non-2xx | The configured webhook URL returned an HTTP error. Check the receiver's logs. |
 | Webhook network error | DNS, TCP, or TLS failure reaching the webhook URL. Verify the host is reachable. |
 | Webhook timed out | The webhook didn't respond within 10 seconds. Investigate the receiver's latency. |
-| Webhook delivery failed | Legacy catch-all for older rows. New failures use one of the four specific reasons above. |
+| Webhook delivery failed | The delivery failed for a reason that was not recorded. |
 
 ![Sent notifications](https://www.evtivity.com/screenshots/csms/notifications-history-tab.png)
 

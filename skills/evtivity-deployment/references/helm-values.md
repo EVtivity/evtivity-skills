@@ -140,7 +140,7 @@ A values file that still sets a dashboard setting does not fail. The chart ignor
 
 From v0.2.0, the chart refuses a values file that sets a dashboard setting.
 
-### Passkey relying party ID
+### Passkey Relying Party ID
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
@@ -156,7 +156,7 @@ api:
 
 Set the multi-factor authentication policy in Settings > Security > MFA. See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
 
-### Storage settings
+### Storage Settings
 
 These keys configure the storage provider. They are also set in Settings > Integrations & Features > Storage. Leave a key empty to keep the value set in the dashboard. The chart fails to render with an invalid endpoint or a cloud metadata address. See [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
@@ -169,13 +169,13 @@ These keys configure the storage provider. They are also set in Settings > Integ
 
 Set the bucket and the access keys in the dashboard, or with `appSettings.s3.bucket`, `appSettings.s3.region`, `appSettings.sensitive.s3AccessKeyId` and `appSettings.sensitive.s3SecretAccessKey`.
 
-### Load management settings
+### Load Management Settings
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
 | `loadManagement.allowSimulatedEnergyAssets` | `true` or `false` | `false` | Sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker. Allows simulated battery and solar readings, which credit supply that no real equipment gives. Keep it `false` in production. The chart fails to render with any other value. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar). |
 
-### Payment settings
+### Payment Settings
 
 Select the payment provider and set the payment amounts, the test provider, and the plain Adyen values in Settings > Payment. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers).
 

@@ -8,7 +8,7 @@ Charge on account lets the drivers of a fleet charge without a card. Their sessi
 
 ## Turn It On
 
-1. Open the fleet, select the **Billing** tab and the **Billing Settings** sub-tab.
+1. Open the fleet, select the **Billing** tab and the **Billing Settings** sub-tab. Operators see the **Billing** tab only with access to all sites.
 2. Click the **Charge on Account** switch.
 3. Confirm the change.
 
@@ -31,7 +31,7 @@ The **Billing Profile** card on the **Billing Settings** sub-tab of the **Billin
 - **Billing contacts**: the email addresses that receive the fleet invoice, one per line, up to 10.
 - **Legal name**, address and **VAT ID or tax ID**: the bill-to block printed on the invoice. Without a legal name the invoice uses the fleet name.
 - **Invoice language**: the language of the fleet invoice and its email.
-- **Payment terms (days)**: the days from issue to the due date. Leave it empty to use the payment terms in **Settings** > **Payment**.
+- **Payment terms (days)**: the days from issue to the due date. Leave it empty to use the payment terms in **Settings** > **Payment** > **Invoices**.
 - **Invoice date**: **Day the invoice is issued** (the default) or **Last day of the billed month**. With the last day of the billed month, a fleet invoice or member invoice issued after the month end is dated on that day and numbered in that month (for example `INV-202610-...` for October), and its due date counts from that day. An invoice of the current month is dated today.
 - **Automatic monthly invoice**: the monthly run invoices the fleet for the previous month and emails the invoice to the billing contacts. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-invoices#monthly-run). It needs at least one billing contact. Without one the CSMS answers `FLEET_BILLING_CONTACT_REQUIRED`.
 - **Buyer Reference**: the reference the fleet asks you to quote in the e-invoice, for example the Leitweg-ID of a German public buyer. When it is empty, the e-invoice quotes the fleet ID.

@@ -6,17 +6,19 @@ Print static QR codes and set up dynamic QR codes for a station.
 
 Generate and download QR codes for each EVSE on the station. QR codes link to the driver portal charging flow at `/charge/:stationId/:evseId`. With guest charging on, each code shows its link with a copy button.
 
+Open the station's **QR Codes** tab, click **Download** under a port, print the code and place it on the station.
+
 ![Station QR codes tab](https://www.evtivity.com/screenshots/csms/station-qr-tab.png)
 
 Turn off **List in the driver portal** in the **Driver Portal** card to hide the station from the portal search, map and location pages. Drivers still open it by its QR code, a link or their favorites, drivers with an RFID card or the app still start charging there, and roaming partners still see it while its site is published to them. When every station of a site is hidden, the station's portal page shows no site name, address or contact.
 
-## Dynamic QR codes
+## Dynamic QR Codes
 
 A static QR code is printed once and never changes. A dynamic QR code is shown on the station's display and changes over time. Its URL holds a time-based one-time password (TOTP). The station makes a new password every validity period, and the portal checks the password when a driver scans the code. A photo or copy of the code stops working once its password expires.
 
 Dynamic QR codes work only on OCPP 2.1 stations whose firmware implements the `WebPaymentsCtrlr` component and that have a display that can show a changing QR code. Other stations use the static QR code. OCPP 1.6 and 2.0.1 stations show a note instead of the settings.
 
-The **Dynamic QR codes** card on the QR Codes tab shows the station support:
+The **Dynamic QR Codes** card on the **QR Codes** tab shows the station support:
 
 - **Supported**: the station reports `WebPaymentsCtrlr`.
 - **Not supported**: the station does not know `WebPaymentsCtrlr`, lacks a setting the feature needs, or reports it as not available. **Enable** is disabled.

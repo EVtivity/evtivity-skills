@@ -53,7 +53,7 @@ The URL must be public HTTPS. Stripe cannot reach `localhost` or a private netwo
 4. Click **Create Webhook**. EVtivity creates both endpoints in Stripe and stores both signing secrets. The signing secret fields on the Stripe tab then show **Configured**.
 5. The card lists the endpoints with their scope, URL, events, API version, and state.
 
-EVtivity manages only the endpoints at the URL you enter (same host and path). If EVtivity endpoints already exist at that URL, EVtivity asks before it replaces them. Replacing creates two new endpoints with new signing secrets, then deletes the old ones at that URL, so events keep arriving during the change. Several EVtivity deployments, such as a test and a staging deployment, can share one Stripe account: the endpoints of another deployment, at another URL, are listed under **Other EVtivity deployments** and are never changed. If your deployment moves to a new URL, delete its old endpoints in the Stripe Dashboard.
+EVtivity manages only the endpoints at the URL you enter (same host and path). If EVtivity endpoints already exist at that URL, EVtivity asks before it replaces them. Replacing creates two new endpoints with new signing secrets, then deletes the old ones at that URL, so events keep arriving during the change. Several EVtivity deployments, such as a test and a staging deployment, can share one Stripe account: the endpoints of another deployment, at another URL, are listed under **Other EVtivity Deployments** and are never changed. If your deployment moves to a new URL, delete its old endpoints in the Stripe Dashboard.
 
 | Answer | Cause | Fix |
 |---|---|---|

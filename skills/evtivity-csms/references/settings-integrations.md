@@ -5,7 +5,8 @@ Generated from https://www.evtivity.com/docs/csms/settings-integrations. Do not 
 Set up OCPP, stations, reservations, RFID cards, fleets, guest charging, station messages and outside services.
 
 **Permission:** opening the tab needs `settings.integrations:read` and access to all sites. Most cards need `settings.system:write` to change. Plug & Charge, SIM providers, station message templates and bus depot systems need `settings.integrations:write`.
-Two sub-tabs have their own pages: **Autocharge** in [Autocharge](https://www.evtivity.com/docs/csms/autocharge), and **Bus Depot Systems** in [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
+
+Three sub-tabs have their own pages: [Autocharge](https://www.evtivity.com/docs/csms/autocharge), [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems) and [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 Feature toggles and third-party service configuration with 21 sub-tabs.
 
@@ -29,8 +30,7 @@ The readings while charging have an **AC Stations** and a **DC Stations** sectio
 
 The tab also has:
 
-- **Command timeout (seconds)** - seconds to wait for a station to respond to a command before timing out (default 120).
-- **Reset retries** - number of reset command retries (default 3).
+- **Command timeout (seconds)** and **Reset retries** - these fields have no effect. The CSMS waits 30 seconds for a station's answer. See [OCPP Commands](https://www.evtivity.com/docs/csms/ocpp-commands).
 - **Offline Command Expiry (hours)** - how long a command for an offline station waits in the queue, 1 to 8760 hours (default 24). The station gets the command when it reconnects within this time. After it, the command is dropped. Setting `ocpp.offlineCommandTtlHours`.
 - **Require approval for new stations** - when on, new stations need manual approval. When off, stations are auto-accepted.
 
@@ -54,7 +54,7 @@ OCPI roaming feature toggle.
 ISO 15118 Plug and Charge configuration.
 
 - **Enable Plug & Charge (ISO 15118)** - feature toggle for Plug and Charge.
-- **PKI Provider** - select between the `Hubject`, `Manual`, and `Local` (local contract CA) PKI providers.
+- **PKI Provider** - select between the `Hubject`, `Manual`, and **Local Contract CA** PKI providers.
 - **eMAID country code** and **eMAID provider ID** - prefix of the eMAIDs the local contract CA issues (Local provider).
 - **Create Contract CA** button - creates the local contract CA once (Local provider). See [Certificates](https://www.evtivity.com/docs/csms/certificates#local-contract-ca).
 - **Hubject API Base URL** - OPCP API base URL.
@@ -94,7 +94,7 @@ Public responders, such as those of Hubject or a public CA, need no entry.
 Reservation feature toggle and settings.
 
 - **Enable Reservations** - toggle for the reservation system.
-- **Buffer Time (minutes)** - minutes of buffer added to reservation windows (default 0).
+- **Buffer Time (minutes)** - minutes before a reservation starts in which no one else can start a session on the reserved EVSE (default 0).
 - **Maximum reservation duration (hours)** - longest reservation, in hours (default 3).
 - **Cancellation Window (minutes)** - minutes before the start time within which a cancellation is charged the cancellation fee (default 0).
 - **Cancellation Fee** - amount in the company currency, excluding or including tax as **Tariff prices are entered** sets (the label says which), charged for a cancellation inside the cancellation window (default 0). The fee is taxed at the tax rate of the station's tariff. A reservation is charged the fee in effect when it was made.
@@ -117,9 +117,10 @@ Whether drivers manage their own RFID cards, and how many sessions one card may 
 Fleet management feature toggle and the credit reservation of account sessions.
 
 - **Enable Fleet** - toggle for fleet management. When disabled, fleet nav items and endpoints are hidden.
-- **Credit reserved per session** - fleet credit, in the company currency, that an account session reserves at its start and adds each time its cost nears the reservation, for fleets with a credit limit (default 50.00). The other sessions of the fleet can use the rest of the limit. Setting `fleet.creditReservationCents`. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit).
+- **Credit Reserved per Session** - fleet credit, in the company currency, that an account session reserves at its start and adds each time its cost nears the reservation, for fleets with a credit limit (default 50.00). The other sessions of the fleet can use the rest of the limit. Setting `fleet.creditReservationCents`. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit).
+- **Fleet Charging** - plans depot charging by each vehicle's departure at sites that use the **Departure Aware** strategy. Off by default. See [Route-Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
 
-![Fleet settings](https://www.evtivity.com/screenshots/csms/settings-fleet-credit-reservation.png)
+![Fleet settings](https://www.evtivity.com/screenshots/csms/settings-fleet-charging.png)
 
 ## Guest Charging
 
@@ -151,8 +152,8 @@ Idle fee configuration.
 
 Session lifecycle settings.
 
-- **Stale session timeout (hours)** - hours after which an inactive session is marked as stale and cleaned up (default 24). A stale session is marked faulted and not billed: its cost is set to 0 and its payment hold is released. A session replaced by a new transaction on the same EVSE, or one the station no longer knows when an operator stops it, is not stale: it is completed and billed at its last metered energy, and the driver gets the receipt.
-- **Connection timeout fallback (seconds)** - setting `session.evConnectionTimeoutSeconds` (default 180).
+- **Stale session timeout (hours)** - hours after which an inactive session is marked as stale and cleaned up (default 24). 0 turns the cleanup off. A stale session is marked faulted and not billed: its cost is set to 0 and its payment hold is released. A session replaced by a new transaction on the same EVSE, or one the station no longer knows when an operator stops it, is not stale: it is completed and billed at its last metered energy, and the driver gets the receipt.
+- **Connection timeout fallback (seconds)** - setting `session.evConnectionTimeoutSeconds` (default 180). When a driver or guest starts a session in the portal and plugs in no vehicle, the CSMS closes the session after the station's connection timeout plus 60 seconds and releases the payment hold. This value applies when the station has not reported its own timeout.
 
 ## Pricing
 

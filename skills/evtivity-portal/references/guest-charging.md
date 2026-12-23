@@ -39,8 +39,6 @@ If the station let the driver enter a maximum cost, energy, or time before it sh
 
 This page shows the details for a specific connector:
 
-![Guest landing page](https://www.evtivity.com/screenshots/portal/guest-charging.png)
-
 - **Station name** - the operator-assigned station identifier
 - **Connector type** - one line per connector of the port: CCS2, CHAdeMO, Type 2, J1772 or another standard
 - **Power rating** - maximum output in kW
@@ -57,6 +55,8 @@ If the driver is already logged in, the page redirects automatically to the auth
 On a station divided into units, the page names the unit charger as the signed-in page does: the unit name as the title, then the station ID and the site name, and the connector shows its port number.
 
 When the charger does not take guest payment, the page shows **Sign In** and **Register** in place of **Pay with card**, so the guest charges with an account. **Register** appears only while drivers may create their own account. After sign-in the driver returns to the same charger.
+
+![Guest landing page](https://www.evtivity.com/screenshots/portal/guest-charging.png)
 
 ![Guest page of a unit charger](https://www.evtivity.com/screenshots/portal/portal-guest-unit.png)
 

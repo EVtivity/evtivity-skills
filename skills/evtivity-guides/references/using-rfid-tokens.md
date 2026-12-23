@@ -6,7 +6,7 @@ Register manufacturer-supplied RFID cards in EVtivity and use them to start char
 
 This guide walks through getting an RFID card from your charger manufacturer working in EVtivity: capturing the value the card actually transmits, registering it against a driver, and starting a session by tapping. It also covers the pre-pushing pattern for stations that may go offline.
 
-## How tokens drive a charging session
+## How Tokens Drive a Charging Session
 
 An RFID card is just an `idToken` string. When a driver taps the card, the station sends an OCPP `Authorize` request to the CSMS containing that string. The CSMS looks the value up in its `driver_tokens` table:
 
@@ -16,7 +16,7 @@ An RFID card is just an `idToken` string. When a driver taps the card, the stati
 
 So the entire job of "make my RFID card work" is: get the right `idToken` value into the table.
 
-## Step 1: Capture the exact value the card transmits
+## Step 1: Capture the Exact Value the Card Transmits
 
 The serial printed on the card is often **not** what the station sends. Card readers transmit the chip's UID (typically `ISO14443` for MIFARE Classic or DESFire) in whatever format the firmware uses &mdash; uppercase hex with no separators is most common, but vendors differ.
 
@@ -29,11 +29,11 @@ To find the real value:
 
 If you have multiple cards, tap each one in turn and record the values together. It's easier than coming back card by card.
 
-## Step 2: Register the token
+## Step 2: Register the Token
 
 Two paths, depending on who owns the card.
 
-### Operator path (recommended for fleet cards)
+### Operator Path (Recommended for Fleet Cards)
 
 1. In the CSMS, go to **Drivers** and open the driver who should own the card.
 2. Switch to the **Tokens** tab and click **Create Token**.
@@ -44,7 +44,7 @@ Two paths, depending on who owns the card.
 
 The driver and the card are now linked. Every session that starts with this card bills to that driver and shows up in their session history.
 
-### Driver self-service path
+### Driver Self-Service Path
 
 The driver portal lets each driver add their own cards, which is convenient for individual EV owners on a workplace or hospitality network.
 
@@ -53,18 +53,18 @@ The driver portal lets each driver add their own cards, which is convenient for 
 
 Same end result, no operator step required.
 
-## Step 3: Tap and charge
+## Step 3: Tap and Charge
 
 The flow is now what you'd expect:
 
 1. Driver plugs the cable into the EV.
 2. Driver taps the card on the station's reader.
-3. Station sends `Authorize` &rarr; CSMS returns `Accepted` &rarr; station opens the transaction and begins delivering energy.
+3. Station sends `Authorize` → CSMS returns `Accepted` &rarr; station opens the transaction and begins delivering energy.
 4. The session shows up live on the dashboard and in the driver's portal Activity tab.
 
 If the first tap returns `Invalid`, the cause is almost always a format mismatch on the captured value (leading zeros, hyphens). Re-read it from the rejection event and update the row.
 
-## Pre-pushing tokens for offline operation
+## Pre-Pushing Tokens for Offline Operation
 
 If your stations may lose connectivity (rural sites, unreliable LTE), the **Local Auth List** lets a station authorize known cards locally without contacting the CSMS.
 
@@ -74,7 +74,7 @@ If your stations may lose connectivity (rural sites, unreliable LTE), the **Loca
 
 After the push, the station accepts those cards even when the WebSocket link is down. Adding or removing tokens on the local list is a database-only operation until you push &mdash; so you can stage changes and push once.
 
-## Bulk-onboarding many cards
+## Bulk-Onboarding Many Cards
 
 For new fleets, the fastest workflow is:
 
@@ -84,7 +84,7 @@ For new fleets, the fastest workflow is:
 
 The API endpoint is documented under [Tokens in the API Reference](https://www.evtivity.com/api-reference/tokens) for integrators wiring this into a provisioning pipeline.
 
-## Edge cases worth knowing
+## Edge Cases Worth Knowing
 
 - **The same card on a free-vend site:** sites with `free_vend_enabled` accept any token, registered or not. The session won't attribute to a driver because there's no token-to-driver link &mdash; that's the trade-off of free vend.
 - **Mixed OCPP 1.6 and 2.1 fleets:** the registration is identical. OCPP 1.6 stations send the value as `idTag`, 2.1 sends it as `idToken` with a type. The CSMS normalizes both. Use `ISO14443` as the type for physical cards in either case, or `ISO15693` for cards of that standard.

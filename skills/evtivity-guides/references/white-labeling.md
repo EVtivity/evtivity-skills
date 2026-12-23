@@ -1,6 +1,6 @@
 Generated from https://www.evtivity.com/docs/setup/white-labeling. Do not edit.
 
-# White Labeling
+# Brand Your Network
 
 Rebrand the EVtivity CSMS and driver portal with your network's identity - logo, colors, domain, content, and notifications.
 
@@ -40,15 +40,16 @@ What you CANNOT brand without a commercial license:
 1. Acquire your domain(s) and TLS certs.
 2. Bring the CSMS up under your domain.
 3. Set Company branding (logo, name, colors, contact info).
-4. Configure SMTP and From address.
-5. Configure Twilio (if SMS is in scope).
-6. Edit legal content per language.
-7. Customize email layout.
-8. Set station display messages.
-9. Add analytics IDs.
-10. Test the driver registration flow end-to-end.
+4. Set the currency, the tax display and the invoice details.
+5. Configure SMTP and From address.
+6. Configure Twilio (if SMS is in scope).
+7. Edit legal content per language.
+8. Customize email layout.
+9. Set station display messages.
+10. Add analytics IDs.
+11. Test the driver registration flow end-to-end.
 
-## 1. Domain and TLS
+## Domain and TLS
 
 ### Portal URL
 
@@ -64,26 +65,13 @@ Printed QR codes keep the address they were printed with. If you change the port
 
 ### Helm / Gateway API
 
-For Kubernetes deployments, set hostnames in `values.yaml`:
+For Kubernetes deployments, set your host names, the listener host name and `api.env.cookieDomain` as described in [Your Own Domain](https://www.evtivity.com/docs/deployment/helm-networking#your-own-domain). Without `cookieDomain`, the sign-in to the dashboard and the portal fails.
 
-```yaml
-gatewayAPI:
-  routes:
-    - host: api.example.com
-      rules: [{ path: /, service: api }]
-    - host: portal.example.com
-      rules: [{ path: /, service: portal }]
-    - host: csms.example.com
-      rules: [{ path: /, service: csms }]
-    - host: ocpp.example.com
-      rules: [{ path: /, service: ocpp }]
-```
-
-For the OCPP TLS endpoint (Mutual TLS stations), set `ocpp.tls.enabled: true`, `ocpp.tls.certSecret` and `ocpp.tls.serviceAnnotations` to provision a cloud LoadBalancer and point a separate DNS record at it. The Gateway listeners default to the hostname `*.evtivity.local`: set `gatewayAPI.gateway.listeners[].hostname` to your domain, or the routes do not match.
+For the OCPP TLS endpoint (Mutual TLS stations), set `ocpp.tls.enabled: true`, `ocpp.tls.certSecret` and `ocpp.tls.serviceAnnotations` to provision a cloud LoadBalancer and point a separate DNS record at it.
 
 DNS records for all hostnames must point at the Gateway's external IP. The Gateway controller (Istio by default) provisions a single cloud load balancer that serves all hostnames.
 
-## 2. Company Branding
+## Company Branding
 
 Settings &rarr; Company Info:
 
@@ -114,7 +102,7 @@ Invoice and credit note PDFs carry your brand in two places:
 
 Set the seller details (VAT ID, tax number, registration number, invoice contact) and the bank details under Settings > Payment > Invoices too. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings-invoices#invoice-seller-details). Each invoice keeps the branding it was issued with, so set them before you issue the first invoices.
 
-## 3. Email Notifications
+## Email Notifications
 
 ### SMTP
 
@@ -140,13 +128,13 @@ Click any variable pill to copy. The live preview updates as you type. Save comm
 
 Invoice emails (driver invoices and credit notes, fleet invoices, member invoices) also pass `invoiceLogo` and `invoiceAccentColor`. They come from the invoice itself: the PDF logo it was issued with, sent as an inline image (`cid:invoice-logo`), and the accent color of its invoice template. The default layout shows the logo inside `{{#if invoiceLogo}}` and colors its header with the accent color. A custom layout can use the same variables. To send the PDF with driver invoice emails, turn on **Attach the PDF to Driver Invoice Emails** on the Invoices tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings-invoices#invoices). Fleet and member invoice emails always carry the PDF.
 
-### Per-event Templates
+### Per-Event Templates
 
 The Notifications page (separate from Settings &rarr; Notification) has per-event template editors for driver events (session.Started, session.Completed, etc.) and system events (welcome emails, password resets, MFA codes, support cases). Each template supports email and SMS body variants in 5 languages.
 
 The dashboard's WYSIWYG editor produces HTML that renders inside the wrapper from above. **Reset Template** reverts to the file-based template.
 
-## 4. SMS Notifications
+## SMS Notifications
 
 Settings &rarr; Notification &rarr; Twilio SMS:
 
@@ -156,7 +144,7 @@ Every SMS template starts with `{{companyName}} - ` for brand identification. Ed
 
 When Twilio is not configured, SMS notifications fall back to log output (no driver delivery) so the rest of the system keeps working.
 
-## 5. Legal Content per Language
+## Legal Content per Language
 
 Settings &rarr; Legal Documents:
 
@@ -171,9 +159,9 @@ For each document, choose whether drivers must accept it, acknowledge it, or onl
 
 Have your legal team draft these before launch and replace every bracketed placeholder of the template. The portal's footer links to them, and most regulators require both for paid charging.
 
-## 6. Station Display Messages
+## Station Display Messages
 
-Settings &rarr; Integrations & Features &rarr; Messages (OCPP 2.x stations only):
+Settings &rarr; Integrations & Features &rarr; Messages (messages per state need OCPP 2.x):
 
 Per-state Handlebars templates pushed to the station's display:
 
@@ -194,7 +182,7 @@ Set the **Display Language** on the same tab. Templates exist per state and lang
 
 Turn on **Enable Station Messages** on the same tab. Stations running OCPP 1.6 get a DataTransfer-based pricing fallback (no per-state messages, vendor-dependent).
 
-## 7. Analytics
+## Analytics
 
 Settings &rarr; Marketing:
 
@@ -203,7 +191,7 @@ Settings &rarr; Marketing:
 
 Both are optional. When set, the corresponding gtag.js loads on page mount. Replace with your own analytics IDs before launch so traffic counts toward your account, not a default.
 
-## 8. Driver-facing Identity
+## Driver-Facing Identity
 
 A driver who signs up sees:
 
@@ -215,7 +203,7 @@ A driver who signs up sees:
 
 Test this end-to-end: register a fresh driver account, verify the welcome email, complete a guest charging session, request a password reset. Every email and screen should carry your brand.
 
-## 9. Currency and Tax
+## Currency and Tax
 
 Settings &rarr; Company Info &rarr; Currency sets the one currency for the network. Tariffs, card charges, and invoices all use it. Tariffs do not carry their own currency.
 
@@ -225,7 +213,7 @@ Settings &rarr; Payment &rarr; General selects the payment provider (Stripe or A
 
 Tax rates are tariff-level (Pricing &rarr; pricing group &rarr; tariff). Set the appropriate rate per jurisdiction. Settings &rarr; Company Info &rarr; **Tariff prices are entered** sets whether tariff prices exclude tax (the rate is added when a session is billed) or include it (the tax is taken out). Invoices state the net amount and the tax per rate.
 
-## 10. Going Live Checklist
+## Going Live Checklist
 
 Before announcing the launch:
 
@@ -247,5 +235,5 @@ Before announcing the launch:
 
 - [Settings](https://www.evtivity.com/docs/csms/settings) - field-by-field reference for every operator setting
 - [Notifications](https://www.evtivity.com/docs/csms/notifications) - notification template editing
-- [Portal Setup](https://www.evtivity.com/docs/setup/portal-setup) - driver-facing configuration
+- [Driver Portal Overview](https://www.evtivity.com/docs/setup/portal-setup) - driver-facing configuration
 - [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart) - Kubernetes deployment

@@ -1,6 +1,6 @@
 Generated from https://www.evtivity.com/docs/mobile-app/white-labeling. Do not edit.
 
-# White-labeling
+# Brand the Mobile App
 
 Run the EVtivity mobile app as your own branded driver app, and ship many brands from one codebase.
 
@@ -8,7 +8,7 @@ The mobile app is built to be white-labeled. One codebase produces many branded 
 
 The app carries the same Business Source License 1.1 as the EVtivity CSMS, so free production use is limited to a single charging network. A single operator may build and publish one branded app for its own network at no cost. The "one codebase, many brands" capability is a build-time feature, not a grant to run apps for multiple independent networks for free: publishing or operating branded apps for more than one independent network as a service requires a commercial license. See [Licensing](#licensing) below.
 
-## The brand model
+## The Brand Model
 
 Every brand is an entry in `brands/`. The active brand is chosen at build time by the `ACTIVE_BRAND` environment variable. A brand supplies:
 
@@ -22,7 +22,7 @@ Every brand is an entry in `brands/`. The active brand is chosen at build time b
 
 `app.config.ts` reads the active brand and assembles the Expo config from it: app name, icons, bundle id, package, ATS and cleartext exceptions, plugins, and `extra.eas.projectId`. The brand values are baked into the JavaScript bundle through `extra`, so screens read them at runtime through the config helpers.
 
-## How a network runs its own brand
+## How a Network Runs Its Own Brand
 
 A network operator runs three things: its own CSMS deployment, its own brand entry, and its own store listings. The flow from operator to driver:
 
@@ -36,7 +36,7 @@ A network operator runs three things: its own CSMS deployment, its own brand ent
 
 5. **Drivers use their network's app.** A driver installs the operator-branded app, which connects only to that operator's CSMS. Two operators run visually distinct apps, on separate backends, from the same source code.
 
-## Card verification return (Adyen)
+## Card Verification Return (Adyen)
 
 With Adyen as the payment provider, 3D Secure sends the driver to the bank's page and back into the app. The CSMS accepts that return only for the app builds it knows. List every brand you publish in two CSMS settings:
 
@@ -49,7 +49,7 @@ Both settings are JSON lists and have no dashboard field. Set them on Helm (`app
 
 Some branding is also served at runtime from the CSMS (`/v1/portal/branding`): the company name and logo can come from the operator's Settings, so a few visual details can change without an app release. Identifiers, icons, and store listings are build-time and per operator.
 
-## Portal links open the app
+## Portal Links Open the App
 
 A station QR code holds your portal's https address, for example `https://portal.example.com/qr/CS-1000/1/aHicux89/v1` for a dynamic QR code or `https://portal.example.com/charge/CS-1000/1` for a printed one. With the steps below, a phone camera scan opens your app when it is installed. A phone without the app opens the web portal, as before. The in-app scanner handles the same addresses without this setup.
 
@@ -92,7 +92,7 @@ The license converts to Apache 2.0 four years after each version is released. Th
 >
 > Keep brand-specific secrets (push keys, service accounts, signing) in each operator's own accounts and out of version control. The repository holds brand configuration, not credentials.
 
-## Checklist for a new brand
+## Checklist for a New Brand
 
 - Brand entry in `brands/` with identity, identifiers, `apiUrl`, theme, and legal URLs.
 - CSMS branding configured in the operator's Settings.

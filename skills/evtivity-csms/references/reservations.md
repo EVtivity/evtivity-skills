@@ -85,7 +85,7 @@ Every reservation mutation writes to `reservation_audit_log`. The History tab on
 | `station_cancel_failed` | The station refused CancelReservation, did not answer, or was offline. The reservation stays cancelled |
 | `station_faulted` | The station went offline or a connector faulted during the hold. The reservation is cancelled without a fee |
 | `expired` | Expiry cron (`expires_at` passed) or station-reported `ReservationStatusUpdate(Expired)`. The reason says whether it was a no-show |
-| `used` | A linked charging session started (`active &rarr; in_use`) or ended (`in_use &rarr; used`) |
+| `used` | A linked charging session started (`active → in_use`) or ended (`in_use → used`) |
 | `taken_by_other` | Another driver started a session on the held EVSE. The holder is notified and no no-show fee applies |
 | `fee_charged` | A cancellation or no-show fee was charged |
 | `fee_failed` | A fee charge failed: declined, no payment method, or a provider error |
@@ -103,6 +103,8 @@ Each audit row includes the actor (`operator`, `driver`, or `system`) with the l
 The CSMS saves the cancellation first. For an active reservation it then sends an OCPP CancelReservation command to the station and waits for the answer. A scheduled reservation never reached the station, so its cancellation is database-only. Either way, the cancel writes the actor and reason metadata described below.
 
 When the station refuses the cancel, does not answer, or is offline, the reservation stays cancelled. The **History** tab records **Station cancel failed**, and the API response carries `warning: station_cancel_failed`. The station can still hold the EVSE until the reservation expires.
+
+The API (`DELETE /v1/reservations/{id}`) answers `404 RESERVATION_NOT_FOUND` for an unknown reservation or one at a site you cannot access, and `400 RESERVATION_NOT_ACTIVE` when the reservation is not active or scheduled.
 
 ## Edit and Reassign
 
@@ -144,9 +146,7 @@ Cancel reasons, with the label the dashboard shows:
 
 When a station goes offline, or a connector reports Faulted, while a reservation is active, the CSMS cancels the reservation as `system` with **Station unavailable during the reservation**. No fee is charged. The CSMS sends CancelReservation to the station and notifies the driver that no fee applies. A reservation that is already in use keeps running.
 
-Existing rows cancelled before this metadata was introduced have `NULL` actor and reason fields.
-
-### Where it shows up
+### Where It Shows Up
 
 - **Reservation detail page** displays the actor, reason, optional note, and fee whenever the reservation is in `cancelled` state.
 - **Driver detail page** has a **Reservations** tab (hidden when `reservation.enabled` is off) listing the driver's reservations with the cancel-reason column populated.
@@ -167,7 +167,7 @@ Existing rows cancelled before this metadata was introduced have `NULL` actor an
 
 The reservation flow depends on the OCPP version. OCPP 1.6, 2.0.1 and 2.1 are fully supported by the CSMS, including the holding-fee accounting described below. OCPP 2.0.1 stations follow the OCPP 2.1 flow.
 
-**OCPP 2.1**: The CSMS sends `ReserveNow` with `idToken`, `evseId`, and `expiryDateTime`. The station responds with Accepted or Rejected.
+**OCPP 2.1**: The CSMS sends `ReserveNow` with `idToken`, `evseId`, and `expiryDateTime`. The station answers Accepted, Occupied, Faulted, Unavailable or Rejected.
 
 **OCPP 1.6**: The CSMS sends `ReserveNow` with `idTag`, `connectorId`, `reservationId`, and `expiryDate`. The command translation layer in `command-translation.ts` handles version-specific field mapping.
 
@@ -216,3 +216,19 @@ The API rejects reservations with malformed time windows:
 | `RESERVATION_STARTS_IN_PAST` | `startsAt` is more than 60 seconds in the past |
 | `RESERVATION_TOO_LONG` | The window exceeds `reservation.maxHours` |
 | `RESERVATION_CONFLICT` | The window overlaps an existing active or scheduled reservation on the same connector |
+
+## Other Create Errors
+
+| Code | Condition |
+|---|---|
+| `400 STATION_OFFLINE` | The reservation starts now and the station is offline |
+| `400 DRIVER_NOT_FOUND` | The driver does not exist |
+| `400 PAYMENT_METHOD_REQUIRED` | The driver has no default payment method |
+| `400 VALIDATION_ERROR` | A field is not valid, or the token does not belong to the driver |
+| `404 STATION_NOT_FOUND` | The station does not exist or is not at one of your sites |
+| `404 EVSE_NOT_FOUND` | The station has no such EVSE in service |
+| `409 EVSE_IN_USE` | The reservation starts within the next 3 hours and a connector of the EVSE is not available |
+| `409 STATION_UNAVAILABLE` | The station is out of service |
+| `409 RESERVATION_DURING_MAINTENANCE` | The window overlaps a planned maintenance event |
+| `502 RESERVATION_REJECTED` | The command could not be sent to the station |
+| `500 RESERVATION_CREATE_FAILED` | The CSMS could not store the reservation |

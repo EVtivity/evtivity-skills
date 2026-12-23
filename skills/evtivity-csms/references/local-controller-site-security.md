@@ -44,7 +44,9 @@ Nothing needs to reach the controller from the internet. Block every incoming co
 
 The store of the controller is encrypted, but its passphrase is on the same gateway. Treat everything on it as known: the RFID card numbers and transactions it kept, its private keys and, in EVtivity mode, its own CSMS password. Station passwords are kept only as hashes.
 
-1. In EVtivity mode, change or remove the controller's access in the CSMS.
+1. In EVtivity mode, lock the controller out of the CSMS. Open the controller page and look at its status. A controller with security profile 3 is locked out by step 2.
+   - **Offline**: click **Open its connection, logs and commands**, open the **Security** tab and set a new password with **Change Password**. The CSMS then refuses the old one.
+   - **Online**: do not change the password, because the CSMS would send the new one to the stolen gateway. End the delegation, connect each member directly, and click **Delete Local Controller**. See [Delete a Controller](https://www.evtivity.com/docs/csms/local-controller-register#delete-a-controller).
 2. Have the CSMS stop accepting the controller's client certificate when you use certificate sign-in. That certificate can sign in for every station with security profile 3.
 3. Replace the controller's server certificate.
 4. Change the passwords of its stations. They passed through the gateway.

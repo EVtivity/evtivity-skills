@@ -6,7 +6,7 @@ Standard configuration keys defined by OCPP 1.6, organized by purpose, with type
 
 ## Overview
 
-OCPP 1.6 configuration is a flat list of named keys. Each key is read with `GetConfiguration` and written with `ChangeConfiguration`. The standard defines roughly 50 keys across nine functional areas. Vendors are free to add their own keys; those are not covered here.
+OCPP 1.6 configuration is a flat list of named keys. Each key is read with `GetConfiguration` and written with `ChangeConfiguration`. The standard defines roughly 50 keys. This page lists them in five groups. Vendors are free to add their own keys; those are not covered here.
 
 A few protocol facts to keep in mind:
 
@@ -18,16 +18,16 @@ The tables below group standard keys by the OCPP 1.6 feature profile they belong
 
 ## Core Profile
 
-The Core profile is mandatory. Every OCPP 1.6 station supports these keys.
+The Core profile is mandatory. Some of its keys are optional. A station returns an optional key it does not support in the `unknownKey` array.
 
 | Key | Type | Mutability | Reboot | Purpose |
 |-----|------|------------|--------|---------|
 | `AllowOfflineTxForUnknownId` | boolean | RW | No | Allow transactions for unknown ID tags while offline |
 | `AuthorizationCacheEnabled` | boolean | RW | No | Cache authorization responses locally for offline use |
 | `AuthorizeRemoteTxRequests` | boolean | R or RW | No | Authorize tokens from `RemoteStartTransaction` against backend |
-| `BlinkRepeat` | integer | RW | No | Number of times Light should blink for `Light` state |
+| `BlinkRepeat` | integer | RW | No | Number of times the station blinks its lights when it signals |
 | `ClockAlignedDataInterval` | integer (s) | RW | No | Period for clock-aligned `MeterValues` (0 disables) |
-| `ConnectionTimeOut` | integer (s) | RW | No | Time after authorization to start the transaction before unlock |
+| `ConnectionTimeOut` | integer (s) | RW | No | Time from the status `Preparing` until the station cancels the start because no cable was plugged in |
 | `ConnectorPhaseRotation` | CSL | RW | No | Phase rotation per connector (e.g. `RST`, `RTS`) |
 | `ConnectorPhaseRotationMaxLength` | integer | R | - | Max number of items in `ConnectorPhaseRotation` list |
 | `GetConfigurationMaxKeys` | integer | R | - | Max keys allowed in a single `GetConfiguration` request |
@@ -43,19 +43,19 @@ The Core profile is mandatory. Every OCPP 1.6 station supports these keys.
 | `MeterValueSampleInterval` | integer (s) | RW | No | Period for transaction-related `MeterValues` (0 disables) |
 | `MinimumStatusDuration` | integer (s) | RW | No | Min time a status must persist before reporting |
 | `NumberOfConnectors` | integer | R | - | Number of physical connectors on the station |
-| `ResetRetries` | integer | RW | No | Number of times a soft `Reset` is retried before hard reset |
+| `ResetRetries` | integer | RW | No | Times the station retries a reset that did not succeed |
 | `StopTransactionOnEVSideDisconnect` | boolean | RW | No | Stop the transaction when the EV is unplugged |
 | `StopTransactionOnInvalidId` | boolean | RW | No | Stop the transaction when the ID becomes invalid |
-| `StopTxnAlignedData` | CSL of measurands | RW | No | Measurands sampled when a transaction stops at clock alignment |
+| `StopTxnAlignedData` | CSL of measurands | RW | No | Clock-aligned measurands the station sends with `StopTransaction` |
 | `StopTxnAlignedDataMaxLength` | integer | R | - | Max measurands in `StopTxnAlignedData` |
-| `StopTxnSampledData` | CSL of measurands | RW | No | Measurands sampled when a transaction stops |
+| `StopTxnSampledData` | CSL of measurands | RW | No | Sampled measurands the station sends with `StopTransaction` |
 | `StopTxnSampledDataMaxLength` | integer | R | - | Max measurands in `StopTxnSampledData` |
 | `SupportedFeatureProfiles` | CSL of strings | R | - | Profiles the station supports (Core, FirmwareManagement, etc.) |
 | `SupportedFeatureProfilesMaxLength` | integer | R | - | Max items in `SupportedFeatureProfiles` |
 | `TransactionMessageAttempts` | integer | RW | No | Retries for `StartTransaction` / `StopTransaction` on failure |
 | `TransactionMessageRetryInterval` | integer (s) | RW | No | Wait between transaction message retries |
 | `UnlockConnectorOnEVSideDisconnect` | boolean | RW | No | Unlock the cable when the EV is disconnected |
-| `WebSocketPingInterval` | integer (s) | RW | No | WebSocket ping interval (security stack) |
+| `WebSocketPingInterval` | integer (s) | RW | No | Seconds between WebSocket pings. 0 turns the pings of the station off |
 
 ## Local Authorization List Profile
 
@@ -98,7 +98,7 @@ Optional, defined in OCPP Security Whitepaper. Configures Basic Auth, TLS, and c
 | `CertificateStoreMaxLength` | integer | R | - | Max number of installed certificates |
 | `CpoName` | string | RW | No | CPO name embedded in CSRs |
 | `SecurityProfile` | integer | RW | Yes | 0 (none), 1 (basic auth), 2 (basic auth + TLS), 3 (mutual TLS). Can only be increased. The CSMS sets it and resets the station when you upgrade the profile. |
-| `AdditionalRootCertificateCheck` | boolean | R | - | Whether the station validates server cert against an additional root |
+| `AdditionalRootCertificateCheck` | boolean | R | - | Whether the station keeps only one CSMS root certificate and accepts a new one only when the old one signed it |
 
 ## Notes on Mutability
 
@@ -118,7 +118,7 @@ OCPP 1.6 lets vendors add custom keys. Common patterns:
 - Free-vending stations expose vendor keys like `FreeCharging`, `FreeVendEnabled`, or `FreeModeActive` because OCPP 1.6 has no standard way to disable authorization.
 - Display brightness, badge reader timing, and language selection are almost always vendor keys.
 
-EVtivity treats vendor keys the same as standard keys - you list them in a template and push. The CSMS doesn't validate the key name against a whitelist, so a typo will surface as a `Rejected` from the station rather than a CSMS error.
+EVtivity treats vendor keys the same as standard keys - you list them in a template and push. The CSMS doesn't validate the key name against a whitelist, so a typo shows as **Rejected** in the push result, with the station's answer `NotSupported` as the error.
 
 ## See Also
 

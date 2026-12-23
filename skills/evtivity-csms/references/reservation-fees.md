@@ -23,7 +23,7 @@ Settings (Settings > Integrations & Features > Reservation):
 
 The fee fires when all of the following hold: the system fee is greater than zero, the system window is greater than zero, the reservation has a `driverId`, the cancel happens with `minutesUntilStart` less than `cancellationWindowMinutes`, and the driver has a default card. Charged as a one-shot payment with idempotency key `cancellation-fee-{reservationId}`. The amount charged includes tax and is stored on the reservation. The fee amount, tax rate, and tax basis are the ones in effect when the reservation was created. The window is the current setting.
 
-### Who pays
+### Who Pays
 
 The actor that triggered the cancel decides whether the fee is even considered:
 
@@ -33,13 +33,13 @@ The actor that triggered the cancel decides whether the fee is even considered:
 | `operator` | **Opt-in.** The operator must tick **Charge cancellation fee** in the cancel dialog. Defaults to off so a typical operator-side cancel does not surprise-bill the driver. The window check still applies on top of the opt-in. |
 | `system` | **Never charges.** System paths (station rejected or did not answer ReserveNow, station offline at activation time, station outage during the reservation, station-side `ReservationStatusUpdate(Removed)`) always waive the fee. |
 
-### Charge attempt failures
+### Charge Attempt Failures
 
 The audit row writes `cancellation_fee_cents = 0` first; only after Stripe confirms is it updated to the actual amount. If the Stripe charge throws (declined card, expired card, network error), the row stays at `0` and the API response includes `feeChargeFailed: true` so the caller knows to reconcile against Stripe. The cancellation itself still succeeds - the reservation is gone whether or not the fee was collected.
 
 Both the CSMS detail tab and the portal detail page render a "Cancellation policy" card when the policy is active. Both show the fee as it is charged, tax included, with a tax label, for example "€5.95 incl. 19% tax". In the CSMS cancel dialog the **Charge cancellation fee** option shows the same amount. In the portal the cancel-confirm dialog adds a fee warning when the cancel will fall inside the window, for example "A cancellation fee of €5.95 incl. 19% tax will be charged to your default payment method."
 
-## Tax, payment records, and revenue
+## Tax, Payment Records, and Revenue
 
 Both fees are entered in the company tax basis (Settings > Company Info > **Tariff prices are entered**) and taxed once at the tax rate of the station's tariff for the driver. On the net basis the tax is added. On the gross basis the amount includes it. The fee terms (holding fee per minute, cancellation fee, tax rate, and tax basis) are fixed when the reservation is created, so a later tariff or settings change does not change them. Each charge:
 
@@ -74,7 +74,7 @@ The rate is in the company tax basis. On the net basis the tax rate is added, on
 
 ## Session Link
 
-A session starts the reservation (`active &rarr; in_use`) when the station echoes the reservation ID, or when the reservation holder starts on the station inside the window without one. The holder is the reservation's driver or token, so a portal start or an RFID start both count. A portal start by the holder links the session directly.
+A session starts the reservation (`active → in_use`) when the station echoes the reservation ID, or when the reservation holder starts on the station inside the window without one. The holder is the reservation's driver or token, so a portal start or an RFID start both count. A portal start by the holder links the session directly.
 
 A start by another driver never uses the holder's reservation. The CSMS records **Taken by another driver**, notifies the holder, and waives the no-show fee for that reservation.
 

@@ -6,7 +6,7 @@ Save and manage favorite charging stations for quick access.
 
 ## Overview
 
-Drivers can save favorite stations for quick access. The Favorites page is accessible from the star icon in the portal header, located to the left of the notification bell.
+Drivers can save favorite stations for quick access. The Favorites page is accessible from the star icon in the portal header, located to the left of the eye icon.
 
 ![Favorites page](https://www.evtivity.com/screenshots/portal/favorites.png)
 
@@ -16,9 +16,9 @@ To add a station to your favorites:
 
 1. Open the Station Detail page for any charging station.
 2. Tap the **Add to Favorites** button.
-3. The star icon fills in to confirm the station was saved.
+3. A filled star appears to confirm the station was saved.
 
-Favorited stations show a filled star icon on the Station Detail page. Stations that have not been favorited show an outlined star.
+Favorited stations show a filled star icon on the Station Detail page.
 
 When the station detail page shows one unit of a station (a separate charger box the operator set up), the star saves that unit only. Its card shows the station ID and the unit name, and the counts cover the unit's connectors.
 

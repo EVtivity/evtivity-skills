@@ -38,7 +38,7 @@ When the fleet has no credit left:
 
 ### While Charging
 
-Each session of the fleet reserves part of the credit left when it starts: the **Credit reserved per session** amount set in [Settings](https://www.evtivity.com/docs/csms/settings-integrations#fleet) (default 50.00 in the company currency), or the credit left when that is less. This reservation is the session's cost ceiling. Sessions that start at the same time reserve from what is left, so together they never pass the limit, and the rest of the limit stays free for the other drivers of the fleet.
+Each session of the fleet reserves part of the credit left when it starts: the **Credit Reserved per Session** amount set in [Settings](https://www.evtivity.com/docs/csms/settings-integrations#fleet) (default 50.00 in the company currency), or the credit left when that is less. This reservation is the session's cost ceiling. Sessions that start at the same time reserve from what is left, so together they never pass the limit, and the rest of the limit stays free for the other drivers of the fleet.
 
 When less than 20% of one reservation is left under the ceiling of a session, or a large meter reading arrives, the CSMS raises the ceiling by another reservation, at most up to the credit the fleet has left. A session stops only when its cost reaches the ceiling and the fleet has no credit left to raise it. A session that gets no credit is stopped at the start, as described above.
 

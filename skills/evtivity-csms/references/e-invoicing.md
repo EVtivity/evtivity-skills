@@ -57,13 +57,15 @@ Choose the format your country and your customers need. These countries require 
 
 In Germany, every business must be able to receive e-invoices since 2025-01-01. Issuing them is required from 2027-01-01 for issuers whose turnover in the previous year was above EUR 800,000, and from 2028-01-01 for every issuer (§ 27 (38) UStG). Until then, an issuer at or below EUR 800,000 may keep sending paper or PDF invoices. EVtivity cannot know your turnover, so it issues German e-invoices from 2027-01-01 for every issuer. Issuing them earlier than required is allowed. A German invoice of at most EUR 250 gross needs no e-invoice by law.
 
+In Spain, the law applies from 2027-10-06 to issuers with a turnover above EUR 8 million, and from 2028-10-06 to all others. EVtivity uses the first date for every issuer.
+
 In Belgium, France, Norway, Slovakia, and Singapore the law also requires delivery through a network or platform. EVtivity makes the file. Your customer's access point or approved platform delivers it. Mandate dates change often. EVtivity reviews them with each release.
 
 Driver invoices and member invoices go to consumers, so the law does not require an e-invoice for them. With a default format set, they get one too.
 
 ## Set Up the Seller
 
-1. Go to **Settings** > **Company**.
+1. Go to **Settings** > **Company Info**.
 2. Pick the **Country** from the list. EVtivity stores it as the two-letter ISO code. Save.
 3. Go to **Settings** > **Payment** > **Invoices**.
 4. In **Invoice Seller Details**, enter the **VAT ID** with its country prefix (for example `DE123456789`) or the **Tax Number**, and the **Invoice contact email** or **Invoice contact phone**. XRechnung needs the email or the phone.
@@ -144,18 +146,18 @@ The e-invoice keeps the data the invoice was issued with. A later change of a se
 
 ## Troubleshooting
 
-### The E-Invoice card shows Missing
+### The E-Invoice Card Shows Missing
 
 Cause: data the format needs was missing when the invoice was issued, or the file could not be made.
 Check: click **Download E-Invoice**. The error `EINVOICE_DATA_INCOMPLETE` lists the missing data, for example the recipient country.
 Fix: the PDF invoice is not affected. An e-invoice that failed for another reason is tried again every day and on every download. Data missing from the issued invoice stays missing, because the e-invoice uses the data the invoice was issued with. Add the data, then credit the invoice and issue a new one.
 
-### Download E-Invoice answers EINVOICE_NOT_AVAILABLE
+### Download E-Invoice Answers EINVOICE_NOT_AVAILABLE
 
 Cause: the invoice has no e-invoice, because no default format was set when it was issued, or it is a draft.
 Fix: set the **Default E-Invoice Format**. It applies to invoices issued after the change. An issued invoice keeps its decision: credit it and issue a new one when the customer needs an e-invoice.
 
-### A fleet invoice has no e-invoice
+### A Fleet Invoice Has No E-invoice
 
 Cause: the **Default E-Invoice Format** was **None** when the invoice was issued.
 Fix: choose a **Default E-Invoice Format** in **Settings** > **Payment** > **Invoices**. It applies to invoices issued after the change.

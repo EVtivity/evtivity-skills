@@ -2,11 +2,11 @@ Generated from https://www.evtivity.com/docs/portal/station-watches. Do not edit
 
 # Station Watch
 
-Get notified when a busy or offline station has a free connector.
+Get notified when a busy station has a free connector.
 
 ## Overview
 
-Station Watch notifies you when a station frees up. When all of a station's connectors are in use, or the station is offline, you can watch it. As soon as a connector becomes available, EVtivity sends you a notification through your configured channels (email, SMS, or push). The Watching page is reached from the eye icon in the portal header, between the favorites star and the notification bell.
+Station Watch notifies you when a station frees up. When none of a station's connectors is available, you can watch it. As soon as a connector becomes available, EVtivity sends you a notification through your configured channels (email, SMS, or push). The Watching page is reached from the eye icon in the portal header, between the favorites star and the notification bell.
 
 ![Watching page](https://www.evtivity.com/screenshots/portal/station-watches.png)
 

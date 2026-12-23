@@ -23,6 +23,8 @@ Every charging station has a QR code that links to the Portal.
 3. Use the search bar to find stations by name, ID, or address.
 4. Tap a station to open the station detail page.
 
+When the operator has roaming turned on, choose **Our Network** or **Partner Networks** above the results.
+
 ![Station search](https://www.evtivity.com/screenshots/portal/charger-search.png)
 
 If location access is denied, a banner prompts you to enable location services. You can still search by name or address.
@@ -37,7 +39,7 @@ When the operator has divided a station into units (separate charger boxes of on
 
 The station detail page at `/start/:stationId` shows everything you need to start a session.
 
-For a unit, the page opens at `/start/:stationId?unit=<unit id>`. It shows the unit name at the top with the station ID below it, and the EVSE grid shows only the connectors of that unit. The favorites star and **Notify me when free** apply to that unit. A QR code of a connector opens the page with that connector's unit named at the top. Starting, the session and billing stay with the station and its connector, as at any other station.
+For a unit, the page opens at `/start/:stationId?unit=<unit id>`. It shows the unit name at the top with the station ID below it, and the EVSE grid shows only the connectors of that unit. The favorites star and **Notify Me When Free** apply to that unit. A QR code of a connector opens the page with that connector's unit named at the top. Starting, the session and billing stay with the station and its connector, as at any other station.
 
 ![Station detail page of a unit](https://www.evtivity.com/screenshots/portal/portal-charger-unit.png)
 
@@ -137,6 +139,8 @@ When you hold a reservation on the station, start as usual on the reserved conne
 ## Reserve a Connector
 
 When the operator has turned on reservations, you can hold a connector before you arrive.
+
+You need a default payment method to reserve, because a no-show or cancellation fee can apply. See [Payment Methods](https://www.evtivity.com/docs/portal/payment-methods).
 
 1. Tap the **Reserve** tab, then **New reservation**.
 2. Search for the station and select it.

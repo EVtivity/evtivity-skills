@@ -60,18 +60,18 @@ Uploading a new image replaces the current one.
 
   Driver links and station QR codes point to this address, so changing it to another host asks you to confirm with a code of your current second factor or a passkey, else your current password. Another host means another scheme, host name or port, and clearing the field counts too. A change of the path on the same host needs no confirmation. An API key cannot change the address to another host (`403 SESSION_REQUIRED`).
 
-## Tax calculation method
+## Tax Calculation Method
 
 **Tariff prices are entered** (`company.taxBasis`) sets whether tariff prices include tax and how tax is calculated:
 
-- **Excluding tax (net)** (default) - tariff prices exclude tax. The tariff tax rate is added to each session's cost. Charged amounts are the same as before this setting existed.
+- **Excluding tax (net)** (default) - tariff prices exclude tax. The tariff tax rate is added to each session's cost.
 - **Including tax (gross)** - tariff prices include tax. A session costs the gross price times the quantity, so each billed line equals the gross unit price times its quantity, and the tax is taken out of that amount.
 
 The tariff form labels switch between "excl. tax" and "incl. tax" and preview the other value. See [Pricing](https://www.evtivity.com/docs/csms/pricing). Sessions keep the setting they started with. Changing it does not convert existing tariff prices: the CSMS asks you to confirm and to re-enter each tariff price after saving.
 
 This setting decides how prices are entered and billed. **Prices in the driver portal** decides what drivers see. The two are independent: for example, you can enter prices excluding tax and show drivers prices including tax.
 
-## Price display
+## Price Display
 
 Every session cost includes tax. The **Prices in the driver portal** setting only changes how prices are shown, not what drivers pay. Prices are converted from the way they were entered to the way they are shown.
 
@@ -89,7 +89,7 @@ Session costs always include tax, whatever the setting. Session details split th
 
 EU and UK consumer price rules usually require gross prices at the point of sale (for example the EU Price Indication Directive 98/6/EC). Operators in those markets should choose **Including tax (gross)**.
 
-## PDF branding
+## PDF Branding
 
 The **PDF branding** section sets the logo and the footer of every PDF the platform generates: invoices, credit notes, fleet invoices, and reports.
 

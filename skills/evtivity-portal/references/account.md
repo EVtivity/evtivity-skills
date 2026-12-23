@@ -66,7 +66,7 @@ The **Billing Address** section on the Personal Info page holds the address prin
 
 When your fleet invoices your sessions to you and you have no billing address yet, the section shows "Your fleet invoices your sessions to you. Add your billing address so it appears on your invoices." Without an address, your invoices show your name and email. The operator can also edit the address, and the mobile app shows the same one.
 
-### Show prices
+### Show Prices
 
 **Show prices** sets how the Portal shows charger prices and session costs:
 
@@ -112,6 +112,10 @@ Language, timezone, theme, mode, and distance unit live under **Personal Info**,
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
 
+## Home Screen
+
+Tap **Home Screen** to choose the cards the home page shows.
+
 ## Fleet Invitations
 
 Tap **Fleet Invitations** to accept or decline fleet invitations. A badge shows how many are open. The row shows while the operator has fleet management turned on. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
@@ -142,7 +146,7 @@ Save frequently used stations for quick access.
 
 ### View Favorites
 
-Tap the star icon in the Portal header (left of the notification bell) to open the Favorites page. The page lists your saved stations with EVSE counts.
+Tap the star icon in the Portal header (left of the eye icon) to open the Favorites page. The page lists your saved stations with EVSE counts.
 
 ### Remove a Favorite
 

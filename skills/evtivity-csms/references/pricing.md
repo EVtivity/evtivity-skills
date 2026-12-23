@@ -48,7 +48,7 @@ Every tariff has a **Charging Type** and, in driver and fleet pricing groups, a 
 
 ### Charging Type
 
-- **AC and DC** (the default) applies to every session. Tariffs created before this setting existed are AC and DC.
+- **AC and DC** (the default) applies to every session.
 - **AC** applies only on EVSEs whose connectors are AC (Type 1, Type 2 and other AC sockets).
 - **DC** applies only on EVSEs whose connectors are DC (CCS1, CCS2, CHAdeMO, MCS). NACS, GB/T and Tesla connectors are DC above 22 kW and AC at 22 kW or less, so their maximum power is required.
 - An EVSE that has both AC and DC connectors uses the kind of the connector the station reports for the session. Until the station names the connector, only the group's tariffs set to AC and DC apply, not the AC-only or DC-only ones. When it names the connector later, the session is priced from its start with that connector's tariff.
@@ -105,15 +105,15 @@ Tax is computed exactly for each tax rate of a session and rounded half up to th
 
 While you enter a price, the form shows the price on the other side of tax below the field, in the company currency. With the net setting it shows the gross price, for example `€0.357 incl. tax` for `0.30` at a tax rate of `0.19` in EUR. With the gross setting it shows the net price, for example `€0.3025 excl. tax` for `0.36`. The hint appears when the price and a tax rate above 0 are set.
 
-Each session keeps the setting it started with. Changing the setting does not convert existing tariff prices: the CSMS asks for confirmation, and you re-enter each tariff price after saving. Under the default net setting, charged amounts are the same as before the setting existed.
+Each session keeps the setting it started with. Changing the setting does not convert existing tariff prices: the CSMS asks for confirmation, and you re-enter each tariff price after saving.
 
-Drivers see prices excluding or including tax depending on the price display setting (Settings > Company Info > **Prices in the driver portal**) and their own **Show prices** choice. See [Settings](https://www.evtivity.com/docs/csms/settings) and [Account management](https://www.evtivity.com/docs/portal/account). The display never changes the amount charged.
+Drivers see prices excluding or including tax depending on the price display setting (Settings > Company Info > **Prices in the driver portal**) and their own **Show prices** choice. See [Settings](https://www.evtivity.com/docs/csms/settings-company#price-display) and [Account management](https://www.evtivity.com/docs/portal/account). The display never changes the amount charged.
 
 OCPP 2.1 stations that calculate the cost locally receive the driver's tariff in the `Authorize` response. See Station Tariff (OCPP 2.1) below.
 
 ## Currency
 
-Tariffs have no currency field. Every tariff is priced in the company currency, chosen under Settings > Company Info from the [supported currencies](https://www.evtivity.com/docs/csms/settings). Stripe charges in the same currency.
+Tariffs have no currency field. Every tariff is priced in the company currency, chosen under Settings > Company Info from the [supported currencies](https://www.evtivity.com/docs/csms/settings-company). Stripe charges in the same currency.
 
 Changing the company currency does not relabel past sessions, payments, or invoices. They keep the currency they were billed in.
 
@@ -231,7 +231,7 @@ A tariff cannot be deleted while any session still references it. The API return
 - `charging_sessions.tariff_id` - the primary tariff snapshot for the session, or
 - `session_tariff_segments.tariff_id` - a per-segment snapshot recorded during split billing.
 
-Both references are checked. Earlier behavior only checked the primary snapshot, which let split-billing segment references block deletion silently.
+Both references are checked.
 
 ## Pricing Display
 

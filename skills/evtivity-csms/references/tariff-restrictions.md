@@ -45,7 +45,7 @@ Dates use the MM-DD format and both dates are included. Ranges can wrap the year
 
 ### Energy Thresholds
 
-An energy-threshold tariff applies once the session has delivered at least its threshold. A group can have several thresholds, one tariff per threshold value. The highest threshold the session reached applies. Energy thresholds are billed only with split billing (see Split Billing below).
+An energy-threshold tariff applies once the session has delivered at least its threshold. A group can have several thresholds, one tariff per threshold value. The highest threshold the session reached applies. Energy thresholds are billed only with split billing (see [Split Billing](https://www.evtivity.com/docs/csms/pricing#split-billing)).
 
 ### Combination Rules
 
@@ -67,4 +67,4 @@ The system validates that tariffs within the same priority level do not conflict
 
 Tariffs at different priority levels never conflict with each other.
 
-- Tariffs are compared only when their charging types and sites overlap and neither is more specific. AC and DC tariffs never conflict, and an AC tariff without restrictions sits next to the default. A second AC tariff without restrictions is refused.
+Tariffs are compared only when their charging types and sites overlap and neither is more specific. AC and DC tariffs never conflict, and an AC tariff without restrictions sits next to the default. A second AC tariff without restrictions is refused.

@@ -77,3 +77,7 @@ The backend packages share a base TypeScript config with these settings:
 - **NodeNext** module and module resolution
 
 Each of them extends the base config and adds its own paths and references. The two frontends, `csms` and `portal`, have their own config with `ESNext` modules and `Bundler` module resolution.
+
+## Adding an Environment Variable
+
+When adding a new environment variable, update all 5 locations: Zod config schema, `.env.example`, `docker-compose.yml`, Helm `values.yaml`, and Helm `configmap.yaml`.

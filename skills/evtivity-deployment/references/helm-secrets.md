@@ -57,7 +57,9 @@ Each service connects to Redis as its own ACL user. The chart's `redis/acl-rules
 
 No user may run admin or dangerous commands (`CONFIG`, `MODULE`, `FLUSHALL`, `KEYS`, `REPLICAOF`, `SHUTDOWN`, `ACL SETUSER` and the rest of the `@dangerous` category). `INFO` stays allowed because BullMQ reads it. A leaked simulator credential cannot command stations or read queued jobs. A leaked OCPI credential can still publish station commands, but it reads only the OCPI CDR queue. Neither can reconfigure Redis.
 
-The install script creates the users in the bundled Redis. For an external Redis (7 or later), create them before installing or upgrading. This prints one `ACL SETUSER` command per user. Replace each `CHANGE_ME_*` with a URL-safe password without commas: At each install and upgrade, a job applies the rules of the new release (`redisAcl.sync.enabled`, on by default). For an external Redis, name the Secret with its admin password in `redisAcl.admin.passwordSecret.name`. For a managed cache without `ACL SETUSER`, set `redisAcl.sync.enabled: false` and apply the new rules yourself before each upgrade.
+At each install and upgrade, a job applies the rules of the new release (`redisAcl.sync.enabled`, on by default). For an external Redis, name the Secret with its admin password in `redisAcl.admin.passwordSecret.name`. For a managed cache without `ACL SETUSER`, set `redisAcl.sync.enabled: false` and apply the new rules yourself before each upgrade.
+
+The install script creates the users in the bundled Redis. For an external Redis (7 or later), create them before installing or upgrading. This prints one `ACL SETUSER` command per user. Replace each `CHANGE_ME_*` with a URL-safe password without commas:
 
 ```bash
 awk '$1 == "user" { name = $2; $1 = $2 = ""; printf "ACL SETUSER %s reset on >CHANGE_ME_%s%s\n", name, toupper(name), $0 }' redis/acl-rules.conf

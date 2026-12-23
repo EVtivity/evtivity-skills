@@ -14,7 +14,7 @@ This page starts the CSMS dashboard, the driver portal and the charging station 
 
 You need no Node.js on your machine. The database seed runs inside a Docker container.
 
-## 1. Clone the latest stable release
+## 1. Clone the Latest Stable Release
 
 ```bash
 git clone https://github.com/EVtivity/evtivity-csms.git
@@ -23,7 +23,7 @@ cd evtivity-csms
 
 The default branch `main` holds the newest stable release, the version these docs describe. Prereleases are on the `next` branch.
 
-## 2. Build and start the stack
+## 2. Build and Start the Stack
 
 ```bash
 ./scripts/docker-build.sh
@@ -51,7 +51,7 @@ The first run downloads and builds every image. The script waits for the databas
 docker ps --format "table {{.Names}}\t{{.Status}}"
 ```
 
-## 3. Open the dashboard
+## 3. Open the Dashboard
 
 Open [http://localhost:7100](http://localhost:7100), the CSMS URL the script prints. With the default answers, other devices on your network open `http://<your LAN IP>:7100`, for example `http://192.168.1.20:7100`.
 
@@ -68,7 +68,7 @@ With demo data, a fleet manager of the demo fleet Northwind Logistics signs in w
 
 With the default answers, two simulated stations, `CS-0001` and `CS-0002`, wait for approval after the start. The Dashboard counts them once you click **Approve** on each station page. See [Stations](https://www.evtivity.com/docs/csms/stations).
 
-## 4. Open the driver portal
+## 4. Open the Driver Portal
 
 Open [http://localhost:7101](http://localhost:7101), the Portal URL the script prints. Register a new driver account, or log in with the seeded driver:
 
@@ -90,9 +90,9 @@ From another device on your network, use your LAN IP in place of `localhost`.
 | OCPP WebSocket TLS | wss://localhost:8443 | Always |
 | OCPI | http://localhost:7104 | With the `ocpi` profile |
 
-## Load demo data
+## Load Demo Data
 
-The migrate container applies the database migrations and creates the admin and driver accounts. `scripts/docker-seed.sh` adds the roles and the settings and, with `SEED_DEMO=true`, the demo data. It runs the seed in the migrate image, so it needs only Docker.
+The migrate container applies the database migrations and creates the roles, the default settings, and the admin and driver accounts. `scripts/docker-seed.sh` adds any missing roles and settings and, with `SEED_DEMO=true`, the demo data. It runs the seed in the migrate image, so it needs only Docker.
 
 1. Set `SEED_DEMO=true` in `.env`.
 2. Run the seed:
@@ -101,13 +101,13 @@ The migrate container applies the database migrations and creates the admin and 
 ./scripts/docker-seed.sh
 ```
 
-The script restarts a running simulator, so the simulator loads the seeded stations. With `SEED_DEMO=false` (the default) the seed adds only the roles and the settings. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data) for what the demo creates.
+The script restarts a running simulator, so the simulator loads the seeded stations. With `SEED_DEMO=false` (the default) the seed adds only missing roles and settings. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data) for what the demo creates.
 
 > **Warning:**
 >
 > Re-running the seed adds only what is missing and keeps existing settings, the admin password, and roles. `./scripts/docker-seed.sh --apply-config` writes the values from `packages/database/seed.config.json` over existing settings, and dashboard changes to those settings are lost.
 
-## Enable the charging station simulator
+## Enable the Charging Station Simulator
 
 The simulator connects virtual stations to the OCPP server. It starts in standby mode by default. To activate it:
 
@@ -121,7 +121,7 @@ CSS_MODE=chaos docker compose up -d
 >
 > Chaos mode fills the database fast. Every OCPP message and every meter reading is stored, in `ocpp_message_logs` and `meter_values`. With about 2,000 simulated stations, the number the demo data (`SEED_DEMO=true`) creates, the database reached 90 GB. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) before you run chaos mode on a large network.
 
-## Optional services
+## Optional Services
 
 Add profiles for additional services:
 
@@ -148,15 +148,15 @@ Without `scripts/docker-build.sh`, `notify-sink` and the worker metrics in Grafa
 | pgAdmin | http://localhost:7109 | tools |
 | Prometheus | http://localhost:9090 | monitoring |
 
-## Access from other devices
+## Access from Other Devices
 
-With the default answer, `scripts/docker-build.sh` binds the user-facing services (dashboard, portal, API, OCPP, OCPI) to `0.0.0.0`, all network interfaces. With no `BIND_IP` set, Docker Compose binds them to `127.0.0.1`, and only this machine reaches them. Other devices on your network then reach the dashboard at `http://<your LAN IP>:7100`. On macOS, `ipconfig getifaddr en0` prints your LAN IP. On Linux, use `hostname -I | awk '{print $1}'`.
+With the default answer, `scripts/docker-build.sh` binds the user-facing services (dashboard, portal, API, OCPP, OCPI) to `0.0.0.0`, all network interfaces. Other devices on your network then reach the dashboard at `http://<your LAN IP>:7100`. With no `BIND_IP` set, Docker Compose binds them to `127.0.0.1`, and only this machine reaches them. On macOS, `ipconfig getifaddr en0` prints your LAN IP. On Linux, use `hostname -I | awk '{print $1}'`.
 
 The script saves the answer as `BIND_IP` in `.env`, so later `docker compose` commands, like the commands above, bind the same way. To change it, edit `BIND_IP` in `.env`: `0.0.0.0` allows access from other machines, `127.0.0.1` allows access from this machine only, and a LAN IP such as `192.168.1.20` binds to that address only. Then run `docker compose up -d` again. Change the default admin password before you allow access from other machines.
 
 Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. Redis always binds to `127.0.0.1`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
 
-## Port conflicts
+## Port Conflicts
 
 The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229. The optional profiles use more ports: see [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose#port-binding). If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
 
@@ -164,7 +164,7 @@ The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229. The optio
 - To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.
 - Under Docker Compose, every port variable changes the host port only. The containers keep their ports.
 
-## Run a second stack
+## Run a Second Stack
 
 Docker Compose names the stack after `COMPOSE_PROJECT_NAME`, default `evtivity`. The containers and volumes carry this name. To run a second stack on the same machine, for example from a second checkout, give it its own name and free host ports in its `.env`:
 
@@ -195,7 +195,7 @@ docker compose --profile tools --profile ocpi --profile monitoring down
 
 A plain `docker compose down` leaves the services of the optional profiles running. Add `--volumes` to also delete the database data.
 
-## Next steps
+## Next Steps
 
 - [Installation](https://www.evtivity.com/docs/getting-started/installation) for local development with hot reload
 - [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for codebase orientation

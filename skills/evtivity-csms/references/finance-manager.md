@@ -17,7 +17,7 @@ Only a user with access to all sites can give a user the **Finance Manager** rol
 
 The new user gets the role's default permissions and the invitation email. You get a security notice by email that you created a privileged user. When you give the role to an existing user, that user and you each get a security notice by email.
 
-## Finance Manager permissions
+## Finance Manager Permissions
 
 The **Finance Manager** role starts with these permissions, and a Finance Manager can hold no other:
 
@@ -35,7 +35,7 @@ The **Finance Manager** role starts with these permissions, and a Finance Manage
 
 You can remove permissions on the user's **Permissions** tab. The tab offers only the permissions above, and the CSMS refuses any other with `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`. A site list for a Finance Manager is refused with `FINANCE_ROLE_ALL_SITES_REQUIRED`. API keys of a Finance Manager are limited to the same permissions.
 
-## What a Finance Manager cannot do
+## What a Finance Manager Cannot Do
 
 - Open the **Sites** or **Stations** pages, see station details, or control charging stations or Station Units, or start or stop sessions.
 - See or change Load Management, smart charging, tariffs, or pricing groups.

@@ -1,12 +1,12 @@
 Generated from https://www.evtivity.com/docs/basics/station-display-messages. Do not edit.
 
-# Station Display Messages
+# How Station Screens Work
 
 How EV chargers display messages today, what the OCPP 2.x spec defines, and how EVtivity drives the on-charger screen.
 
 This guide explains how the on-charger screen actually gets updated in modern EV charging networks. It starts with the industry landscape - what hardware vendors do, what OCPP standardizes, what doesn't - then walks through the way EVtivity uses those primitives to keep the display accurate while a session runs.
 
-## How the industry handles on-charger messaging
+## How the Industry Handles On-Charger Messaging
 
 There is no single way to drive a charger's screen. What you see at a public charger today usually comes from one of four layers, often combined.
 
@@ -20,7 +20,7 @@ There is no single way to drive a charger's screen. What you see at a public cha
 
 The 2.x design is a big step up because it gives the CSMS deterministic control over which screen the driver sees, but it covers only what 2.x stations support natively. The OCPP 2.x fleet is still small relative to the installed 1.6 base, so most production networks today run a hybrid: standardized `SetDisplayMessage` for new 2.x hardware, vendor `DataTransfer` for some 1.6 vendors, vendor config keys for others, and firmware defaults for the rest.
 
-## What OCPP 2.x actually standardizes
+## What OCPP 2.x Actually Standardizes
 
 OCPP 2.x splits station state into three different enums and conflating them is the most common source of bugs when integrators wire up display messages.
 
@@ -30,22 +30,11 @@ OCPP 2.x splits station state into three different enums and conflating them is 
 
 The CSMS's job is to take the connector and chargingState signals it receives over OCPP and translate them into the right `MessageState` slot pushes. The firmware then handles slot selection automatically as the underlying state changes.
 
-## How EVtivity drives the display
+## How EVtivity Drives the Display
 
 EVtivity supports all four layers above, but its first-class implementation is for OCPP 2.x. The pipeline keeps the screen accurate while a session runs without operator intervention, and degrades cleanly to vendor extensions on 1.6 hardware.
 
-### The six slots EVtivity manages
-
-**How a Display Message Reaches the Station**
-
-- Station: sends status and transaction events, shows the message
-- OCPP Server: adds a refresh job, sends SetDisplayMessage
-- Worker: renders the text, skips unchanged content
-
-Connections:
-
-- Station <-> OCPP Server
-- OCPP Server <-> Worker
+### The Six Slots EVtivity Manages
 
 Operators edit eight state templates in the dashboard, but only six MessageState slots ever live on the station. The three "no transaction" connector statuses - Available, Occupied without an active session, and Reserved - all share the `Idle` slot, and EVtivity rewrites that slot's contents as the connector status changes.
 
@@ -62,7 +51,18 @@ Operators edit eight state templates in the dashboard, but only six MessageState
 
 Slots 9004 and 9005 are pushed at every boot and persist on the station. Slots 9001, 9002, and 9003 are pushed when a `TransactionEvent` arrives and cleared when the charging state changes or the transaction ends. On OCPP 2.0.1 stations, slots 9002 and 9003 use the `Charging` MessageState.
 
-### The refresh pipeline
+### The Refresh Pipeline
+
+**How a Display Message Reaches the Station**
+
+- Station: sends status and transaction events, shows the message
+- OCPP Server: adds a refresh job, sends SetDisplayMessage
+- Worker: renders the text, skips unchanged content
+
+Connections:
+
+- Station <-> OCPP Server
+- OCPP Server <-> Worker
 
 EVtivity reacts to two kinds of OCPP triggers and renders a Handlebars template against live context (cost so far, energy delivered, elapsed time, station name, etc.) before pushing the result to the charger.
 
@@ -79,7 +79,7 @@ Every push is hashed and compared against the last value stored for that slot. I
 
 A slot counts as pushed only when the station answers `Accepted`. On OCPP 1.6, a `DataTransfer` answer of `UnknownVendorId` or `UnknownMessageId` also counts, since the station will never take it. A refusal, an error, a timeout or a closed connection records nothing, so the next trigger sends the slot again. While the station stays connected, the CSMS retries a failed push after 30 seconds, 2 minutes and 10 minutes, then waits for the next trigger. At every boot the CSMS forgets what the station showed and sends every slot again.
 
-### The editor
+### The Editor
 
 Operators edit templates in **Settings -> Integrations & Features -> Messages**. The page is a two-pane editor:
 
@@ -101,7 +101,7 @@ The same tab surfaces these system-wide settings:
 - `stationMessage.charging.refreshSeconds` - how often the Charging slot is re-rendered while a transaction is active. Lower values increase OCPP traffic.
 - `stationMessage.language` - the default **Display Language** of the station screens (default `en`). It picks the template language and formats prices, numbers, the tax rate, times, and the elapsed time. A site can override it with **Station Display Language** on its Details tab, for operators that run sites in several languages. The currency and price display stay company-wide.
 
-### Prices and the tax note
+### Prices and the Tax Note
 
 Prices on station screens follow the company price display setting (Settings > Company Info > **Prices in the driver portal**). Drivers cannot override it on a station, because the screen is public. With **Including tax (gross)**, every unit price includes the tariff tax rate. EU operators set gross: the EU Price Indication Directive 98/6/EC and national rules such as the German PAngV require the gross price at the point of sale. Unit prices show 2 to 4 decimals, so a gross price such as `0.357` is not rounded. Session costs (`{{costFormatted}}`) always include tax.
 
@@ -126,7 +126,7 @@ It renders as `incl. 19% tax` or `excl. 19% tax`. The German default renders `in
 
 The preview renders a sample tariff (0.30 per kWh, 0.02 per minute, 0.10 per idle minute, 19% tax) in the company currency, the price display, and the template language, through the same code that renders station screens.
 
-### How EVtivity handles OCPP 1.6
+### How EVtivity Handles OCPP 1.6
 
 OCPP 1.6 has no `SetDisplayMessage`, so EVtivity falls back to vendor extensions where the hardware supports them.
 
@@ -137,6 +137,6 @@ In both cases you trade portability for vendor lock-in. Mixed fleets accept that
 
 ## Related
 
-- [Station Management](https://www.evtivity.com/docs/csms/stations) - station detail pages and connector state model.
+- [Stations](https://www.evtivity.com/docs/csms/stations) - station detail pages and connector state model.
 - [Charging Session Lifecycle](https://www.evtivity.com/docs/basics/station-lifecycle) - how the connector and chargingState fields evolve through a session.
 - [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging) - sibling feature that pushes `SetChargingProfile` instead of `SetDisplayMessage`.

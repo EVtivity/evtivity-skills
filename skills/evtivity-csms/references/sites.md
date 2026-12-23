@@ -89,9 +89,13 @@ List of all charging stations at this site with their online/offline status, sta
 
 ![Site stations tab](https://www.evtivity.com/screenshots/csms/site-stations-tab.png)
 
+### Layout
+
+See the site and its stations in 3D and 2D. See [Site Layout](https://www.evtivity.com/docs/csms/site-layout).
+
 ### Load Management
 
-Configure site-level power limits for dynamic load distribution. Set the maximum site power capacity, configure panels and circuits, and add unmanaged loads. The system distributes available power to active sessions based on the allocation strategy (equal share or priority-based). See [Load Management](https://www.evtivity.com/docs/csms/load-management) for details.
+Configure site-level power limits for dynamic load distribution. Add transformers, panels and circuits with their ratings, and add unmanaged loads. The site limit comes from the transformers, or from the top-level panels. The system distributes available power to active sessions based on the allocation strategy (**Equal Share**, **Priority Based** or **Departure Aware**). See [Load Management](https://www.evtivity.com/docs/csms/load-management) for details.
 
 ![Site load management tab](https://www.evtivity.com/screenshots/csms/site-load-management-tab.png)
 
@@ -115,7 +119,7 @@ Assign a pricing group to the site. All stations at this site inherit the assign
 
 ### Electricity Rates
 
-Record your wholesale cost of electricity for this site so the dashboard can report electricity cost and profit alongside revenue. Add one or more rate periods. Each period has a name, a rate in dollars per kWh, and an optional time restriction.
+Record your wholesale cost of electricity for this site so the dashboard can report electricity cost and profit alongside revenue. Add one or more rate periods. Each period has a name, a rate per kWh in the company currency, and an optional time restriction.
 
 Restriction types:
 
@@ -147,6 +151,8 @@ Sessions that ended before a site had rates, or outside every period before you 
 ### Reservations
 
 Available when reservations are enabled in settings. View and manage reservations across all stations at this site.
+
+The **Reservations** switch at the top of the tab allows or blocks new reservations at every station of the site. Turning it off keeps existing reservations. You need `sites:write` to change it.
 
 ![Site reservations tab](https://www.evtivity.com/screenshots/csms/site-reservations-tab.png)
 
@@ -205,10 +211,14 @@ The **Carbon Region** tab assigns the grid region (EPA eGRID subregion or Ember 
 
 Schedule maintenance windows for the site. During an active window, affected stations are set Inoperative via OCPP, station displays show a maintenance message, overlapping reservations are cancelled, and in-progress sessions can be gracefully stopped. See [Maintenance Mode](https://www.evtivity.com/docs/csms/maintenance) for details.
 
+The tab shows to users with `maintenance:read`. Creating, editing and cancelling events needs `maintenance:write`.
+
 ![Site maintenance tab](https://www.evtivity.com/screenshots/csms/site-maintenance.png)
 
 ### History
 
 Per-site audit trail. Every operator-initiated change to the site is recorded with the actor, the before/after state, and a timestamp.
+
+The tab shows to users with `audit:read`.
 
 ![Site history tab](https://www.evtivity.com/screenshots/csms/site-history-tab.png)

@@ -14,29 +14,29 @@ Use it for planned electrical work, firmware rollouts, software upgrades, networ
 
 ## How It Works
 
-1. **Create an event**
+1. **Create an Event**
 
-   From the Site Detail page Maintenance tab, click **Schedule Maintenance**. Choose **Now** for an immediate window or **Scheduled** with a future start time. Pick the end time and (optionally) a custom display message and reason.
+   From the Site Detail page Maintenance tab, click **Schedule Maintenance**. Choose **Now** for an immediate window or **Scheduled** with a future start time. Pick the end time. Under **Affected stations**, keep **All stations at this site** or select some. Under **Active sessions**, choose **Leave running** (the default) or **Stop gracefully**. You cannot change this choice later. A custom display message and a reason are optional. When sessions or reservations are affected, check **I understand and want to proceed**.
 
-2. **Worker activates the window**
+2. **Worker Activates the Window**
 
-   The `maintenance-scheduler` cron job runs every minute. When a scheduled event's start time arrives, the worker transitions the row to `active` and runs the activation flow.
+   The `maintenance-scheduler` cron job runs every minute. When a scheduled event's start time arrives, the CSMS starts the window.
 
-3. **Stations are taken offline**
+3. **Stations Are Taken Offline**
 
-   The system sends OCPP `ChangeAvailability(Inoperative)` to every affected station, pushes the rendered maintenance message to slot 9005 of the station display, and broadcasts an SSE event so the dashboard updates.
+   The system sends OCPP `ChangeAvailability(Inoperative)` to every affected station, pushes the rendered maintenance message to slot 9005 of the station display, and updates the dashboard.
 
-4. **Overlapping reservations are cancelled**
+4. **Overlapping Reservations Are Cancelled**
 
-   Every reservation whose window overlaps the maintenance window is cancelled with no fee. Drivers are notified by `reservation.CancelledForMaintenance`.
+   Every reservation at an affected station that overlaps the maintenance window is cancelled with no fee. Drivers are notified by `reservation.CancelledForMaintenance`.
 
-5. **Active sessions are handled**
+5. **Active Sessions Are Handled**
 
    If the policy is **Stop gracefully**, the system sends `RequestStopTransaction` for every active charging session on the affected stations and dispatches the `maintenance.SessionStopped` notification to each driver. With the **Leave running** policy, in-progress sessions continue uninterrupted.
 
-6. **Window ends automatically**
+6. **Window Ends Automatically**
 
-   When `planned_end_at` passes, the worker transitions the event to `completed`, sends `ChangeAvailability(Operative)` to every affected station except disabled ones, and clears the maintenance display slot. Cancel an event manually before the end time to terminate the window early. **End now** on the event ends an active window.
+   When the end time passes, the CSMS sets the event to `completed`, sends `ChangeAvailability(Operative)` to every affected station except disabled ones, and clears the maintenance display slot. Cancel an event manually before the end time to terminate the window early. **End now** on the event ends an active window.
 
 ## Rollout in the Background
 
@@ -108,7 +108,7 @@ Every active and scheduled event card on the Site Detail Maintenance tab has an 
 
 Add-station picks come from a fixed-height scrollable list with the same search box and status filter the create form uses, including Online/Offline, Charging, and reservation badges per station.
 
-When the event was created with **All stations at this site** scope, the first add or remove materialises the explicit current list so any stations added to the site later won't be auto-pulled into the existing window. Removing the last remaining station is refused; cancel the event from the same card instead.
+When the event was created with **All stations at this site** scope, the first add or remove saves the list of stations the site has at that moment. Stations you add to the site later do not join the window. Removing the last remaining station is refused; cancel the event from the same card instead.
 
 When a scheduled event's window is changed (start time, end time, or both), drivers with reservations that now fall inside the new window are notified and cancelled immediately, not at activation. The `reservation.CancelledForMaintenance` notification fires at edit time so drivers can re-book before they show up to a closed site.
 
@@ -120,11 +120,11 @@ Maintenance mode only affects new transactions. The OCPP WebSocket connection to
 
 The reservation create endpoints (operator and driver portal) call the maintenance check helper before any other validation. Attempting to reserve any EVSE during a scheduled or active maintenance window returns `409 RESERVATION_DURING_MAINTENANCE` with the conflicting event ID and window in the response body, so the UI can show the driver exactly when the site reopens.
 
-Defense in depth: the same check is applied to fleet bulk reservations, the operator reservation reassign flow, and OCPI `START_SESSION` / `RESERVE_NOW` commands received from external eMSP partners. Partners receive a `REJECTED` command result when the target station is under maintenance.
+The same check applies to fleet bulk reservations, the operator reservation reassign flow, and OCPI `START_SESSION` / `RESERVE_NOW` commands received from external eMSP partners. Partners receive a `REJECTED` command result when the target station is under maintenance.
 
 ## Portal Behavior
 
-When a driver views a station whose site has an active maintenance window, the portal shows a "Site under maintenance" banner with the expected end time (in the viewer's local timezone) and disables the start-charging buttons. The OCPI location transformer marks only the actually-affected stations as `INOPERATIVE`, so partner networks reflect per-station maintenance scope correctly when an event targets a subset of a site.
+When a driver views a station that an active maintenance window covers, the portal shows a "Site under maintenance" banner with the expected end time (in the viewer's local timezone) and disables the start-charging buttons. The OCPI location transformer marks only the actually-affected stations as `INOPERATIVE`, so partner networks reflect per-station maintenance scope correctly when an event targets a subset of a site.
 
 ## Maintenance vs Station Disable
 

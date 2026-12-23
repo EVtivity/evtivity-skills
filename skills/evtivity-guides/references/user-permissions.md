@@ -95,8 +95,6 @@ The API checks the same permissions.
 3. Check or uncheck individual permissions.
 4. Click **Save**.
 
-![User detail](https://www.evtivity.com/screenshots/csms/user-detail.png)
-
 Users cannot edit their own permissions. Another user with the `users:write` permission can change them, but only within the permissions it holds itself (see [Manage Other Users](https://www.evtivity.com/docs/csms/site-access#manage-other-users)).
 
 Operators can manage their SMS notification preferences from the **Notifications** tab of their [Profile](https://www.evtivity.com/docs/csms/profile).
