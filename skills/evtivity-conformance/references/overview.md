@@ -77,16 +77,16 @@ A CSMS test case is not applicable when it needs a feature EVtivity does not inc
 1. Open **Settings** in the CSMS sidebar and select the **Conformance** tab.
 2. In **System Under Test**, choose **CSMS** or **Charging Station Simulator**.
 3. Choose **OCPP 2.1**, **OCPP 2.0.1**, **OCPP 1.6**, or **Run All Tests**.
-4. Click **Run Tests**. The worker runs the suite and the run list updates in real time.
+4. Click **Run Tests**, read the warning and confirm. The worker runs the suite and the run list updates in real time.
 5. Click a run to see the per-module breakdown and the expected and actual result of every step.
 
 ![Settings Conformance tab](https://www.evtivity.com/screenshots/csms/conformance.png)
 
-The dashboard runs the CSMS suites without a TLS server URL or an OCSP responder. Tests that need either one report the affected steps as skipped. Use the command line for a full CSMS run. A charging station run needs no running CSMS: the worker starts its own test servers and simulator stations. See [Conformance Testing](https://www.evtivity.com/docs/csms/conformance-testing) for the dashboard pages.
+The dashboard runs the CSMS suites without a TLS server URL. Tests that need one report the affected steps as skipped. The OCSP tests run while `OCTT_OCSP_RESPONDER_URL` is set on the worker, as in Docker Compose. Use the command line for a full CSMS run. A charging station run needs no running CSMS: the worker starts its own test servers and simulator stations. See [Conformance Testing](https://www.evtivity.com/docs/csms/conformance-testing) for the dashboard pages.
 
 ## Run CSMS tests from the command line
 
-Run these commands from the CSMS repository root. The runner reads `DATABASE_URL` from `.env` and needs the OCPP server, API, and database running.
+Run these commands from the CSMS repository root, after `npm install`. The runner needs the OCPP server, API, and database running. The `npm run` commands read `DATABASE_URL` from `.env`. The `npx` commands read it from your shell, and use port 5433 without it.
 
 ```bash
 # All CSMS tests, every version
@@ -117,7 +117,11 @@ npx tsx packages/octt/src/cli.ts --server ws://localhost:7103 --version ocpp2.1 
 | `--api-url` | `http://localhost:7102` | REST API URL used to trigger CSMS-initiated commands |
 | `--password` | none | Basic Auth password for the test stations |
 
-When the OCSP responder runs on a private host such as `host.docker.internal`, add that host to the CSMS setting `pnc.ocsp.allowedPrivateHosts`. The runner installs a test MO root certificate for the run and removes it at the end.
+The runner starts the OCSP responder on your machine. For the run, it allows the responder's host in the CSMS setting `pnc.ocsp.allowedPrivateHosts` and installs a test MO root certificate. It undoes both at the end. With Docker Engine on Linux, containers do not know the name `host.docker.internal`. Use the gateway address of the Docker network instead, for example `http://172.19.0.1:8090/ocsp`. This command prints the address:
+
+```bash
+docker network inspect evtivity_default -f '{{(index .IPAM.Config 0).Gateway}}'
+```
 
 ## Run charging station tests from the command line
 

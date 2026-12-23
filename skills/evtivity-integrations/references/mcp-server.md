@@ -53,7 +53,7 @@ The official MCP TypeScript client (`@modelcontextprotocol/client` 2.3.1) is tes
    - The permissions of the data the client should read, such as `stations:read` and `sessions:read`.
 3. Configure your MCP client with the endpoint URL and the header `Authorization: Bearer <API key>`. The format of the client configuration depends on the client.
 
-A key never exceeds the permissions and site access of the user who created it. Every tool call runs as that user, so the user's permissions and site access apply to each call. See [API Keys](https://www.evtivity.com/docs/csms/settings#api-keys).
+A key never exceeds the permissions and site access of the user who created it. Every tool call runs as that user, so the user's permissions and site access apply to each call. See [API Keys](https://www.evtivity.com/docs/csms/settings-security#api-keys).
 
 ## Authentication
 

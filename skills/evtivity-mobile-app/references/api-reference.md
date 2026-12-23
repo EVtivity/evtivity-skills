@@ -27,7 +27,7 @@ During device attestation (on sensitive auth endpoints such as login, register, 
 
 - `X-Attest-Platform: ios | android`
 - `X-Attest-Challenge: <nonce>` - the single-use nonce from the challenge endpoint.
-- `X-Device-Attestation: <token>` - the signed Apple App Attest assertion (iOS) or Google Play Integrity token (Android). iOS also sends `X-Attest-KeyId`.
+- `X-Device-Attestation: <token>` - the signed Apple App Attest assertion (iOS) or Google Play Integrity token (Android).
 
 `X-Client: mobile` is client-supplied and therefore spoofable. With attestation enabled, the signed attestation token is the hard control; with it disabled, the login rate limit is the control for every client.
 
@@ -110,9 +110,9 @@ Reference: [Portal Tokens](https://www.evtivity.com/api-reference/portal-tokens)
 
 ## Support
 
-What it powers: the Support tab and the case chat.
+What it powers: the support screens, opened from Home and Account, and the case chat.
 
-- List and create support cases, post messages, and upload and download attachments.
+- List and create support cases, and post messages. The API also has attachment routes, which the app does not use.
 - `POST /v1/portal/support-cases` takes an optional `aiConsent` (`decision` `granted` or `declined`, `noticeVersion`, `language`), sent only after the driver chose. An outdated `noticeVersion` answers 409 `DRIVER_AI_NOTICE_OUTDATED`: the app loads the features again and shows the new notice. Without `aiConsent` the case goes to the support team.
 - `POST /v1/portal/support-cases/:id/ai-feedback` with `{ satisfied }` answers the question under the automatic answer: `true` resolves the case, `false` sends it to the support team. It answers 409 `SUPPORT_CASE_AI_NOT_AWAITING_FEEDBACK` when the case no longer waits for feedback, and 404 for a case of another driver.
 
@@ -129,7 +129,7 @@ Reference: [Portal Notifications](https://www.evtivity.com/api-reference/portal-
 
 ## Real-time updates
 
-What it powers: live updates such as an operator reply appearing in a support chat.
+The app does not use this stream. It polls instead (the support chat every 4 seconds). The web portal uses it.
 
 - A Server-Sent Events stream of driver-scoped events.
 

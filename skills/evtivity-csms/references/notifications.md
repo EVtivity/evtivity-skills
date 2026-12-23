@@ -16,27 +16,28 @@ Driver events are notifications sent to drivers about their sessions, account, p
 
 The **Driver Events** tab groups them:
 
-- **Sessions**: `session.Started`, `session.Updated`, `session.Completed`, `session.Faulted`, `session.PaymentReceived`, `session.IdlingStarted`, `session.Receipt`
+- **Sessions**: `session.Started`, `session.Updated`, `session.Completed`, `session.Faulted`, `session.PaymentReceived`, `session.IdlingStarted`, `session.Receipt`, `session.AutochargeStarted`
 - **Driver Account**: `driver.Welcome`, `driver.ForgotPassword`, `driver.PasswordChanged`, `driver.AccountVerification`, `driver.MfaDisabled`, `driver.PortalInvite`, `driver.RegistrationAttempt`
 - **Payments**: `payment.Complete`, `payment.Refunded`, `payment.FeeRefunded`, `payment.PreAuthFailed`, `payment.CaptureFailed`, `payment.MissingPaymentMethod`, `payment.AccountCreditLimit`
-- **Reservations**: `reservation.Created`, `reservation.Cancelled`, `reservation.CancelledForMaintenance`, `reservation.Expiring`, `reservation.Expired`, `reservation.StationFaulted`
+- **Reservations**: `reservation.Created`, `reservation.Cancelled`, `reservation.CancelledForMaintenance`, `reservation.Expiring`, `reservation.Expired`, `reservation.StationFaulted`, `reservation.TakenByOther`
 - **Invoice Events**: `invoice.Sent`, `invoice.CreditNote`, `invoice.MemberInvoice`, `invoice.MemberCreditNote`, `invoice.MemberOverdue`
 - **Support Cases**: `supportCase.Created`, `supportCase.OperatorReply`, `supportCase.Resolved`, `supportCase.AiAnswered`
 - **Multi-Factor Auth**: `mfa.VerificationCode`
-- **Tokens**: `token.Added`, `token.Removed`, `token.Deactivated`, `token.Reactivated`
+- **Tokens**: `token.Added`, `token.Removed`, `token.Deactivated`, `token.Reactivated`, `token.FleetCardAssigned`, `token.FleetCardTakenBack`, `token.MonthlyLimitReached`
 - **Maintenance**: `maintenance.SessionStopped`
 - **Station Watch**: `watch.StationAvailable`
+- **Fleet Billing**: `fleet.AccountBillingChanged`, `fleet.InvitationExistingDriver`
 - **Prepaid Cards**: `prepaid.LowCredit`, `prepaid.CreditExhausted` (see [Prepaid Cards](https://www.evtivity.com/docs/csms/tokens#prepaid-cards))
 
 `supportCase.AiAnswered` goes out when the [driver AI support](https://www.evtivity.com/docs/csms/support-cases#driver-ai-support) stores its automatic answer to a case. It has email and SMS templates. The push notification uses the SMS text.
 
 `session.IdlingStarted` goes out once per idle period, when the EV has been idle for at least 60 seconds, on OCPP 1.6 and 2.1 alike. A shorter pause, such as an EV that reports full and ends the session a moment later, sends no idling notification. Idle fees follow the idling grace period in Settings.
 
-These event types are always on, because drivers need them to get into their account, to receive their invoices, to learn of a session an Autocharge vehicle started on their account, or to learn of a security change they may not have made: `driver.ForgotPassword`, `driver.AccountVerification`, `driver.PortalInvite`, `driver.RegistrationAttempt`, `driver.PasswordChanged`, `driver.MfaDisabled`, `mfa.VerificationCode`, `invoice.MemberInvoice`, `invoice.MemberCreditNote`, `invoice.MemberOverdue` and `session.AutochargeStarted`. Their switch is locked on, and they are sent even when the driver turned a channel off. The API refuses to turn one off with the error code `NOTIFICATION_EVENT_REQUIRED`.
+These event types are always on, because drivers need them to get into their account, to receive their invoices, to learn of a session an Autocharge vehicle started on their account, or to learn of a security change they may not have made: `driver.ForgotPassword`, `driver.AccountVerification`, `driver.PortalInvite`, `driver.RegistrationAttempt`, `driver.PasswordChanged`, `driver.MfaDisabled`, `mfa.VerificationCode`, `invoice.MemberInvoice`, `invoice.MemberCreditNote`, `invoice.MemberOverdue`, `fleet.InvitationExistingDriver` and `session.AutochargeStarted`. Their switch is locked on, and they are sent even when the driver turned a channel off. The API refuses to turn one off with the error code `NOTIFICATION_EVENT_REQUIRED`.
 
 `driver.ForgotPassword`, `driver.AccountVerification` and `driver.RegistrationAttempt` go by email only, so a password reset link never goes to a phone number.
 
-The three member invoice events go to the driver when a fleet invoices each member (see [Member Invoices](https://www.evtivity.com/docs/csms/fleets#member-invoices)):
+The three member invoice events go to the driver when a fleet invoices each member (see [Member Invoices](https://www.evtivity.com/docs/csms/fleet-invoices#member-invoices)):
 
 - **Member Invoice Issued** (`invoice.MemberInvoice`): a member invoice is issued or sent again.
 - **Member Credit Note Issued** (`invoice.MemberCreditNote`): a member invoice is credited.
@@ -73,13 +74,13 @@ Changing the card needs the `notifications:write` permission and access to every
 6. Click **Save** to store the custom template.
 7. Click **Reset Template** to revert to the default file-based template.
 
-**Preview Template** needs only the `notifications:read` permission. Saving and resetting a template need `notifications:write`.
+**Preview Template** needs only the `notifications:read` permission. Saving and resetting a template need `notifications:write` and access to all sites. Security templates also need `settings.system:write`.
 
 SMS texts, push messages and email subjects are plain text: variables are inserted as is, without HTML escaping, so a link or an apostrophe arrives unchanged. Email bodies escape variables as HTML.
 
 Dates in a notification use the recipient's time zone. An operator's profile accepts only a valid time zone. A recipient without one gets the system time zone.
 
-Template variables use Handlebars syntax (e.g., `{{firstName}}`, `{{stationId}}`, `{{costFormatted}}`). Available variables are shown in the click-to-insert panel and vary by event type. Money variables such as `costFormatted` and `amountFormatted` are formatted in the recipient's language and the record's currency. See [Notifications](https://www.evtivity.com/docs/guides/notifications) for the full list.
+Template variables use Handlebars syntax (e.g., `{{firstName}}`, `{{stationId}}`, `{{costFormatted}}`). Available variables are shown in the click-to-insert panel and vary by event type. Money variables such as `costFormatted` and `amountFormatted` are formatted in the recipient's language and the record's currency. See [Notifications](https://www.evtivity.com/docs/csms/notification-templates) for the full list.
 
 ## System Events
 
@@ -87,18 +88,22 @@ System events are notifications sent to operators and site hosts. They are alway
 
 The **System Events** tab groups them:
 
-- **Operator Events**: `operator.UserCreated`, `operator.ForgotPassword`, `operator.PasswordChanged`
-- **Support Cases**: `supportCase.NewCaseFromDriver`, `supportCase.DriverReply`
+- **Operator Events**: `operator.UserCreated`, `operator.FleetManagerInvite`, `operator.ForgotPassword`, `operator.PasswordChanged`
+- **Support Cases**: `supportCase.NewCaseFromDriver`, `supportCase.DriverReply`, `supportCase.DriverClosed`
 - **Session Alerts**: `session.EndRequestFailed`
 - **Site Hosts**: `site.PayoutOnboarding` (email only)
-- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.InvoiceRunFailed`
+- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.InvoiceRunFailed`, `fleet.BillingTaxIdChanged`
 - **Fleet Invitations**: `fleet.InvitationNewDriver`, `fleet.InvitationAccepted`, `fleet.InvitationDeclined`, `fleet.InvitationExpired`
 - **Load Management Alerts**: `loadManagement.StationHeldCharging`
+- **Payment Terminal Alerts**: `paymentTerminal.Offline`
+- **Fleet Manager Notices**: `fleet.ManagerCreditLimitWarning`, `fleet.ManagerCreditLimitReached`, `fleet.ManagerInvoiceIssued`
+- **Fleet Departure Alerts**: `fleet.DepartureAtRisk`, `fleet.DepartureMissed`, `fleet.DepotRequestsRefused`
+- **Account Security**: the `security.*` events, such as a new second factor or a changed password
 - **Local Controller Alerts**: `localController.Offline`, `localController.Online`, `localController.CertificateExpiring`, `localController.Unregistered`
 - **Fleet Invoices**: `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` (email only)
-- **AI**: `ai.ProposalDigest` (email only)
+- **AI**: `ai.ProposalDigest`, `ai.ProviderQuotaExceeded`, `ai.BudgetWarning`, `ai.BudgetExhausted` (email only)
 
-The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amount on account reaches the warning percent of the fleet's credit limit (`fleet.CreditLimitWarning`) or the limit (`fleet.CreditLimitReached`), each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleets#credit-limit). `fleet.UsageLimitWarning` and `fleet.UsageLimitReached` go to the fleet's fleet users with `payments:read` and to every active operator with `fleets:write` when a usage limit nears or is reached. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleets#usage-alerts).
+The **Fleet Billing Alerts** go to a fleet's billing contacts when the open amount on account reaches the warning percent of the fleet's credit limit (`fleet.CreditLimitWarning`) or the limit (`fleet.CreditLimitReached`), each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit). `fleet.UsageLimitWarning` and `fleet.UsageLimitReached` go to the fleet's fleet users with `payments:read` and to every active operator with `fleets:write` when a usage limit nears or is reached. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleet-limits#usage-alerts).
 
 The **Fleet Invitations** events go to the sender of an invitation when the driver accepts, declines or lets it expire. `fleet.InvitationNewDriver` goes to an invited address without a driver account, with a link to create one. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver).
 
@@ -106,15 +111,15 @@ The **Fleet Invitations** events go to the sender of an invitation when the driv
 
 The **Local Controller Alerts** go to every active user with the `stations:write` permission and access to the controller's site: when a Local Controller goes offline and comes back, when its server certificate nears expiry, and when an unregistered station reports itself as a controller. See [Email Notifications](https://www.evtivity.com/docs/csms/local-controller-offline#email-notifications).
 
-The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleets#fleet-invoice).
+The **Fleet Invoices** emails go to a fleet's billing contacts with the PDF attached: `invoice.FleetInvoice` when a fleet invoice is issued or sent again, `invoice.FleetCreditNote` when it is credited. See [Fleet Invoice](https://www.evtivity.com/docs/csms/fleet-invoices#fleet-invoice).
 
-`fleet.InvoiceRunFailed` goes to every active operator with the `invoices:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleets#monthly-run).
+`fleet.InvoiceRunFailed`, `fleet.BillingTaxIdChanged` goes to every active operator with the `invoices:write` permission once per month and lists the fleets the monthly run could not invoice or email. `invoice.FleetOverdue` reminds the billing contacts once, with the PDF attached, when an issued fleet invoice passes its due date unpaid. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-invoices#monthly-run).
 
 The **Session End Failed** alert, in the **Session Alerts** group, goes to every active operator with the `sessions:write` permission and access to the session's site when the CSMS gives up ending a session after repeated failed end requests. It names the session and the station, so you can search the session ID on the Sessions page and bill the session. See [Billing a Session the CSMS Could Not End](https://www.evtivity.com/docs/csms/sessions#billing-a-session-the-csms-could-not-end). Each operator receives it in their language and time zone, and the SMS opt-out on their Profile page applies.
 
-The **AI Insight Action Digest** (`ai.ProposalDigest`), in the **AI** group, is the exception to always on: it goes only to active users with the `aiInsights:write` permission who turned on **AI insight action digest email** in their Profile. It goes out once a day while insight actions from background workers wait for a decision at their sites, with the counts per job, the site names, and a link to AI Insights filtered to pending actions. See [Daily Digest Email](https://www.evtivity.com/docs/csms/ai-insights#daily-digest-email).
+The **AI Insight Action Digest** (`ai.ProposalDigest`), in the **AI** group, is the exception to always on: it goes only to active users with the `aiInsights:write` permission who turned on **AI insight action digest email** in their Profile. It goes out once a day while insight actions from background workers wait for a decision at their sites, with the counts per job, the site names, and a link to AI Insights filtered to pending actions. See [Daily Digest Email](https://www.evtivity.com/docs/csms/ai-insight-actions#daily-digest-email).
 
-Three more events in the **AI** group go to active users with the `settings.ai:write` permission and access to every site. See [AI Alerts](https://www.evtivity.com/docs/csms/settings#ai-alerts).
+Three more events in the **AI** group go to active users with the `settings.ai:write` permission and access to every site. See [AI Alerts](https://www.evtivity.com/docs/csms/settings-ai#ai-alerts).
 
 - **AI Provider Out of Credit or Quota** (`ai.ProviderQuotaExceeded`): an AI provider refused a request because its account is out of credit or over its quota. Sent when the alert starts, then at most once a day while it lasts.
 - **AI Budget Warning** (`ai.BudgetWarning`): the company or a site reached the warning percent of its monthly token budget. Sent once per budget and month.
@@ -183,7 +188,7 @@ The dispatcher writes a row for every dispatch attempt, including the ones it ha
 
 ## Email Wrapper Template
 
-All outgoing emails are wrapped in a configurable HTML layout. Edit the wrapper in **Settings > Notification > Email Layout**. The wrapper uses two placeholders:
+All outgoing emails are wrapped in a configurable HTML layout. Edit the wrapper in **Settings > Notification > Email Layout**. The wrapper uses two placeholders, and the company variables work too:
 
 - `{{{content}}}` - The email body (triple braces for unescaped HTML).
 - `{{companyName}}` - Your company name from settings.
@@ -208,7 +213,7 @@ When a driver tries to turn off a mandatory channel, the API refuses with `400 N
 
 ## Operator Notification Preferences
 
-Operators can opt out of SMS notifications from their Profile page. The `smsEnabled` preference defaults to true (opt-out model). Operators must set their phone number in Profile to receive SMS notifications.
+Operators can opt out of SMS notifications from their Profile page. The `smsEnabled` preference defaults to true (opt-out model). Operators must set their phone number in Profile to receive SMS notifications. MFA codes always go out by SMS, whatever this preference says.
 
 ## Template Resolution
 

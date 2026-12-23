@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/configuration/environment-variables
 
 All environment variables for EVtivity CSMS, organized by service.
 
-Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it generates the secrets on the first start. For services you start on your machine, copy `.env.example` to `.env`. The defaults work for local development. Production deployments require you to set secrets and URLs explicitly.
+Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it generates the secrets on the first start. For services you start on your machine, run `npm run dev:infra`. It creates `.env` from `.env.example` and fills in the secrets. Production deployments require you to set secrets and URLs explicitly.
 
 When adding a new environment variable, update all 5 locations: Zod config schema, `.env.example`, `docker-compose.yml`, Helm `values.yaml`, and Helm `configmap.yaml`.
 
@@ -25,7 +25,7 @@ When adding a new environment variable, update all 5 locations: Zod config schem
 |---|---|---|
 | `DATABASE_URL` | `postgres://evtivity:evtivity@localhost:5433/evtivity` | PostgreSQL connection string |
 | `DB_POOL_MAX` | `20` | Connections each process pools (api, ocpp, ocpi, worker; the simulator defaults to `10`). Keep the sum over all processes below the PostgreSQL `max_connections` (docker-compose sets `200`). The OCPP server authenticates at most half its pool of station connections at once. |
-| `REDIS_URL` | `redis://localhost:6379` | Redis connection string for pub/sub, queues, and caching. In Docker Compose, Helm, and AWS each service connects as its own ACL user (`redis://<user>:<password>@host:6379`) |
+| `REDIS_URL` | `redis://localhost:6379` | Redis connection string for pub/sub, queues, and caching. In Docker Compose, Helm, and AWS each service connects as its own ACL user (`redis://<user>:<password>@host:6379`). Docker Compose turns the Redis `default` user off, so programs on the host use `redis://admin:<REDIS_ADMIN_PASSWORD>@localhost:6379`. |
 | `REDIS_TLS_CA_PEM` | - | CA certificate (PEM) that signed the Redis server certificate, for a `rediss://` URL with a private CA. The Helm chart sets it when `redisTls.enabled` |
 | `REDIS_TLS_CA_FILE` | - | Path to that CA certificate, as an alternative to `REDIS_TLS_CA_PEM` |
 | `REDIS_ADMIN_PASSWORD` | - | Password of the development-only Redis `admin` user that host tools (`npm run dev:*`, `redis-cli`) sign in as. Optional for Docker Compose: generated on the first start and kept in the secrets volume. A value set here wins. See [Secrets](https://www.evtivity.com/docs/deployment/docker-compose#secrets). |
@@ -51,11 +51,11 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 
 | Variable | Default | Description |
 |---|---|---|
-| `API_PORT` | `7102` | HTTP port for the REST API. With Docker Compose it sets the host port, and the container listens on 7102. |
+| `API_PORT` | `7102` | HTTP port for the REST API. Required outside Docker Compose, Helm and AWS. With Docker Compose it sets the host port, and the container listens on 7102. |
 | `API_HOST` | `0.0.0.0` | Bind address |
 | `JWT_SECRET` | - | Secret for signing JWTs. Required outside Docker Compose. The API refuses to start with a value shorter than 32 characters or a published example value (except with `NODE_ENV=test`). Use a long random value, for example `openssl rand -hex 32`. Docker Compose generates it on the first start and keeps it in the secrets volume. A value set here wins. |
-| `CORS_ORIGIN` | `*` | Allowed CORS origins, comma-separated. `local` allows private network and same-origin requests and refuses others with 403. A listed origin gets the CORS headers. Any other origin gets the response without them, so the browser blocks the page from reading it. When the driver portal runs only at the **Driver Portal URL** of Settings > Company Info, add that origin here too. |
-| `SETTINGS_ENCRYPTION_KEY` | - | Any non-empty value. The AES-256-GCM key for sensitive settings is derived from it with scrypt. Use a long random value (32 characters or more). Required outside Docker Compose. The API refuses to start without it. Docker Compose generates it on the first start and keeps it in the secrets volume. A value set here must equal the stored key, or the services refuse to start. |
+| `CORS_ORIGIN` | `*` | Allowed CORS origins, comma-separated. With `NODE_ENV=production` the API does not start with `*`, so set it. `local` allows private network and same-origin requests and refuses others with 403. A listed origin gets the CORS headers. Any other origin gets the response without them, so the browser blocks the page from reading it. When the driver portal runs only at the **Driver Portal URL** of Settings > Company Info, add that origin here too. |
+| `SETTINGS_ENCRYPTION_KEY` | - | Any non-empty value. The AES-256-GCM key for sensitive settings is derived from it with scrypt. Use a long random value (32 characters or more). Required outside Docker Compose. The API, OCPP server, OCPI server and worker refuse to start without it. Docker Compose generates it on the first start and keeps it in the secrets volume. A value set here must equal the stored key, or the services refuse to start. |
 | `LOG_LEVEL` | `info` | Log verbosity: `trace`, `debug`, `info`, `warn`, `error`, `fatal` |
 | `NODE_ENV` | `production` | `development`, `production`, or `test`. The published API, OCPP, OCPI and worker images set `production`. Docker Compose sets `development`. Development settings such as the simulated payment provider need `development` or `test`. |
 | `RATE_LIMIT_MAX` | `3000` | Max requests per window for general endpoints |
@@ -67,10 +67,10 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `FLEET_INVITATION_FLEET_DAILY_LIMIT` | `100` | Fleet member invitations per fleet per 24 hours (1 to 100000) |
 | `METRICS_PORT` | `9091` | Prometheus metrics endpoint port |
 | `CSMS_URL` | `http://localhost:7100` | Public URL of the CSMS frontend |
-| `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal. Links that carry a one-time code (password reset, account activation, email verification, fleet invitations, payout onboarding), payment terminal receipt links, driver passkeys and System Information always use it. QR codes, payment return pages and the other portal links use **Driver Portal URL** of Settings > Company Info when it is set, else this value. See [Company Info](https://www.evtivity.com/docs/csms/settings#company-info). |
+| `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal. Links that carry a one-time code (password reset, account activation, email verification, fleet invitations, payout onboarding), payment terminal receipt links, driver passkeys and System Information always use it. QR codes, payment return pages and the other portal links use **Driver Portal URL** of Settings > Company Info when it is set, else this value. See [Company Info](https://www.evtivity.com/docs/csms/settings-company). |
 | `COOKIE_DOMAIN` | - | Domain for auth cookies. Set for cross-subdomain cookies. |
 | `TRUST_PROXY` | - | API and OCPI. Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the service. The service then takes the client address from their `X-Forwarded-For` (and the scheme from `X-Forwarded-Proto`), so rate limits, the guest charging limits per IP address, and audit and access logs see the real client behind a load balancer or ingress. Empty trusts no proxy, and behind a proxy the guest charging limits per IP address are then off. A hop count or `true` is refused at startup. Leave it empty when the ports are published directly, as in Docker Compose. |
-| `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/authentication#passkeys-and-security-keys). |
+| `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/multi-factor-authentication#passkeys-and-security-keys). |
 | `OCPP_STATION_TLS_URL` | - | Public `wss://` address of the OCPP TLS endpoint, without the station ID. Used when upgrading a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS (TLS + Basic Auth or Mutual TLS). Unset: those upgrades are refused. |
 
 ## Worker
@@ -102,6 +102,9 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `OCPP_TRUSTED_PROXY_CIDRS` | - | Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the OCPP server. From these peers the server takes the station address from `X-Forwarded-For` and TLS from `X-Forwarded-Proto`. Empty trusts no proxy: the socket peer counts as the client for the per-IP limits, so behind a proxy every station shares one address. A `/0` entry or a range that holds every IPv4 address is refused at startup. |
 | `OCPP_INSTANCE_ID` | - | Unique pod identifier for horizontal scaling. Typically set from pod name. |
 | `OCPP_WS_COMPRESSION` | `true` | WebSocket compression (permessage-deflate) on station connections. `false` turns it off. See [Compression](https://www.evtivity.com/docs/configuration/cellular-stations#compression). |
+| `OCPP_AUTH_MAX_CONCURRENT` | half of `DB_POOL_MAX` | Station password checks that run at once |
+| `OCPP_AUTH_MAX_QUEUED` | `1000` | Station connections that may wait for a password check. More get 503 with `Retry-After`. |
+| `OCPP_AUTH_MAX_WAIT_MS` | `10000` | Longest wait for a password check, in milliseconds. After it the station gets 503 with `Retry-After`. |
 
 ## OCPI Server
 
@@ -122,7 +125,7 @@ A standalone eMSP/CPO partner simulator for testing OCPI roaming.
 
 | Variable | Default | Description |
 |---|---|---|
-| `OCPI_SIM_PORT` | `7105` | HTTP port for the simulator |
+| `OCPI_SIM_PORT` | `3003` | HTTP port for the simulator. Docker Compose and the Helm chart set 7105 |
 | `OCPI_SIM_HOST` | `0.0.0.0` | Bind address |
 | `OCPI_SIM_BASE_URL` | `http://localhost:7105` | Public base URL the simulator advertises |
 | `OCPI_SIM_ROLE` | `emsp` | Simulator role: `emsp` or `cpo` |
@@ -144,6 +147,7 @@ Read by the API, OCPP server, and worker.
 | Variable | Default | Description |
 |---|---|---|
 | `PAYMENTS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows the test (simulated) payment provider, which moves no money. Docker Compose sets `true`. Required for demo data. Never enable it in production. See [Payment Providers](https://www.evtivity.com/docs/integrations/test-payment-provider). |
+| `PAYMENT_TERMINALS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows the simulated payment terminals, which move no money. Docker Compose sets `true`. Never enable it in production. |
 
 ## Load Management
 
@@ -151,7 +155,7 @@ Read by the API and worker.
 
 | Variable | Default | Description |
 |---|---|---|
-| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar). |
+| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar). |
 
 ## Integrations
 
@@ -173,7 +177,7 @@ The mail server has no environment variable. Set it under **Settings > Notificat
 | `CSS_STATION_SIMS` | `{}` | SIM card a simulated station reports in its BootNotification when the CSMS does not know it yet. A JSON object of station ID to `iccid` and optional `imsi`, each at most 20 characters, for example `{"CS-0001":{"iccid":"8988303000000000001"}}`. An invalid value stops the simulator at startup. Without an entry, a station reports the SIM the CSMS stores for it. |
 | `OCPP_SERVER_URL` | `ws://localhost:7103` | OCPP server URL the simulator connects to |
 | `OCPP_TLS_SERVER_URL` | `wss://localhost:8443` | TLS OCPP server URL for TLS + Basic Auth and Mutual TLS stations |
-| `TLS_REJECT_UNAUTHORIZED` | `false` | Enable TLS certificate validation. Set to `true` for CA-signed certificates. |
+| `TLS_REJECT_UNAUTHORIZED` | - | Simulated stations check the certificate of the OCPP server. `false` turns the check off, for example for a self-signed certificate. Docker Compose sets `false`. |
 | `CSS_CLIENT_CERT` | - | Path to client certificate file for Mutual TLS stations |
 | `CSS_CLIENT_KEY` | - | Path to client private key file |
 | `CSS_CA_CERT` | - | Path to CA certificate file |
@@ -189,6 +193,6 @@ The mail server has no environment variable. Set it under **Settings > Notificat
 | `PORTAL_PORT` | `7101` | Host port for the driver portal |
 | `VITE_CSMS_AUTO_LOGIN` | - | Set to a user email to auto-login to the CSMS in development |
 | `VITE_PORTAL_AUTO_LOGIN` | - | Set to a driver email to auto-login to the portal in development |
-| `STORAGE_IMG_SRC` | (empty) | Space-separated origins (`scheme://host[:port]`, optional `*.` wildcard) added to the CSP `img-src` of the CSMS and portal containers, for images stored with an S3-compatible provider. Any other value stops the container. Amazon S3 needs nothing here. Helm: `storage.imgSrc`. AWS CDK: `storage.imgSrc`. See [Storage](https://www.evtivity.com/docs/csms/settings#storage). |
+| `STORAGE_IMG_SRC` | (empty) | Space-separated origins (`scheme://host[:port]`, optional `*.` wildcard) added to the CSP `img-src` of the CSMS and portal containers, for images stored with an S3-compatible provider. Any other value stops the container. Amazon S3 needs nothing here. Helm: `storage.imgSrc`. AWS CDK: `storage.imgSrc`. See [Storage](https://www.evtivity.com/docs/csms/settings-storage). |
 
 Frontend variables must be prefixed with `VITE_` to be exposed to the browser bundle.

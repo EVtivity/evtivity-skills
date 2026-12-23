@@ -26,7 +26,7 @@ Some OCPP 2.1 stations show a QR code on their display that changes over time in
 
 When a driver scans a dynamic QR code, the portal opens `/qr/...` and checks the password:
 
-- **Valid code**: the portal continues to the landing page of that connector, the same page a static QR code opens. With **Hold EVSE After QR Scan** on (the default), the station also shows that the scan worked and keeps local users off that EVSE for the hold time (default 180 seconds) or until the session starts. See [Dynamic QR Codes](https://www.evtivity.com/docs/csms/settings#dynamic-qr-codes).
+- **Valid code**: the portal continues to the landing page of that connector, the same page a static QR code opens. With **Hold EVSE After QR Scan** on (the default), the station also shows that the scan worked and keeps local users off that EVSE for the hold time (default 180 seconds) or until the session starts. See [Dynamic QR Codes](https://www.evtivity.com/docs/csms/settings-payments#dynamic-qr-codes).
 - **Expired or invalid code**: the portal shows **QR Code Not Valid** and does not start a session. Scan the QR code shown on the station again.
 
 A valid scan gives the browser a scan token for that connector, valid for 10 minutes. At a station with dynamic QR codes, a guest start needs it: a printed or bookmarked `/charge/...` link, or a start more than 10 minutes after the scan, is refused with "Scan the QR code shown on the charger to start charging." (`QR_SCAN_REQUIRED`). Scan the code on the charger again.
@@ -90,7 +90,7 @@ When the tariff requires payment:
 1. Tap **Pay with card** on the guest landing page.
 2. The **Guest Checkout** page opens with the card form of the operator's payment provider (Stripe or Adyen). Card data goes straight to the provider.
 3. Enter your credit or debit card number, expiration date, and CVC.
-4. Optionally enter your email address in **Email (for receipt)** to receive a receipt.
+4. Enter your email address in **Email (for receipt)**. It is required.
 5. The pre-authorization amount is displayed above the button: "A hold of ... will be placed on your card. You will only be charged for the energy used."
 6. Tap **Start Charging** to authorize the hold and begin the session.
 
@@ -151,7 +151,8 @@ The page shows:
 
 | Status              | Meaning                                                |
 |---------------------|--------------------------------------------------------|
-| Waiting for charger | Command sent to station, waiting for transaction to begin |
+| Waiting for payment | Payment not confirmed yet |
+| Starting charger... | Command sent to station, waiting for transaction to begin |
 | Charging            | Active energy delivery                                 |
 | Idle                | EV is connected but not drawing power                  |
 | Completed           | Session ended normally                                 |
@@ -166,10 +167,10 @@ Each guest session has a 15-minute token that starts when you initiate the sessi
 
 ## Receipt
 
-If you provided an email address during checkout, a receipt is sent to that email when the session completes. The receipt includes:
+After a paid session, a receipt is sent to the email address you entered at checkout. The receipt includes:
 
-- Station ID and location
-- Energy delivered (kWh)
+- Transaction ID
+- Energy delivered (Wh)
 - Session duration
 - Total cost, labeled "incl. tax" when the tariff has tax
 - Start and end timestamps

@@ -56,7 +56,7 @@ Station vendors report 20 to 150 MB a month for AC stations and 200 MB to 2 GB f
 | Energy register without phases | true | false | Not in OCPP 1.6 | `SampledDataCtrlr.RegisterValuesWithoutPhases` |
 | Idle readings only while idle | true | false | Not in OCPP 1.6 | `AlignedDataCtrlr.SendDuringIdle` |
 
-The first nine rows are plan settings in the CSMS, sent at every boot. A DC station gets the DC rows (see [AC and DC stations](https://www.evtivity.com/docs/configuration/data-usage-defaults#ac-and-dc-stations)). The others are in the plan's configuration templates. See [Data Usage Defaults](https://www.evtivity.com/docs/configuration/data-usage-defaults#plan-settings) for the setting keys.
+The first nine rows are plan settings in the CSMS. It sends the first eight at every boot and uses the ninth, the CSMS ping interval, itself. A DC station gets the DC rows (see [AC and DC stations](https://www.evtivity.com/docs/configuration/data-usage-defaults#ac-and-dc-stations)). The others are in the plan's configuration templates. See [Data Usage Defaults](https://www.evtivity.com/docs/configuration/data-usage-defaults#plan-settings) for the setting keys.
 
 ## Why These Values
 

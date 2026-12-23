@@ -16,6 +16,8 @@ A development build loads JavaScript from Metro on your computer. The device nee
    npx expo run:android
    ```
 
+   The command that sets `JAVA_HOME` works on macOS only. On Linux or Windows, set `JAVA_HOME` to the folder of your JDK 17.
+
 3. Map the phone's `localhost:8081` to your computer's Metro so the app can reach the bundler:
 
    ```bash

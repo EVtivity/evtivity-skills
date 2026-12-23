@@ -41,7 +41,7 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Make station QR codes open the operator's mobile app | Settings > Company Info > Driver Portal URL as the https base address (a public domain), plus the deployment settings `mobile.app.iosAppIds` and `mobile.app.androidAppLinks` (Helm `appSettings.mobile.app.*`, CDK `mobileAppLinks`) and the domain in each app brand; an http LAN address always opens the browser | evtivity-csms skill, Settings page; evtivity-mobile-app skill, white-labeling page |
 | Script against the API | API key from the dashboard, sent as Bearer | `references/authentication.md` |
 | Restrict what a user can do | Custom role from `resource:action` permissions | `references/authentication.md` |
-| Turn on MFA or reCAPTCHA | Settings > Security in the dashboard | `references/authentication.md` |
+| Turn on MFA or reCAPTCHA | Settings > Security in the dashboard | `references/multi-factor-authentication.md`, `references/authentication.md` |
 | Change the password rules or how long sessions last | Settings > Security > Passwords and Sessions | `references/authentication.md` |
 | Stations on TLS (profiles 2 and 3) | `OCPP_TLS_PORT`, `OCPP_TLS_CERT`, `OCPP_TLS_KEY`, `OCPP_TLS_CA` (or the `*_PEM` variants), `OCPP_STATION_TLS_URL` on the API | `references/ocpp-settings.md` |
 | Run several OCPP servers | `OCPP_INSTANCE_ID` per instance | `references/ocpp-settings.md` |
@@ -121,7 +121,8 @@ Confirm with the user before you change or rotate `SETTINGS_ENCRYPTION_KEY`, run
 
 Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
 
-- `references/authentication.md`: auth realms, cookies, API keys, RBAC, MFA, reCAPTCHA, CSRF, session lifetimes.
+- `references/authentication.md`: auth realms, cookies, API keys, RBAC, reCAPTCHA, CSRF, session lifetimes.
+- `references/multi-factor-authentication.md`: MFA methods, required MFA, recovery codes, passkeys.
 - `references/cellular-stations.md`: the recommended configuration for cellular stations and why (carrier NAT timeouts, pings, heartbeat, meter values, compression, TLS, modem power saving), picking the Cellular plan, the plan templates.
 - `references/data-retention.md`: every retention setting with its default and range, Settings > Data Retention, the AWS retention that stays in CDK, the prune jobs, database storage for large networks and chaos mode.
 - `references/data-usage-defaults.md`: the plan order (station, SIM, site, default), the values of both data plans with AC and DC charging readings, their OCPP 1.6 keys and 2.0.1 and 2.1 variables, what the boot push sends and what the templates set, message sizes, monthly data use per plan, OCPP version and AC or DC, reconnect and firmware costs.

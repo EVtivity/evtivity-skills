@@ -24,8 +24,8 @@ The plan runs inside the [Load Management](https://www.evtivity.com/docs/csms/lo
 1. Vehicles are planned by priority (1 lowest to 10 highest, 5 by default), highest first. When power is short, the lowest priority vehicle gets less first.
 2. Within one priority, the vehicle that leaves first is served first.
 3. Each vehicle charges in the cheapest periods of the site's [electricity rates](https://www.evtivity.com/docs/csms/sites#electricity-rates) before its departure. Among periods with the same price, the least loaded periods are used first, which keeps the site peak low. Without electricity rates, every period costs the same and only the departures and the peak decide.
-4. Each charging session gets its plan as an OCPP `TxProfile` (OCPP 2.1, 2.0.1 and 1.6) with the power for the coming hours. The plan is sent again every 15 minutes, so the charger always holds the next hours.
-5. The station limit that load management sends (`ChargingStationMaxProfile`) stays in force as the safety ceiling. A charger that refuses or ignores its schedule still stays within the breaker limits.
+4. Load management sends each station the power of the current 15-minute period of the plan as part of its own limit.
+5. The station limit that load management sends (`ChargingStationMaxProfile`) stays in force as the safety ceiling. A charger that refuses its limit is counted at its full rating.
 6. Every 10 seconds the CSMS measures the actual power and energy of each session. A session behind its plan, a battery that takes less power near full, a charger that draws more than its limit, a station that goes offline, a session that starts or ends, or a changed departure leads to a new plan.
 
 A plan that cannot meet every departure never exceeds a limit: vehicles get less energy, never more power.
@@ -134,7 +134,7 @@ While planning is off (**Fleet Charging** is off, or the site does not use the *
 |-------|---------|
 | Ready | The vehicle has the energy it needs. |
 | On Track | The plan meets the target before the finish buffer starts. |
-| At Risk | The plan meets the target only inside the finish buffer, a higher priority vehicle takes the power it needs, the charger does not follow its schedule, the charger refused its profile, the station is offline, or the vehicle is not plugged in and plugging it in now would no longer meet the target with the buffer. |
+| At Risk | The plan meets the target only inside the finish buffer, a higher priority vehicle takes the power it needs, the charger draws more than its limit, the station is offline, or the vehicle is not plugged in and plugging it in now would no longer meet the target with the buffer. |
 | Cannot Meet | The vehicle cannot reach its target by its departure, even with all the power of its path to itself at its maximum power. |
 | Waiting For Vehicle | The vehicle is not plugged in yet, and plugging it in now would still meet the target with the buffer. |
 
@@ -145,8 +145,7 @@ While planning is off (**Fleet Charging** is off, or the site does not use the *
 | Site Capacity | A panel, circuit or phase limit leaves too little power. |
 | Not Plugged In | The vehicle is not charging at the depot. |
 | Late Arrival | The vehicle plugged in too late for its target. |
-| Charger Not Following | The charger draws more than its limit. The CSMS lowers the station limit at once and plans around its measured draw. |
-| Profile Rejected | The charger refused its schedule. It follows only its station limit, and the CSMS tries the schedule again every hour. |
+| Station Not Following | The charger draws more than its limit. The CSMS lowers the station limit at once and plans around its measured draw. |
 | Station Offline | The station lost its connection. Its last limit stays reserved for it. |
 | Vehicle Power | The vehicle's maximum charge power is too low for its target. |
 | Unknown State of Charge | The target is a state of charge, but the vehicle reports none. The plan assumes it arrived empty. |
@@ -161,7 +160,7 @@ A session without a match shows under **Sessions Without a Vehicle** and shares 
 
 ## 3D Layout
 
-In the 3D [layout](https://www.evtivity.com/docs/csms/sites#layout) of a Depot, each parked vehicle with a departure carries a label with its departure time and readiness, colored by state, for example the time it is ready, or how many kWh it will be short. The station popup adds the **Departure**, **Target**, **Delivered**, **Predicted Ready** and **Reason** rows. While planning is off, the label shows the departure time only and the popup leaves out **Predicted Ready** and **Reason**.
+In the 3D [layout](https://www.evtivity.com/docs/csms/site-layout) of a Depot, each parked vehicle with a departure carries a label with its departure time and readiness, colored by state, for example the time it is ready, or how many kWh it will be short. The station popup adds the **Departure**, **Target**, **Delivered**, **Predicted Ready** and **Reason** rows. While planning is off, the label shows the departure time only and the popup leaves out **Predicted Ready** and **Reason**.
 
 ![Depot in 3D with departure labels](https://www.evtivity.com/screenshots/csms/site-layout-3d-fleet-depot-departures.png)
 
@@ -172,7 +171,7 @@ The **Fleet Departure Alerts** group on the [Notifications](https://www.evtivity
 - **Departure at Risk**: a departure turns At Risk or Cannot Meet. Sent once per departure: a departure that returns to On Track and turns at risk again sends no second notice.
 - **Departure Missed**: a departure completes short or without a vehicle. Sent once per departure.
 
-They go to active users with the `fleets:read` permission and access to the depot site. Edit the email and SMS templates, or turn an event off, on the Notifications page.
+They go to active users with the `fleets:read` permission and access to the depot site. Edit the email and SMS templates on the Notifications page. These events are always on.
 
 ## Data Retention
 

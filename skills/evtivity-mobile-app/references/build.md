@@ -26,6 +26,22 @@ npx eas-cli build --platform ios --profile production
 
 EAS resolves credentials (signing keys, push keys) and returns a downloadable artifact, or submits it directly when chained with EAS Submit.
 
+Two things differ from a local build:
+
+- **Your own EAS project.** The `default` brand holds the project ID of EVtivity, which your Expo account cannot use. Build with your own brand and its own `easProjectId`. See [Push notifications](https://www.evtivity.com/docs/mobile-app/push#step-1-eas-project-id).
+- **No `.env` file.** EAS does not upload files that git ignores, such as `.env`. Set `ACTIVE_BRAND` and `EXPO_PUBLIC_API_URL` under `env` of the profile in `eas.json`. Without them, EAS builds the `default` brand against `https://api.evtivity.com`.
+
+```json
+"preview": {
+  "distribution": "internal",
+  "android": { "buildType": "apk" },
+  "env": {
+    "ACTIVE_BRAND": "acme",
+    "EXPO_PUBLIC_API_URL": "https://api.example.com"
+  }
+}
+```
+
 ## Local builds
 
 A local build compiles the native project on your machine and installs it on a connected device or simulator.
@@ -38,6 +54,8 @@ npx expo run:android --variant release
 # iOS
 npx expo run:ios --configuration Release
 ```
+
+The command that sets `JAVA_HOME` works on macOS only. On Linux or Windows, set `JAVA_HOME` to the folder of your JDK 17.
 
 A release build embeds the JavaScript bundle, so the resulting app runs untethered. It still needs network access to reach the CSMS API.
 

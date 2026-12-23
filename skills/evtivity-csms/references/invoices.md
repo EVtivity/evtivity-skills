@@ -91,6 +91,7 @@ The page has these cards:
 - **Payments** - the money assigned to the invoice: payment date, method, reference, amount and whether each allocation is **Assigned**, **Released** or **Reversed**. Click a row to open the payment. It needs `payments:read` and does not show on credit notes.
 - **Line Items** and **Tax Summary** - the billed lines and the tax per rate. See [Drivers](https://www.evtivity.com/docs/csms/drivers#invoices) for how invoices bill sessions and tax.
 - **Billed Sessions** - the charging session of each line with its station, start, energy and net amount. Click a session to open it. It needs `sessions:read`.
+- **E-Invoice** - the electronic invoice file, when the invoice has one.
 - **History** - every change to the invoice, with who made it and when. It needs `audit:read`.
 
 Use the arrows next to the title to move to the previous or next invoice.

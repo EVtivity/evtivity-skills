@@ -79,7 +79,7 @@ Example: a station reports `SmartChargingCtrlr.ProfileStackLevel` 8. The control
 
 ### CSMS Commands
 
-The controller passes every CSMS command to the station unchanged. It decides only when the command goes out.
+The controller passes every CSMS command to the station with its content unchanged, except session limits, which it keeps and applies itself. It decides only when the command goes out.
 
 - **At once.** A command that cannot lift the controller's limit goes out at once. A CSMS station maximum on EVSE 0 below the top level goes out at once too, and the controller never gives that station more than it.
 - **After room.** A command that could lift the controller's limit waits until the other stations leave room for this station at its full rating. Then it goes out.
@@ -149,7 +149,7 @@ Assume the worst when unsure.
 
 ### Station Certificates
 
-Never let a weak sign-in through. These rules apply to stations that sign in with a client certificate (security profile 3). See [Set Up Certificate Sign-In for Stations](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-certificate-sign-in-for-stations).
+Never let a weak sign-in through. These rules apply to stations that sign in with a client certificate (security profile 3). See [Set Up Certificate Sign-In for Stations](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#set-up-certificate-sign-in-for-stations).
 
 - **Every check, every time.** A station certificate counts only when a CA the controller trusts issued it, directly or through up to 3 intermediate certificates the station sends. It must also be valid now, carry one common name (CN) equal to the station identity and allow client authentication. When a CSO name is set, its organization (O) must match, and its fingerprint must not be denied.
 - **A failed certificate never falls back.** A station whose certificate fails is refused, even when it also sends the correct password.

@@ -15,7 +15,7 @@ The assistant is one of the AI features of the CSMS:
 - [AI usage and budgets](https://www.evtivity.com/docs/csms/ai-usage): token usage and budgets.
 - [MCP server](https://www.evtivity.com/docs/integrations/mcp-server): connects AI agents to EVtivity with an API key.
 
-The assistant works with four AI providers: Anthropic, OpenAI, Google Gemini, and DeepSeek. An administrator adds the provider keys in **Settings > AI > Providers and Keys**. The assistant itself is set up in **Settings > AI > Assistant** (see [Settings](https://www.evtivity.com/docs/csms/settings#ai)).
+The assistant works with four AI providers: Anthropic, OpenAI, Google Gemini, and DeepSeek. An administrator adds the provider keys in **Settings > AI > Providers and Keys**. The assistant itself is set up in **Settings > AI > Assistant** (see [Settings](https://www.evtivity.com/docs/csms/settings-ai)).
 
 The conversation text, the data the assistant reads, and attached files are sent to the selected AI provider. This data leaves your deployment. Check the provider's data retention terms before you turn the assistant on.
 
@@ -141,7 +141,7 @@ Click **Attach files**, drop files on the panel, or paste them into the message 
 - CSV, plain text, and log files
 - JSON and JSONL (for example, OCPP message traces)
 
-The maximum size and the number of files per message come from the AI limits in Settings (10 MB and 5 files by default). Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings#storage)).
+The maximum size and the number of files per message come from the AI limits in Settings (10 MB and 5 files by default). Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings-storage)).
 
 Attachments go through the same checks as support case attachments. The server checks each file's content against its declared type and refuses a mismatch. It re-encodes images and removes their metadata (such as location data) before storing them. If the selected model cannot read a file type, the assistant says so instead of answering.
 
@@ -179,7 +179,7 @@ When you reach a limit, the assistant shows an error. Try again later.
 
 The panel footer shows your tokens today against your daily budget.
 
-When the AI provider account of the company is out of credit or quota, the assistant shows the `AI_PROVIDER_QUOTA_EXCEEDED` error until an administrator adds credit or raises the quota at the provider. Administrators see a banner and get a notification. See [AI Alerts](https://www.evtivity.com/docs/csms/settings#ai-alerts).
+When the AI provider account of the company is out of credit or quota, the assistant shows the `AI_PROVIDER_QUOTA_EXCEEDED` error until an administrator adds credit or raises the quota at the provider. Administrators see a banner and get a notification. See [AI Alerts](https://www.evtivity.com/docs/csms/settings-ai#ai-alerts).
 
 ## Support Case AI Draft
 

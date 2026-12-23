@@ -13,7 +13,7 @@ metadata:
 
 Not for: field-by-field detail of one dashboard page (use evtivity-csms), payment providers (use evtivity-integrations), a stack that fails or a station that cannot connect at all (use evtivity-troubleshoot), OCTT and raw OCPP command testing (use evtivity-conformance).
 
-This skill routes an operator procedure to the right Guides page and gives the workflow around it: steps, decision points, API calls, checks and safety stops. The website docs are the source of truth: read the reference before you act on details this file does not state.
+This skill routes an operator procedure to the right EV Charging Basics, Set Up Your Network or dashboard page and gives the workflow around it: steps, decision points, API calls, checks and safety stops. The website docs are the source of truth: read the reference before you act on details this file does not state.
 
 ## Conventions for API calls
 
@@ -59,7 +59,7 @@ Ask the user before any of these, and say what drivers will notice:
 
 When it does not connect, use the Common issues table of the page: **Authentication Failed** in the Security Event Log, HTTP 403 (blocked), BootNotification stuck `Pending` (not approved), drops after connecting (heartbeat interval), missing connectors. Stack-level failures: evtivity-troubleshoot.
 
-## 2. Run stations day to day (`references/station-management.md`, `references/station-lifecycle.md`)
+## 2. Run stations day to day (`references/stations.md`, `references/station-lifecycle.md`)
 
 - Read status: `GET /v1/stations/{id}` returns `statusReason` and `reportedStatus`. `GET /v1/stations/{id}/connectors` lists EVSEs and connectors.
 - Availability, first match wins: operator or security disable (unavailable), failed firmware or any fault (faulted), firmware installing or station-reported unavailable (unavailable), else available. A reboot does not clear a disable or a failed install.
@@ -67,7 +67,7 @@ When it does not connect, use the Common issues table of the page: **Authenticat
 - Read configuration: `POST /v1/stations/{id}/configurations/refresh` (GetBaseReport on 2.1, GetConfiguration on 1.6).
 - Interpret a state: 2.1 `occupied` alone does not mean energy flows. Read the chargingState-derived value (`charging`, `ev_connected`, `suspended_ev`, `idle`). After a stop, 2.1 stays `occupied`/`ev_connected` and 1.6 stays `finishing` until unplug.
 
-## 3. Monitor sessions (`references/session-monitoring.md`)
+## 3. Monitor sessions (`references/sessions.md`)
 
 - List: `GET /v1/sessions?status=active&stationId=...&siteId=...` (`sessions:read`). Detail: `GET /v1/sessions/{id}`, events: `/transaction-events`, meter values: `/meter-values`.
 - Idle detection order: 2.1 chargingState (`Idle` or `EVConnected`), zero `Power.Active.Import`, 1.6 `SuspendedEV` or `Finishing`, flat energy. Idle fees start after the grace period in settings.
@@ -112,7 +112,7 @@ Free-vend sites accept any card and attribute no driver. 1.6 sends `idTag`, 2.1 
 5. Cancel: `DELETE /v1/reservations/{id}` with optional `{"chargeCancellationFee":true,"reason":"..."}`. Confirm before charging a fee. A failed charge returns `feeChargeFailed: true` and the cancel still succeeds.
 6. Move: `POST /v1/reservations/{id}/reassign` with `newStationOcppId` and optional `newEvseId`.
 
-## 6. Smart charging (`references/smart-charging.md`)
+## 6. Smart charging (`references/smart-charging-schedules.md`)
 
 | Situation | Path |
 |---|---|
@@ -155,7 +155,7 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 
 2.1 uses slots 9000 to 9005. 1.6 gets only the Idle text as `DataTransfer` (`vendorId com.evtivity`, `messageId PricingDisplay`). A 1.6 station without that extension answers `UnknownVendorId`.
 
-## 9. Users, roles and audit (`references/user-management.md`, `references/audit-logs.md`)
+## 9. Users, roles and audit (`references/users.md`, `references/user-permissions.md`, `references/audit-logs.md`)
 
 - Create a user (`users:write`): `POST /v1/users` with `email`, `roleId` (`GET /v1/roles`), optional `hasAllSiteAccess` or `siteIds`. The API sends an invitation email with a setup link. Resend: `POST /v1/users/{id}/resend-invite`.
 - Live permission catalog: `GET /v1/permissions` returns `{ resource, kind, labelKey, permissions }` per group. Customize: `PUT /v1/users/{id}/permissions` with the full list. Users cannot edit their own permissions. Confirm changes with the user.
@@ -168,7 +168,7 @@ Follow the order on the white-labeling page: domains and TLS (station QR codes a
 
 Each EVSE has a QR code to `/charge/:stationId/:evseId`. Guest charging is free at free-vend sites and otherwise takes a card through the active payment provider (evtivity-integrations). Driver-side detail: evtivity-portal and evtivity-mobile-app.
 
-## 11. Field troubleshooting (`references/troubleshooting.md`, `references/ev-charging-behaviors.md`)
+## 11. Field troubleshooting (`references/sessions-and-connectors.md`, `references/ev-charging-behaviors.md`)
 
 If the platform itself is down, use evtivity-troubleshoot.
 
@@ -181,7 +181,7 @@ If the platform itself is down, use evtivity-troubleshoot.
 
 For `SuspendedEV`: first look for a charging profile or load allocation below about 6 A. With none, check the vehicle with the checklist in `references/ev-charging-behaviors.md` (car-side schedule, SoC limit, cold battery, 12 V battery, cable not latched).
 
-## 12. OCPP testing (`references/ocpp-testing.md`)
+## 12. OCPP testing (`references/ocpp-commands.md`)
 
 - Conformance run: Settings > Conformance > Run Tests. A failure under 1 s is usually a field or status mismatch, a 10 s error a message that never came, 30 s or more a timer, power cycle or offline queue feature. Deeper testing: evtivity-conformance.
 - Manual commands: the station OCPP Commands tab, or `/v1/ocpp/commands/{v16|v21}/<Action>`. Ask the user before Reset, ChangeAvailability or ClearCache.
@@ -207,4 +207,4 @@ For `SuspendedEV`: first look for a charging profile or load allocation below ab
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer. Every page of this section is named once in the section headings above.
+Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer. Every page is named in the section headings above.

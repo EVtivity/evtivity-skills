@@ -23,7 +23,7 @@ The API publishes the command to Redis. The SimulatorManager dispatches it to th
 
 ## Available Actions
 
-The dashboard's Simulate tab exposes nine state-mutating actions. For each one below, the table shows the OCPP messages sent and the resulting `connectors.status` for both protocol versions. OCPP 1.6 derives connector status directly from `StatusNotification`. OCPP 2.1 reports five coarse `StatusNotification` values (Available, Occupied, Reserved, Unavailable, Faulted) and refines them via `chargingState` on `TransactionEvent` (Charging, EVConnected, SuspendedEV, SuspendedEVSE, Idle, Discharging), which the CSMS writes back into the same connector status field. See [Connector Status Model](https://www.evtivity.com/docs/guides/station-management#connector-status-model).
+The dashboard's Simulate tab exposes the state-changing actions below, plus **EV Full**, **Suspend (EV)**, **Suspend (EVSE)**, **Resume Charging**, **Power Cycle**.
 
 #### Plug In
 
@@ -70,10 +70,10 @@ In the Simulate tab, the driver search button next to the **ID Token** field ope
 |---|---|---|---|
 | 1.6 | yes | Authorize.req; auto-starts transaction via the start path | `charging` (after StartTransaction) |
 | 1.6 | no | Authorize.req + StatusNotification(Preparing); ConnectionTimeOut timer armed | `preparing` |
-| 2.1 | yes | Authorize.req; auto-starts transaction via the start path | `charging` (after first meter tick) |
+| 2.1 | yes | Authorize.req; auto-starts transaction via the start path | `charging` |
 | 2.1 | no | Authorize.req only; EVConnectionTimeOut timer armed | (unchanged) |
 
-If cable plug-in arrives within the timeout, the simulator auto-starts the transaction. If the timeout expires first, 1.6 reverts to Available and 2.1 emits TransactionEvent(Started) + TransactionEvent(Ended, triggerReason=EVConnectTimeout).
+If cable plug-in arrives within the timeout, the simulator auto-starts the transaction. If the timeout expires first, 1.6 reverts to Available and 2.1 emits StatusNotification(Available). No transaction starts.
 
 #### Start Charging
 
@@ -85,9 +85,9 @@ Combined authorize + transaction start.
 | OCPP | Messages emitted | Connector status |
 |---|---|---|
 | 1.6 | Authorize.req + StatusNotification(Charging) + StartTransaction | `charging` |
-| 2.1 | Authorize.req + TransactionEvent(Started, chargingState=EVConnected) → `ev_connected`, then TransactionEvent(Updated, chargingState=Charging) on the first meter tick | `charging` |
+| 2.1 | Authorize.req + TransactionEvent(Started, chargingState=EVConnected) → `ev_connected`, then TransactionEvent(Updated, chargingState=Charging) right after it | `charging` |
 
-The API endpoint pre-checks `connectors.status` and returns 400 `CONNECTOR_NOT_AVAILABLE` unless the connector is in `preparing`, `occupied`, `ev_connected`, or `finishing`. Meter values begin flowing at the configured interval (`MeterValueSampleInterval` for 1.6, `SampledDataCtrlr.TxUpdatedMeasurands` for 2.1).
+The API endpoint pre-checks `connectors.status` and returns 400 `CONNECTOR_NOT_AVAILABLE` unless the connector is in `preparing`, `occupied`, `ev_connected`, or `finishing`. Meter values begin flowing at the configured interval (`MeterValueSampleInterval` for 1.6, `SampledDataCtrlr.TxUpdatedInterval` for 2.1).
 
 #### Stop Charging
 
@@ -99,7 +99,7 @@ Ends the active charging session.
 | OCPP | Messages emitted | Connector status |
 |---|---|---|
 | 1.6 | StopTransaction + StatusNotification(Finishing) | `finishing` (cable still connected; cleared by Unplug) |
-| 2.1 | TransactionEvent(Ended, chargingState=EVConnected) + StatusNotification(Occupied) | `occupied` (cable still connected; cleared by Unplug) |
+| 2.1 | TransactionEvent(Ended, chargingState=EVConnected) | `occupied` (cable still connected; cleared by Unplug) |
 
 #### Inject Fault
 
@@ -126,8 +126,8 @@ Clears a previously injected fault.
 
 | OCPP | Messages emitted | Connector status |
 |---|---|---|
-| 1.6 | StatusNotification(Available) | `available` |
-| 2.1 | StatusNotification(Available) | `available` |
+| 1.6 | StatusNotification(Finishing) with the cable in, StatusNotification(SuspendedEVSE) when the session was kept, else StatusNotification(Available) | `finishing`, `suspended_evse`, `available` |
+| 2.1 | StatusNotification(Occupied) with the cable in, else StatusNotification(Available) | `occupied`, `available` |
 
 No-op if the connector is not currently in `faulted` (avoids forcing a healthy connector back to Available).
 
@@ -143,7 +143,7 @@ Sends a security event from the station, as a real charger reports one.
 | 1.6 | SecurityEventNotification (Security Whitepaper) | unchanged |
 | 2.0.1, 2.1 | SecurityEventNotification | unchanged |
 
-In the Simulate tab, click **Send Security Event** in the **Security Event** group. The dialog lists every OCPP security event of the station's version, grouped by severity, with plain titles (for example **Charger Opened (Tamper Sensor)** for `TamperDetectionActivated`), plus the vendor tamper events `TiltDetected` and `CableCutDetected`. **Tech Info (Optional)** adds up to 255 characters. Click **Send**: the dialog closes once the event is sent, and an error shows inside the dialog. A type outside the station's version answers `400 VALIDATION_ERROR`. The CSMS stores the event with its severity, so a critical event can disable the station when that setting is on.
+In the Simulate tab, click **Send Security Event** in the **Security Event** group. The dialog lists every OCPP security event of the station's version, grouped by severity, with plain titles (for example **Station Opened (Tamper Sensor)** for `TamperDetectionActivated`), plus the vendor tamper events `TiltDetected` and `CableCutDetected`. **Tech Info (Optional)** adds up to 255 characters. Click **Send**: the dialog closes once the event is sent, and an error shows inside the dialog. A type outside the station's version answers `400 VALIDATION_ERROR`. The CSMS stores the event with its severity, so a critical event can disable the station when that setting is on.
 
 #### Go Offline
 
@@ -167,8 +167,8 @@ Brings an offline station back online.
 
 | OCPP | Messages emitted | Connector status |
 |---|---|---|
-| 1.6 | BootNotification + `StatusNotification(<last reported>)`; offline-queued StartTransaction / StopTransaction / MeterValues replayed | restored to last reported value |
-| 2.1 | BootNotification + `StatusNotification(<last reported>)` | restored to last reported value |
+| 1.6 | Offline-queued messages replayed, then StatusNotification for each connector whose status changed. No BootNotification. | current value |
+| 2.1 | StatusNotification for each connector whose status changed (all connectors after `OfflineThreshold`), then offline-queued messages replayed. No BootNotification. | current value |
 
 On a simulator that is turned off, **Come Online** turns it on and starts it. The station history records the change. A station with security profile 3 needs a client certificate, on its station record or in the simulator deployment. Without one, the CSMS refuses the action with `409 SIMULATOR_CLIENT_CERTIFICATE_REQUIRED` and the simulator stays off.
 
@@ -220,7 +220,7 @@ Measurands and reporting intervals are configurable via OCPP SetVariables (2.1) 
 
 ## CSMS Command Responses
 
-The simulator responds to all 51 CSMS-initiated commands. When the CSMS sends a command (via the command dispatcher), the simulator processes it and returns the appropriate response. Examples:
+The simulator responds to the CSMS-initiated commands. When the CSMS sends a command (via the command dispatcher), the simulator processes it and returns the appropriate response. Examples:
 
 - **RemoteStartTransaction / RequestStartTransaction** - Starts a transaction on the specified EVSE
 - **RemoteStopTransaction / RequestStopTransaction** - Stops the active transaction

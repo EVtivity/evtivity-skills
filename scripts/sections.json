@@ -9,10 +9,13 @@
     "integrations": "evtivity-integrations",
     "simulator": "evtivity-simulator",
     "conformance": "evtivity-conformance",
-    "guides": "evtivity-guides"
+    "basics": "evtivity-guides",
+    "setup": "evtivity-guides",
+    "troubleshooting": "evtivity-troubleshoot"
   },
   "extraPages": {
-    "evtivity-conformance": ["csms/conformance-testing", "guides/ocpp-testing"],
-    "evtivity-troubleshoot": ["guides/troubleshooting"]
+    "evtivity-conformance": ["csms/conformance-testing", "csms/ocpp-commands"],
+    "evtivity-integrations": ["csms/load-management", "csms/smart-charging"],
+    "evtivity-guides": ["csms/stations", "csms/sessions", "csms/smart-charging-schedules", "csms/notifications", "csms/users", "csms/user-permissions", "csms/audit-logs", "csms/ocpp-commands", "troubleshooting/sessions-and-connectors"]
   }
 }

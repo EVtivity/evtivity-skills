@@ -67,7 +67,7 @@ When a CSS station is disabled (toggle off, or `enabled = false` on the row):
 
 ## Delete a Simulated Station
 
-Deleting the `charging_stations` row cascades to remove the paired `css_stations` row, all `css_evses`, `css_config_variables`, and any related simulator state. Use the dashboard's Delete Station action or DELETE the charging_stations row directly. There is no separate delete for the simulator side.
+Deleting the `charging_stations` row cascades to remove the paired `css_stations` row, all `css_evses`, `css_config_variables`, and any related simulator state. The dashboard has no permanent delete: **Block Station** keeps the `charging_stations` row, blocks its connections and disables the simulator. To remove only the simulator, use `DELETE /v1/css/stations/:stationId`.
 
 ## Real Stations on a Simulator Row
 

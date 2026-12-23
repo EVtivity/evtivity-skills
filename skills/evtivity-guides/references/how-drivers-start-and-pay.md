@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/how-drivers-start-and-pay. Do not edit.
+Generated from https://www.evtivity.com/docs/basics/how-drivers-start-and-pay. Do not edit.
 
 # How Drivers Start and Pay
 
@@ -6,7 +6,7 @@ The five ways a driver starts a charging session and how each one is paid, from 
 
 ## Overview
 
-A driver can start a charging session in five ways. Each way has its own rules for who picks the connector, what pays for the session, and when a credit card is checked:
+A driver can start a charging session in several ways. This page compares five of them. Each way has its own rules for who picks the connector, what pays for the session, and when a credit card is checked:
 
 1. From the driver portal or the mobile app.
 2. With an RFID card that holds a prepaid balance.
@@ -14,7 +14,7 @@ A driver can start a charging session in five ways. Each way has its own rules f
 4. With guest QR checkout in a browser, without an account.
 5. With a credit card on a payment terminal at the station.
 
-This guide compares the five ways, then walks through each one. For setup, see the linked pages in each section.
+This guide compares the five ways, then walks through each one. For setup, see the linked pages in each section. A car can also start a session by itself, with [Autocharge](https://www.evtivity.com/docs/csms/autocharge) or [Plug and Charge](https://www.evtivity.com/docs/csms/certificates).
 
 ## Comparison
 
@@ -22,7 +22,7 @@ This guide compares the five ways, then walks through each one. For setup, see t
 |---|---|---|---|---|---|---|
 | Portal or mobile app | Yes | The driver, in the portal or the app | Free vend, the fleet account, or the selected saved credit card. Nothing on a free tariff. | A hold is placed before the station starts. A decline means charging never begins. | Yes. At Start, the portal and the app check the cable. Without a detected car, they ask the driver to plug in, start nothing and place no hold. | Yes |
 | RFID card with a prepaid balance | No. The operator issues the RFID card. It can belong to a driver. | The driver plugs in and taps the RFID card | The prepaid balance only | Never. No credit card is used. | Yes. The driver plugs in, then taps the RFID card. | Only when the RFID card belongs to a driver |
-| RFID card without a prepaid balance | Yes. The RFID card is linked to a driver. | The driver plugs in and taps the RFID card | The fleet account, else the driver's default saved credit card | A hold is placed right after the session starts. Without a saved credit card, or on a decline, the session stops at once and nothing is billed. | Yes. The driver plugs in, then taps the RFID card. | Yes |
+| RFID card without a prepaid balance | Yes. The RFID card is linked to a driver. A fleet RFID card needs none. | The driver plugs in and taps the RFID card | The fleet account, else the driver's default saved credit card | A hold is placed right after the session starts. Without a saved credit card, or on a decline, the session stops at once and nothing is billed. | Yes. The driver plugs in, then taps the RFID card. | Yes |
 | Guest QR checkout (browser) | No | The driver, on the QR code page | The credit card entered in the browser | A hold is placed before the station starts | Not required. The session waits up to 15 minutes for the station to begin. | No. The driver gets a session page and an optional email receipt. |
 | Payment terminal | No | The pairing of the terminal in the CSMS | The credit card presented at the terminal only | The bank places a hold at the terminal before any session exists | No. The driver pays first, then plugs in. | No. The driver gets a receipt link. |
 
@@ -32,7 +32,7 @@ When a session starts, the CSMS decides what pays for it, in this order:
 
 1. **Free vend site**: nothing is billed. See [Free Vend Mode](https://www.evtivity.com/docs/csms/free-vend).
 2. **Prepaid balance**: the session is paid from the balance. This applies to an RFID card with a prepaid balance only.
-3. **Fleet account billing**: the driver's fleet pays. When the driver belongs to several fleets, the oldest membership in a fleet that bills on account wins. An operator can opt a member out, and that member pays by credit card. See [Fleets](https://www.evtivity.com/docs/csms/fleets).
+3. **Fleet account billing**: the driver's fleet pays. When the driver belongs to several fleets, the oldest membership in a fleet that bills on account wins. A fleet RFID card always uses its own fleet. An operator can opt a member out, and that member pays by credit card. See [Fleets](https://www.evtivity.com/docs/csms/fleets).
 4. **Credit card hold**: a hold is placed on the driver's credit card.
 
 A free tariff needs no payment. A start from the portal or the app never uses a prepaid balance, even when the driver owns an RFID card with one. Sessions of roaming partners are billed by the partner.
@@ -72,7 +72,7 @@ Notes:
 
 ## RFID Card Linked to a Driver
 
-An RFID card without a prepaid balance pays through the driver it belongs to. Drivers add their own RFID cards in the [portal](https://www.evtivity.com/docs/portal/rfid-cards) or the [app](https://www.evtivity.com/docs/mobile-app/guide/rfid-cards), and operators register them in [Tokens](https://www.evtivity.com/docs/csms/tokens). See also [Using RFID Tokens](https://www.evtivity.com/docs/guides/using-rfid-tokens).
+An RFID card without a prepaid balance pays through the driver it belongs to. A fleet RFID card always charges to its fleet, whether a member holds it or not. Drivers add their own RFID cards in the [portal](https://www.evtivity.com/docs/portal/rfid-cards) or the [app](https://www.evtivity.com/docs/mobile-app/guide/rfid-cards), and operators register them in [Tokens](https://www.evtivity.com/docs/csms/tokens). See also [Using RFID Tokens](https://www.evtivity.com/docs/setup/using-rfid-tokens).
 
 1. The driver plugs in and taps the RFID card on the station's reader.
 2. The station asks the CSMS, or checks its local authorization list, and starts the session.
@@ -82,7 +82,7 @@ An RFID card without a prepaid balance pays through the driver it belongs to. Dr
 
 ## Fleet Account Billing
 
-A driver whose fleet bills on account charges without a credit card. See [Charge on Account](https://www.evtivity.com/docs/csms/fleets#charge-on-account).
+A driver whose fleet bills on account charges without a credit card. See [Charge on Account](https://www.evtivity.com/docs/csms/fleet-billing).
 
 - The CSMS places no hold, for portal, app and RFID card starts alike.
 - When the fleet has a credit limit and no credit left, the start is refused. A session that reaches its share of the credit stops with the reason "account credit limit".
@@ -91,7 +91,7 @@ A driver whose fleet bills on account charges without a credit card. See [Charge
 
 ## Guest QR Checkout
 
-A driver without an account scans the QR code on the station. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
+A driver without an account scans the QR code on the station. The code is printed, or shown on the station screen (dynamic QR code, OCPP 2.1 stations). See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
 
 1. The driver scans the QR code and picks a connector on the page.
 2. On a paid tariff, the driver taps **Pay with card** and enters a credit card in the browser. On a free tariff, the driver starts without a credit card.
@@ -110,7 +110,7 @@ The pairing of the terminal in the CSMS decides the connector:
 - A terminal paired to a connector starts on that connector.
 - A station-wide terminal starts on the connector the driver picks on the terminal, when that connector belongs to the paired station.
 - A station with a single connector starts on that connector.
-- Otherwise the session starts on any free connector of the paired station.
+- Otherwise the session starts on the connector of the paired station that the driver plugs in.
 
 A terminal that is not paired cannot start a session.
 
@@ -128,7 +128,7 @@ A terminal that is not paired cannot start a session.
 No. One connector runs one session at a time, and the first start wins. The other start is refused. A payment terminal shows "Another session is already active on this connector".
 
 **Does selecting a connector in the app hold it for me?**
-No. Selecting a connector reserves nothing. Another driver can start there first. To hold a connector, make a [reservation](https://www.evtivity.com/docs/guides/reservations).
+No. Selecting a connector reserves nothing. Another driver can start there first. To hold a connector, make a [reservation](https://www.evtivity.com/docs/basics/reservations).
 
 **Can a payment terminal take over a session started in the app?**
 No. A terminal cannot take over a session started in the app or the portal, and the app cannot take over a session started at a terminal.

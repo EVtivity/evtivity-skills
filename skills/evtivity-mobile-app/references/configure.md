@@ -15,7 +15,7 @@ A brand looks like this:
 ```js
 {
   name: 'EVtivity',
-  slug: 'evtivity',
+  slug: 'default',
   scheme: 'evtivity',
   iosBundleId: 'com.evtivity.driver',
   androidPackage: 'com.evtivity.driver',
@@ -40,13 +40,13 @@ A brand looks like this:
 
 ## What app.config.ts assembles
 
-- App name, slug, scheme, icons, and splash from the brand.
+- App name, scheme, icons, and splash from the brand.
 - iOS `bundleIdentifier` and Android `package` from the brand.
 - iOS App Transport Security: when the API URL is a plain HTTP remote, it adds an exception for that host so the app can reach a non-HTTPS backend.
 - Android cleartext: the `withAndroidCleartext` plugin sets `usesCleartextTraffic` when the API host is a non-local HTTP remote, mirroring the iOS exception. Without it, release builds block an HTTP backend and every request fails with "Network request failed".
 - `extra.eas.projectId` from the brand, required for push tokens.
 - Portal links: with `linkDomains` set, `applinks:<host>` in the iOS associated domains and a verified (`autoVerify`) Android intent filter for `/qr/` and `/charge/` on each host, so a camera scan of a station QR code opens the app. See [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app). A build without `linkDomains` keeps every portal link in the browser. A host must be a bare host name (no `https://`, port or path): any other value fails the build.
-- Config plugins: `expo-router`, `expo-secure-store`, `expo-local-authentication`, `expo-notifications`, `expo-camera`, Stripe, Adyen (`@adyen/react-native`, which patches the iOS app delegate and the Android main activity for the 3D Secure return), the App Attest plugin, and the cleartext plugin. The Adyen module needs a native build: it does not run in Expo Go.
+- Config plugins: `expo-router`, `expo-secure-store`, `expo-local-authentication`, `expo-notifications`, `expo-camera`, Stripe, Adyen (`@adyen/react-native`, which patches the iOS app delegate and the Android main activity for the 3D Secure return), the App Attest plugin, the Android security plugin, and the cleartext plugin (only for a plain HTTP remote). The Adyen module needs a native build: it does not run in Expo Go.
 
 > **Warning:**
 >

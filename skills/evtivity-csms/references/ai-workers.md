@@ -6,7 +6,7 @@ Optional scheduled jobs that summarize your network, find stuck sessions, and ch
 
 ## Overview
 
-Background AI workers are scheduled jobs that look for problems on your network. They find the facts with database queries, and AI only writes a short summary or rationale. A worker can suggest an action, but it cannot run one. A suggestion is an [automatic insight](https://www.evtivity.com/docs/csms/ai-insights) that carries the action, with **Confirm** and **Reject**. Nothing runs until a user confirms it (see [Insight Actions](https://www.evtivity.com/docs/csms/ai-insights#insight-actions)).
+Background AI workers are scheduled jobs that look for problems on your network. They find the facts with database queries, and AI only writes a short summary or rationale. A worker can suggest an action, but it cannot run one. A suggestion is an [automatic insight](https://www.evtivity.com/docs/csms/ai-insights) that carries the action, with **Confirm** and **Reject**. Nothing runs until a user confirms it (see [Insight Actions](https://www.evtivity.com/docs/csms/ai-insight-actions#insight-actions)).
 
 Every worker is off by default.
 
@@ -61,4 +61,4 @@ A worker sends the facts it found to the selected provider: per-site counts of s
 
 - A worker never runs an action. Only a user who confirms the action on its insight does, with that user's own permissions.
 - Each job runs once per site and period, even with several worker processes.
-- Users can get a [daily digest email](https://www.evtivity.com/docs/csms/ai-insights#daily-digest-email) of pending insight actions.
+- Users can get a [daily digest email](https://www.evtivity.com/docs/csms/ai-insight-actions#daily-digest-email) of pending insight actions.

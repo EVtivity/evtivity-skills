@@ -69,7 +69,7 @@ For the Manual provider, pending CSRs have a **Sign** button. Paste the signed c
 
 ### History
 
-The audit trail of certificate changes: who uploaded, deleted, signed, or rejected a certificate or CSR, and when. See [Audit Logs](https://www.evtivity.com/docs/guides/audit-logs).
+The audit trail of certificate changes: who uploaded, deleted, signed, or rejected a certificate or CSR, and when. See [Audit Logs](https://www.evtivity.com/docs/csms/audit-logs).
 
 ## Local Contract CA
 

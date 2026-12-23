@@ -15,6 +15,8 @@ The app code for push is already in place. Live delivery needs three things tied
 
 ## Step 1: EAS project id
 
+The `default` brand holds the project ID of EVtivity, which your Expo account cannot use. Create your own brand first and leave out its `easProjectId`. See [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling). Then create the project with `ACTIVE_BRAND` set to your brand:
+
 ```bash
 npx eas-cli login
 npx eas-cli init
@@ -39,6 +41,8 @@ Choose iOS, then set up a Push Notifications key. EAS signs into your Apple Deve
 > **Warning:**
 >
 > `google-services.json` and any service-account key are secrets. Keep them out of version control.
+
+Git ignores `google-services.json`, so EAS does not upload it. For EAS builds, store the file as an EAS environment variable of the type file and read its path from that variable in `app.config.ts`.
 
 ## Step 4: Build and test
 

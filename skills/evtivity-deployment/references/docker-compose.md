@@ -83,6 +83,15 @@ These variables in `.env` move a host port. Under Docker Compose, every port var
 | `REDIS_PORT` | 6379 | redis |
 | `OCPP_TLS_PORT` | 8443 | ocpp TLS listener |
 | `OCPP_INSPECT_PORT` | 9229 | ocpp Node inspector |
+| `GRAFANA_PORT` | 7107 | grafana |
+| `MAILPIT_PORT` | 7108 | mailpit |
+| `PGADMIN_PORT` | 7109 | pgadmin |
+| `NOTIFY_SINK_PORT` | 7111 | notify-sink |
+| `FILE_RECEIVER_PORT` | 7112 | file-receiver |
+| `FILE_RECEIVER_TLS_PORT` | 7113 | file-receiver (TLS) |
+| `MINIO_PORT` | 7114 | minio |
+| `MINIO_CONSOLE_PORT` | 7115 | minio (console) |
+| `SFTP_PORT` | 2222 | sftp |
 
 Programs on the host then need the same port, for example in `DATABASE_URL` and `REDIS_URL`. When you move `CSMS_PORT` or `PORTAL_PORT`, also set `CSMS_URL` and `PORTAL_URL` to the new ports, for example `CSMS_URL=http://localhost:7200`.
 
@@ -119,6 +128,17 @@ docker compose --profile tools up
 | sftp     | 2222      | SFTP server for station log uploads and firmware downloads |
 | file-receiver | 7112, 7113 | HTTP and HTTPS server for station log uploads and firmware downloads |
 | minio    | 7114, 7115 | S3-compatible object storage and its console |
+
+`notify-sink` receives messages only while both of these variables are set in `.env`:
+
+```bash
+NOTIFICATIONS_ALLOW_TEST_SINK=true
+NOTIFICATIONS_TEST_SINK_URL=http://notify-sink:8080
+```
+
+`scripts/docker-build.sh` sets them for its own run only, when you choose the dev tools. A later `docker compose up -d` without them sends SMS and push to Twilio and Expo again.
+
+pgAdmin starts without a saved connection. Add a server with the host `postgres`, the port `5432`, and `evtivity` as the user, password and database.
 
 ### Monitoring
 
@@ -192,7 +212,7 @@ Persistent data is stored in named Docker volumes. Each name starts with the pro
 
 ## Environment Variables
 
-Set variables in your shell or in a `.env` file before you run `docker compose up`. `.env.example` lists most of them. Variables without a value use the default in `docker-compose.yml`. Some values are fixed there, among them the PostgreSQL user, password and database name.
+Set variables in your shell or in a `.env` file before you run `docker compose up`. `.env.example` lists most of them. Variables without a value use the default in `docker-compose.yml`. Some values are fixed there, among them the PostgreSQL user, password and database name. `CORS_ORIGIN`, `LOG_LEVEL` and `OCPP_SERVER_URL` are fixed too.
 
 ```bash
 # Example: move the dashboard to port 7200
@@ -298,7 +318,7 @@ When you already have a certificate from another CA, copy its certificate chain 
 
 ## Storage Image Origins
 
-The CSMS and portal containers allow images from Amazon S3 (`https://*.amazonaws.com`). With an S3-compatible storage provider (MinIO or Wasabi), set `STORAGE_IMG_SRC` in `.env` to the origins stored images load from. Docker Compose passes it to the `csms` and `portal` services. At startup, each container adds the origins to the `img-src` of its Content Security Policy.
+The CSMS and portal containers allow images from Amazon S3 (`https://*.amazonaws.com`). With an S3-compatible storage provider (MinIO or Wasabi) or Cloudflare R2, set `STORAGE_IMG_SRC` in `.env` to the origins stored images load from. Docker Compose passes it to the `csms` and `portal` services. At startup, each container adds the origins to the `img-src` of its Content Security Policy.
 
 - Space-separated origins, each `scheme://host[:port]`, with an optional `*.` wildcard, for example `https://s3.example.com http://minio.local:9000`.
 - Any other value, such as a path, a quote, or a semicolon, stops the container.
@@ -309,4 +329,4 @@ The CSMS and portal containers allow images from Amazon S3 (`https://*.amazonaws
 STORAGE_IMG_SRC=https://s3.example.com
 ```
 
-See [Storage](https://www.evtivity.com/docs/csms/settings#storage).
+See [Storage](https://www.evtivity.com/docs/csms/settings-storage).

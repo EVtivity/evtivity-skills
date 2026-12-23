@@ -40,7 +40,7 @@ System messages are automatically generated when the case status, priority, or a
 
 ### Attachments
 
-Attach files to any message. Click the paperclip icon when composing a message, select files, and send. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings#storage)).
+Attach files to any message. Click the paperclip icon when composing a message, select files, and send. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings-storage)).
 
 Allowed file types:
 
@@ -59,7 +59,7 @@ The server checks every file before it stores it:
 
 Click an attachment to preview an image or download the file. A download always saves the file instead of opening it in the browser.
 
-With a self-managed S3 bucket, add a CORS rule that allows `POST` from the CSMS origin. The browser uploads files straight to the bucket, and uploads fail without this rule. See [Storage](https://www.evtivity.com/docs/csms/settings#storage).
+With a self-managed S3 bucket, add a CORS rule that allows `POST` from the CSMS origin. The browser uploads files straight to the bucket, and uploads fail without this rule. See [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 ### Linked Sessions
 
@@ -133,7 +133,7 @@ The system sends notifications for support case events:
 
 ## Driver AI Support
 
-Driver AI support gives a driver an automatic first answer to a new case, but only when the driver allows it. It is off by default. Turn it on with **Offer AI analysis to drivers** in **Settings > AI > Driver Support** (see [Settings](https://www.evtivity.com/docs/csms/settings#driver-support)), and choose a provider that has an API key.
+Driver AI support gives a driver an automatic first answer to a new case, but only when the driver allows it. It is off by default. Turn it on with **Offer AI analysis to drivers** in **Settings > AI > Driver Support** (see [Settings](https://www.evtivity.com/docs/csms/settings-ai#driver-support)), and choose a provider that has an API key.
 
 > **Warning:**
 >

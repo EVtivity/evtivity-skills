@@ -10,7 +10,7 @@ For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/g
 
 ## Prerequisites
 
-- Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm.
+- Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm. On a minimal Linux system, Node.js 26 can also need the package `libatomic1`.
 - Docker Desktop 4.29 or later, or Docker Engine 26 or later (for PostgreSQL, Redis and the dev tools)
 - Git and OpenSSL. macOS and most Linux distributions include both.
 
@@ -56,7 +56,7 @@ npm run db:seed
 
 `db:seed` adds the roles and the settings. It reads `SEED_DEMO` from your `.env` file. Set `SEED_DEMO=false` (default) for a clean install. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data).
 
-The seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
+With `SEED_DEMO=true`, the seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
 
 > **Warning:**
 >
@@ -118,14 +118,20 @@ Started automatically by `npm run dev:infra`:
 | Mailpit | http://localhost:7108 | - |
 | Prometheus | http://localhost:9090 | - |
 
-`dev:infra` also starts Loki and Alloy, which collect the container logs for Grafana.
+`dev:infra` also starts Loki and Alloy, which collect the container logs for Grafana. They and Prometheus reach only containers. Grafana therefore shows no metrics and no logs of the services you start on your machine.
 
 ## Database commands
 
 ```bash
 npm run db:migrate       # Apply pending migrations
 npm run db:seed          # Add missing seed data (keeps existing settings, respects SEED_DEMO env var)
-npm run db:generate      # Generate migration from schema changes
+```
+
+`db:migrate` reads `DATABASE_URL` from your shell, not from `.env`. Without it, it uses port 5433. When your PostgreSQL uses another port, load `.env` first. Otherwise the migrations run on the database at port 5433, which can belong to another stack:
+
+```bash
+set -a; . ./.env; set +a
+npm run db:migrate
 ```
 
 ## Code quality

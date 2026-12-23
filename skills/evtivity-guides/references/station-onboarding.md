@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/station-onboarding. Do not edit.
+Generated from https://www.evtivity.com/docs/setup/station-onboarding. Do not edit.
 
 # Station Onboarding
 
@@ -15,11 +15,11 @@ EVtivity does not auto-create station records when an unknown station tries to c
 - The **security profile** the station is configured for: No Auth, Basic Auth, TLS + Basic Auth or Mutual TLS. See [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles).
 - For Basic Auth and TLS + Basic Auth: a **password** for the station to authenticate with.
 - For Mutual TLS: a **client certificate** that the CSMS has registered for the station. A new station gets it after it first connects with TLS + Basic Auth.
-- The site you want the station assigned to (optional but recommended for site-level pricing, load management, and reports).
+- The site you want the station assigned to (required in the dashboard, optional in the API).
 
 ## Step 1: Create the station record
 
-The only fields you must provide are **Station Name**, **OCPP Version**, and **Security Profile** (plus credentials for Basic Auth through Mutual TLS, set in Step 2). Everything else is optional: vendor/model/firmware metadata fills in from the first BootNotification, and EVSE/connector rows are auto-created from the first StatusNotification. Pre-defining hardware just gives the dashboard something to render before the station first reports.
+In the dashboard you must provide **Station Name**, **Site**, **OCPP Version**, and **Security Profile** (plus a password for Basic Auth and TLS + Basic Auth). Everything else is optional: vendor/model/firmware metadata fills in from the first BootNotification, and EVSE/connector rows are auto-created from the first StatusNotification. Pre-defining hardware just gives the dashboard something to render before the station first reports.
 
 Three ways to do this:
 
@@ -33,7 +33,7 @@ Three ways to do this:
    - **Security Profile** (required): No Auth, Basic Auth, or TLS + Basic Auth.
    - **Password** (Basic Auth and TLS + Basic Auth): the password the station authenticates with.
    - **Model** (optional, auto-populated from BootNotification).
-   - **Site** (optional): assign to a site for grouping and policy inheritance.
+- **Site** (required): the site the station belongs to, for grouping and policy inheritance.
    - **Latitude** and **Longitude** (optional).
    EVSEs and connectors are auto-created from the first StatusNotification. To pre-define them (type, max power), open the station's **EVSE & Connectors** tab and click **Create EVSE**. Do this when you want the dashboard populated immediately or when the firmware doesn't emit a StatusNotification per connector at boot.
 4. Click **Create**.
@@ -52,30 +52,21 @@ Content-Type: application/json
   "ocppProtocol": "ocpp1.6",
   "securityProfile": 1,
   "model": "DCFC-150",
-  "vendor": "ACME Charging",
-  "siteId": "sit_abc123",
-  "evses": [
-    {
-      "evseId": 1,
-      "connectors": [
-        { "connectorId": 1, "connectorType": "CCS2", "maxPowerKw": 150 }
-      ]
-    }
-  ]
+  "siteId": "sit_abc123"
 }
 ```
 
-Returns 201 with the new station's UUID and full record. Returns 409 `STATION_ID_EXISTS` if the `stationId` is already taken.
+Returns 201 with the new station's id and record. The station is created without EVSEs. Use the CSV import or **Create EVSE** to define them. Returns 409 `STATION_ID_EXISTS` if the `stationId` is already taken.
 
 ### CSV bulk import
 
 For onboarding many stations at once:
 
-1. Download the template: `GET /v1/sites/import/template` (or the **Template** button on the Sites page).
+1. Download the template: `GET /v1/sites/export/template` (or the **Download Template** button on the Sites page).
 2. Fill the CSV with one row per connector (sites, stations, EVSEs, and connectors are denormalized into one sheet).
 3. Upload via the **Import CSV** button on the Sites page, or `POST /v1/sites/import` with parsed rows.
 
-The importer matches existing rows by `(siteName, stationId, evseId, connectorId)` and either creates or updates as needed (controlled by an `updateExisting` flag). All writes happen in a single transaction — if any row fails validation, the whole import rolls back.
+The importer matches existing rows by `(siteName, stationId, evseId, connectorId)` and either creates or updates as needed (controlled by an `updateExisting` flag). A row that fails validation is skipped and listed in the errors of the result. The other rows are imported.
 
 ## Step 2: Set the station's credentials
 
@@ -138,21 +129,23 @@ If another operator changed the station first (for example rejected it while you
 
 **Station retries forever, never connects.** The auth middleware is rejecting it. Check the **Security Event Log** on the station's **Security** tab (after creation) for **Authentication Failed** entries. The most common causes:
 
-- Station ID mismatch — the URL path doesn't match what you registered. The path is case-sensitive.
+- Station ID mismatch — the URL path doesn't match what you registered. The path is case-sensitive. The CSMS answers 404, and no station's log shows it.
 - Wrong password — for Basic Auth and TLS + Basic Auth.
 - Wrong security profile — station configured for Basic Auth but DB record says TLS + Basic Auth (or vice versa).
 - TLS handshake failure — for TLS + Basic Auth and Mutual TLS, missing or invalid certificate chain.
 
 **Station connection fails with HTTP 403.** `onboarding_status = blocked`. Unblock from the dashboard.
 
+**Station connection fails with HTTP 429.** Too many wrong passwords. Fix the password and wait.
+
 **Station connects but BootNotification returns `Pending` and stays there.** Registration policy is `approval-required` and you haven't approved yet. Approve from the **Stations** list filtered by Pending.
 
-**Station goes online briefly, then offline.** Heartbeat watchdog is timing out. Check the configured `HeartbeatInterval` value (returned in the BootNotification response): 900 seconds on the Wi-Fi or wired data plan and 3600 on the Cellular plan (see [Data Usage Defaults](https://www.evtivity.com/docs/configuration/data-usage-defaults#plan-settings)). If the station's firmware doesn't honor that interval, set it explicitly via OCPP `ChangeConfiguration` (1.6) or `SetVariables` (2.1).
+**Station goes online briefly, then offline.** The CSMS heard nothing from the station for three heartbeat intervals, or for three ping intervals after it had answered a ping. Check the configured `HeartbeatInterval` value (returned in the BootNotification response): 900 seconds on the Wi-Fi or wired data plan and 3600 on the Cellular plan (see [Data Usage Defaults](https://www.evtivity.com/docs/configuration/data-usage-defaults#plan-settings)). If the station's firmware doesn't honor that interval, set it explicitly via OCPP `ChangeConfiguration` (1.6) or `SetVariables` (2.1).
 
 **Connectors don't appear after the station is online.** Some 1.6 firmware doesn't emit `StatusNotification` for every connector at boot. Either pre-define EVSEs and connectors with **Create EVSE** on the station's **EVSE & Connectors** tab, or send a `TriggerMessage(StatusNotification)` for each connector ID to force the station to report.
 
 ## Next steps
 
-- [Station Management](https://www.evtivity.com/docs/guides/station-management) for the connector status model and operational state.
+- [Station Management](https://www.evtivity.com/docs/csms/stations) for the connector status model and operational state.
 - [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles) for choosing between No Auth through Mutual TLS.
 - [Load management](https://www.evtivity.com/docs/csms/load-management) and [Pricing](https://www.evtivity.com/docs/csms/pricing) for site-level configuration that applies once the station is online.

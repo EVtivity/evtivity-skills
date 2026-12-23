@@ -15,10 +15,10 @@ Six stacks per environment. Supported environments: `dev`, `qa`, `prod`.
 | Stack   | Resources |
 |---------|-----------|
 | Network | VPC across two AZs, public/private/isolated subnets, NAT (fck-nat or NAT gateway), security groups, flow logs |
-| Domain  | ACM certificate for `<zone>` and `*.<zone>` (DNS validation in your Route 53 zone) |
+| Domain  | Reference to your Route 53 hosted zone |
 | Storage | S3 buckets for app files, logs, and Grafana provisioning |
 | Data    | Aurora PostgreSQL 17, ElastiCache Valkey 8, application secrets, credential rotation |
-| Alb     | Application Load Balancer, WAF web ACL, Grafana allowlist |
+| Alb     | Application Load Balancer, ACM certificate that names each service host (DNS validation in your Route 53 zone), WAF web ACL, Grafana allowlist |
 | App     | ECS cluster, database job, services, DNS records, observability, alarms, scheduled redeploys |
 
 All public services share one ALB and are routed by hostname: `csms`, `portal`, `api`, `ocpp` (WebSockets), `ocpi`, and `grafana`. An optional NLB passes OCPP security profile 3 (mutual TLS) straight through to the OCPP server. The API gets the `ocpp` host as `OCPP_STATION_TLS_URL`, the address it gives OCPP 2.0.1 and 2.1 stations upgraded from `ws://` to TLS.
@@ -29,9 +29,11 @@ Each environment is driven by one YAML file (`config/{dev,qa,prod}.yaml`). Every
 
 | Environment | Compute | Aurora | Valkey | NAT | WAF |
 |-------------|---------|--------|--------|-----|-----|
-| dev  | 1 task per service, Fargate Spot | Serverless v2, 0 to 2 ACU, pauses when idle | t4g.micro, single node | fck-nat | Off |
+| dev  | 1 task per service, Fargate on-demand | Serverless v2, 0 to 2 ACU, pauses when idle | t4g.micro, single node | fck-nat | Off |
 | qa   | 1 task per service | Serverless v2, 0.5 to 4 ACU | t4g.micro, single node | fck-nat | On |
 | prod | 2+ tasks per public service, autoscaling | Serverless v2, 1 to 16 ACU, writer and reader | t4g.medium, replica, failover | NAT gateway x 2 | On |
+
+In qa and prod, the WAF lets only requests from the United States through (`waf.allowCountries`, default `[US]`). List your countries there, or set `[]` to turn the rule off. The OCPP host is exempt.
 
 ### Worker Sizing and Autoscaling
 
@@ -63,6 +65,13 @@ Hostnames are `<service>.<subdomain>.<apex>`. With `domain.subdomain: dev`, the 
 
 ### Deploying
 
+You need:
+
+- Node.js 26 or later and Git
+- An AWS account and credentials for it in your terminal
+- A domain with a Route 53 public hosted zone in the same account
+- OpenSSL and `jq` when you create the OCPP TLS secret below
+
 A one-shot database job runs during every deploy that changes the image or settings: it applies migrations, creates the application database role, seeds the first admin, and writes settings. Services start only after it succeeds. If it fails, CloudFormation rolls back and names the log stream.
 
 ```bash
@@ -72,7 +81,20 @@ npm ci
 
 # Account, hosted zone id, admin email (gitignored)
 cp config/dev.local.yaml.example config/dev.local.yaml
+```
 
+Open `config/dev.local.yaml` and enter your AWS account ID, your domain, its hosted zone ID and the admin email. The example values belong to no real account.
+
+The dev config turns on security profile 3, which needs the secret `evtivity/dev/ocpp-tls` before the first deploy. Create it as described in [Charging Station Connections](#charging-station-connections). To deploy without it, add this to `config/dev.local.yaml`:
+
+```yaml
+ocppTls:
+  enabled: false
+```
+
+Then check the project, prepare the account and deploy:
+
+```bash
 # Checks: typecheck, lint, compliance tests
 npm run typecheck && npm run lint && npm test
 
@@ -125,11 +147,11 @@ ocppTls:
   secretName: evtivity/dev/ocpp-tls
 ```
 
-The Helm chart offers the same three entry points. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart#ocpp-tls).
+The Helm chart offers the same three entry points. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-networking#ocpp-tls).
 
 ### Load Management
 
-- `loadManagement.allowSimulatedEnergyAssets` (default `false`) allows simulated battery and solar readings, which credit supply that no real equipment gives. It sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker and is refused in the `prod` environment. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar).
+- `loadManagement.allowSimulatedEnergyAssets` (default `false`) allows simulated battery and solar readings, which credit supply that no real equipment gives. It sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker and is refused in the `prod` environment. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar).
 
 ### Settings in appSettings
 
@@ -149,7 +171,7 @@ A config that still sets a dashboard setting in `appSettings` does not fail. The
 
 - The synth prints `Warning: Ignored N appSettings set in the config: <keys>`, key names only.
 - The database job logs each ignored key.
-- Settings > **System Information** lists it under **Deployment Values**. See [System Information](https://www.evtivity.com/docs/csms/settings#system-information).
+- Settings > **System Information** lists it under **Deployment Values**. See [System Information](https://www.evtivity.com/docs/csms/settings-system#system-information).
 
 From v0.2.0, the config refuses an `appSettings` key for a dashboard setting.
 
@@ -159,7 +181,7 @@ Enter payment credentials and choose the payment settings in the dashboard (Sett
 
 - `payments.allowSimulatedProvider` (default `false`) allows the test payment provider, which moves no money. It is refused in the `prod` environment and required when `seedDemo.enabled` is true, because demo drivers have test cards.
 
-The WAF lets Stripe webhooks through only on `/v1/webhooks/payments/stripe` and only from Stripe's published addresses. A POST to exactly `/v1/webhooks/payments/adyen` on the API host skips the country rule, because Adyen sends from outside the allowed countries and publishes no addresses. It has its own rate limit, `waf.adyenWebhookRateLimitPer5Min` (default 1000 per IP per 5 minutes).
+The WAF lets Stripe webhooks through only on `/v1/webhooks/payments/stripe` and only from Stripe's published addresses. A POST to exactly `/v1/webhooks/payments/adyen` on the API host skips the country rule, because Adyen sends from outside the allowed countries and publishes no addresses. The payment terminal webhooks under `/v1/webhooks/payment-terminals/` skip the country rule too. Both share one rate limit, `waf.adyenWebhookRateLimitPer5Min` (default 1000 per IP per 5 minutes).
 
 See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers).
 
@@ -169,7 +191,7 @@ Set the multi-factor authentication policy in the dashboard (Settings > Security
 
 - `services.api.env.WEBAUTHN_RP_ID`, the passkey relying party ID. Unset by default, so operators use the CSMS host and drivers the portal host. It must be the CSMS host or a parent domain of it, and not an IP address. When it does not cover the portal host, the config load prints a note and the portal uses its own host. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties.
 
-See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/authentication#multi-factor-authentication).
+See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
 
 ### SIM Providers
 
@@ -181,14 +203,14 @@ Bus depot systems connect to `wss://<api host>/vdv463`. The ALB sends every path
 
 ### Storage Image Origins
 
-The CSMS and portal allow images from Amazon S3 (`https://*.amazonaws.com`). With an S3-compatible storage provider (MinIO or Wasabi), set `storage.imgSrc` in the config to the origins stored images load from. The stacks set it as `STORAGE_IMG_SRC` on the CSMS and portal tasks, which add the origins to their Content Security Policy.
+The CSMS and portal allow images from Amazon S3 (`https://*.amazonaws.com`). With an S3-compatible storage provider (MinIO or Wasabi) or Cloudflare R2, set `storage.imgSrc` in the config to the origins stored images load from. The stacks set it as `STORAGE_IMG_SRC` on the CSMS and portal tasks, which add the origins to their Content Security Policy.
 
 - A list of at most 20 origins, each `scheme://host[:port]`, with an optional `*.` wildcard. The stacks join them into `STORAGE_IMG_SRC`.
 - The config load fails on any other value. Setting `STORAGE_IMG_SRC` in a service `env` fails the synth.
 - With path-style requests off, images load from `<bucket>.<endpoint host>`, so list that origin.
 - Unset by default. Amazon S3 needs nothing here.
 
-See [Storage](https://www.evtivity.com/docs/csms/settings#storage).
+See [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 ### Client Addresses
 
@@ -214,7 +236,7 @@ Sign in as `admin` with the password from `evtivity/<env>/grafana-admin`.
 
 ### Valkey Users
 
-Each enabled service connects to Valkey as its own RBAC user: `api`, `ocpp`, `ocpi`, `worker`, and `css`. A user gets only the keys, pub/sub channels, and commands of its service, from `config/redis-acl-rules.conf`, a copy of the CSMS rules. [Redis Access Control](https://www.evtivity.com/docs/deployment/helm-chart#redis-access-control) lists what each user may do. Each user has its own Secrets Manager secret, `evtivity/<env>/cache-<service>`.
+Each enabled service connects to Valkey as its own RBAC user: `api`, `ocpp`, `ocpi`, `worker`, and `css`. A user gets only the keys, pub/sub channels, and commands of its service, from `config/redis-acl-rules.conf`, a copy of the CSMS rules. [Redis Access Control](https://www.evtivity.com/docs/deployment/helm-secrets#redis-access-control) lists what each user may do. Each user has its own Secrets Manager secret, `evtivity/<env>/cache-<service>`.
 
 A change to `config/redis-acl-rules.conf` updates the users and resets their passwords to the current secrets. Redeploy the services after an ACL change.
 
@@ -241,9 +263,9 @@ Approximate monthly cost with the default configs in `us-east-1`, including obse
 
 | Environment | Monthly |
 |-------------|---------|
-| dev  | $127 - $191 |
-| qa   | $195 - $262 |
-| prod | $598 - $960 |
+| dev  | $178 - $242 |
+| qa   | $203 - $271 |
+| prod | $621 - $991 |
 
 Aurora and Fargate are the largest items. Aurora storage grows with the data and is billed by the amount stored. A large network or chaos mode in the simulator stores many rows in `ocpp_message_logs` and `meter_values`: about 2,000 simulated stations filled 90 GB on a test network. Lower the retention of these tables in **Settings > Data Retention** to keep it smaller: the CDK config does not set data retention. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention). Setting every service to `desiredCount: 0` in dev lets Aurora pause and drops dev to about $45 per month. The dev config turns on the OCPP TLS Network Load Balancer, which adds about $28 per month.
 

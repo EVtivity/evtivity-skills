@@ -17,7 +17,6 @@ The page lists all saved cards with:
 
 - Card brand (Visa, Mastercard, Amex, etc.)
 - Last 4 digits
-- Expiration date
 - Default indicator
 
 ![Payment methods](https://www.evtivity.com/screenshots/portal/payment-methods.png)
@@ -60,7 +59,7 @@ The default payment method is used automatically when you start a charging sessi
 2. Tap **Remove**.
 3. Confirm the removal.
 
-If you remove your default card and have other cards saved, you must set a new default before starting a paid charging session.
+If you remove your default card and have other cards saved, your oldest remaining card becomes the default. A card held for an active session cannot be removed.
 
 ## Notes
 

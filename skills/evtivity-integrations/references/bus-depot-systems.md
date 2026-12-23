@@ -40,11 +40,11 @@ On the same tab, create a depot system:
 
 | Field | Description |
 |-------|-------------|
-| Presystem ID | The ID the depot system sends in every message. It is also its sign-in user name. Visible ASCII characters, at most 255, no space and no colon. Each depot system has its own. |
+| System ID | The ID the depot system sends in every message. It is also its sign-in user name. Visible ASCII characters, at most 255, no space and no colon. Each depot system has its own. |
 | Name | The name shown in the CSMS |
-| System Type | BMS (depot management system) or ITCS |
+| Type | BMS (depot management system) or ITCS |
 | Depots | The Depot sites it sends requests for |
-| Enabled | Accept its connections. Off by default. |
+| Accept Connections | Accept its connections. Off by default. |
 
 EVtivity generates the password and shows it once, after the create. Copy it then. EVtivity stores only a hash of it, so nobody can read it later. When the password is lost, set a new one: the old password stops working and the open connection closes.
 
@@ -66,9 +66,9 @@ Each depot system has its own timings. The defaults suit most systems.
 | Timing | Range | Default | Meaning |
 |--------|-------|---------|---------|
 | Information interval | 10 to 600 s | 30 s | Time between two charging information messages |
-| Request timeout | 5 to 120 s | 30 s | Time EVtivity waits for a confirmation before it sends a message again |
+| Confirmation Timeout (Seconds) | 5 to 120 s | 30 s | Time EVtivity waits for a confirmation before it sends a message again |
 | Retries | 0 to 10 | 3 | Times a message is sent again before the connection closes |
-| Keepalive timeout | 30 to 900 s | 180 s | Silence after which the connection closes |
+| Silence Timeout (Seconds) | 30 to 900 s | 180 s | Silence after which the connection closes |
 
 EVtivity also pings the depot system every 30 seconds.
 
@@ -122,22 +122,22 @@ EVtivity confirms every message it can read. A request it cannot apply is refuse
 
 | Reason | Meaning |
 |--------|---------|
-| Unknown vehicle | No bus with this VIN charges at the depots of this system. A bus that exists but belongs to no fleet at these depots shows the same reason. |
-| Not a bus | The vehicle's body type is not bus. Plan it in the CSMS. |
-| Unknown charging point | The charging point is not at a depot of this system. |
-| Unknown charging process | The charging process is not at a depot of this system. |
+| Vehicle not found at its depots | No bus with this VIN charges at the depots of this system. A bus that exists but belongs to no fleet at these depots shows the same reason. |
+| Vehicle is not a bus | The vehicle's body type is not bus. Plan it in the CSMS. |
+| Charging point not found | The charging point is not at a depot of this system. |
+| Charging session not found | The charging process is not at a depot of this system. |
 | State of charge out of range | A state of charge is below 0 or above 100 %. |
-| Minimum above maximum | The minimum state of charge is above the maximum. |
+| Minimum state of charge above the maximum | The minimum state of charge is above the maximum. |
 | No departure time | The request is not ad hoc and has no departure time. |
-| Departure in the past | The departure was more than 5 minutes ago. |
-| Departure too far ahead | The departure is more than 7 days ahead. |
-| Arrival after departure | The expected arrival is after the departure. |
-| Vehicle held by another system | Another depot system holds an open request for this bus. |
-| No battery capacity | The bus has no battery capacity, which a state of charge target needs. |
-| Invalid preconditioning window | The preconditioning starts after it ends. |
-| Duplicate request ID | Two requests of the list share one ID. |
-| Identifier too long | The request, vehicle, charging point or process ID has more than 255 characters. Only this request is refused. |
-| List too long | The list holds more than 2000 requests. The whole list is refused and nothing changes. |
+| Departure time in the past | The departure was more than 5 minutes ago. |
+| Departure more than 7 days ahead | The departure is more than 7 days ahead. |
+| Arrival after the departure | The expected arrival is after the departure. |
+| Vehicle planned by another bus depot system | Another depot system holds an open request for this bus. |
+| Bus has no battery capacity set | The bus has no battery capacity, which a state of charge target needs. |
+| Preconditioning window not valid | The preconditioning starts after it ends. |
+| Request ID used twice in the list | Two requests of the list share one ID. |
+| An identifier longer than 255 characters | The request, vehicle, charging point or process ID has more than 255 characters. Only this request is refused. |
+| List longer than 2000 requests | The list holds more than 2000 requests. The whole list is refused and nothing changes. |
 
 The active users with the `fleets:read` permission and access to the depot get a notice when requests are refused, at most once an hour per depot system. The depot system page always lists every refused request. Edit its email and SMS templates on the [Notifications](https://www.evtivity.com/docs/csms/notifications) page. A request that applies later leaves the list.
 
@@ -160,7 +160,7 @@ Removing a depot, disabling the system, a new password and a delete close its op
 
 ## Security
 
-- TLS ends at the ingress or load balancer in front of the API. The API accepts a bus depot system only over TLS, so the proxy must be trusted (`TRUST_PROXY`, `api.env.trustProxy` in the Helm chart). See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart#bus-depot-interface) and [AWS](https://www.evtivity.com/docs/deployment/aws#bus-depot-interface).
+- TLS ends at the ingress or load balancer in front of the API. The API accepts a bus depot system only over TLS, so the proxy must be trusted (`TRUST_PROXY`, `api.env.trustProxy` in the Helm chart). See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-networking#bus-depot-interface) and [AWS](https://www.evtivity.com/docs/deployment/aws#bus-depot-interface).
 - The depot system signs in with HTTP Basic authentication. Passwords are generated by EVtivity.
 - Wrong passwords count per depot system and client address. After three failures from one address, that address waits before its next try, longer after each failure, up to 15 minutes. Other addresses still sign in, so a guessing address cannot lock out the real depot system. After 100 failures in all, only the addresses with failures of their own wait.
 - One address may open at most 20 connections a minute. A connection may send at most 60 messages a minute, each at most 1 MiB.

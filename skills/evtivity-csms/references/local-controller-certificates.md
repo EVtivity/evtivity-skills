@@ -149,7 +149,7 @@ Changing it needs `stations:write` and `settings.stationConfig:write`. Without b
 
 **Set by the CSMS** shows the value you saved. **Reported by the Controller** shows the value the controller checks. An offline controller gets the change at its next boot. Until the controller confirms the value, a warning says that it does not check the certificates against it.
 
-In Universal mode, you set the same check on the admin page as the **CSO name**. See [Set the Member Certificate Rules](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-the-member-certificate-rules).
+In Universal mode, you set the same check on the admin page as the **CSO name**. See [Set the Member Certificate Rules](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#set-the-member-certificate-rules).
 
 ## Expiry Alerts
 

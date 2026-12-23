@@ -72,9 +72,12 @@ This site shows only the results of a published release. The GitHub release of t
 
 ## Run the Suite Yourself
 
-You need Docker, Node.js and a copy of the [controller repository](https://github.com/EVtivity/evtivity-local-controller).
+You need Docker, Git and Node.js 26.15 or a later 26 release.
 
 ```bash
+git clone https://github.com/EVtivity/evtivity-local-controller.git
+cd evtivity-local-controller
+npm ci --ignore-scripts
 docker build -f docker/Dockerfile -t evtivity-local-controller:conformance .
 npm run conformance -- --mode evtivity
 npm run conformance -- --mode universal

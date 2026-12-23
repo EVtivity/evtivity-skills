@@ -6,7 +6,7 @@ Manage your avatar, personal info, security, notification preferences, favorites
 
 ## Overview
 
-The Account page is the fourth tab in the Portal bottom navigation. It lists a row for each account-related setting. Each row opens its own page.
+The Account page is the last tab in the Portal bottom navigation. It lists a row for each account-related setting. Each row opens its own page.
 
 ![Account page](https://www.evtivity.com/screenshots/portal/account.png)
 
@@ -17,7 +17,7 @@ Your avatar shows at the top of the Account page and in the portal header. Witho
 To create an avatar:
 
 1. Tap **Create**.
-2. Pick the hair or headwear, glasses, eyebrows, eyes, mouth, facial hair, clothes, colors, background and direction, or tap **Random** for a new random avatar. **Hair or Headwear**, **Glasses** and **Facial Hair** start with a **None** option.
+2. Pick the hair or headwear, glasses, eyebrows, eyes, mouth, facial hair, clothes, colors, background and direction, or tap **Random** for a new random avatar. **Hair or Headwear**, **Glasses** and **Facial Hair** start with an option for none (**No Hair or Headwear**, **No Glasses**, **No Facial Hair**).
 3. Tap **Save**.
 
 To upload an image:
@@ -114,7 +114,7 @@ While your operator has fleet management turned off, the notifications about fle
 
 ## Fleet Invitations
 
-While you have open fleet invitations, tap **Fleet Invitations** to accept or decline them. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
+Tap **Fleet Invitations** to accept or decline fleet invitations. A badge shows how many are open. The row shows while the operator has fleet management turned on. See [Fleet Invitations](https://www.evtivity.com/docs/portal/fleet-invitations).
 
 ## Invoices
 
@@ -146,7 +146,7 @@ Tap the star icon in the Portal header (left of the notification bell) to open t
 
 ### Remove a Favorite
 
-On the Favorites page, tap the remove button on the station you want to unfavorite.
+On the Favorites page, tap the trash icon on the station you want to unfavorite, then confirm with **Remove from Favorites**.
 
 ## Notification Bell
 

@@ -147,7 +147,7 @@ The site host needs no EVtivity login. You create the Stripe account from the si
 4. The site host opens the link. The EVtivity page creates a fresh Stripe onboarding link and redirects to Stripe, where the site host enters business details, identity, and the bank account for payouts.
 5. Stripe returns the site host to EVtivity, which shows whether the account is ready, still being verified, or needs more information. **Continue Setup** opens Stripe again.
 
-The EVtivity link is valid for 7 days and can be opened many times. Each visit asks Stripe for a new onboarding link, because a Stripe link expires after a few minutes and works once. Never send a Stripe onboarding link itself. Creating a new EVtivity link revokes the previous one. The link stops working when the account becomes active or the site's account ID changes. While the account is active, the card hides **Copy onboarding link** and **Email site contact**.
+The EVtivity link is valid for 7 days and can be opened many times. Each visit asks Stripe for a new onboarding link, because a Stripe link expires after a few minutes and works once. Never send a Stripe onboarding link itself. Creating a new EVtivity link revokes the previous one. The link stops working when the site's account ID changes, or when a status refresh in the CSMS finds the account active. While the account is active, the card hides **Copy onboarding link** and **Email site contact**.
 
 ### Payout Account Status
 
@@ -159,7 +159,7 @@ The card shows the account's status, its capabilities (`card_payments` and `tran
 | `action_required` | Stripe needs more information now or past due | Refused |
 | `pending` | Details are submitted and Stripe is verifying them | Refused |
 | `active` | `card_payments` and `transfers` are both active | Accepted |
-| `disabled` | Stripe rejected or closed the account. The card shows the reason. | Refused |
+| `disabled` | Stripe rejected or closed the account, or your platform cannot access it. The card shows the reason. | Refused |
 
 EVtivity refreshes the status in three ways: the `account.updated` webhook, the **Refresh** button and the site host's return from Stripe, and a daily job at 05:00 that checks every site account.
 

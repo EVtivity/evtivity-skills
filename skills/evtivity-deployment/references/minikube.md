@@ -14,6 +14,7 @@ Run the full EVtivity CSMS stack on a local Kubernetes cluster. Useful for testi
 - [kubectl](https://kubernetes.io/docs/tasks/tools/)
 - [Helm 3](https://helm.sh/docs/intro/install/), version 3.14 or later
 - [istioctl](https://istio.io/latest/docs/setup/getting-started/#download) (only if you install Istio yourself)
+- OpenSSL, and Git when you install from the repository
 
 ## Start minikube
 
@@ -60,6 +61,13 @@ cd evtivity-csms-helm
 ./scripts/install.sh
 ```
 
+Without Git, use the public chart package instead:
+
+```bash
+helm pull oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 --untar
+bash evtivity-csms/scripts/install.sh
+```
+
 The script asks these questions. Press Enter to accept a default:
 
 1. **Gateway implementation** - 1 for Istio (default) or 2 for Envoy Gateway
@@ -73,6 +81,8 @@ The script auto-generates secrets, TLS certificates, and database passwords. It 
 The last step waits until the LoadBalancer Services have an address, and `minikube tunnel` gives them one. When the script asks for the tunnel, open it in a separate terminal (see [Access Services](#access-services)). Without the tunnel, the script stops after 15 minutes with `context deadline exceeded`. Start the tunnel, then run the script again.
 
 After completion, the script prints the admin email and password.
+
+Use the script for the first installation only. For a new version, see [Upgrade to the latest version](#upgrade-to-the-latest-version). A run on an existing installation resets settings you added outside the script.
 
 ## Access Services
 
@@ -141,40 +151,36 @@ helm list -n evtivity
 The latest CSMS release is published in three places:
 
 - The [GitHub releases page](https://github.com/EVtivity/evtivity-csms/releases)
-- `https://evtivity.com/csms-version.txt` - a plain-text file the CSMS worker reads once a day for the dashboard notice. Only the server's IP address reaches evtivity.com; browsers never contact it. Turn it off with **Check for New Releases** in Settings > System ([Update check](https://www.evtivity.com/docs/csms/settings#update-check)).
+- `https://evtivity.com/csms-version.txt` - a plain-text file the CSMS worker reads once a day for the dashboard notice. Only the server's IP address reaches evtivity.com; browsers never contact it. Turn it off with **Check for New Releases** in Settings > System ([Update check](https://www.evtivity.com/docs/csms/settings-system#update-check)).
 - The CSMS dashboard itself shows an "Update available" toast to admin users when a newer version exists
 
 Prereleases (tags such as `v0.1.38-alpha.1` or `v0.1.38-beta.1`) are marked **Pre-release** on the GitHub releases page and publish images under their exact version only. They are not announced: `csms-version.txt` and the dashboard toast only name stable releases, and the chart's `appVersion` does not move to a prerelease. A dashboard running a prerelease is told when the stable release of that version ships.
 
-### Pull the latest chart
+### Run the upgrade
+
+Use the chart package. Replace `0.1.56` with the version you want:
+
+```bash
+helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
+  -n evtivity --reset-then-reuse-values
+```
+
+`--reset-then-reuse-values` keeps the values you set yourself (database URLs, secrets, TLS certs, gateway hostnames) and takes the defaults of the new chart for all others. It needs Helm 3.14 or later. Each release has one chart version with the same number, and the chart uses the images of its own version. Do not set only `image.tag` to another version.
+
+### Upgrade from a checkout
+
+With a clone of the chart repository, pull the newest chart and upgrade from its folder:
 
 ```bash
 cd evtivity-csms-helm
 git checkout main
 git pull
-```
-
-The release pipeline bumps `appVersion` in `Chart.yaml` whenever a new CSMS version ships, so the chart and the application stay in sync.
-
-### Run the upgrade
-
-```bash
 helm upgrade evtivity . -n evtivity --reset-then-reuse-values
 ```
 
-`--reset-then-reuse-values` keeps the values you set yourself (database URLs, secrets, TLS certs, gateway hostnames) and takes the defaults of the new chart for all others. It needs Helm 3.14 or later. The image tag is taken from the `appVersion` in `Chart.yaml`, which the release pipeline updates automatically.
+To run another version, run `git fetch --tags` and check out its tag, for example `git checkout v0.1.56`, before `helm upgrade`.
 
-### Pin to a specific version
-
-To run a version other than the newest one, check out the chart of that version. Chart and images then match:
-
-```bash
-git fetch --tags
-git checkout v0.1.56
-helm upgrade evtivity . -n evtivity --reset-then-reuse-values
-```
-
-Replace `v0.1.56` with the version you want. The images of the release `v0.1.56` have the tag `0.1.56`, without the `v`. Do not set only `image.tag` to another version: each chart needs the images of its own version.
+With Argo CD or Flux, point the application at the package address, or at the Git repository and a release tag.
 
 ### Verify
 

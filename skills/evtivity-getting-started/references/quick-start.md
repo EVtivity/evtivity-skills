@@ -31,11 +31,11 @@ The default branch `main` holds the newest stable release, the version these doc
 
 The script is optional. A plain `docker compose up` needs no `.env` file: it generates the secrets on the first start and keeps them in a Docker volume (see [Secrets](https://www.evtivity.com/docs/deployment/docker-compose#secrets)). The script adds the setup questions below, a database reset with a seed, and the list of URLs.
 
-The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It then asks five questions. Press Enter to accept each default:
+The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It also asks five questions. Press Enter to accept each default:
 
 | Question | Default | What it does |
 |---|---|---|
-| Allow access from other devices on your network (your LAN IP)? | Yes | Yes binds the dashboard, portal, API, OCPP and OCPI ports to `0.0.0.0`, so they answer on `localhost` and on your LAN IP. No binds them to `127.0.0.1`. The script saves the answer as `BIND_IP` in `.env`. |
+| Allow access from other devices on your network (your LAN IP)? | Yes | Yes binds the dashboard, portal, API, OCPP and OCPI ports to `0.0.0.0`, so they answer on `localhost` and on your LAN IP. No binds them to `127.0.0.1`. The script saves the answer as `BIND_IP` in `.env`. With yes, it also saves your LAN IP in `PORTAL_URL`. Update it there when the IP changes, or portal links and QR codes stop working. |
 | Start dev tools? | No | pgAdmin, Mailpit, notify-sink, FTP, SFTP, file receiver and MinIO |
 | Start OCPI roaming? | No | The OCPI server and its two simulators |
 | Start monitoring? | No | Prometheus, Grafana, Loki and Alloy |
@@ -66,7 +66,7 @@ Log in with the admin account:
 
 With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`, and a Finance Manager signs in with `finance@evtivity.local` and `finance123`.
 
-After the start, two simulated stations, `CS-0001` and `CS-0002`, wait for approval. The Dashboard counts them once you click **Approve** on each station page. See [Stations](https://www.evtivity.com/docs/csms/stations).
+With the default answers, two simulated stations, `CS-0001` and `CS-0002`, wait for approval after the start. The Dashboard counts them once you click **Approve** on each station page. See [Stations](https://www.evtivity.com/docs/csms/stations).
 
 ## 4. Open the driver portal
 
@@ -139,6 +139,8 @@ docker compose --profile monitoring up -d
 docker compose --profile tools --profile ocpi --profile monitoring up -d
 ```
 
+Without `scripts/docker-build.sh`, `notify-sink` and the worker metrics in Grafana need extra settings in `.env`. See [Profiles](https://www.evtivity.com/docs/deployment/docker-compose#profiles).
+
 | Service | URL | Profile |
 |---|---|---|
 | Grafana | http://localhost:7107 (admin/admin) | monitoring |
@@ -156,7 +158,7 @@ Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Gr
 
 ## Port conflicts
 
-The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229, and the tools and monitoring ports in the table above. If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
+The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229. The optional profiles use more ports: see [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose#port-binding). If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
 
 - To move the dashboard, portal, API, OCPP or OCPI port, set `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`. When you move the dashboard or portal port, also set `CSMS_URL` and `PORTAL_URL` to the new ports.
 - To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.

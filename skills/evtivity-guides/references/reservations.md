@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/reservations. Do not edit.
+Generated from https://www.evtivity.com/docs/basics/reservations. Do not edit.
 
 # Charging Reservations
 
@@ -15,7 +15,7 @@ Reservations look simple on the surface - the driver picks a charger and a time 
 - Another driver might walk up before the reserving driver arrives. The station has to recognize the reserving driver's token (RFID or app session) and reject everyone else.
 - The driver might cancel. The CSMS has to clear the hold on the station and (optionally) charge a cancellation fee.
 - The session might still be running when the reservation window ends. Most networks let the in-progress session finish; the reservation just transitions to "used".
-- Multiple OCPP versions are in play. 1.6 and 2.1 use different commands and different ID semantics for the same concept.
+- Multiple OCPP versions are in play. 1.6 and 2.1 use the same commands with different fields for the same concept.
 
 What follows is the design that emerged once these cases got hammered out over a few years of OCPI and operator-network experience.
 
@@ -31,18 +31,35 @@ Most production charging networks model a reservation with the same five primiti
 
 ### The lifecycle
 
-![EV charging reservation lifecycle](https://www.evtivity.com/images/reservation-lifecycle.png)
+**EV Charging Reservation Lifecycle**
 
-The reservation walks through one of three terminal states from the moment it's created:
+- expired: the end time passed and the driver did not come
+- scheduled: waits for the start time
+- active: ReserveNow sent
+- in_use: the driver charges
+- used: the session ended
+- cancelled: by the driver, an operator or the system
+
+Connections:
+
+- scheduled -> active
+- active -> in_use
+- in_use -> used
+- scheduled -> expired
+- active -> expired
+- scheduled -> cancelled
+- active -> cancelled
+
+The reservation ends in one of three terminal states:
 
 | State        | Meaning                                                                                              |
 |--------------|------------------------------------------------------------------------------------------------------|
 | `scheduled`  | Created with a future start time. No `ReserveNow` sent yet. The CSMS waits.                          |
 | `active`     | `starts_at` passed and `ReserveNow` was dispatched (or the reservation was created starting "now").  |
 | `in_use`     | The reserved driver authorized at the station and a charging session is running.                    |
-| `used`       | The session finished cleanly inside the reservation window.                                          |
-| `cancelled`  | Driver or operator cancelled before or during the window. `CancelReservation` was sent.              |
-| `expired`    | `expires_at` passed without the driver showing up. Station auto-released the connector.              |
+| `used` | The session linked to the reservation ended. |
+| `cancelled` | The driver, an operator or the system cancelled before or during the window. `CancelReservation` is sent when the reservation was `active`. |
+| `expired`    | `expires_at` passed without the driver showing up. The CSMS releases an `active` hold with `CancelReservation`.              |
 
 Networks typically charge a no-show or cancellation fee when the reservation transitions to `cancelled` or `expired`. The fee is captured against the payment method the driver provided when they made the reservation.
 
@@ -70,7 +87,7 @@ Reservations live in `reservations` with the OCPP-style integer `reservation_id`
 
 Operators manage reservations from the dashboard, drivers manage their own from the portal. Both flows hit the same routes under different prefixes:
 
-- `GET /v1/reservations` - paginated list, filterable by status / station / driver.
+- `GET /v1/reservations` - paginated list, filterable by status, station and site, with a search over station and driver name.
 - `POST /v1/reservations` - create one. Body specifies station, optional EVSE, optional driver, `startsAt`, `expiresAt`. A future `startsAt` skips the OCPP dispatch and inserts the row in `scheduled`.
 - `DELETE /v1/reservations/:id` - cancel. Sends `CancelReservation` to the station only when the row is `active` (scheduled rows never reached the station).
 - Driver portal mirrors above under `/v1/portal/reservations`. The driver can only see and cancel their own.
@@ -99,7 +116,7 @@ An immediate reservation (start time now) sends `ReserveNow` from the API and wa
 
 ### Cancellation and expiry
 
-Four different paths can take a reservation out of `active`:
+These paths take a reservation out of `active`:
 
 - **Driver or operator cancel.** API receives `DELETE`, sets `cancelled` first, then, if the row was `active`, sends `CancelReservation` to the station and waits for the answer. Scheduled rows skip the OCPP step. When the station refuses, does not answer, or is offline, the row stays cancelled, the audit log records `station_cancel_failed`, and the response carries `warning: station_cancel_failed`.
 - **Session start during the window.** When `TransactionEvent.Started` arrives with the matching `reservationId`, or the holder (the reservation's driver or token) starts on the station inside the window without one, the projection updates the reservation to `in_use` and links the resulting `session_id`. When the session ends, the reservation moves to `used`. A start by another driver never uses the reservation: the audit log records `taken_by_other`, the holder is notified, and no no-show fee applies.
@@ -116,15 +133,14 @@ The reason enum is the source of truth for "why did this row die":
 |--------|------|
 | `driver_initiated` | Portal `DELETE /v1/portal/reservations/:id` |
 | `operator_manual` | Operator dashboard `DELETE /v1/reservations/:id` |
-| `expired_no_show` | `reservation-expiry-check` cron after `expires_at` |
 | `station_rejected_occupied` | Station replied `Occupied` to ReserveNow |
 | `station_rejected_other` | Station replied with another non-Accepted status, or the command could not be sent |
-| `station_no_response` | Station did not answer ReserveNow |
+| `station_no_response` | Station did not answer ReserveNow, or the command could not be sent |
 | `station_offline_at_activation` | Worker tried to dispatch ReserveNow at `startsAt` but the station was offline |
 | `evse_in_use_at_activation` | At `startsAt` the reserved EVSE was busy (another session or a plugged-in cable) |
 | `station_faulted_at_activation` | At `startsAt` every connector of the reserved EVSE was faulted or unavailable |
 | `station_unavailable_during_hold` | Station went offline or faulted during an active hold |
-| `system_cleanup` | Station-initiated `ReservationStatusUpdate(Removed)` |
+| `system_cleanup` | Station-initiated `ReservationStatusUpdate(Removed)`, a fleet slot that could not be dispatched, or a deleted driver account |
 
 The operator dashboard shows each reason by its label, for example **Station did not respond** and **Station unavailable during the reservation**.
 
@@ -147,10 +163,10 @@ The cancellation-fee write order is deliberately "audit conservative": the condi
 
 ### Roaming
 
-EVtivity exposes `RESERVE_NOW` and `CANCEL_RESERVATION` on its OCPI 2.2.1 CPO commands receiver. When a peer eMSP sends one, the OCPI service resolves the `location_id` and `evse_uid` (the EVSE's internal id, unique across the network) to an EVtivity station + EVSE, validates the partner token, and goes through the same `POST /v1/reservations` path as a local operator would. Outbound, EVtivity emits the same commands toward partner CPOs when one of its drivers reserves on a roaming station. The async result (accepted/rejected/timeout) flows back through the OCPI command callback service.
+EVtivity does not support reservations by roaming partners. Its OCPI commands receiver answers `RESERVE_NOW` and `CANCEL_RESERVATION` with `REJECTED`, and it sends neither command to partners.
 
 ## Related
 
-- [Smart Charging](https://www.evtivity.com/docs/guides/smart-charging) - power-shaping siblings of reservations; both use OCPP commands but for different purposes.
-- [Charging Session Lifecycle](https://www.evtivity.com/docs/guides/station-lifecycle) - what happens after the reserved driver actually plugs in.
-- [Notifications](https://www.evtivity.com/docs/guides/notifications) - templates for `reservation.Created`, `reservation.Cancelled`, `reservation.Expiring`, `reservation.Expired`.
+- [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging) - power-shaping siblings of reservations; both use OCPP commands but for different purposes.
+- [Charging Session Lifecycle](https://www.evtivity.com/docs/basics/station-lifecycle) - what happens after the reserved driver actually plugs in.
+- [Notifications](https://www.evtivity.com/docs/csms/notifications) - templates for `reservation.Created`, `reservation.Cancelled`, `reservation.Expiring`, `reservation.Expired`, `reservation.CancelledForMaintenance`, `reservation.StationFaulted`, `reservation.TakenByOther`.

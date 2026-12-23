@@ -55,6 +55,8 @@ Define which stations receive the update:
 
 Filters can be combined. Leave them empty to target all stations. The **Matching Stations** tab lists every matching station, online and offline. Through the API, `targetFilter.firmwareVersion` also limits the campaign to stations that run that firmware version.
 
+A user without access to all sites must choose a site or a station.
+
 ## Start the Campaign
 
 1. Open the campaign detail page.
@@ -64,6 +66,8 @@ Filters can be combined. Leave them empty to target all stations. The **Matching
 5. Each matching station that is offline gets the same update the next time it connects. The CSMS sends it once per station, also when the station reconnects several times.
 
 The campaign status changes from **Draft** to **Active**.
+
+The campaign does not start when no station matches (`409 NO_TARGETS`). Only a draft can be deleted. Viewing campaigns needs `settings.firmware:read`, changes need `settings.firmware:write`.
 
 ## Track Progress
 
@@ -159,7 +163,7 @@ The station checks the rest:
 - The signing certificate must be valid (not expired).
 - The signature must match the downloaded file and the signing certificate's key.
 
-Stations usually ship with the manufacturer root certificate. To install one on an OCPP 2.1 station, use **Install Certificate** on the station **Certificates** tab (shown when Plug and Charge is enabled) or the `InstallCertificate` command on the **OCPP Commands** tab. For an OCPP 1.6 station, use the API endpoint `POST /v1/ocpp/commands/v16/InstallCertificate`. Without a manufacturer root certificate, a station cannot install signed firmware.
+Stations usually ship with the manufacturer root certificate. To install one on an OCPP 2.1 station, use **Install Certificate** on the station **Certificates** tab or the `InstallCertificate` command on the **OCPP Commands** tab. For an OCPP 1.6 station, use the API endpoint `POST /v1/ocpp/commands/v16/InstallCertificate`. Without a manufacturer root certificate, a station cannot install signed firmware.
 
 ### Signature Failures
 

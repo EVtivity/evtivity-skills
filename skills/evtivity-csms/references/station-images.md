@@ -18,11 +18,11 @@ Upload images via presigned S3 URLs. Maximum file size is 10MB per image.
 
 ### Main Image
 
-Set one image as the main image. The main image displays in the station header across the CSMS.
+Set one image as the main image. The main image shows on the station's **Details** tab.
 
 ### Tags and Captions
 
-Add tags and captions to organize images. Tags help filter and categorize photos across stations.
+Add tags and captions to organize images. Tags describe a photo.
 
 ### Driver Visibility
 
@@ -30,7 +30,7 @@ Mark images as driver-visible to show them on the Portal Location Detail page. D
 
 ### Reorder
 
-Reorder images via drag-and-drop or bulk reorder. The display order determines how images appear in the station detail view.
+Reorder images through the API (`PATCH /v1/stations/{id}/images/reorder`). The display order determines how images appear in the station detail view.
 
 ### Full-Screen Viewer
 

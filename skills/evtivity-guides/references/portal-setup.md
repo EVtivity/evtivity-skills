@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/portal-setup. Do not edit.
+Generated from https://www.evtivity.com/docs/setup/portal-setup. Do not edit.
 
 # Portal Setup
 
@@ -10,13 +10,13 @@ The EVtivity Portal is a mobile-friendly web application for EV drivers. Drivers
 
 ## Navigation
 
-The portal uses a 4-tab bottom navigation bar:
+The portal uses a bottom navigation bar with four tabs, and a **Reserve** tab while reservations are on:
 
 | Tab | Purpose |
 |---|---|
-| Home | Station search, favorites, nearby stations |
+| Home | Shortcut cards, active session, recent sessions |
 | Activity | Monthly dashboard, session history, statements |
-| Charge | Active session monitoring and control |
+| Charge | Station search and start of a session |
 | Account | Profile, security, payments, preferences |
 
 ## QR Code Charging
@@ -48,8 +48,8 @@ Both QR code types accept the limits a station adds to the URL: `maxcost`, `maxe
 
 Guests can start a session without creating an account. Two modes:
 
-- **Free** - If the site has free vend enabled, charging starts immediately after plug-in.
-- **Paid** - Stripe handles payment. The portal creates a `PaymentIntent`, collects card details, and starts the session after payment authorization.
+- **Free** - If the site has free vend enabled, the guest plugs in and taps **Start Charging**, with no payment.
+- **Paid** - The active payment provider (Stripe or Adyen) handles payment. The portal collects the card details and starts the session after payment authorization.
 
 ## Authenticated Charging
 
@@ -59,7 +59,7 @@ Logged-in drivers follow this flow:
 2. Select an available EVSE and connector.
 3. Choose a saved payment method or add a new one.
 4. Start the session.
-5. Monitor progress on the Charge tab with real-time energy, power, and cost updates.
+5. Monitor progress on the session page with real-time energy, power, and cost updates.
 6. Stop the session from the portal or unplug.
 
 ## Account Management
@@ -69,24 +69,24 @@ The Account tab contains these sections:
 | Section | Features |
 |---|---|
 | Profile | Name, email, phone number |
-| Security | Password change, MFA setup (TOTP) |
-| Notifications | Email and SMS toggle per event type |
+| Security | Password change, MFA setup (email, SMS or authenticator app), passkeys |
+| Notifications | Email and SMS checkbox per event type |
 | Payment Methods | Add, remove, set default card through the active payment provider (Stripe or Adyen) |
 | RFID Cards | Register and manage RFID tags for tap-to-charge |
-| Vehicles | Add vehicles with make, model, and battery capacity |
+| Vehicles | Add vehicles with make, model, year, color, and body type |
 | Support Cases | Submit and track support requests |
 
 ## Activity Page
 
 The Activity tab shows:
 
-- **Monthly dashboard** - Donut chart with total energy, total cost, and session count for the selected month.
-- **Session list** - All sessions for the month with status, station, energy, duration, and cost.
-- **Monthly statements** - Downloadable PDF statements summarizing monthly charging activity.
+- **Monthly dashboard** - Bar chart of six months with cost, energy, or distance.
+- **Session list** - All sessions for the month with status, location, distance, duration, and cost.
+- **Monthly statements** - An itemized page of the sessions of one month.
 
 ## Favorites
 
-Drivers can star stations from the station detail page. Favorited stations appear on the Home tab for quick access.
+Drivers can star stations from the station detail page. The star icon in the header opens the list of favorited stations.
 
 ## Notifications
 

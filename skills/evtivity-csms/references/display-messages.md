@@ -53,6 +53,6 @@ Each display message has a status that tracks its lifecycle:
 
 ## Automated Pricing Messages
 
-The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/guides/station-display-messages).
+The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/basics/station-display-messages).
 
 When enabled, stations display current pricing information without manual operator intervention.

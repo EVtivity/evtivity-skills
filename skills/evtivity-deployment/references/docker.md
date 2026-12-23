@@ -10,7 +10,7 @@ Docker images for each EVtivity service, registry details, and resource recommen
 
 ## Image Registry
 
-All images are published to `ghcr.io/evtivity/evtivity-csms`. Each service has its own image built from a multi-stage Dockerfile.
+All images are published to `ghcr.io/evtivity/evtivity-csms`. Each service has its own image built from a multi-stage Dockerfile. The Helm chart is a package in the same registry, `oci://ghcr.io/evtivity/charts/evtivity-csms`. The images and the chart are public and need no login. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
 
 | Service   | Image                          | Ports         |
 |-----------|--------------------------------|---------------|
@@ -21,9 +21,10 @@ All images are published to `ghcr.io/evtivity/evtivity-csms`. Each service has i
 | Worker    | `ghcr.io/evtivity/evtivity-csms/worker` | -             |
 | CSS       | `ghcr.io/evtivity/evtivity-csms/css` | -             |
 | OCPI      | `ghcr.io/evtivity/evtivity-csms/ocpi` | 7104          |
+| OCPI simulator | `ghcr.io/evtivity/evtivity-csms/ocpi-simulator` | 7105 |
 | Migrate   | `ghcr.io/evtivity/evtivity-csms/migrate` | -             |
 
-Each image listens on the port you give it. Set `API_PORT`, `OCPP_PORT` and `OCPI_PORT` on the containers to the ports in the table. These services do not start without their port.
+Each image listens on the port you give it. Set `API_PORT`, `OCPP_PORT` and `OCPI_PORT` on the containers to the ports in the table. These services do not start without their port. The OCPI simulator uses port 3003 unless you set `OCPI_SIM_PORT=7105`.
 
 ## Build Context
 
@@ -37,7 +38,7 @@ Run builds from the monorepo root so the build context includes shared packages.
 
 ## Production Mode
 
-The API, OCPP, OCPI and worker images set `NODE_ENV=production`. In production mode the simulated payment provider is off unless `PAYMENTS_ALLOW_SIMULATED=true` is set, and the API refuses a short or published `JWT_SECRET`. For a test install outside Docker Compose, Helm or CDK, set `NODE_ENV=development` and `PAYMENTS_ALLOW_SIMULATED=true` on the containers, or configure a real payment provider. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
+The API, OCPP, OCPI and worker images set `NODE_ENV=production`. In production mode the simulated payment provider is off unless `PAYMENTS_ALLOW_SIMULATED=true` is set, and the API refuses a short or published `JWT_SECRET` and a `CORS_ORIGIN` that is not set or is `*`. The API, OCPP, OCPI and worker containers also need `SETTINGS_ENCRYPTION_KEY`. For a test install outside Docker Compose, Helm or CDK, set `NODE_ENV=development` and `PAYMENTS_ALLOW_SIMULATED=true` on the containers, or configure a real payment provider. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
 
 ## Frontend Images (CSMS and Portal)
 
@@ -50,7 +51,7 @@ window.__RUNTIME_CONFIG__ = {
 };
 ```
 
-Set the `RUNTIME_API_URL` environment variable on the container. The entrypoint script generates `/runtime-config.js` before nginx starts.
+Set the `RUNTIME_API_URL` environment variable on the container. The entrypoint script generates `/runtime-config.js` before nginx starts. The CSMS image also takes `RUNTIME_PORTAL_URL`, `RUNTIME_CSMS_URL` and `RUNTIME_OCPP_URL`, for a portal, CSMS or OCPP server on another host or port than the default.
 
 The entrypoint also renders the security headers into `/tmp`, so the containers run with a read-only root filesystem. Set `STORAGE_IMG_SRC` to add the origins of an S3-compatible storage provider to the `img-src` of the Content Security Policy. It takes space-separated origins, each `scheme://host[:port]`, with an optional `*.` wildcard. Any other value stops the container. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#frontend).
 

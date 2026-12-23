@@ -8,13 +8,17 @@ Monitor your charging network with real-time stats, historical snapshots, and tr
 
 The Dashboard is the main landing page of the CSMS. It provides a comprehensive view of your charging network across three display modes: Live, Historical, and Trend. Every user sees the same dashboard. The rows you see follow your permissions:
 
-- The financial row, the **Revenue History** chart and the **Payment Breakdown** chart need the payments permission (`payments:read`).
+- The financial row, the **Revenue Per Day** chart and the **Payment Breakdown** chart need the payments permission (`payments:read`).
 - The **Active Sessions** table needs the sessions permission (`sessions:read`).
 - The **Finance** cards show to a Finance Manager only: the invoices permission (`invoices:read`), access to all sites and no dashboard permission (`dashboard:read`). See [Finance](#finance).
 - The OCPP ping cards need access to all sites.
 - The worker charts need the logs permission (`logs:read`) and access to all sites. See [Worker Jobs and Cron Jobs](#worker-jobs-and-cron-jobs).
 
 ![Dashboard](https://www.evtivity.com/screenshots/csms/dashboard.png)
+
+## In This Section
+
+- [Dashboard Figures and Charts](https://www.evtivity.com/docs/csms/dashboard-figures): What each stat card and chart on the Dashboard shows and how it is worked out.
 
 ## Display Modes
 
@@ -59,58 +63,13 @@ The layout only orders and hides panels. It never shows a panel your permissions
 
 Historical mode displays snapshot data for a selected date or date range. Use the date picker to choose a specific day or a range. The picker's earliest selectable date is the oldest snapshot date on record, so you can't pick pre-history dates that would only render a `No Data` overlay. Snapshots are collected daily by a background worker job and stored per site.
 
-When you select a date range, values are aggregated across days. Percentages like uptime use weighted averages based on station count.
+When you select a date range, each value is the daily average. Percentages like uptime use weighted averages based on station count.
 
 The snapshot endpoint returns a `hasData` flag the dashboard uses to decide whether to show the snapshot stat cards or fall back to the live cards under a No Data overlay. Snapshots are populated by a nightly background worker. Each run also fills any missing day of the last week, so a missed run leaves no gap. A brand-new deployment will not have a snapshot for yesterday until the worker has run at least once.
 
 ### Trend Mode
 
 Trend mode shows 14-day sparkline charts for each metric. Each stat card displays a mini chart and the percentage change over the 14-day period.
-
-## Stat Cards
-
-In Live mode, the stat cards sit in three rows:
-
-1. **Station network**: **Total Stations**, **Charging Units**, **Total Ports**, **Online**, **Uptime**, **Faults** and **Active Sessions**. On wide screens, all seven cards fit in one row.
-2. **Charging activity and connectivity**: **Total Sessions**, **Energy Delivered**, **CO₂ Avoided**, **OCPP Connections**, **Ping Latency** and **Ping Success Rate**.
-3. **Financials**: the money cards described below.
-
-**Total Stations** and **Online** count accepted stations. Pending and blocked stations (see [Onboarding Status](https://www.evtivity.com/docs/csms/stations#onboarding-status)) show as a small note under **Total Stations**. **Uptime** is the uptime percentage over the last 30 days. The ping cards show only to users with access to all sites, so the second row has 6 cards for them and 4 cards for other users.
-
-**Charging Units** shows when a station of your sites has [units](https://www.evtivity.com/docs/csms/stations#units). Without units, the dashboard shows no such card, and the first row has 6 cards. It counts the physical chargers of the accepted stations. A station without [units](https://www.evtivity.com/docs/csms/stations#units) counts as one. A station with units counts each unit that has an EVSE in service, plus one when it has EVSEs in service without a unit. For example, one station with 8 boxes of 2 EVSEs shows **Total Stations** 1, **Charging Units** 8 and **Total Ports** 16.
-
-Historical and Trend modes group their cards the same way:
-
-- Historical: **Total Stations**, **Online**, **Uptime** and **Active Sessions** in the first row. **Total Sessions**, **Day Sessions** and **Day Energy** in the second row. With the payments permission, **Total Revenue (incl. tax)**, **Day Revenue**, **Revenue/Session**, **Total Transactions** and **Day Transactions** in the third row.
-- Trend: one row of **Total Stations**, **Online**, **Uptime**, **Total Sessions**, **Day Sessions** and **Day Energy**, then **Day Revenue** and **Revenue/Session** with the payments permission.
-
-Every card in a Dashboard row has the height of the tallest card in that row, so the titles, values and notes line up.
-
-**Financials**: **Total Revenue (incl. tax)** and **Today's Revenue (incl. tax)**, transaction count, **Revenue/Session**, **Total Revenue (excl. tax)**, **Total Tax Collected**, total electricity cost, and **Total Profit**, each with a today value. This row shows only to users with the payments permission. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) does not see it. It gets its own revenue cards in the [Finance](#finance) block. On a phone, the financial cards scroll sideways, one group at a time. Electricity cost and profit are populated from the per-site electricity rate periods configured on each site's Electricity Rates tab. See [Sites](https://www.evtivity.com/docs/csms/sites) for how to configure rate periods.
-
-### Card States
-
-Every card and chart shows a loading state while its data loads, an error with a **Retry** button when the data fails to load, or an empty state when there is no data. A card never shows a zero or 100% for data that did not load.
-
-### Revenue
-
-Revenue counts money actually charged, in the company currency:
-
-- The final cost of ended sessions, minus refunds.
-- Reservation cancellation and no-show fees charged, minus refunds.
-- Active sessions are not counted. Their running cost is an estimate until the session ends.
-
-Revenue includes tax. Every session stores its net amount and tax with its cost, per tariff segment and tax rate, so **Total Revenue (excl. tax)** reads the stored split instead of recomputing it. A partly refunded session and each reservation fee are split at their own tax rate. **Total Tax Collected** is the tax that revenue contains. Tax is owed to the tax authority, so profit is computed from revenue excluding tax:
-
-```
-profit = revenue (excl. tax) - electricity cost
-```
-
-Profit can be negative. Today's values count sessions started today and fees charged today. Sessions billed in an earlier company currency are left out of revenue totals.
-
-**Revenue/Session** divides the revenue of billed sessions by the number of billed sessions. Reservation fees are left out. Live and historical mode use the same definition.
-
-Profit counts only sessions with an electricity cost. To find the sessions it leaves out, select **Missing** in the electricity cost filter of the [sessions list](https://www.evtivity.com/docs/csms/sessions#session-list). See [Electricity Rates](https://www.evtivity.com/docs/csms/sites#electricity-rates) and [Recalculate Electricity Cost](https://www.evtivity.com/docs/csms/sites#recalculate-electricity-cost). Profit also leaves out the electricity cost of unpaid account (fleet) sessions until their invoice is paid. The electricity cost counts the same sessions as the revenue, on the same date: a paid account session counts on its invoice payment date.
 
 ## Active Insights
 
@@ -119,37 +78,6 @@ The **Active Insights** card shows below the stat cards, full width. It shows th
 ![Active Insights card](https://www.evtivity.com/screenshots/csms/ai-insights-dashboard.png)
 
 The card needs the `aiInsights:read` permission and shows only while AI Insights are on, with **No open insights** when none are open. When AI Insights are off, the dashboard shows no insights, even ones that are still open. See [Active Insights Card](https://www.evtivity.com/docs/csms/ai-insights#active-insights-card).
-
-## Charts
-
-The dashboard includes these chart panels:
-
-- **Station Status** - Connector status distribution across your network (available, occupied, charging, faulted, etc.)
-- **Utilization** - Per-site utilization over a date range, measured per charging port in service. It never exceeds 100%.
-- **Energy History** - Energy delivered over time
-- **Session History** - Session count over time
-- **Revenue History** - Revenue over time, by the same definition as the revenue cards (payments permission)
-- **Payment Breakdown** - Payment status distribution (captured, pending, failed, refunded) (payments permission)
-- **Peak Usage** - Heatmap showing sessions by hour and day of week
-- **Site Layout** - A 3D view of one site, its stations and their surroundings (a parking lot, an office or retail site, or a curbside street), above the Site Map (see [Site Layout](#site-layout))
-- **Site Map** - Geographic map of your site locations
-
-Four more charts are hidden by default. Show them in [customize mode](#customize-the-live-dashboard):
-
-- **Locations by City** - Accepted stations per city of your sites, most stations first. The tooltip shows the number of sites. Cities are matched without case or extra spaces. Sites without a city are grouped as **Unknown City**, and the cities past the top 20 as **Other Cities**.
-- **EVSEs by Connector Type** - EVSEs in service per connector type at your accepted stations. An EVSE with connectors of two types counts under each type. The tooltip also shows the number of connectors.
-- **Plug & Charge** - Sessions started with a Plug & Charge contract at your sites and their energy, per day over a date range. Users with access to all sites who can read drivers (`drivers:read`) also see the number of active contracts, which is company-wide. See [Enable Plug and Charge](https://www.evtivity.com/docs/csms/certificates#enable-plug-and-charge).
-- **Free Vend** - [Free vend](https://www.evtivity.com/docs/csms/free-vend) sessions at your sites and their energy, per day over a date range, with the number of your sites that have free vend turned on.
-
-![Locations by City, EVSEs by Connector Type, Plug & Charge and Free Vend charts](https://www.evtivity.com/screenshots/csms/dashboard-new-charts.png)
-
-![Top Utilization by Site chart](https://www.evtivity.com/screenshots/csms/dashboard-utilization.png)
-
-### Chart Date Ranges
-
-Chart date ranges are whole calendar days in the system timezone. Days without data show as zero.
-
-The chart date pickers (energy, sessions, revenue, peak usage, utilization, Plug & Charge, free vend) constrain the **start** input to `max = end` and the **end** input to `min = start`, so the UI cannot produce an inverted range. The API mirrors the rule on its side: a zero or negative day count, an invalid custom `from` or `to` date, `from > to`, a range longer than 90 days, or a `from` date in the future gets a `400 VALIDATION_ERROR` instead of silently receiving last-7-days data.
 
 ## Security Events
 
@@ -161,7 +89,7 @@ The card needs the `securityEvents:read` permission, which operators have by def
 
 ## Load Management
 
-The **Load Management** card shows, for every site of yours with load management on, whether the station limits are in force, what load management waits for and what needs action. It uses the [station limit status](https://www.evtivity.com/docs/csms/load-management#station-limit-status) and its three colors: green for a limit in force, yellow for waiting with nothing wrong yet, red for needs action.
+The **Load Management** card shows, for every site of yours with load management on, whether the station limits are in force, what load management waits for and what needs action. It uses the [station limit status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status) and its three colors: green for a limit in force, yellow for waiting with nothing wrong yet, red for needs action.
 
 ![Load Management card](https://www.evtivity.com/screenshots/csms/dashboard-load-management.png)
 
@@ -174,11 +102,11 @@ The card reads the status that each load management cycle stores after it sends 
 
 ## Site Layout
 
-The **Site Layout** card shows the 3D [layout](https://www.evtivity.com/docs/csms/sites#layout) of one site, read only, above the Site Map. It opens on a view in front of the chargers, at about eye height. Drag to look around, scroll or pinch to zoom toward the pointer, double-click or double-tap a charger to glide in to it, and click **Reset View** to return to the front view. **Full Screen** fills the screen with the view, with its labels, popups, summary chip and station list; press Escape or click **Exit Full Screen** to return (on an iPhone the view fills the browser window instead). Click a station for its details, with **Open Station**. The card has no editing: click **Open Site Layout** to change the layout on the site's Layout tab.
+The **Site Layout** card shows the 3D [layout](https://www.evtivity.com/docs/csms/site-layout) of one site, read only, above the Site Map. It opens on a view in front of the chargers, at about eye height. Drag to look around, scroll or pinch to zoom toward the pointer, double-click or double-tap a charger to glide in to it, and click **Reset View** to return to the front view. **Full Screen** fills the screen with the view, with its labels, popups, summary chip and station list; press Escape or click **Exit Full Screen** to return (on an iPhone the view fills the browser window instead). Click a station for its details, with **Open Station**. The card has no editing: click **Open Site Layout** to change the layout on the site's Layout tab.
 
 ![Site Layout card](https://www.evtivity.com/screenshots/csms/dashboard-site-layout.png)
 
-The card updates live, like the Layout tab. It shows the same live power on the load management links and panel bars, the blinking status lights of faulted stations, the AI insight markers, the summary chip, the station list and the driver avatars over charging cars with their session details (see [Layout](https://www.evtivity.com/docs/csms/sites#layout)). Day replay is on the Layout tab only.
+The card updates live, like the Layout tab. It shows the same live power on the load management links and panel bars, the blinking status lights of faulted stations, the AI insight markers, the summary chip, the station list and the driver avatars over charging cars with their session details (see [Layout](https://www.evtivity.com/docs/csms/site-layout)). Day replay is on the Layout tab only.
 
 Pick the site in the list at the top of the card. Your choice is saved with your dashboard layout and follows you to every browser. Until you pick one, the card shows the first of your sites that has stations. When the site you picked is deleted or you lose access to it, the card shows that site instead and says so. The list shows only the sites you can access.
 
@@ -224,7 +152,7 @@ The number of jobs waiting in each queue is not on the Dashboard. It shows in Gr
 
 ## Fleets
 
-While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/users#fleet-users) sees the fleet cards on its Live dashboard. The fleet search in the **Fleets** section header picks one of its fleets. Clear it to see all of them. The date range next to it applies to every fleet card and chart. On a phone, the search and the date range stack under the heading.
+While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/settings-integrations#fleet)), a [fleet user](https://www.evtivity.com/docs/csms/fleet-users) sees the fleet cards on its Live dashboard. The fleet search in the **Fleets** section header picks one of its fleets. Clear it to see all of them. The date range next to it applies to every fleet card and chart. On a phone, the search and the date range stack under the heading.
 
 | Card | Shows |
 | --- | --- |
@@ -241,7 +169,7 @@ A fleet user with `sessions:read` also sees the **Charging Sessions** card: the 
 
 ## Finance
 
-The **Finance** block shows in Live mode to a [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager): a user with the `invoices:read` permission and access to all sites who has no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
+The **Finance** block shows in Live mode to a [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager): a user with the `invoices:read` permission and access to all sites who has no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
 
 - The **Finance** section header holds its own date range for the stat cards.
 - With `payments:read`, seven revenue cards sit above the **Invoiced** card, in rows that wrap to the screen: revenue with and without tax, revenue per session, transactions, tax collected, electricity cost and profit, all totals for the date range.

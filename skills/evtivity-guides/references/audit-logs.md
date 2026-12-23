@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/audit-logs. Do not edit.
+Generated from https://www.evtivity.com/docs/csms/audit-logs. Do not edit.
 
 # Audit Logs
 

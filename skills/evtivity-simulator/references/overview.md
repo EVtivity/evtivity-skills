@@ -21,7 +21,7 @@ The simulator has four layers:
 
 1. **OcppClient** - Low-level WebSocket connection to the OCPP server. Handles connect/disconnect, message send/receive, and OCPP subprotocol negotiation. Reconnects indefinitely with exponential backoff capped at 5 minutes, matching real charging station behavior.
 
-2. **StationSimulator** - Simulates a single station. Manages the boot sequence (BootNotification, StatusNotification), heartbeat timer, transaction lifecycle (authorize, start, meter values, stop), internal state (configuration, charging profiles, local auth list, certificates, display messages, reservations), and responses to 51 CSMS-initiated commands.
+2. **StationSimulator** - Simulates a single station. Manages the boot sequence (BootNotification, StatusNotification), heartbeat timer, transaction lifecycle (authorize, start, meter values, stop), internal state (configuration, charging profiles, local auth list, certificates, display messages, reservations), and responses to the CSMS-initiated commands.
 
 3. **SimulatorManager** - Manages the fleet of StationSimulator instances. Subscribes to Redis commands from the API. Creates, destroys, and dispatches actions to individual simulators.
 
@@ -29,7 +29,7 @@ The simulator has four layers:
 
 ## Communication Flow
 
-The simulator does not write to the database directly. All communication flows through Redis pub/sub:
+The simulator writes only its own `css_*` tables. All communication flows through Redis pub/sub:
 
 ```bash
 API -> Redis css_commands -> SimulatorManager -> StationSimulator -> OCPP WebSocket
@@ -63,7 +63,7 @@ Use standby mode for manual testing and development.
 
 ### Chaos Mode
 
-The ChaosOrchestrator reads the enabled simulated stations from the database, then runs autonomously: every `CSS_ACTION_INTERVAL_MS` (default 1 s) it picks **one** random action that's valid for the current station and connector state. There is no scripted sequence — no fixed plug-in → start → stop → unplug recipe. Realistic traffic emerges over many ticks because the state-aware filter keeps each pick consistent with the wire.
+The ChaosOrchestrator reads the enabled simulated stations from the database, then runs autonomously: every `CSS_ACTION_INTERVAL_MS` (default 1 s) it picks **one** random action that's valid for the current station and connector state. A random plug-in starts a session journey: start after 5 to 30 seconds, stop after 2 to 15 minutes, unplug after 10 to 60 seconds. About half of the ticks run the next due journey step. Realistic traffic emerges over many ticks because the state-aware filter keeps each pick consistent with the wire.
 
 Action pool (defined in `packages/css/src/chaos-orchestrator.ts`):
 
@@ -72,18 +72,18 @@ Action pool (defined in `packages/css/src/chaos-orchestrator.ts`):
 | `plugIn` | State=available, no cable |
 | `authorize` | State=available, no cable |
 | `startCharging` | State=available with a cable plugged in (connector in Preparing / Occupied / EVConnected / SuspendedEV / SuspendedEVSE) |
-| `stopCharging` | State=charging |
+| `suspendCharging`, `resumeCharging`, `stopCharging` | State=charging |
 | `unplug` | State=charging, connector plugged-but-not-charging, or Finishing |
 | `injectFault` | State=available, charging, or Finishing |
 | `clearFault` | State=faulted |
 | `goOffline` | Most states |
 | `comeOnline` | State=disconnected, unavailable |
 | `sendStatusNotification` | State=available, unavailable |
-| `sendHeartbeat`, `sendMeterValues`, `sendNotifyEvent`, `sendDataTransfer` | All states (notifications, do not mutate connector state) |
+| `sendBootNotification`, `sendHeartbeat`, `sendMeterValues`, `sendNotifyEvent`, `sendDataTransfer` | All states (notifications, do not mutate connector state) |
 
 When a connector is in `Finishing`, the filter restricts the chaos pool to `{unplug, goOffline, injectFault}` — the only spec-plausible actions on a post-stop cable-still-connected connector. This prevents a brief `charging → preparing → finishing` UI flash that would otherwise happen if chaos picked `authorize` while the post-stop StatusNotification was still in flight.
 
-A typical end-to-end session emerges as: an early tick picks `plugIn` → some later tick picks `authorize` → another tick picks `startCharging` → much later a tick picks `stopCharging` → eventually a tick picks `unplug`. The intervals between these are random — driven by `CSS_ACTION_INTERVAL_MS` and the state filter, not by a coordinated script.
+A typical end-to-end session emerges as: an early tick picks `plugIn` → some later tick picks `authorize` → another tick picks `startCharging` → much later a tick picks `stopCharging` → eventually a tick picks `unplug`. The intervals between these are random — driven by the journey waits, `CSS_ACTION_INTERVAL_MS` and the state filter.
 
 Use chaos mode for load testing and demos.
 
@@ -101,17 +101,17 @@ The **Automatic Simulation** card keeps simulated cars charging on the simulated
 
 ### Who Sees It
 
-The card shows in the **Live View** tab of the site's [Load Management](https://www.evtivity.com/docs/csms/load-management#live-view) tab when:
+The card shows in the **Live View** tab of the site's [Load Management](https://www.evtivity.com/docs/csms/load-management-monitor#live-view) tab when:
 
-- You have the `stations:write` and `loadManagement:write` permissions.
+- You have the `stations:write`, `loadManagement:write` and `drivers:read` permissions.
 - The site has at least one enabled simulated station. See [Managing Simulated Stations](https://www.evtivity.com/docs/simulator/stations).
 
-A run starts only while at least one of those stations is online.
+A run starts only on a site that has simulated stations only and is not published to roaming partners, while at least one of its stations is online.
 
 ### Start a Run
 
 1. Open the site, then its **Load Management** tab, then the **Live View** tab.
-2. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations.
+2. Enter **Cars at Once**: how many simulated cars charge at the same time, from 1 to the number of EVSEs of the site's simulated stations, and at most the number of the driver's usable RFID cards.
 3. Pick the **Run Length**: 15 minutes, 30 minutes, 1 hour, 2 hours (the default), 4 hours, 8 hours or 24 hours.
 4. Click **Start Simulation**.
 
@@ -121,9 +121,9 @@ While the run lasts, the card shows how many cars charge and until when. One run
 
 - A car plugs in on a free EVSE (its station online and every connector Available). 5 to 30 seconds later it starts charging with an RFID card.
 - It charges for a random 5 to 30 minutes, stops, and unplugs 10 to 60 seconds later. Then a new car takes a free EVSE.
-- The cards come from the same pool as chaos mode. A card charges one car at a time.
+- The cars use the RFID cards of the driver you picked.
 - Sessions are priced with the site's tariffs, and are free when the site has none.
-- Real stations at the site are never used. A station that stops being an enabled simulated station during a run gets no further action.
+- A site with a real station cannot run a simulation.
 - Chaos mode sends nothing to the stations a run drives.
 - After a simulator restart, the sessions on the stations of a running run continue as its cars.
 
@@ -138,7 +138,7 @@ The card names the reason and **Start Simulation** stays off:
 - No simulated station of the site is online. Start the simulator, then try again.
 - The payment provider takes real payments. A run starts only with no payment provider, the simulated provider, a Stripe test key or the Adyen test environment. When the payment provider switches to real payments during a run, the simulator stops the run's cars.
 
-The API refuses a start with 409 `SITE_SIMULATION_UNAVAILABLE` (its `details.reason` is `no_simulator_stations`, `simulator_offline`, `live_payments` or `too_many_cars`), and with 409 `SITE_SIMULATION_RUNNING` while a run already runs at the site. The routes are `GET /v1/sites/{siteId}/simulation`, `POST /v1/sites/{siteId}/simulation` and `POST /v1/sites/{siteId}/simulation/stop`. See [Error Codes](https://www.evtivity.com/api-reference/error-codes#load-management).
+The API refuses a start with 409 `SITE_SIMULATION_UNAVAILABLE` (its `details.reason` is `no_simulator_stations`, `real_stations`, `roaming_published`, `simulator_offline`, `live_payments`, `no_driver_cards` or `too_many_cars`), and with 409 `SITE_SIMULATION_RUNNING` while a run already runs at the site. The routes are `GET /v1/sites/{siteId}/simulation`, `POST /v1/sites/{siteId}/simulation` and `POST /v1/sites/{siteId}/simulation/stop`. See [Error Codes](https://www.evtivity.com/api-reference/error-codes#load-management).
 
 ## Meter Value Generation
 
@@ -153,10 +153,10 @@ The meter loop fires every `MeterValueSampleInterval` (1.6) or `SampledDataCtrlr
 **AC connectors** (Type1, Type2):
 
 ```
-power = maxPowerW × 0.95 × (0.90 + random × 0.10)
+power = min(maxPowerW, powerLimitW, carLimitW) × (0.97 + random × 0.03)
 ```
 
-Power hovers around 85.5–95% of the connector's `maxPowerW`. The ±5% randomness models normal grid jitter, not energy uncertainty.
+The car draws 97 to 100% of what it may take: the lowest of the connector's `maxPowerW` on the phases in use, the current power limit and the car's own limit.
 
 **DC connectors** (CCS1, CCS2, CHAdeMO):
 
@@ -216,7 +216,7 @@ The DC range models the EV-controlled CCDS pack voltage as it shifts during the 
 
 ```
 // AC (split across phases)
-currentA = power / voltage / phases
+currentA = power / voltage / phasesInUse
 
 // DC (single phase)
 currentA = power / voltage
@@ -228,14 +228,11 @@ currentA = power / voltage
 // On session start
 soc = 15 + random × 15
 
-// AC tick
-soc = min(100, soc + (power > 0 ? 0.3 : 0))     // +0.3%/tick while drawing power
-
-// DC tick
-soc = min(100, soc + (power / maxPowerW) × 0.8) // up to +0.8%/tick at max power
+// AC + DC tick
+soc = min(100, soc + tickWh / (batteryKwh × 10))
 ```
 
-DC ramps faster because real DC fast-chargers deliver more energy per minute. The ramp scales with power, so it slows during the high-SoC taper.
+The battery is 60 kWh by default, 400 kWh for a bus, 500 kWh for a semi truck and 200 kWh for a box truck. SoC therefore rises with the energy delivered, and slows during the high-SoC taper. At 100% the car draws nothing.
 
 **Temperature** (°C): warms while charging, cools while idle. Bounded 25–45 °C.
 

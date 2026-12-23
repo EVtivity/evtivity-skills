@@ -10,6 +10,11 @@ The pricing system uses pricing groups that contain one or more tariffs. Each ta
 
 ![Pricing list](https://www.evtivity.com/screenshots/csms/pricing-list.png)
 
+## In This Section
+
+- [Tariff Restrictions](https://www.evtivity.com/docs/csms/tariff-restrictions): Apply a tariff only at certain times, dates or energy amounts.
+- [Station Tariff (OCPP 2.1)](https://www.evtivity.com/docs/csms/station-tariff): Send the tariff to OCPP 2.1 stations, so the station shows prices and costs.
+
 ## Create a Pricing Group
 
 1. Navigate to **Pricing** in the sidebar.
@@ -67,13 +72,13 @@ Where a price is shown before the EVSE is known, a station whose EVSEs are all A
 
 ### Max Current
 
-The optional **Max Current (A)** of a tariff (6 to 500 A per phase, at most one decimal) limits every AC session on the tariff to that current per phase at sites with load management on. A DC tariff takes none (`TARIFF_CURRENT_LIMIT_DC`); a tariff for both kinds applies it to AC sessions only. The drivers see the limit next to the price on a load-managed AC charger. See [Tariff Current Limits](https://www.evtivity.com/docs/csms/load-management#tariff-current-limits).
+The optional **Max Current (A)** of a tariff (6 to 500 A per phase, at most one decimal) limits every AC session on the tariff to that current per phase at sites with load management on. A DC tariff takes none (`TARIFF_CURRENT_LIMIT_DC`); a tariff for both kinds applies it to AC sessions only. The drivers see the limit next to the price on a load-managed AC charger. See [Tariff Current Limits](https://www.evtivity.com/docs/csms/load-management-tariffs#tariff-current-limits).
 
 ### Load Management Priority
 
 The **Load Management Priority** of a tariff (1 to 10, default 5) ranks its sessions under the **Priority Based** load management strategy. 1 is the lowest and 10 the highest. On the stations of one circuit, sessions on a higher-priority tariff get power before sessions on a lower-priority tariff at stations of the same **Priority**. Station priority comes first. It applies to AC and DC sessions. Under **Equal Share** and **Departure Aware** it changes nothing.
 
-Set it on the tariff create and edit pages, next to **Max Current (A)**. The **Tariffs** tab of the pricing group shows it in its own column. It is not the restriction priority that picks which tariff of a group applies (see [Tariff Restrictions](#tariff-restrictions)). The priority is taken when the session or its tariff segment starts, so editing the tariff does not change a running session. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management#tariff-load-priority).
+Set it on the tariff create and edit pages, next to **Max Current (A)**. The **Tariffs** tab of the pricing group shows it in its own column. It is not the restriction priority that picks which tariff of a group applies (see [Tariff Restrictions](https://www.evtivity.com/docs/csms/tariff-restrictions#tariff-restrictions)). The priority is taken when the session or its tariff segment starts, so editing the tariff does not change a running session. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management-tariffs#tariff-load-priority).
 
 ## Default Tariff
 
@@ -125,78 +130,13 @@ Examples:
 | 20% | `0.2` |
 | 100% | `1.0` |
 
-## Tariff Restrictions
-
-Restrictions determine when a tariff is active. Each restriction type has an auto-derived priority. Higher priority wins during resolution.
-
-| Priority | Type | Example |
-|----------|------|---------|
-| 0 | Default | No restrictions. Fallback when no other tariff matches. |
-| 10 | Time-only | 09:00-17:00 peak hours |
-| 20 | Day + time | Monday-Friday 09:00-17:00 |
-| 30 | Seasonal (date range) | June 1 - September 30 summer rate |
-| 40 | Holiday | Applies on configured holiday dates only |
-| 50 | Energy threshold | Above 50 kWh per session |
-
-**Which Tariff in the Group Wins**
-
-1. Check the tariffs of the group.
-2. Priority 50: Session reached an energy threshold? Yes: Highest threshold reached applies (Billed only with split billing).
-3. Priority 40: Today is a holiday? Yes: Holiday tariff applies.
-4. Priority 30: Date is in a seasonal date range? Yes: Seasonal tariff applies.
-5. Priority 20: Day and time match a day and time window? Yes: Day and time tariff applies.
-6. Priority 10: Time matches a time-only window? Yes: Time-only tariff applies.
-7. Otherwise: Default tariff applies, if the group has one (Priority 0).
-
-- The highest priority that matches wins. Tariffs at the same priority may not overlap, so at most one tariff matches at each level.
-- With split billing on, a running session moves between the tariffs of its group as the time, date or energy changes. It never leaves its group.
-- Only tariffs whose charging type matches the session (AC, DC, or AC and DC) and whose sites include the station's site take part.
-- At one priority, an AC or DC tariff wins over an AC and DC tariff, and a Selected Sites tariff wins over an All Sites tariff.
-
-### Time Windows
-
-- The end time is exclusive. An end time of `00:00` means midnight, so `18:00-00:00` runs from 18:00 to the end of the day.
-- A window that ends before it starts stays on the same calendar day. `Fri 22:00-06:00` applies on Friday from 00:00 to 06:00 and from 22:00 to 24:00. It does not apply on Saturday morning.
-- Days of the week without a time window apply all day. Tick **All day** in the tariff form.
-- Times and days are evaluated in the site's timezone.
-
-### Date Ranges
-
-Dates use the MM-DD format and both dates are included. Ranges can wrap the year end (for example 11-01 to 03-31). An end date of `02-29` includes the leap day, so `12-01` to `02-29` covers all of February in a leap year. `12-01` to `02-28` does not include February 29.
-
-### Energy Thresholds
-
-An energy-threshold tariff applies once the session has delivered at least its threshold. A group can have several thresholds, one tariff per threshold value. The highest threshold the session reached applies. Energy thresholds are billed only with split billing (see Split Billing below).
-
-### Combination Rules
-
-- Energy threshold cannot combine with other restriction types.
-- Holiday cannot combine with date range.
-- Days of week can be used with a time window or all day.
-- Time range can be used alone or with days of week.
-
-## Overlap Validation
-
-The system validates that tariffs within the same priority level do not conflict:
-
-- Only one default tariff (priority 0) per group.
-- Time ranges at priority 10 must not overlap.
-- At priority 20, overlapping days AND overlapping times create a conflict.
-- Date ranges at priority 30 must not overlap.
-- Only one holiday tariff (priority 40) per group.
-- Multiple energy thresholds (priority 50) are allowed, one tariff per threshold value.
-
-Tariffs at different priority levels never conflict with each other.
-
-- Tariffs are compared only when their charging types and sites overlap and neither is more specific. AC and DC tariffs never conflict, and an AC tariff without restrictions sits next to the default. A second AC tariff without restrictions is refused.
-
 ## Pricing Group Detail
 
 ![Pricing detail](https://www.evtivity.com/screenshots/csms/pricing-detail.png)
 
 ![Pricing group tariffs](https://www.evtivity.com/screenshots/csms/pricing-tariffs.png)
 
-The detail page has three tabs:
+The detail page has three tabs, plus **History** for users with `audit:read`:
 
 - **Details** - Edit group name, description, and default status.
 - **Tariffs** - List of tariffs in the group with their restrictions and rates.
@@ -261,7 +201,7 @@ View the audit trail from the **History** tab on the Pricing Group Detail page. 
 
 ## Split Billing
 
-Split billing is on by default (**Split Billing** under Settings > Pricing, `pricing.splitBillingEnabled`). While it is on, the system tracks tariff changes during a session. If the active tariff changes mid-session (e.g., crossing a time-of-day boundary), each segment is costed independently:
+Split billing is on by default (**Split Billing** under Settings > Integrations & Features > Pricing, `pricing.splitBillingEnabled`). While it is on, the system tracks tariff changes during a session. If the active tariff changes mid-session (e.g., crossing a time-of-day boundary), each segment is costed independently:
 
 - Energy cost uses the segment's energy delta.
 - Time cost uses the segment's duration.
@@ -283,23 +223,6 @@ With split billing on, a session can move to any tariff of its group. A session 
 - A guest pays at checkout.
 
 When a session that started free moves to a paid tariff, for example one added to the group after the start, the payment check runs at that moment. A card session gets the hold. A guest who started free without a card hold is stopped.
-
-## Station Tariff (OCPP 2.1)
-
-OCPP 2.1 stations that calculate the cost locally receive the driver's tariff in the `Authorize` response. The station tariff describes the prices the CSMS bills with. The CSMS bill is the amount charged.
-
-- **Prices excluding tax.** Prices are net (converted with 4 decimals when prices are entered including tax), each with the tax rate as a percentage (`19` for a rate of `0.19`), as the OCPP 2.1 schema defines.
-- **Time for the whole session.** `chargingTime` carries the time price. `idleTime` carries the time price and, from `minIdleTime`, the time price plus the idle fee. `minIdleTime` is the idle grace period in seconds.
-- **Fees.** `fixedFee` is the session fee. `reservationTime` is the reservation fee per minute.
-- **Group tariffs under split billing.** With split billing on, the station gets every active tariff of the session's pricing group, in resolution order with the default tariff last, each with its conditions: energy thresholds as `minEnergy`, time windows as `startTimeOfDay` and `endTimeOfDay`, days as `dayOfWeek`, and date ranges and holidays as `validFromDate` and `validToDate` in the site's local date. A day window past midnight is sent as two windows on the same day, for example `Fri 22:00-06:00` as Friday 00:00-06:00 and Friday 22:00-24:00. Without split billing the station gets the session's tariff alone.
-- **Limits.** The station gets the session's tariff alone when it reports no condition support (`TariffCostCtrlr.ConditionsSupported`), when the group's tariffs have different tax rates, or when a price field needs more elements than the station's `TariffCostCtrlr.MaxElements`. A station without condition support gets no idle fee element when there is an idle grace period, because it cannot keep the first idle minutes free. The CSMS still bills the idle fee.
-- **Tariff ID.** The `tariffId` is derived from the tariff content, so a changed tariff gets a new ID. `validFrom` is never sent.
-
-When split billing moves a session to another tariff, at a time window or an energy threshold, the CSMS sends `ChangeTransactionTariff` to an online station that reports local cost calculation (`TariffCostCtrlr.Enabled`) when the station's tariff no longer describes the session. A station that holds the group's tariffs with their conditions moves to the new window by itself, so nothing is sent.
-
-The station reports its tariff ID and its cost in its `TransactionEvent` messages. The CSMS stores both and compares the station's total with the bill when the session ends. See [Sessions](https://www.evtivity.com/docs/csms/sessions).
-
-- **AC and DC tariffs.** A station whose EVSEs are all AC or all DC gets that kind's tariff. A station with AC and DC EVSEs whose prices differ gets the AC prices with `evseKind` AC, the DC prices with `evseKind` DC, and the AC and DC default as the fallback. A station without condition support gets no tariff in the `Authorize` response, and the session's tariff follows with `ChangeTransactionTariff` after the transaction starts.
 
 ## Tariff Delete Protection
 

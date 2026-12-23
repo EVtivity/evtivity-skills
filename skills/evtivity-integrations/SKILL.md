@@ -171,7 +171,7 @@ curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization
 - Outgoing webhooks for OCPP events: Notifications page, OCPP Events tab. Enable the webhook channel per event type and set a recipient URL.
 - Real-time streams over SSE: `GET /v1/events/stream` (operators) and `GET /v1/portal/events` (drivers).
 
-### 10. Energy management (`references/energy-management.md`)
+### 10. Energy management (`references/load-management.md`, `references/smart-charging.md`)
 
 1. Model the site: panels, circuits, unmanaged loads, and stations assigned to circuits.
 2. Turn on load management with a strategy (confirm first):
@@ -182,7 +182,7 @@ curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization
    ```
 
    `priority_based` uses each station's priority: `PATCH /v1/sites/{id}/stations/{stationId}/load-priority` `{"loadPriority":7}` (1 to 10).
-3. The worker recalculates every 10 seconds and sends `ChargingStationExternalConstraints` profiles. The station applies the most restrictive limit. Check with `POST /v1/stations/{id}/charging-profiles/composite`.
+3. The worker recalculates every 10 seconds and sends each changed limit as a charging profile. Check with `POST /v1/stations/{id}/charging-profiles/composite`.
 4. Carbon tracking: `PUT /v1/sites/{id}/carbon-region` `{"regionCode":"<code>"}`. Codes: `GET /v1/carbon/factors`.
 
 Confirm: `GET /v1/sites/$SITE_ID/load-management` and `/load-management/history`.
@@ -248,7 +248,7 @@ Generated from the website docs. Never edit them. The first line of each file is
 - `references/adyen.md`: Adyen credential, webhook, enablements, selection after upgrade, async confirmations, adjustment re-send.
 - `references/test-payment-provider.md`: simulated provider, test cards, sync and async modes.
 - `references/webhooks.md`: incoming payment webhooks, outgoing OCPP event webhooks, SSE streams.
-- `references/energy-management.md`: load management, smart charging profiles, carbon tracking.
+- `references/load-management.md`, `references/smart-charging.md`: load management and smart charging profiles. Carbon tracking: evtivity-csms (Reports).
 - `references/payment-terminals.md`: ID TECH terminals, pairing, receipts, refunds.
 - `references/bus-depot-systems.md`: connecting a bus depot management system or ITCS over the VDV 463 interface.
 - `references/sim-providers.md`: Hologram SIM provider, session history, station signal and low signal alert, off by default.

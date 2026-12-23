@@ -199,6 +199,6 @@ One dropped connection every 5 minutes adds 45 to 60 MB a month, more than the w
 - [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations)
 - [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings)
 - [Data Retention](https://www.evtivity.com/docs/configuration/data-retention)
-- [Settings](https://www.evtivity.com/docs/csms/settings#ocpp)
+- [Settings](https://www.evtivity.com/docs/csms/settings-integrations#ocpp)
 - [Sites](https://www.evtivity.com/docs/csms/sites#data-plan)
 - [Station Configurations](https://www.evtivity.com/docs/csms/station-configurations)

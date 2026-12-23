@@ -70,7 +70,7 @@ Driver invoices and member invoices go to consumers, so the law does not require
 5. For Peppol BIS and PINT, enter the **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** of your Peppol registration.
 6. Save.
 
-Every e-invoice uses the seller details the invoice was issued with. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details).
+Every e-invoice uses the seller details the invoice was issued with. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings-invoices#invoice-seller-details).
 
 ## Set Up a Fleet
 
@@ -163,5 +163,5 @@ Fix: choose a **Default E-Invoice Format** in **Settings** > **Payment** > **Inv
 ## Next Steps
 
 - [Invoice Rules](https://www.evtivity.com/docs/csms/invoice-rules)
-- [Fleets](https://www.evtivity.com/docs/csms/fleets#billing-profile)
+- [Fleets](https://www.evtivity.com/docs/csms/fleet-billing#billing-profile)
 - [Error Codes](https://www.evtivity.com/api-reference/error-codes)

@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/using-rfid-tokens. Do not edit.
+Generated from https://www.evtivity.com/docs/setup/using-rfid-tokens. Do not edit.
 
 # Using RFID Tokens
 
@@ -11,14 +11,14 @@ This guide walks through getting an RFID card from your charger manufacturer wor
 An RFID card is just an `idToken` string. When a driver taps the card, the station sends an OCPP `Authorize` request to the CSMS containing that string. The CSMS looks the value up in its `driver_tokens` table:
 
 - **Found and active** &rarr; returns `Accepted`, station starts the session, costs and history attribute to the assigned driver.
-- **Found but inactive** &rarr; returns `Blocked`, station refuses to start.
+- **Found but inactive** &rarr; returns `Blocked`, station refuses to start. An expired card returns `Expired`.
 - **Not found** &rarr; returns `Invalid` (with one fallback for OCPI roaming and an unconditional accept for free-vend sites). On OCPP 2.1 an unknown Central token is also `Invalid`, unless the CSMS issued it to that station for a start or a reservation.
 
 So the entire job of "make my RFID card work" is: get the right `idToken` value into the table.
 
 ## Step 1: Capture the exact value the card transmits
 
-The serial printed on the card is often **not** what the station sends. Card readers transmit the chip's UID (typically `ISO14443` for MIFARE Classic or DESFire) in whatever case and format the firmware uses &mdash; uppercase hex with no separators is most common, but vendors differ.
+The serial printed on the card is often **not** what the station sends. Card readers transmit the chip's UID (typically `ISO14443` for MIFARE Classic or DESFire) in whatever format the firmware uses &mdash; uppercase hex with no separators is most common, but vendors differ.
 
 To find the real value:
 
@@ -62,7 +62,7 @@ The flow is now what you'd expect:
 3. Station sends `Authorize` &rarr; CSMS returns `Accepted` &rarr; station opens the transaction and begins delivering energy.
 4. The session shows up live on the dashboard and in the driver's portal Activity tab.
 
-If the first tap returns `Invalid`, the cause is almost always a format mismatch on the captured value (case, leading zeros, hyphens). Re-read it from the rejection event and update the row.
+If the first tap returns `Invalid`, the cause is almost always a format mismatch on the captured value (leading zeros, hyphens). Re-read it from the rejection event and update the row.
 
 ## Pre-pushing tokens for offline operation
 
@@ -70,7 +70,7 @@ If your stations may lose connectivity (rural sites, unreliable LTE), the **Loca
 
 1. Open the station detail page and switch to the **Local Auth List** tab.
 2. Click **Add Tokens**, search for the cards you want available offline, and add them.
-3. Click **Push to Station**. The CSMS issues a full `SendLocalList` to the station with the curated set.
+3. Click **Push to Station**. The CSMS sends the list with `SendLocalList`: only the changes when the station still holds the last list, else the full list. Cards with a prepaid balance never go on the list.
 
 After the push, the station accepts those cards even when the WebSocket link is down. Adding or removing tokens on the local list is a database-only operation until you push &mdash; so you can stage changes and push once.
 
@@ -79,7 +79,7 @@ After the push, the station accepts those cards even when the WebSocket link is 
 For new fleets, the fastest workflow is:
 
 1. Capture every card's transmitted value once at a single station (Step 1, but in a batch).
-2. Use the bulk-create endpoint via the API, or upload a CSV with **Import CSV** on the **Tokens** page (one row per card, columns: `idToken`, `tokenType`, `driverId`, `isActive`).
+2. Use the bulk-create endpoint via the API, or upload a CSV with **Import CSV** on the **Tokens** page (one row per card, columns: `idToken`, `tokenType`, `driverEmail`, `isActive`, `expiresAt`, `label`).
 3. Optionally push the new tokens to the relevant stations' local auth lists if you need offline coverage.
 
 The API endpoint is documented under [Tokens in the API Reference](https://www.evtivity.com/api-reference/tokens) for integrators wiring this into a provisioning pipeline.
@@ -87,7 +87,7 @@ The API endpoint is documented under [Tokens in the API Reference](https://www.e
 ## Edge cases worth knowing
 
 - **The same card on a free-vend site:** sites with `free_vend_enabled` accept any token, registered or not. The session won't attribute to a driver because there's no token-to-driver link &mdash; that's the trade-off of free vend.
-- **Mixed OCPP 1.6 and 2.1 fleets:** the registration is identical. OCPP 1.6 stations send the value as `idTag`, 2.1 sends it as `idToken` with a type. The CSMS normalizes both. Use `RFID`/`ISO14443` as the type for physical cards in either case.
+- **Mixed OCPP 1.6 and 2.1 fleets:** the registration is identical. OCPP 1.6 stations send the value as `idTag`, 2.1 sends it as `idToken` with a type. The CSMS normalizes both. Use `ISO14443` as the type for physical cards in either case, or `ISO15693` for cards of that standard.
 - **One card, several vehicles:** a card runs one session at a time by default, so a tap while it already charges returns `ConcurrentTx`. Raise the limit for every card or for one card, see [Sessions at Once](https://www.evtivity.com/docs/csms/tokens#sessions-at-once).
 - **Inactive tokens:** flipping a token to inactive returns `Blocked` on the next tap, which most stations treat as a refused authorization (the LED stays red and no session starts). Use this for lost-card revocation rather than deleting the row, so historic sessions retain the link.
 - **Bringing a card from another network:** the card itself doesn't care which network it's used on &mdash; the UID is the UID. Capture it on an EVtivity station and register as above.

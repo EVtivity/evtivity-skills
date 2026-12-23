@@ -33,7 +33,7 @@ A station without a chosen method uses the Whole-Station Limit, shown as the def
 |---|---|
 | **Station Shares One Limit** | Whole-Station Limit only |
 | **Separate Limit per EVSE**, no unit fuse ratings | All three methods |
-| **Separate Limit per EVSE**, with [unit fuse ratings](https://www.evtivity.com/docs/csms/load-management#station-unit-budgets) | EVSE Default Limits, Stack Level 1 or Stack Level 0 only |
+| **Separate Limit per EVSE**, with [unit fuse ratings](https://www.evtivity.com/docs/csms/load-management-setup#station-unit-budgets) | EVSE Default Limits, Stack Level 1 or Stack Level 0 only |
 
 A station with unit fuse ratings, such as a master box with extenders, takes only EVSE Default Limits when it is balanced per EVSE. The limit on each EVSE already holds each box under its fuse and the station under its share. A second, station-wide profile would add a second reply that the station can refuse or lose. To use the Whole-Station Limit on such a station, set **Balancing** to **Station Shares One Limit**.
 
@@ -54,7 +54,7 @@ Otherwise load management never switches a method, also when a station refuses i
 | Tariff current limit per session | Yes, on its own `TxProfile` | Yes | Yes |
 | Preconditioning request of a depot plan (OCPP 2.1) | No | Yes | No |
 
-A station on EVSE Default Limits gets no battery or solar credit. A raised limit could outlast the reading that allowed it if the connection drops. See [When the Credit Is Used](https://www.evtivity.com/docs/csms/load-management#when-the-credit-is-used).
+A station on EVSE Default Limits gets no battery or solar credit. A raised limit could outlast the reading that allowed it if the connection drops. See [When the Credit Is Used](https://www.evtivity.com/docs/csms/load-management-battery-solar#when-the-credit-is-used).
 
 Preconditioning rides on the `TxProfile` of the session, so only an OCPP 2.1 station balanced per EVSE on the Whole-Station Limit gets it. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems#preconditioning).
 
@@ -139,5 +139,5 @@ The CSMS refuses the change while the station has a charging session (`STATION_H
 ## Next Steps
 
 - [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing): pausing, resuming and how a station counts.
-- [Station Unit Budgets](https://www.evtivity.com/docs/csms/load-management#station-unit-budgets): fuse ratings of master boxes and extenders.
+- [Station Unit Budgets](https://www.evtivity.com/docs/csms/load-management-setup#station-unit-budgets): fuse ratings of master boxes and extenders.
 - [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging): charging profile templates on stations outside load management.

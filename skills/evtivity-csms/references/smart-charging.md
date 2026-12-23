@@ -36,7 +36,14 @@ Two purposes are excluded from templates: `TxProfile` (requires an active transa
 
 A station can have multiple active profiles simultaneously. Different purposes coexist (e.g., a station max profile plus a default transaction profile). Within the same purpose, higher stack levels take precedence. The station computes a composite schedule from all profiles and applies the most restrictive limit.
 
-On a station under [load management](https://www.evtivity.com/docs/csms/load-management), the CSMS refuses a `ChargingStationMaxProfile` at stack level 1 or higher, and any profile that uses the load management profile ID (1000000000), so nothing lifts the breaker limit. A station push or a `SetChargingProfile` command returns `CHARGING_PROFILE_LOAD_MANAGED`, and a template push marks the station Failed.
+On a station under [load management](https://www.evtivity.com/docs/csms/load-management), the CSMS refuses a `ChargingStationMaxProfile` at stack level 1 or higher, a `TxProfile`, a `TxDefaultProfile` at stack level 1 or higher, a `PriorityCharging` or `LocalGeneration` profile, and any profile with a reserved profile ID (1000000000 or higher), so nothing lifts the breaker limit. A station push or a `SetChargingProfile` command returns `CHARGING_PROFILE_LOAD_MANAGED`, and a template push marks the station Failed.
+
+### Notes
+
+- A station can hold multiple profiles. They occupy slots keyed by `(purpose, stack level, EVSE)`. Pushing a new profile with the same triple replaces the old one.
+- Higher stack levels win within the same purpose. Different purposes coexist; the station applies the lowest active limit at each point in time, except that a `TxProfile` replaces the `TxDefaultProfile` for its session.
+- The **View Composite Schedule** button shows the merged result of every active profile. This is what the EV actually sees as its limit.
+- For OCPP 1.6 stations, the `Source: Station` rows do not exist (1.6 has no `ReportChargingProfiles`). The CSMS only knows what it sent, not what the station ultimately retains. Use the composite schedule view to verify on-station state.
 
 ## Create a Charging Profile Template
 
@@ -72,7 +79,7 @@ A template that breaks a rule is refused with a message that names it, so a stat
 Use the **Schedule Periods** editor to define power limit periods:
 
 1. Click **Add Time Slot** to create a time slot.
-2. Set the **Start Time** for the period (offset from schedule start).
+2. Set the **Start Time** for the period as a clock time.
 3. Set the **Power Limit** in watts or amps.
 4. Add additional periods to create a multi-step schedule.
 
@@ -94,7 +101,7 @@ Filters can be combined. Leave all filters empty to target all stations.
 2. Review the **Matching Stations** count to verify your target filter.
 3. Click **Push to Stations**.
 4. The system sends OCPP commands to each matching online station:
-   - `ClearChargingProfile` (same purpose and stack level) to remove existing profiles
+   - `ClearChargingProfile` (same purpose, stack level and EVSE) to remove existing profiles
    - `SetChargingProfile` with the template payload
 
 One push or clear runs per template at a time. Pushing or clearing again while one is still running opens the running one instead of starting a second. A push whose stations stopped reporting progress for 10 minutes is closed, and its remaining stations show Failed with the reason Interrupted.
@@ -107,9 +114,15 @@ After pushing, the Pushes list shows:
 |--------|---------|
 | Accepted | Station accepted the charging profile |
 | Rejected | Station rejected the profile (check error info) |
-| Failed | Communication failure or station offline |
+| Failed | Communication failure or station offline, or the profile conflicts with load management |
 
 Click a push record to see per-station results with error details.
+
+### What you should see after a successful batch push
+
+For OCPP 2.1 stations, EVtivity automatically refreshes each station's reported profile list (sends `GetChargingProfiles` in the background). After the push completes, the station detail page's **Smart Charging** tab will show both the CSMS-pushed row (`Source: CSMS`) and a station-reported row (`Source: Station, Limit Source: CSO`) confirming the profile is installed.
+
+OCPP 1.6 has no equivalent command, so 1.6 stations only show the CSMS-pushed row. There is no way for the CSMS to confirm a 1.6 station's actual profile state, only that the station replied `Accepted` to the push.
 
 ## OCPP Version Handling
 
@@ -123,14 +136,45 @@ OCPP 1.6 uses `ChargePointMaxProfile` instead of `ChargingStationMaxProfile`. Th
 
 ## View Composite Schedule
 
-On the station detail page, the **Charging Profiles** tab provides:
+On the station detail page, the **Charging Profiles** card on the **Smart Charging** tab provides:
 
 ![Station Charging Profiles tab](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
 
-- **Refresh from Station**: Pull current profiles from the station via `GetChargingProfiles` (2.1 only).
-- **View Composite Schedule**: Request the station's composite schedule showing the merged result of all active profiles.
+- **Refresh from Station**: Pull current profiles from the station via `GetChargingProfiles` (OCPP 2.0.1 and 2.1).
+- **View Composite Schedule**: Request the station's composite schedule showing the merged result of all active profiles. It sends the OCPP command `GetCompositeSchedule`.
 - **Clear All Profiles**: Remove every profile the CSMS may clear from the station. External constraints and local generation profiles stay on the station.
 - **Push Charging Profile**: Push a single template to this specific station.
+
+## Per-Station Push and Delete
+
+Use this for one-off targeted changes on a single station: a test push, a customer-specific override, removing a stale factory profile.
+
+![Charging Profiles tab on a station](https://www.evtivity.com/screenshots/csms/station-charging-profiles.png)
+
+### Push to one station
+
+1. Open the station detail page and select the **Smart Charging** tab. The tab needs `smartCharging:read`.
+2. Click **Push Charging Profile**.
+3. Pick a template that matches the station's OCPP version.
+4. Click **Push Charging Profile**.
+
+EVtivity dispatches the same Clear-then-Set sequence as a batch push, but only to this station. After Accepted, a `GetChargingProfiles` runs in the background (2.1 only) so the table refreshes automatically.
+
+### Delete a single profile
+
+1. On the **Smart Charging** tab, find the row to remove.
+2. Click the trash icon at the right of the row.
+3. Confirm the dialog.
+
+EVtivity sends `ClearChargingProfile` with the row's OCPP profile id. After Accepted, the matching DB row is removed and (for 2.1) `GetChargingProfiles` re-mirrors the station's remaining profiles.
+
+### Clear all profiles on a station
+
+Click **Clear All Profiles** at the top of the tab to remove every profile the CSMS may clear. On an OCPP 2.1 station the CSMS sends one `ClearChargingProfile` per purpose it may clear, because a 2.1 clear must name a profile or a criterion. On an OCPP 1.6 station it sends one `ClearChargingProfile` with no filter. The station keeps its `ChargingStationExternalConstraints` and `LocalGeneration` profiles, which a CSMS may not clear (OCPP 2.1 K10). Use this carefully on production stations: it also removes factory or locally set profiles of the other purposes.
+
+### Refresh from station
+
+Click **Refresh from Station** to send `GetChargingProfiles` on demand. The station's reply repopulates the `Source: Station` rows with whatever profiles are actually installed. This is the only way to see profiles set outside EVtivity (factory defaults, prior CSMS, the station's local UI).
 
 ## Grid Control Commands
 
@@ -142,15 +186,15 @@ An energy management system or a grid operator integration can steer OCPP 2.1 st
 | `POST /v1/ocpp/commands/v21/SetDERControl`, `GetDERControl`, `ClearDERControl` | Sets, reads and clears distributed energy resource (DER) controls |
 | `POST /v1/ocpp/commands/v21/AFRRSignal` | Sends an automatic frequency restoration reserve (aFRR) signal |
 
-These messages exist only in OCPP 2.1. For an OCPP 2.0.1 or 1.6 station the API answers 400 `OCPP_VERSION_MISMATCH` and sends nothing. Load management does not read them back, so they do not change the limits it sends (see [Energy Management Systems](https://www.evtivity.com/docs/csms/load-management#energy-management-systems)). The request and response fields are in the API reference.
+These messages exist only in OCPP 2.1. For an OCPP 2.0.1 or 1.6 station the API answers 400 `OCPP_VERSION_MISMATCH` and sends nothing. Load management does not read them back, so they do not change the limits it sends (see [Energy Management Systems](https://www.evtivity.com/docs/csms/load-management-battery-solar#energy-management-systems)). The request and response fields are in the API reference.
 
 ## EV Charging Needs and Variable Monitors
 
-On the station detail page of an OCPP 2.1 station, the **Charging Needs and Monitors** tab shows what EVs ask for over ISO 15118 and the variable monitors set on the station. OCPP 1.6 stations do not show the tab.
+On the station detail page of an OCPP 2.0.1 or 2.1 station, the **Charging Needs and Monitors** tab shows what EVs ask for over ISO 15118 and the variable monitors set on the station. OCPP 1.6 stations do not show the tab.
 
 ### EV Charging Needs
 
-When an EV sends its charging needs during a session, the CSMS computes a charging schedule and sends it to the station as a transaction profile for that session, when **Send Profiles from Charging Needs** is on and the EV asks for scheduled control. The setting is on the **ISO 15118 Charging Profiles** card on the Smart Charging tab of [Settings](https://www.evtivity.com/docs/csms/settings#smart-charging). When the EV reports no maximum power, the schedule assumes **Default EV Maximum Power (W)** of that card (default 22000 W). The limit is the lowest of what the EV accepts, the connector maximum and the free capacity of the site power limit. With a departure time and an energy amount, it is also capped at the rate that delivers that energy by the departure time. Without an active session, or for dynamic control, the CSMS sends no schedule and the station uses its default profile.
+When an EV sends its charging needs during a session, the CSMS computes a charging schedule and sends it to the station as a transaction profile for that session, when **Send Profiles from Charging Needs** is on. The setting is on the **ISO 15118 Charging Profiles** card on the Smart Charging tab of [Settings](https://www.evtivity.com/docs/csms/settings#smart-charging). When the EV reports no maximum power, the schedule assumes **Default EV Maximum Power (W)** of that card (default 22000 W). The limit is the lowest of what the EV accepts, the connector maximum and the current limit of the tariff. On a station under load management, load management applies the EV limit. With a departure time and an energy amount, it is also capped at the rate that delivers that energy by the departure time. Without an active session, the CSMS sends no schedule and the station uses its default profile.
 
 The **Charging Needs and Monitors** card shows, per EVSE: the energy transfer, control mode, requested energy, departure time and the **CSMS Limit** sent, or **No Profile Sent**. The needs end with the session.
 

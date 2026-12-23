@@ -14,7 +14,7 @@ Open the templates from **Settings** > **Payment** > **Invoices** > **Invoice Te
 
 The list shows each template with its style, revision, status, and when it was updated. Two system templates come with every installation: **Standard** (Classic style) and **Modern** (Modern style). Standard is the default until you make another template the default. Check **Show Archived** to list archived templates too.
 
-Every invoice uses the template assigned to its fleet or driver, else the default template. A fleet invoice, the fleet's member invoices, and their credit notes use the fleet's template. A driver invoice uses the driver's template. See [Fleets](https://www.evtivity.com/docs/csms/fleets#invoice-template-and-discount) and [Drivers](https://www.evtivity.com/docs/csms/drivers#invoice-template). An issued invoice keeps the template revision, seller details, bank details, logo, and footer it was issued with, so its PDF never changes.
+Every invoice uses the template assigned to its fleet or driver, else the default template. A fleet invoice, the fleet's member invoices, and their credit notes use the fleet's template. A driver invoice uses the driver's template. See [Fleets](https://www.evtivity.com/docs/csms/fleet-invoices#invoice-template-and-discount) and [Drivers](https://www.evtivity.com/docs/csms/drivers#invoice-template). An issued invoice keeps the template revision, seller details, bank details, logo, and footer it was issued with, so its PDF never changes.
 
 The template pages cover these topics:
 
@@ -26,8 +26,8 @@ The template pages cover these topics:
 ## Before You Start
 
 - You need the `settings.invoiceTemplates:read` permission to view templates and `settings.invoiceTemplates:write` to change them, with access to all sites.
-- Set the company country in **Settings** > **Company**. The invoice rules use it. See [Company Info](https://www.evtivity.com/docs/csms/settings#company-info).
-- Uploading a letterhead needs file storage. See [Storage](https://www.evtivity.com/docs/csms/settings#storage).
+- Set the company country in **Settings** > **Company**. The invoice rules use it. See [Company Info](https://www.evtivity.com/docs/csms/settings-company).
+- Uploading a letterhead needs file storage. See [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 ## Create a Template
 
@@ -61,7 +61,7 @@ Problems and warnings show per language. The editor lists the ones of the picked
 
   Helvetica prints Western European letters only. Every other font also prints Latin Extended, Greek, and Cyrillic letters. Merriweather has no Greek letters, so Greek text prints in Noto Sans. Chinese invoices always use Noto Sans CJK. Every font has regular, bold, italic, and bold italic faces, and all fonts are open source (SIL Open Font License), except Helvetica, a standard PDF font.
 - **Number Format** - **As the Invoice Language**, `1.234,56`, `1,234.56`, `1 234,56`, or `1'234.56`. It sets the separators of amounts, kWh, quantities, and tax rates. The currency symbol and its place follow the invoice language. The form shows an example amount.
-- **Logo Position** - **Left** or **Right**, for the Modern style. The Classic style always draws the logo on the left. The logo itself is the PDF logo of [PDF branding](https://www.evtivity.com/docs/csms/settings#pdf-branding).
+- **Logo Position** - **Left** or **Right**, for the Modern style. The Classic style always draws the logo on the left. The logo itself is the PDF logo of [PDF branding](https://www.evtivity.com/docs/csms/settings-company#pdf-branding).
 - **Address Window** - **Standard**, **DIN 5008 Form A**, or **DIN 5008 Form B**. A DIN 5008 form lays out the first page for a German window envelope:
   - The letterhead takes the top 27 mm (Form A) or 45 mm (Form B). The logo is scaled down to fit it.
   - The address field is 85 by 45 mm, 20 mm from the left edge, at 27 to 72 mm (Form A) or 45 to 90 mm (Form B) from the top. Its top line holds a small sender line with the company name and address, and the recipient address sits below it.
@@ -83,7 +83,7 @@ No block is locked. The [invoice rules](https://www.evtivity.com/docs/csms/invoi
 
 ### Seller Fields
 
-**Seller Fields** lists the details printed under your company name: **Address**, **VAT ID**, **Tax Number**, **Registration Number**, **Invoice Email**, and **Invoice Phone**. The values come from [Invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details).
+**Seller Fields** lists the details printed under your company name: **Address**, **VAT ID**, **Tax Number**, **Registration Number**, **Invoice Email**, and **Invoice Phone**. The values come from [Invoice seller details](https://www.evtivity.com/docs/csms/settings-invoices#invoice-seller-details).
 
 1. Check or clear **Print** for each field.
 2. Use **Move Up** and **Move Down** to set the order.
@@ -104,7 +104,7 @@ The seller and recipient addresses print in the postal order of their country: t
 ### Labels and Texts
 
 - **Labels** - the wording printed on the invoice, in the language of the [Invoice Language](#invoice-language) picker. Each field shows the standard wording as its placeholder. **Reset to Default** puts it back. Every label needs text in every language.
-- **Texts** - the **Intro Text**, **Closing Text**, and **Footer Text** in the picked language, with bold, italic, and lists, and **Insert Variable** for the customer name, invoice number, issue date, service period, billed month, due date, total, company name, or fleet name. An empty footer text prints the PDF footer of [PDF branding](https://www.evtivity.com/docs/csms/settings#pdf-branding).
+- **Texts** - the **Intro Text**, **Closing Text**, and **Footer Text** in the picked language, with bold, italic, and lists, and **Insert Variable** for the customer name, invoice number, issue date, service period, billed month, due date, total, company name, or fleet name. An empty footer text prints the PDF footer of [PDF branding](https://www.evtivity.com/docs/csms/settings-company#pdf-branding).
 - **Exemption Note for 0% Tax** - prints on every invoice with a 0% line: under the tax summary, or under the line table when the tax summary is hidden. Name the exemption that applies. See [Exemption note](https://www.evtivity.com/docs/csms/invoice-rules#exemption-note).
 
 ### Save the Template
@@ -124,7 +124,7 @@ A letterhead is one PDF of one or two A4 pages, at most 2 MB, printed under the 
 
 ## Live Preview
 
-The live preview shows the exact PDF the server renders for the unsaved template, with the real page breaks, fonts, letterhead, and QR code. It updates shortly after each change. The preview shows the language of the [Invoice Language](#invoice-language) picker, which also sits in the preview header. **Preview With** picks a sample invoice (driver, fleet, member, credit note, small invoice, or 40 lines) or a **Real Invoice** by its invoice number. A real invoice needs the `payments:read` permission. **Download Test PDF** saves the shown PDF. The preview shows up to 10 pages. A preview is never stored and changes nothing.
+The live preview shows the exact PDF the server renders for the unsaved template, with the real page breaks, fonts, letterhead, and QR code. It updates shortly after each change. The preview shows the language of the [Invoice Language](#invoice-language) picker, which also sits in the preview header. **Preview With** picks a sample invoice (driver, fleet, member, credit note, small invoice, or 40 lines) or a **Real Invoice** by its invoice number. A real invoice needs the `invoices:read` permission. **Download Test PDF** saves the shown PDF. The preview shows up to 10 pages. A preview is never stored and changes nothing.
 
 ## Default, Archive, and History
 

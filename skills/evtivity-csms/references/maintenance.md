@@ -36,7 +36,7 @@ Use it for planned electrical work, firmware rollouts, software upgrades, networ
 
 6. **Window ends automatically**
 
-   When `planned_end_at` passes, the worker transitions the event to `completed`, sends `ChangeAvailability(Operative)` to every affected station, and clears the maintenance display slot. Cancel an event manually before the end time to terminate the window early.
+   When `planned_end_at` passes, the worker transitions the event to `completed`, sends `ChangeAvailability(Operative)` to every affected station except disabled ones, and clears the maintenance display slot. Cancel an event manually before the end time to terminate the window early. **End now** on the event ends an active window.
 
 ## Rollout in the Background
 
@@ -80,7 +80,7 @@ While a site has an active window, a Maintenance badge appears next to the site 
 
 ## Permissions
 
-`maintenance:read` lets an operator view the Site Detail Maintenance tab and the audit log. `maintenance:write` lets them create, edit, and cancel events.
+`maintenance:read` lets an operator view the Site Detail Maintenance tab. The audit log needs `audit:read`. `maintenance:write` lets them create, edit, and cancel events.
 
 Both permissions are bundled into the **admin** and **operator** default roles. Viewers get read-only access.
 
@@ -99,7 +99,7 @@ You can disable either event type from **Notifications > Driver Events**.
 
 Every active and scheduled event card on the Site Detail Maintenance tab has an **Edit** button that opens an inline form.
 
-**Scheduled events** are fully editable: start time, end time, reason, custom display message, plus add and remove stations.
+**Scheduled events** are fully editable: start time, end time, reason, custom display message, plus add and remove stations. The policy for active sessions cannot be changed after the event is created.
 
 **Active events** allow a narrower set of edits because the window is already in flight: end time, reason, and custom display message. The start time and overall scope are locked in. Adding or removing stations on an active event is still supported and runs the matching OCPP side effects on just the affected stations:
 
@@ -128,7 +128,7 @@ When a driver views a station whose site has an active maintenance window, the p
 
 ## Maintenance vs Station Disable
 
-A maintenance window covers a site or a subset of its stations for a planned period and ends on its own. To take one station out of service with no end time, use **Disable Station** on the station detail page. A disabled station stays unavailable, including after a reboot, until an operator enables it. See [Enable and disable a station](https://www.evtivity.com/docs/csms/stations#enable-and-disable-a-station).
+A maintenance window covers a site or a subset of its stations for a planned period and ends on its own. To take one station out of service with no end time, use **Disable Station** on the station detail page. A disabled station stays unavailable, including after a reboot, until an operator enables it. See [Enable and disable a station](https://www.evtivity.com/docs/csms/station-status#enable-and-disable-a-station).
 
 ## Settings
 
@@ -136,7 +136,7 @@ A maintenance window covers a site or a subset of its stations for a planned per
 | --- | --- | --- |
 | `maintenance.defaultMessageTemplate` | `This site is temporarily unavailable for maintenance. {{reason}}` | Handlebars template rendered on station displays during a window. Variables: `companyName`, `siteName`, `endTime`, `durationMinutes`, `reason`. Only variables, comments, and `{{#if}}` / `{{#unless}}` blocks on one variable are allowed, here and in an event's custom message. |
 
-Edit the default message in **Default Message** on the **Maintenance Message** card, Settings > Integrations & Features > Messages. See [Messages](https://www.evtivity.com/docs/csms/settings#messages).
+Edit the default message in **Default Message** on the **Maintenance Message** card, Settings > Integrations & Features > Messages. See [Messages](https://www.evtivity.com/docs/csms/settings-integrations#messages).
 
 ## Audit Trail
 

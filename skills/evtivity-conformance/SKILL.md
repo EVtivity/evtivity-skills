@@ -48,7 +48,7 @@ Use `v21` routes for `ocppProtocol: "ocpp2.1"` or `"ocpp2.0.1"` and `v16` routes
 - A command to an offline station is queued, not dropped. It runs when the station reconnects, within the offline queue TTL (setting, default 24 hours). A queued Reset still resets the station later. Tell the user.
 - Run conformance tests only against a development or test deployment. The runner writes test stations, tokens, a test driver, a temporary API key and settings while it runs (`references/overview.md`).
 
-## 1. Send an OCPP command and read the result (`references/ocpp-testing.md`)
+## 1. Send an OCPP command and read the result (`references/ocpp-commands.md`)
 
 Dashboard: station detail, **OCPP Commands** tab. Quick actions cover the common commands. The advanced section lists every command with a form built from the JSON schema, or a raw JSON payload. A yellow **Queued** badge means the station was offline.
 
@@ -194,7 +194,7 @@ Generated from the website docs. Never edit them. The first line of each file is
 
 - `references/overview.md`: how the runner works, suites, statuses, PICS and not applicable rules, command-line flags.
 - `references/conformance-testing.md`: the dashboard Conformance tab and results page.
-- `references/ocpp-testing.md`: manual testing with the OCPP Commands and Configurations tabs.
+- `references/ocpp-commands.md`: manual testing with the OCPP Commands and Configurations tabs.
 - `references/csms-ocpp21.md`, `references/csms-ocpp201.md`, `references/csms-ocpp16.md`: published CSMS results per module and test case, and for 2.0.1 per certification profile (grep them).
 - `references/charging-station-ocpp21.md`, `references/charging-station-ocpp201.md`, `references/charging-station-ocpp16.md`: published simulator results, PICS and not applicable cases (grep them).
 - `references/local-controller-overview.md`, `references/local-controller-requirements.md`: the Local Controller suite, how to run it, and each requirement (`LC.060`) with its cases.

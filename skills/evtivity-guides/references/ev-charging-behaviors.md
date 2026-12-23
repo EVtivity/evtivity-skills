@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/ev-charging-behaviors. Do not edit.
+Generated from https://www.evtivity.com/docs/basics/ev-charging-behaviors. Do not edit.
 
 # EV Charging Behaviors
 
@@ -13,7 +13,7 @@ Most vehicle-side decisions show up in one of these forms:
 | What the driver sees on the car | What the station reports |
 |---|---|
 | Scheduled charging timer is waiting | `SuspendedEV` (2.1 chargingState) / `SuspendedEV` connector status (1.6) |
-| Battery reached the configured SoC limit (e.g. 80%) | Clean `Ended` with `stopReason: Local` or natural taper to zero current then `SuspendedEV` |
+| Battery reached the configured SoC limit (e.g. 80%) | Clean `Ended` with `stoppedReason: SOCLimitReached` or natural taper to zero current then `SuspendedEV` |
 | Battery too cold to accept charge | `SuspendedEV` until preconditioning warms the pack |
 | Station scaled power below the EV's minimum acceptance | `SuspendedEV` and (some EVs) the EV refuses to resume even when power returns |
 | Driver pressed unlock / unplug | `Ended` with `stoppedReason: EVDisconnected` |
@@ -41,7 +41,7 @@ The CSMS distinguishes `SuspendedEV` (vehicle declined power) from `SuspendedEVS
 
 **Plug & Charge.** Ioniq 6 is the first Hyundai with native Plug & Charge support; the Ioniq 5's P&C availability depends on the network — currently primarily Electrify America in the US. Stations rolling out ISO 15118 should expect mixed P&C results across the e-GMP fleet.
 
-**Charge port communication delays.** A small percentage of e-GMP units have intermittent CCS handshake delays (4–10 seconds extra during the initial cable-check phase). If you see authorize succeed but the actual `StartTransaction` lag, this is often the cause and is benign.
+**Charge port communication delays.** A small percentage of e-GMP units have intermittent CCS handshake delays (4–10 seconds extra during the initial cable-check phase). If you see authorize succeed but the actual `StartTransaction` (OCPP 1.6) / `TransactionEvent` (OCPP 2.x) lag, this is often the cause and is benign.
 
 ## Nissan Leaf (24 / 30 / 40 / 62 kWh)
 
@@ -57,9 +57,9 @@ The CSMS distinguishes `SuspendedEV` (vehicle declined power) from `SuspendedEVS
 
 **Auto-resume on power restoration.** Unlike Tesla, Ford EVs reliably auto-resume when OCPP load management restores power above the EV's minimum threshold (~6 A). They handle scaling well across the full range.
 
-**Departure schedule (BlueCruise app).** When a departure time is set in FordPass, the car waits before charging. Identical OCPP signature to Tesla's scheduled charging.
+**Departure schedule (FordPass app).** When a departure time is set in FordPass, the car waits before charging. Identical OCPP signature to Tesla's scheduled charging.
 
-**Pro Power Onboard.** F-150 Lightning supports vehicle-to-grid and bidirectional power. With newer ISO 15118-20 stations you may see `Discharging` chargingState (V2G). Most current OCPP 2.1 stations don't support this yet.
+**Pro Power Onboard.** F-150 Lightning supports vehicle-to-grid and bidirectional power. With newer ISO 15118-20 stations the station may report a negative power value (V2G). Most current OCPP 2.1 stations don't support this yet.
 
 ## VW / Audi / Porsche (MEB, J1)
 
@@ -74,7 +74,7 @@ The CSMS distinguishes `SuspendedEV` (vehicle declined power) from `SuspendedEVS
 | Symptom | Most likely cause | Operator action |
 |---|---|---|
 | Connector in `SuspendedEV` for hours, no fault | EV scheduled charging timer is waiting | None — will start at scheduled time. Confirm with driver. |
-| Charging stopped within seconds of start, won't resume | Tesla, power scaled below 6 kW threshold | Unplug + replug to restart. Raise per-EVSE minimum to 6 kW. |
+| Charging stopped within seconds of start, won't resume | Tesla, power scaled below 6 kW threshold | Unplug + replug to restart. On a DC station, raise **Min Power (kW)** to 6 kW. |
 | Long `Preparing` / `Occupied` with no `Authorize` | EV-side fault (12V battery, BMS, isolation) | Suggest driver check vehicle warning lights. |
 | Charging starts at high power then drops repeatedly | Older Leaf rapidgate, or thermal throttling on DC fast charger | Vehicle-side; no CSMS action. |
 | `SuspendedEV` only on cold mornings | Battery preconditioning not active | Suggest driver use nav routing to fast charger to trigger preconditioning. |
@@ -92,6 +92,6 @@ When a driver reports a session that "didn't work" but the station logs show `Su
 
 ## Related
 
-- [Station Management](https://www.evtivity.com/docs/guides/station-management) for the full connector status enum and `chargingState` mapping.
-- [Charging Session Lifecycle](https://www.evtivity.com/docs/guides/station-lifecycle) for the OCPP 1.6 vs 2.1 state machines.
-- [Load Management](https://www.evtivity.com/docs/csms/load-management) for setting per-EVSE minimum power to avoid the Tesla hard-floor issue.
+- [Station Management](https://www.evtivity.com/docs/csms/stations) for the full connector status enum and `chargingState` mapping.
+- [Charging Session Lifecycle](https://www.evtivity.com/docs/basics/station-lifecycle) for the OCPP 1.6 vs 2.1 state machines.
+- [Load Management](https://www.evtivity.com/docs/csms/load-management) for setting the minimum power of a DC station to avoid the Tesla hard-floor issue.

@@ -35,7 +35,7 @@ The CSMS refuses the option without a checksum, and refuses to start such a camp
 ### What Happens
 
 1. For each controller with members among the target stations, the CSMS asks the controller to publish the file. An offline controller gets the request when it connects.
-2. The controller downloads the file, checks it against the MD5 checksum and serves it over its own TLS address.
+2. The controller downloads the file, checks it against the MD5 checksum and serves it over its own TLS address. A controller holds at most 4 published files of up to 1 GB each.
 3. When the controller reports the file as published, the CSMS sends each waiting member the update with the controller's download address. A member that is offline gets it when it connects.
 
 Target stations that are not members download from the **Firmware URL** as before.
@@ -76,6 +76,12 @@ The controller cannot replace its own container. A small service on the gateway 
 
 ```json
 "updates": { "spoolDir": "/updates" },
+```
+
+Start the controller with its new service, now and at every boot:
+
+```bash
+sudo systemctl enable --now evtivity-lc.service
 ```
 
 ### Update by Hand

@@ -24,7 +24,7 @@ This guide orients you in the codebase so you can make a change with confidence.
 
 > **Warning:**
 >
-> Do not use the React Native `Modal` component on this build. On the New Architecture (Fabric and Bridgeless) it renders blank and freezes the screen. Render overlays in-tree instead: confirm dialogs as a root absolute view, and sheets through the in-app `Portal` host. See the app's `docs/modal-freeze-newarch.md`.
+> Do not use the React Native `Modal` component on this build. On the New Architecture (Fabric and Bridgeless) it renders blank and freezes the screen. Render overlays in-tree instead: confirm dialogs as a root absolute view, and sheets through the in-app `Portal` host.
 
 ## Adding a screen
 

@@ -73,7 +73,7 @@ The controller page then shows, above the **Details** tab content, how many tran
 3. On the controller page, click **Retry Held Messages**.
 4. Click **Retry Held Messages** in the dialog.
 
-The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write` and a connected controller.
+The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write`, `settings.stationConfig:write` and a connected controller.
 
 To keep a record, open **Refused Messages** on the controller's admin page. In EVtivity mode, open that page first as described in [EVtivity Mode](https://www.evtivity.com/docs/csms/local-controller-evtivity-mode#step-3-start-the-controller). Then click **Export JSON**. After an export, you can delete the exported messages there with the admin password. The controller cannot send deleted messages to the CSMS any more.
 
@@ -144,7 +144,7 @@ This applies in Universal mode. Cause: the controller no longer serves a certifi
 | It shows | Cause | Fix |
 |---|---|---|
 | Only `RSA` | An RSA certificate was uploaded under **Station-Facing Server Certificate** and replaced the EC certificate of the bootstrap file | Upload an EC certificate under **Station-Facing Server Certificate** and the RSA certificate under **Station-Facing RSA Server Certificate** |
-| Only `EC`, and the station supports only RSA | The controller has no RSA certificate | [Add an RSA server certificate](https://www.evtivity.com/docs/csms/local-controller-universal-mode#add-an-rsa-server-certificate) |
+| Only `EC`, and the station supports only RSA | The controller has no RSA certificate | [Add an RSA server certificate](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#add-an-rsa-server-certificate) |
 | `EC` and `RSA`, and only the stations that support only RSA fail | The RSA certificate lacks the key usage `keyEncipherment`, or the stations do not trust its CA | Issue it again with `keyEncipherment`, or install its CA certificate on the stations |
 | The new certificate, and every station fails | The stations do not trust the CA that signed the new certificate | Install that CA certificate on the stations, or upload a certificate from the CA they trust |
 
@@ -173,7 +173,7 @@ This applies in Universal mode. Cause: the controller has no valid client certif
 
 ## Next Steps
 
-- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-certificate-sign-in-for-stations)
+- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#set-up-certificate-sign-in-for-stations)
 - [Local Auth List](https://www.evtivity.com/docs/csms/local-auth-list)
 - [Notifications](https://www.evtivity.com/docs/csms/notifications)
 - [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware)

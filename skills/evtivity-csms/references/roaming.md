@@ -75,7 +75,7 @@ Published locations include all EVSE and connector details, transformed to OCPI 
 |-------|--------|---------|
 | `uid` | The EVSE's internal id: `evs_` plus 12 characters. Unique across your network. | `evs_a1b2c3d4e5f6` |
 | `evse_id` | `{stationId}-EVSE-{n}`, where `stationId` is the OCPP station id | `CS-001-EVSE-1` |
-| `physical_reference` | The name of the EVSE's [unit](https://www.evtivity.com/docs/csms/stations#units), cut to 16 characters. Sent only for an EVSE in a unit. | `Box 3` |
+| `physical_reference` | The name of the EVSE's [unit](https://www.evtivity.com/docs/csms/station-units), cut to 16 characters. Sent only for an EVSE in a unit. | `Box 3` |
 | `coordinates` | The position of the EVSE's unit, when the unit has its own. Other EVSEs send none, and partners use the location coordinates. | `{ "latitude": "47.995910", "longitude": "7.852220" }` |
 
 Partners address an EVSE by its `uid` in commands and in the EVSE and connector endpoints. The EVSE must belong to the location in the request.
@@ -188,7 +188,7 @@ Commands are translated to OCPP messages (`RequestStartTransaction`, `RequestSto
 
 `RESERVE_NOW` and `CANCEL_RESERVATION` are rejected. A command to an offline station is rejected. `START_SESSION` may carry the partner's own token.
 
-`START_SESSION` also returns `REJECTED` when the station is disabled, is installing firmware, has a failed firmware install, or reports a fault for itself. See [Station Status](https://www.evtivity.com/docs/csms/stations#station-status).
+`START_SESSION` also returns `REJECTED` when the station is disabled, is installing firmware, has a failed firmware install, or reports a fault for itself. See [Station Status](https://www.evtivity.com/docs/csms/station-status#station-status).
 
 ## Data Synchronization
 

@@ -2,6 +2,12 @@
 
 Hand-written part of the evtivity-csms skill (not generated from the website). The page references in this folder are the source of truth: open the one each section names. The confirm-before-you-act rules and API basics of `SKILL.md` apply here too.
 
+## Invoices and payments
+
+- An issued invoice never changes: correct it with **Issue Credit Note** (full credit only), which releases its payments.
+- Money moves only through recorded payments. An overpayment leaves money to assign; release an allocation to move money between invoices, record a refund for money paid back outside EVtivity, reverse a payment entered by mistake. Changes are permanent and audited: confirm amounts with the user first.
+- Every ledger write takes a `requestId` (UUID): reuse the same id when you retry, so the money is recorded once. Payments of method `provider` (card captures) are refused by hand with `PROVIDER_PAYMENT_LOCKED`.
+
 ## Notifications and display messages (`references/notifications.md`, `references/display-messages.md`)
 
 - Set up SMTP and Twilio first (Settings > Notification) and use **Send Test**.

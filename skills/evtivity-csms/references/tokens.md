@@ -58,7 +58,7 @@ The detail page has four tabs:
 - **Details** - token value, type, assigned driver, **Sessions at Once**, creation date, and active status. Edit and Delete actions live here. The page header shows the label under the token value; edit it here.
 - **Sessions** - charging sessions whose OCPP Authorize matched this specific token (filtered by `charging_sessions.token_id`, not driver id).
 - **History** - paginated `token_audit_log` showing every lifecycle event (created, updated, activated, deactivated, revoked, deleted, imported) with the actor name (operator or driver, linked to their detail page) and free-text notes.
-- **Authorize Log** - paginated `authorize_attempts` filtered to this token, including the matched outcome (accepted / blocked / expired / concurrent_tx / no_credit / db_error). Useful for forensic triage when a driver reports a swipe was rejected.
+- **Authorize Log** - paginated `authorize_attempts` filtered to this token, including the matched outcome (accepted / blocked / expired / concurrent_tx / no_credit / invalid / unknown / not_at_this_location / not_at_this_time / db_error). Useful for forensic triage when a driver reports a swipe was rejected.
 
 ## Token Statuses
 
@@ -91,7 +91,7 @@ Under **Settings** > **Integrations & Features** > **RFID Cards**, turn off **Dr
 
 An RFID card runs one charging session at a time unless you allow more. To let one card charge several vehicles at the same time, for example a pool card shared by a team, raise the limit:
 
-- For every card: set **Sessions at Once per RFID Card** under **Settings** > **Integrations & Features** > **RFID Cards** (default 1). See [RFID Cards](https://www.evtivity.com/docs/csms/settings#rfid-cards).
+- For every card: set **Sessions at Once per RFID Card** under **Settings** > **Integrations & Features** > **RFID Cards** (default 1). See [RFID Cards](https://www.evtivity.com/docs/csms/settings-integrations#rfid-cards).
 - For one card: set **Sessions at Once** when you create the token, or on the **Details** tab with **Edit**. The card's value replaces the company setting. Leave it empty to use the company setting.
 
 Enter a whole number from 1 to 100. The **Details** tab shows the card's value, or, when the card has none, the company setting with its value, such as **Company setting (2)**. Changing it needs `tokens:write`, and also `fleetCards:write` for a fleet RFID card. Drivers cannot change it in the portal or the mobile app.
@@ -106,13 +106,13 @@ Enter a whole number from 1 to 100. The **Details** tab shows the card's value, 
 
 A token can belong to a fleet. Pick the **Fleet** when you create a token, or on the **Details** tab with **Edit**. The field shows while **Enable Fleet** is on and you can read fleets. The Tokens list and the token list of a driver show a **Fleet** column linked to the fleet.
 
-A fleet RFID card with a driver must be given to an active member of that fleet. Every session of a fleet card charges on account to the card's fleet, and only while that fleet bills on account; otherwise the station refuses the card. Setting a token's **Fleet**, and editing or deleting a fleet RFID card, needs the `fleetCards:write` permission as well as `drivers:write`. Without it the **Fleet** field is hidden, and a fleet card shows no **Edit** or **Delete**. The fleet manages its cards on its **RFID Cards** tab. See [RFID Cards](https://www.evtivity.com/docs/csms/fleets#rfid-cards).
+A fleet RFID card with a driver must be given to an active member of that fleet. Every session of a fleet card charges on account to the card's fleet, and only while that fleet bills on account; otherwise the station refuses the card. Setting a token's **Fleet**, and editing or deleting a fleet RFID card, needs the `fleetCards:write` permission as well as `drivers:write`. Without it the **Fleet** field is hidden, and a fleet card shows no **Edit** or **Delete**. The fleet manages its cards on its **RFID Cards** tab. See [RFID Cards](https://www.evtivity.com/docs/csms/fleet-rfid-cards).
 
 Drivers cannot change a fleet card. A fleet card keeps its label when it moves to another member.
 
 ## Delete a Token
 
-Operator delete from the dashboard is a hard delete - the `driver_tokens` row is removed. To preserve historical session linkage and the audit trail, the system blocks deletion when an active charging session still references the token: `DELETE /v1/tokens/:id` returns `409 TOKEN_IN_USE` until the session ends. Cancel or finish the session, then retry.
+Operator delete from the dashboard is a hard delete - the `driver_tokens` row is removed. To preserve historical session linkage and the audit trail, the system blocks deletion when an active charging session still references the token: `DELETE /v1/tokens/:id` returns `409 TOKEN_IN_USE` until the session ends. Cancel or finish the session, then retry. The token of a Plug & Charge contract cannot be changed or deleted here (`409 PNC_CONTRACT_TOKEN_LOCKED`).
 
 Driver-side removal from the portal is a soft delete - the row stays with `is_active = false` and `revoked_reason = "Removed by driver"`. The token can be re-added later by the same driver without losing its historical link to past sessions.
 
@@ -141,7 +141,7 @@ Every Authorize attempt - and every OCPP 1.6 StartTransaction or OCPP 2.1 Transa
 
 Three surfaces expose this log:
 
-- **/tokens/authorize-log** - the global cross-token forensic page, reachable from the Authorize Log button on the Tokens list. Filter by id token, outcome, time range, and station.
+- **/tokens/authorize-log** - the global cross-token forensic page, reachable from the Authorize Log button on the Tokens list. Filter by id token and outcome.
 - **Token detail &rarr; Authorize Log tab** - the same data filtered to the matched token.
 - **Driver detail &rarr; Authorize Log tab** and **Station detail &rarr; Authorize Log tab** - the same data filtered by matched driver or by reporting station. The Station tab is permission-gated on `drivers:read`.
 
@@ -155,8 +155,8 @@ A prepaid card holds a balance in the company currency. Check **Prepaid card** o
 
 The driver gets two notices from the **Prepaid Cards** group on the Driver Events tab ([Notifications](https://www.evtivity.com/docs/csms/notifications#driver-events)):
 
-- `prepaid.LowCredit` - a debit took the balance below the low credit threshold. Each drop below the threshold sends it once. You set the threshold on the Prepaid Cards tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings#prepaid-cards).
-- `prepaid.CreditExhausted` - the CSMS stopped a session because its prepaid credit ran out. The station also shows a short message on its screen, which you edit with the station messages in [Settings](https://www.evtivity.com/docs/csms/settings#messages).
+- `prepaid.LowCredit` - a debit took the balance below the low credit threshold. Each drop below the threshold sends it once. You set the threshold on the Prepaid Cards tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings-payments#prepaid-cards).
+- `prepaid.CreditExhausted` - the CSMS stopped a session because its prepaid credit ran out. The station also shows a short message on its screen, which you edit with the station messages in [Settings](https://www.evtivity.com/docs/csms/settings-integrations#messages).
 
 ## Notifications
 

@@ -14,9 +14,9 @@ Adding a vehicle to your account enables the Portal to estimate miles driven fro
 
 Without a vehicle, the Portal cannot estimate distance driven from your charging data. Adding a vehicle unlocks:
 
-- **Activity page** - the Distance metric in the donut chart shows estimated miles for the selected month
-- **Session list** - each session row displays estimated miles alongside energy and cost
-- **Monthly Statement** - the itemized table includes a Miles column with per-session and total estimates
+- **Activity page** - the Distance metric in the bar chart shows the estimated distance for the selected month, in miles or km
+- **Session list** - each session row displays the estimated distance alongside duration and cost
+- **Monthly Statement** - the itemized table includes a distance column with per-session and total estimates
 
 These estimates help you track how far your EV travels on the energy you consume.
 
@@ -45,9 +45,9 @@ If you have more than one vehicle on your account, the Portal uses the most-rece
 
 ## Where Miles Appear
 
-- **Activity donut chart** - select the Distance metric to see total estimated miles for the month
+- **Activity bar chart** - select the Distance metric to see the total estimated distance for the month
 - **Session list** - each row shows miles alongside duration and cost
-- **Monthly Statement** - the itemized table includes a Miles column, and the totals row sums all miles for the month
+- **Monthly Statement** - the itemized table includes a distance column, and the totals row sums it for the month
 
 ## Autocharge
 
@@ -61,4 +61,4 @@ The Vehicles page shows each vehicle's VIN and EVCCID, where a charger last read
 
 ## Deleting a Vehicle
 
-To remove a vehicle, open the Vehicles page and tap the delete button next to the vehicle. If you delete your only vehicle, the Portal reverts to the default 3.5 mi/kWh for distance estimates.
+To remove a vehicle, open the Vehicles page, tap the delete button next to the vehicle, and confirm. If you delete your only vehicle, the Portal reverts to the default 3.5 mi/kWh for distance estimates.

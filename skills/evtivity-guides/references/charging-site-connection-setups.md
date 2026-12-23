@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/charging-site-connection-setups. Do not edit.
+Generated from https://www.evtivity.com/docs/basics/charging-site-connection-setups. Do not edit.
 
 # Charging Site Connection Setups
 
@@ -59,6 +59,6 @@ Station units apply only to setup 5 in its one-station form. A unit groups the E
 
 A unit is a grouping in the CSMS only. It is not an OCPP or OCPI object: the OCPP model stays station, EVSE and connector.
 
-To set up units, see [Units](https://www.evtivity.com/docs/csms/stations#units) on the Stations page.
+To set up units, see [Units](https://www.evtivity.com/docs/csms/station-units) on the Stations page.
 
-For how OCPP numbers EVSEs and connectors in each version, see [EVSEs and Connectors](https://www.evtivity.com/docs/guides/evses-and-connectors).
+For how OCPP numbers EVSEs and connectors in each version, see [EVSEs and Connectors](https://www.evtivity.com/docs/basics/evses-and-connectors).
