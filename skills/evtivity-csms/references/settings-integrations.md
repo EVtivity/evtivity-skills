@@ -30,7 +30,6 @@ The readings while charging have an **AC Stations** and a **DC Stations** sectio
 
 The tab also has:
 
-- **Command timeout (seconds)** and **Reset retries** - these fields have no effect. The CSMS waits 30 seconds for a station's answer. See [OCPP Commands](https://www.evtivity.com/docs/csms/ocpp-commands).
 - **Offline Command Expiry (hours)** - how long a command for an offline station waits in the queue, 1 to 8760 hours (default 24). The station gets the command when it reconnects within this time. After it, the command is dropped. Setting `ocpp.offlineCommandTtlHours`.
 - **Require approval for new stations** - when on, new stations need manual approval. When off, stations are auto-accepted.
 

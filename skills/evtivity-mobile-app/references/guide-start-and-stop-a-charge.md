@@ -42,7 +42,7 @@ The session screen updates while you charge. It shows:
 
 - Current power in kilowatts and energy delivered in kilowatt-hours.
 - Time elapsed and the running cost.
-- The estimated range added, in miles, and the CO₂ you have avoided. The battery level shows when the station reports it.
+- The estimated range added, in your distance unit, and the CO₂ you have avoided. The battery level shows when the station reports it.
 - Charts of power and energy over time.
 
 The connector status animates while the session is active. You can assign a vehicle to the session to improve the range estimate, or open a support case if something looks wrong.

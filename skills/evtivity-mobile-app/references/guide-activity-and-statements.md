@@ -31,7 +31,7 @@ Above the list is a chart for the trailing six months. Use the toggle to switch 
 
 - **Cost** - what you spent.
 - **Energy** - kilowatt-hours delivered.
-- **Distance** - estimated range added, in miles, at 3.5 miles per kWh.
+- **Distance** - estimated range added, in your distance unit, at 3.5 miles (5.6 km) per kWh.
 
 The selected month is highlighted. Tap any bar to jump to that month. Below the chart, a line shows the CO₂ you avoided for the month.
 
