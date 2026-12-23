@@ -64,11 +64,11 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Configuration templates and drift | `references/station-configurations.md` | Settings > Station Configurations | `settings.stationConfig:write` |
 | OCPP 1.6 key reference | `references/station-configurations-ocpp16.md` | Station > Configurations | `stations:read` |
 | OCPP 2.1 variable reference | `references/station-configurations-ocpp21.md` | Station > Configurations | `stations:read` |
-| Firmware campaigns, signed firmware | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
+| Firmware campaigns | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
 | Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
 | How load management works | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
 | Panels, circuits, limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
-| Sharing, pausing and resuming charging, idle points | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
+| Sharing, pausing and resuming charging | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
 | Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
@@ -80,7 +80,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Controller offline, held messages, alerts | `references/local-controller-offline.md` | Controller > Details | `stations:write` |
 | Serve From Local Controller, Update Controller | `references/local-controller-firmware.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
 | Protect the controller, stolen gateway | `references/local-controller-site-security.md` | Site network | None |
-| Controller setup: files, keys, start, test without a charger | `references/local-controller-gateway.md`, `references/local-controller-try.md` | Gateway | None |
+| Controller setup: files, start, test without a charger | `references/local-controller-gateway.md`, `references/local-controller-try.md` | Gateway | None |
 | How it works, Universal mode, hardware, other vendors | `references/local-controller-how-it-works.md`, `references/local-controller-universal-mode.md`, `references/local-controller-hardware.md`, `references/local-controller-other-vendors.md` | Controller admin page | `stations:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
 | Station screen messages | `references/display-messages.md` | Station > Display Messages | `stations:write` |
