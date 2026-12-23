@@ -275,7 +275,7 @@ services:
 docker compose up -d
 ```
 
-6. Check the certificate. The output must contain `SSL certificate verify ok.` Any other result names the problem. The command ends after 5 seconds:
+6. Check the certificate. The output must contain `SSL certificate verify ok.` or, with a newer curl, `SSL certificate verified`. Any other result names the problem. The command ends after 5 seconds:
 
 ```bash
 curl -sv -m 5 --cacert ../csms-tls/csms-ca.crt \

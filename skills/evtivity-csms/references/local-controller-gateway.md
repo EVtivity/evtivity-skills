@@ -124,6 +124,8 @@ The controller runs in its container as the user with the ID 1000, not as root. 
 sudo chown -R 1000:1000 config secrets data
 ```
 
+With Docker Desktop on macOS or Windows, leave out the `chown` line. Docker Desktop reads the folders as your own user.
+
 When your own user has another ID, use `sudo` to change a file afterwards, for example `sudo nano config/bootstrap.json`. Never make the key files readable for everyone.
 
 ## Everyday Commands
@@ -147,12 +149,13 @@ Read the last line of the log. Its message names the cause:
 | `is not an encrypted PKCS#8 key` | The key file is not encrypted or has an older format. The first line of the file must say `BEGIN ENCRYPTED PRIVATE KEY`. Create it again as in step 2 or 3, or convert it with the command the message shows |
 | `does not open with the key passphrase` | The key was made with another passphrase than the one in `lc_key_passphrase` |
 | `the bootstrap file ... is invalid` | The message names the field to correct |
+| `the bootstrap file ... is not valid JSON` | Often a comma is missing or one too many. The message gives the position |
 
 ### The log says own CSMS connection failed
 
 This line appears in EVtivity mode. Its `reason` and `error` tell you where to look:
 
-- `unreachable`: the controller found no CSMS at the address, or it could not check the CSMS certificate. With the error `the CSMS certificate does not name the host ...`, use a certificate that names the host in `csmsUrl`. With the error `the CSMS certificate is not signed by the CSMS root CA ...`, `csms-root-ca.crt` is not the CA that signed it. Check both on the gateway. The output must contain `SSL certificate verify ok.` This check works for both modes:
+- `unreachable`: the controller found no CSMS at the address, or it could not check the CSMS certificate. With the error `the CSMS certificate does not name the host ...`, use a certificate that names the host in `csmsUrl`. With the error `the CSMS certificate is not signed by the CSMS root CA ...`, `csms-root-ca.crt` is not the CA that signed it. Check both on the gateway. The output must contain `SSL certificate verify ok.` or, with a newer curl, `SSL certificate verified`. This check works for both modes:
 
 ```bash
 sudo curl -sv -m 5 --cacert config/csms-root-ca.crt https://csms.example.com:8443/ 2>&1 | grep SSL

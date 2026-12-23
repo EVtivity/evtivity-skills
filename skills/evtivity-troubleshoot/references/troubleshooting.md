@@ -298,6 +298,5 @@ Docker has too little memory for the build.
 
 ### Fix
 
-1. Get the newest files with `git pull` in the `evtivity-csms` folder. The first build needs less memory with them.
-2. Give Docker at least 8 GB of memory. In Docker Desktop, set it under **Settings > Resources**.
-3. Run the command again. It reuses the finished build steps.
+1. Give Docker at least 8 GB of memory. In Docker Desktop, set it under **Settings > Resources**.
+2. Run the command again. It reuses the finished build steps.

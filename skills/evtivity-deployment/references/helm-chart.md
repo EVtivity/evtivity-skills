@@ -51,8 +51,10 @@ JWT_SECRET="$(openssl rand -hex 32)" SETTINGS_ENCRYPTION_KEY="$(openssl rand -he
 With `POSTGRES_HOST` or `REDIS_HOST` set, the script uses that external server and skips the question about the bundled one. For an external Redis, create its users first (see [Redis Access Control](#redis-access-control)):
 
 ```bash
-POSTGRES_HOST=db.example.com POSTGRES_PASSWORD=mypass REDIS_HOST=redis.example.com ./scripts/install.sh
+POSTGRES_HOST=db.example.com REDIS_HOST=redis.example.com ./scripts/install.sh
 ```
+
+The script asks for the passwords without showing them.
 
 Supported env var overrides: `POSTGRES_PASSWORD`, `REDIS_PASSWORD` (the Redis admin user), `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`, `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `REDIS_HOST`, `REDIS_PORT`.
 
@@ -131,6 +133,20 @@ The install script generates self-signed certificates automatically:
 - **CSS client cert** - signed by the same CA, stored in `{release}-css-tls` Secret
 
 The TLS Secret must contain `tls.crt`, `tls.key`, and `ca.crt`.
+
+The certificate names the OCPP host of `values.yaml`, by default `ocpp.evtivity.local`. For other names or addresses, set `OCPP_TLS_HOSTS` and `OCPP_TLS_IPS`:
+
+```bash
+OCPP_TLS_HOSTS=ocpp.example.com OCPP_TLS_IPS=203.0.113.10 ./scripts/install.sh
+```
+
+Stations that use TLS and Local Controllers need the CA certificate. Save it with:
+
+```bash
+kubectl get secret evtivity-ocpp-tls -n evtivity -o jsonpath='{.data.ca\.crt}' | base64 --decode > csms-ca.crt
+```
+
+Another run of the script keeps this certificate. A run with `OCPP_TLS_HOSTS` or `OCPP_TLS_IPS` creates a new CA and a new certificate. Install the new CA certificate on the stations and controllers afterwards.
 
 Stations connect through up to three entry points:
 
@@ -588,7 +604,7 @@ cd evtivity-csms-helm
 ./scripts/uninstall.sh
 ```
 
-The script asks you to confirm, then asks whether to delete the PVCs. It keeps the namespace and the gateway implementation. To delete the namespace:
+The script asks you to confirm, then asks whether to delete the PVCs. The uninstall also deletes the PostgreSQL password and the settings key. To use kept PVCs in a new install, save both first and pass them as `POSTGRES_PASSWORD` and `SETTINGS_ENCRYPTION_KEY`. It keeps the namespace and the gateway implementation. To delete the namespace:
 
 ```bash
 kubectl delete namespace evtivity

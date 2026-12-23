@@ -48,6 +48,8 @@ docker run -d --name local-controller --restart unless-stopped \
   ghcr.io/evtivity/evtivity-local-controller:latest
 ```
 
+With Docker Desktop on macOS or Windows, leave out the `chown` line. Docker Desktop reads the folders as your own user.
+
 The controller page shows **Online** after a few seconds.
 
 ### Connect a Simulated Station
@@ -97,6 +99,8 @@ docker run -d --name local-controller-2 --restart unless-stopped \
   ghcr.io/evtivity/evtivity-local-controller:latest
 ```
 
+With Docker Desktop on macOS or Windows, leave out the `chown` line. Docker Desktop reads the folders as your own user.
+
 4. Read the first-run code. Then open `https://localhost:9443/` and follow [Set Up the Admin Page](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-the-admin-page):
 
 ```bash
@@ -136,7 +140,7 @@ The **Status** page of the controller shows the CSMS **Online** and **1 of 1 con
 ## Clean Up
 
 1. Remove the line `OCPP_STATION_TLS_URL` from `.env` and run `docker compose up -d` in the `evtivity-csms` folder. Do this first. Otherwise the CSMS sends every station that changes to TLS to the test controller.
-2. Open `CS-0002` and click **Connect Directly**. The station then connects to the CSMS without a controller.
+2. Wait until `CS-0002` shows **Online** again. This can take up to 5 minutes. Then open it and click **Connect Directly**. The station then connects to the CSMS without a controller.
 3. Remove the controllers:
 
 ```bash

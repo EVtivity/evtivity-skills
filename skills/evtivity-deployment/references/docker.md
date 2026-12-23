@@ -75,7 +75,7 @@ The Migrate image runs Drizzle migrations on startup and exits. Use it as an ini
 
 | Service       | Memory | CPU   | Notes                                    |
 |---------------|--------|-------|------------------------------------------|
-| API           | 1 GB   | 1 CPU | Stateless. Scale horizontally.           |
+| API           | 2 GB   | 1 CPU | Stateless. Scale horizontally.           |
 | OCPP          | 4 GB   | 2 CPU | Holds WebSocket connections in memory.   |
 | CSMS          | 1 GB   | 0.5 CPU | Static files served by nginx.          |
 | Portal        | 1 GB   | 0.5 CPU | Static files served by nginx.          |

@@ -71,11 +71,11 @@ The **Controller Software** card on the **Details** tab shows the **Current Vers
 
 The controller cannot replace its own container. A small service on the gateway does it.
 
-1. Install the helper with the steps in the [update helper README](https://github.com/EVtivity/evtivity-local-controller/tree/main/docker/updater#readme). It needs systemd and runs the controller with its own service in place of `docker run`.
-2. Add the folder it shares with the controller to the bootstrap file and restart the controller:
+1. Install the helper with the steps in the [update helper README](https://github.com/EVtivity/evtivity-local-controller/tree/main/docker/updater#readme). It needs systemd and runs the controller with its own service in place of `docker run`. Its container is named `evtivity-lc` and uses the folders listed in the README. Stop and remove the old container with `docker rm -f local-controller`, then copy your files there before you start the service.
+2. Add the folder it shares with the controller to the bootstrap file, for example after the `storeFile` line, and restart the controller:
 
 ```json
-"updates": { "spoolDir": "/updates" }
+"updates": { "spoolDir": "/updates" },
 ```
 
 ### Update by Hand

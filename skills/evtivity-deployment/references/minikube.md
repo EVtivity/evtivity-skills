@@ -249,7 +249,7 @@ cd evtivity-csms-helm
 ./scripts/uninstall.sh
 ```
 
-The script asks you to confirm, then asks whether to delete the PVCs. It keeps the namespace. To delete the namespace, run `kubectl delete namespace evtivity`.
+The script asks you to confirm, then asks whether to delete the PVCs. The uninstall also deletes the PostgreSQL password and the settings key. To use kept PVCs in a new install, save both first and pass them as `POSTGRES_PASSWORD` and `SETTINGS_ENCRYPTION_KEY`. It keeps the namespace. To delete the namespace, run `kubectl delete namespace evtivity`.
 
 Delete the minikube cluster:
 
