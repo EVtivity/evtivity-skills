@@ -80,7 +80,8 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Controller offline, held messages, alerts | `references/local-controller-offline.md` | Controller > Details | `stations:write` |
 | Serve From Local Controller, Update Controller | `references/local-controller-firmware.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
 | Protect the controller, stolen gateway | `references/local-controller-site-security.md` | Site network | None |
-| How it works, Universal mode, change CSMS, hardware, other vendors | `references/local-controller-how-it-works.md`, `references/local-controller-universal-mode.md`, `references/local-controller-hardware.md`, `references/local-controller-other-vendors.md` | Controller admin page, Local Controllers | `stations:write` |
+| Controller setup: files, keys, start, test without a charger | `references/local-controller-gateway.md`, `-try.md` | Gateway | None |
+| How it works, Universal mode, hardware, other vendors | `references/local-controller-how-it-works.md`, `-universal-mode.md`, `-hardware.md`, `-other-vendors.md` | Controller admin page | `stations:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
 | Station screen messages | `references/display-messages.md` | Station > Display Messages | `stations:write` |
 | Planned maintenance windows | `references/maintenance.md` | Site > Maintenance | `maintenance:write` |
