@@ -31,7 +31,18 @@ Example: a panel with a 200 A breaker at 230 V per phase, three-phase, at 80 per
 
 ## Offline and Back
 
-![The CSMS link drops, the stations keep charging with RFID cards checked by the controller and power shared within the last budget, the controller stores each station's transaction messages in order, and when the link is back it sends them in their original order and keeps any message the CSMS refuses.](https://www.evtivity.com/images/docs-lc-offline.png)
+**No Session Is Lost, No Limit Is Passed**
+
+- 1. The Link Drops: stations stay on the controller
+- 2. Keep Charging: RFID cards checked on site, power within the budget
+- 3. Store Every Message: per station, in order
+- 4. The Link Is Back: messages sent in order, refused ones held
+
+Connections:
+
+- 1. The Link Drops -> 2. Keep Charging
+- 2. Keep Charging -> 3. Store Every Message
+- 3. Store Every Message -> 4. The Link Is Back
 
 1. The connection to the CSMS drops. OCPP 2.0.1 and 2.1 stations stay connected to the controller. OCPP 1.6 stations continue on their own.
 2. Drivers start with their RFID cards. The controller checks each card against its Authorization Cache and, in EVtivity mode, its Local Authorization List. Power sharing goes on within the last budget.

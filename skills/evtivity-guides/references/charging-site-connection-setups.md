@@ -22,25 +22,71 @@ EVtivity accepts OCPP 1.6, 2.0.1 and 2.1 stations in every setup below. What cha
 
 The basic, original OCPP setup (section 8.1). Each station opens its own OCPP connection to the CSMS and appears in EVtivity as one station.
 
-![One charger with its own OCPP connection to the CSMS. The CSMS sees 1 station.](https://www.evtivity.com/images/docs-connection-setup-1.png)
+**The CSMS Sees 1 Station**
+
+- CSMS
+- Charging Station
+
+Connections:
+
+- Charging Station <-> CSMS (OCPP)
 
 ## 2. Several Stations Sharing One Internet Gateway or Router
 
 Several OCPP stations sit behind one shared router or LTE gateway, and each keeps its own OCPP connection. For OCPP this is still section 8.1: the router carries IP traffic only and is not an OCPP topology. Each station appears in EVtivity as one station.
 
-![Three chargers behind one router or gateway, each with its own OCPP connection passing through it. The CSMS sees 3 stations.](https://www.evtivity.com/images/docs-connection-setup-2.png)
+**The CSMS Sees 3 Stations**
+
+- CSMS
+- Router or Gateway: network only, OCPP passes through
+- Station 1
+- Station 2
+- Station 3
+
+Connections:
+
+- Router or Gateway <-> CSMS (3 OCPP connections)
+- Station 1 <-> Router or Gateway (OCPP)
+- Station 2 <-> Router or Gateway (OCPP)
+- Station 3 <-> Router or Gateway (OCPP)
 
 ## 3. A Local Proxy
 
 An on-site gateway relays the stations' OCPP messages to the CSMS and makes no decisions (section 8.2). The specification's example is a group of stations in an underground parking garage with little or no mobile network access, linked over a LAN to a central data communications unit that connects to the mobile network and acts as a proxy. For the CSMS the proxy is the charging station, so each station appears in EVtivity as one station.
 
-![Three chargers connect over OCPP to a Local Proxy, which relays OCPP to the CSMS. The CSMS sees 3 stations.](https://www.evtivity.com/images/docs-connection-setup-3.png)
+**The CSMS Sees 3 Stations**
+
+- CSMS
+- Local Proxy: relays OCPP
+- Station 1
+- Station 2
+- Station 3
+
+Connections:
+
+- Local Proxy <-> CSMS (OCPP)
+- Station 1 <-> Local Proxy (OCPP)
+- Station 2 <-> Local Proxy (OCPP)
+- Station 3 <-> Local Proxy (OCPP)
 
 ## 4. A Local Controller with OCPP Chargers
 
 A Local Controller relays OCPP messages and can also act on its own, for example to impose charge limits on its stations (section 8.3). The controller has its own station identity without EVSEs or connectors, and it opens a connection to the CSMS for each station behind it. Each charger appears in EVtivity as one station. In EVtivity, you register the controller on the **Local Controllers** page. It is not counted as a station. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers). The EVtivity Local Controller can also run in Universal mode with any OCPP CSMS. It then has no connection of its own, and the CSMS sees only the stations. See [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode).
 
-![Three chargers connect over OCPP to a Local Controller, which relays OCPP to the CSMS and sends its own limits to the chargers. The CSMS sees 3 stations, plus the controller as a station without EVSEs.](https://www.evtivity.com/images/docs-connection-setup-4.png)
+**The CSMS Sees 3 Stations, plus the Controller as a Station without EVSEs**
+
+- CSMS
+- Local Controller: relays OCPP and sends its own limits
+- Station 1
+- Station 2
+- Station 3
+
+Connections:
+
+- Local Controller <-> CSMS (OCPP)
+- Station 1 <-> Local Controller (OCPP and limits)
+- Station 2 <-> Local Controller (OCPP and limits)
+- Station 3 <-> Local Controller (OCPP and limits)
 
 ## 5. A Local Controller with Non-OCPP Chargers (Master and Extender)
 
@@ -51,7 +97,20 @@ The chargers do not speak OCPP themselves, and an OCPP-enabled controller abstra
 
 In the one-station form, load management sets one power limit for the whole station (see [Load Management](https://www.evtivity.com/docs/csms/load-management)), and a master that supports OCPP smart charging shares it among its chargers.
 
-![A master charger with OCPP to the CSMS and three extenders on LAN or WLAN without OCPP. The CSMS sees 1 station with 8 EVSEs.](https://www.evtivity.com/images/docs-connection-setup-5.png)
+**The CSMS Sees 1 Station with 8 EVSEs**
+
+- CSMS
+- Master: EVSE 1, 2
+- Extender 1: EVSE 3, 4, no OCPP
+- Extender 2: EVSE 5, 6, no OCPP
+- Extender 3: EVSE 7, 8, no OCPP
+
+Connections:
+
+- Master <-> CSMS (OCPP)
+- Extender 1 <-> Master (LAN or WLAN)
+- Extender 2 <-> Master (LAN or WLAN)
+- Extender 3 <-> Master (LAN or WLAN)
 
 ## Station Units
 

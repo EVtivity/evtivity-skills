@@ -44,19 +44,52 @@ Section 3.8 ("Connector numbering") sets the numbers: the first connector is 1, 
 
 The charger has two outlets that charge two cars at the same time. In OCPP 2.x it reports two EVSEs with one connector each.
 
-![A dual-port AC charger with two ports: EVSE 1, connector 1 and EVSE 2, connector 1.](https://www.evtivity.com/images/docs-evse-example-a.png)
+**2 EVSEs with 1 Connector Each: Both Charge at Once**
+
+- Dual-Port AC Station
+- EVSE 1: connector 1
+- EVSE 2: connector 1
+
+Connections:
+
+- Dual-Port AC Station -> EVSE 1
+- Dual-Port AC Station -> EVSE 2
 
 ### DC Charger with CCS and CHAdeMO
 
 The charger has one outlet with two connector types. In OCPP 2.x it reports one EVSE with two connectors, so one car charges at a time, on either connector.
 
-![A DC charger with one EVSE, EVSE 1, that has connector 1 (CCS) and connector 2 (CHAdeMO).](https://www.evtivity.com/images/docs-evse-example-b.png)
+**1 EVSE with 2 Connectors: One at a Time**
+
+- DC Station
+- EVSE 1
+- Connector 1: CCS
+- Connector 2: CHAdeMO
+
+Connections:
+
+- DC Station -> EVSE 1
+- EVSE 1 -> Connector 1
+- EVSE 1 -> Connector 2
 
 ### Master and Extender Site
 
 A master charger and its extenders report as one station with many EVSEs. See [Charging Site Connection Setups](https://www.evtivity.com/docs/basics/charging-site-connection-setups) for how this compares with other setups, and [Units](https://www.evtivity.com/docs/csms/station-units) for how EVtivity shows each physical charger.
 
-![A master and three extenders form 1 station with EVSE 1 to 8, one connector each.](https://www.evtivity.com/images/docs-evse-example-c.png)
+**1 Station with 8 EVSEs, 1 Connector Each**
+
+- 1 Station
+- EVSE 1, 2: Master
+- EVSE 3, 4: Extender
+- EVSE 5, 6: Extender
+- EVSE 7, 8: Extender
+
+Connections:
+
+- 1 Station -> EVSE 1, 2
+- 1 Station -> EVSE 3, 4
+- 1 Station -> EVSE 5, 6
+- 1 Station -> EVSE 7, 8
 
 ## How EVtivity Stores EVSEs and Connectors
 
