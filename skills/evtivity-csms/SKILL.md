@@ -69,8 +69,8 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | How load management works | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
 | Panels, circuits, limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
 | Sharing, pausing and resuming charging | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
-| Limit methods, Charging Limit Check | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
-| Depot departures, charging plans, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
+| Limit methods | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
+| Depot departures, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Local Controllers: when, switch | `references/local-controllers.md` | Settings > Integrations & Features > Station | `settings.system:write` |
 | Local Controller CA, signing, certificates | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
@@ -81,7 +81,7 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Serve From Local Controller, Update Controller | `references/local-controller-firmware.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
 | Protect the controller, stolen gateway | `references/local-controller-site-security.md` | Site network | None |
 | Controller setup: files, start, test without a charger | `references/local-controller-gateway.md`, `references/local-controller-try.md` | Gateway | None |
-| How it works, Universal mode, hardware, other vendors | `references/local-controller-how-it-works.md`, `references/local-controller-universal-mode.md`, `references/local-controller-hardware.md`, `references/local-controller-other-vendors.md` | Controller admin page | `stations:write` |
+| How it works, modes, hardware, other vendors | `references/local-controller-how-it-works.md`, `references/local-controller-evtivity-mode.md`, `references/local-controller-universal-mode.md`, `references/local-controller-hardware.md`, `references/local-controller-other-vendors.md` | Controller admin page | `stations:write` |
 | Offline token list on a station | `references/local-auth-list.md` | Station > Local Auth List | `stations:write` |
 | Station screen messages | `references/display-messages.md` | Station > Display Messages | `stations:write` |
 | Planned maintenance windows | `references/maintenance.md` | Site > Maintenance | `maintenance:write` |
