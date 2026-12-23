@@ -10,6 +10,7 @@ This page starts the CSMS dashboard, the driver portal and the charging station 
 
 - [Docker Desktop](https://docs.docker.com/get-docker/) 4.29 or later, or Docker Engine 26 or later with Docker Compose
 - Git and OpenSSL. macOS and most Linux distributions include both.
+- At least 8 GB of memory and 20 GB of free disk space for Docker. In Docker Desktop, set both under **Settings > Resources**.
 
 You need no Node.js on your machine. The database seed runs inside a Docker container.
 
@@ -38,7 +39,7 @@ The script creates `.env` from `.env.example` and writes random values for `JWT_
 | Start dev tools? | No | pgAdmin, Mailpit, notify-sink, FTP, SFTP, file receiver and MinIO |
 | Start OCPI roaming? | No | The OCPI server and its two simulators |
 | Start monitoring? | No | Prometheus, Grafana, Loki and Alloy |
-| Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json`, one dev site and five dev stations. |
+| Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json` when that file exists, one dev site and five dev stations. |
 
 The script skips the network question when `BIND_IP` is set in `.env`. When it finds no LAN IP, it binds to `127.0.0.1` without asking. A plain `docker compose up` with no `BIND_IP` set also binds to `127.0.0.1`.
 
@@ -65,12 +66,16 @@ Log in with the admin account:
 
 With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`, and a Finance Manager signs in with `finance@evtivity.local` and `finance123`.
 
+After the start, two simulated stations, `CS-0001` and `CS-0002`, wait for approval. The Dashboard counts them once you click **Approve** on each station page. See [Stations](https://www.evtivity.com/docs/csms/stations).
+
 ## 4. Open the driver portal
 
 Open [http://localhost:7101](http://localhost:7101), the Portal URL the script prints. Register a new driver account, or log in with the seeded driver:
 
 - **Email**: `driver@evtivity.local`
 - **Password**: `driver123`
+
+A new account needs a confirmation email, and with the default answers no mail server runs. Use the seeded driver, or set up the test mail server first. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose#mail-server).
 
 ## Services
 
@@ -97,8 +102,6 @@ The migrate container applies the database migrations and creates the admin and 
 ```
 
 The script restarts a running simulator, so the simulator loads the seeded stations. With `SEED_DEMO=false` (the default) the seed adds only the roles and the settings. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data) for what the demo creates.
-
-The seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the simulator image. This is expected.
 
 > **Warning:**
 >

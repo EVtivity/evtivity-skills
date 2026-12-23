@@ -10,10 +10,6 @@ This page shows you how to connect another vendor's Local Controller to the EVti
 
 The EVtivity CSMS follows the Open Charge Alliance (OCA) application note "Local Controllers in OCPP 2.x". A controller from another vendor that follows the note connects on its own OCPP 2.x connection, like the EVtivity Local Controller in EVtivity mode. You register it, it requests its server certificate, and its stations join as members.
 
-> **Warning:**
->
-> The EVtivity CSMS is tested only with the EVtivity Local Controller. Power sharing from the CSMS works only with the EVtivity controller. Test another vendor's controller at one site before you roll it out.
-
 ## What Works Today
 
 | Feature | Another vendor's controller |

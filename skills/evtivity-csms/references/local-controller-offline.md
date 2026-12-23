@@ -31,7 +31,13 @@ A member counts as part of the controller's outage when it went offline within 9
 
 The **Local Controller Offline** email goes out at most once per controller every 15 minutes, so a flapping connection does not flood you.
 
+![An offline controller whose member stations show Offline (via local controller).](https://www.evtivity.com/screenshots/csms/local-controller-offline.png)
+
+![The page of a member station while its controller is offline.](https://www.evtivity.com/screenshots/csms/station-offline-via-controller.png)
+
 ## When the Site Is Back
+
+The controller looks for the CSMS by itself. It first tries again after about 2 seconds, then waits longer after each try, up to 5 minutes. After a long outage, it can therefore take up to 5 minutes until the controller shows **Online**. A restart of the controller makes it connect at once.
 
 - The controller page shows **Online**, and each member shows its own status again.
 - You get one **Local Controller Back Online** email, with the time the controller went offline and came back. It goes out only after an offline email for the same outage.
@@ -69,7 +75,7 @@ The controller page then shows, above the **Details** tab content, how many tran
 
 The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write` and a connected controller.
 
-To keep a record, open **Refused Messages** on the controller's admin page and click **Export JSON**. After an export, you can delete the exported messages there with the admin password. The controller cannot send deleted messages to the CSMS any more.
+To keep a record, open **Refused Messages** on the controller's admin page. In EVtivity mode, open that page first as described in [EVtivity Mode](https://www.evtivity.com/docs/csms/local-controller-evtivity-mode#step-3-start-the-controller). Then click **Export JSON**. After an export, you can delete the exported messages there with the admin password. The controller cannot send deleted messages to the CSMS any more.
 
 ## Local Auth List of the Controller
 

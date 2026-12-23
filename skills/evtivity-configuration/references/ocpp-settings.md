@@ -55,6 +55,11 @@ OCPP_TLS_KEY=/path/to/server.key
 OCPP_TLS_CA=/path/to/ca.crt
 ```
 
+- `OCPP_TLS_CERT` and `OCPP_TLS_KEY` are the server certificate and its key. The certificate must name the host that stations and Local Controllers connect to. They need the CA that signed it.
+- `OCPP_TLS_CA` is the CA that signs the client certificates of Mutual TLS stations. It has nothing to do with the server certificate.
+
+With Docker Compose, values in `.env` have no effect, because `docker-compose.yml` sets the certificate files. See [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate) for the way to replace them. With Kubernetes, the files come from a TLS secret. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
+
 ### TLS Versions and Cipher Suites
 
 The TLS port accepts TLS 1.2 and TLS 1.3 only. A station that offers TLS 1.1 or older cannot connect. The policy is set in code, so a Node.js default or a `NODE_OPTIONS` flag cannot widen it.

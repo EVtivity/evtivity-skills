@@ -53,6 +53,8 @@ The CSMS refuses the change with `409` when a requirement above is not met:
 | `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | The controller runs a version this CSMS does not support |
 | `LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` | The controller does not run the EVtivity extension: only the EVtivity Local Controller in EVtivity mode takes a panel |
 
+![The Load Management tab of a Local Controller with a delegated panel.](https://www.evtivity.com/screenshots/csms/local-controller-load-management.png)
+
 ### What You'll See
 
 On the site's **Load Management** tab, the panel shows **Managed by local controller** with the controller's name. The CSMS adds **Local Load Balancing** to the controller's functions.

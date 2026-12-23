@@ -20,13 +20,14 @@ The list shows each station's connectors as icons. For a station with [units](#u
 
 1. Navigate to **Stations** in the sidebar.
 2. Click **Create Station**.
-3. Enter the station ID (must match the identity the station uses when connecting via OCPP).
-4. Select the OCPP protocol version (1.6, 2.0.1 or 2.1). It must match the version the station offers when it connects. See [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings#ocpp-201-stations) for what OCPP 2.0.1 stations do not support.
-5. Assign a site, vendor, and model.
-6. Set the [security profile](https://www.evtivity.com/docs/csms/security-profiles).
-7. Add EVSEs and connectors with their power ratings and connector types.
+3. Enter the **Station Name**. It is the station ID and must match the identity the station uses when connecting via OCPP.
+4. Enter the **Model** and select the **Site**.
+5. Select the **OCPP Version** (1.6, 2.0.1 or 2.1). It must match the version the station offers when it connects. See [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings#ocpp-201-stations) for what OCPP 2.0.1 stations do not support.
+6. Set the [security profile](https://www.evtivity.com/docs/csms/security-profiles). Basic Auth and TLS + Basic Auth need a **Password**.
+7. For a station of the charging station simulator, check **Simulator station**. See [Managing Simulated Stations](https://www.evtivity.com/docs/simulator/stations).
 8. For one OCPP station built from several charger boxes, such as a master with extenders, check **This station has multiple physical units** (see [Units](#units)). The checkbox shows only while **Enable Station Units** is on in [Settings](https://www.evtivity.com/docs/csms/settings).
 9. Click **Create**.
+10. Check the EVSEs on the **EVSE & Connectors** tab of the station page. A station that connects reports its EVSEs and connectors, and the CSMS adds them. Add missing ones with **Create EVSE**.
 
 Each new station gets an empty configuration template bound to it, also when the station comes from a site CSV import.
 

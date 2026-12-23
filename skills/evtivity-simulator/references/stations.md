@@ -35,7 +35,7 @@ Use `POST /v1/css/stations` to create both rows in a single request. If the stat
 - **stationId** - The OCPP station ID (required)
 - **ocppProtocol** - `ocpp1.6`, `ocpp2.0.1` or `ocpp2.1`
 - **securityProfile** - 0, 1, 2, or 3
-- **targetUrl** - WebSocket endpoint the simulator connects to
+- **targetUrl** - WebSocket endpoint the simulator connects to. It must be an address the CSMS is set up with: `OCPP_SERVER_URL`, `OCPP_TLS_SERVER_URL` or `OCPP_STATION_TLS_URL`, with the same path. For any other address, the API answers 400 `VALIDATION_ERROR`. To connect simulated stations through a Local Controller, see [Try It Without a Charger](https://www.evtivity.com/docs/csms/local-controller-try).
 - **password** - For Basic Auth and TLS + Basic Auth stations. Without a password on security profile 1 or 2, the API generates a 20-character password, stores its hash for the CSMS, and gives the same password to the simulator, so the station connects at once. A given password must have 16 to 20 characters for OCPP 1.6 and 16 to 40 for OCPP 2.0.1 and 2.1, otherwise the API answers 400 `VALIDATION_ERROR`. When the station already exists, the password goes through the normal credential change: an online station must accept it, otherwise the API answers 502.
 - **clientCert / clientKey / caCert** - For Mutual TLS stations
 - **model**, **serialNumber**, **firmwareVersion** - Identity fields stored on `charging_stations`

@@ -31,9 +31,11 @@ The list shows each controller's **Identity**, **Site**, **DNS Name**, **Status*
 4. Select the **Site**.
 5. Enter the **DNS Name**. It must be unique. Wildcards, IP addresses and the hosts the CSMS serves are not allowed.
 6. Select the **Security Profile**:
-   - **Profile 2: TLS with a password**: enter the **Password**, the commissioning password in the controller's setup file, 16 to 40 characters.
+   - **Profile 2: TLS with a password**: enter the **Password**, the commissioning password in the controller's bootstrap file, 16 to 40 letters, digits and `* - _ = : + | @ .`
    - **Profile 3: TLS with a client certificate**: install the controller's client certificate on its station page before it connects.
 7. Click **Register Local Controller**.
+
+![The Register Local Controller form.](https://www.evtivity.com/screenshots/csms/local-controller-register.png)
 
 ### What You'll See
 
@@ -70,6 +72,8 @@ The header shows **Online** or **Offline**, and **Unsupported Version** when the
 
 **Server Certificate** shows the expiry date and any request waiting for a signature. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
 
+![The Details tab of a connected Local Controller.](https://www.evtivity.com/screenshots/csms/local-controller-details.png)
+
 ## Set the Functions
 
 **Functions** decide what the controller does for its members. The card shows the functions **Set by the CSMS** and those **Reported by the Controller**.
@@ -101,6 +105,8 @@ A controller with security profile 2 signs in to the CSMS with a password. Chang
 The CSMS creates a new password and sends it to the controller, which stores it encrypted. The old password stops working once the controller accepts the new one. If the change fails, the old password stays valid.
 
 The password in the controller's bootstrap file no longer works after that. When you replace the gateway, set a new password in the CSMS and enter it in the new bootstrap file.
+
+![The CSMS Password card with the Rotate Credentials button.](https://www.evtivity.com/screenshots/csms/local-controller-password.png)
 
 ## Delete a Controller
 

@@ -18,6 +18,7 @@ This page is a growing FAQ for issues operators run into in the field. Each entr
 - [A service refuses to start because the settings key differs](#settings-key-differs)
 - [A service refuses to start on an older Docker Engine](#docker-engine-too-old)
 - [Docker Compose reports that a port is already allocated](#port-allocated)
+- [The image build stops with cannot allocate memory](#build-out-of-memory)
 
 ## Phantom or stuck charging session won't end
 
@@ -284,3 +285,19 @@ Another program or another stack holds one of the host ports, for example 7100 o
 1. Find the program, for example with `lsof -i :7100` on macOS or Linux.
 2. Stop it, or move the EVtivity host port with a port variable in `.env`, for example `CSMS_PORT=7200`. See [Host Ports](https://www.evtivity.com/docs/deployment/docker-compose#host-ports).
 3. Run `docker compose up -d` again.
+
+## The image build stops with cannot allocate memory
+
+### Symptom
+
+`./scripts/docker-build.sh` or `docker compose up` stops during the build with `ResourceExhausted` or `cannot allocate memory`.
+
+### Why it happens
+
+Docker has too little memory for the build.
+
+### Fix
+
+1. Get the newest files with `git pull` in the `evtivity-csms` folder. The first build needs less memory with them.
+2. Give Docker at least 8 GB of memory. In Docker Desktop, set it under **Settings > Resources**.
+3. Run the command again. It reuses the finished build steps.

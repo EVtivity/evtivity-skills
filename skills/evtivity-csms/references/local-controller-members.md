@@ -16,11 +16,11 @@ The member keeps its own identity and credentials. In the CSMS it stays an ordin
 
 - The controller is registered and online. See [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register).
 - You need `stations:write` and `settings.stationConfig:write`.
-- The station belongs to the controller's site and uses security profile 2 or 3. It is not a member of another controller.
+- The station belongs to the controller's site and uses security profile 2 or 3. To change the profile first, see [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change). It is not a member of another controller.
 - The station trusts the CA that signed the controller's server certificate. Install the CA certificate on the station first, from the station's **Certificates** tab with the type **CSMS Root Certificate**. You can copy it from the **Local Controller CA** card in Settings.
 - While the controller manages a delegated panel, the station must be on a circuit under that panel.
 
-A controller holds at most 200 members.
+A controller holds at most 200 members. Simulated stations can be members too. See [Try It Without a Charger](https://www.evtivity.com/docs/csms/local-controller-try#evtivity-mode).
 
 ## Add a Member
 
@@ -29,9 +29,10 @@ You can add a member from the controller page or from the station page.
 ### From the Controller Page
 
 1. Open the controller page and click the **Members** tab.
-2. Click **Add Member**.
-3. Select the **Station**. The list shows only the stations that can join. **No station of this site can join** means none qualifies.
-4. Click **Add Member**.
+2. Select the **Station**. The list shows only the stations that can join. **No station of this site can join** means none qualifies.
+3. Click **Add Member**.
+
+![The Members tab with the stations that connect through the controller.](https://www.evtivity.com/screenshots/csms/local-controller-members.png)
 
 ### From the Station Page
 
@@ -40,6 +41,8 @@ You can add a member from the controller page or from the station page.
 3. Select the **Local Controller**. The list shows the controllers of the station's site.
 4. For an OCPP 2.0.1 station, select the **Network Interface** the station uses.
 5. Click **Connect Through Local Controller**.
+
+![The Connect Through Local Controller dialog on a station page.](https://www.evtivity.com/screenshots/csms/station-connect-local-controller.png)
 
 ### What You'll See
 

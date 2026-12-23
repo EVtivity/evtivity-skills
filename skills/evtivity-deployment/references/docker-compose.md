@@ -11,17 +11,17 @@ The default `docker compose up` starts the core services needed to run EVtivity.
 | Service   | Host Port | Container Port | Description                          |
 |-----------|-----------|----------------|--------------------------------------|
 | postgres  | 5433      | 5432           | PostgreSQL 17 database               |
-| secrets-setup | -     | -              | Creates the secrets on the first start, then exits |
 | redis     | 6379      | 6379           | Redis 8 cache and job queue          |
-| migrate   | -         | -              | Runs Drizzle migrations, then exits  |
 | api       | 7102      | 7102           | Fastify REST API                     |
-| ocpp      | 7103      | 7103, 8443     | OCPP WebSocket server                |
+| ocpp      | 7103, 8443| 7103, 8443     | OCPP WebSocket server                |
 | csms      | 7100      | 8080           | Management dashboard (nginx)         |
 | portal    | 7101      | 8080           | Driver portal (nginx)                |
 | worker    | -         | -              | BullMQ job processors: cron jobs, load management, guest session linking, reservation activation, OCTT runs |
 | simulator | -         | -              | Charging station simulator           |
+| secrets-setup | -     | -              | Creates the secrets on the first start, then exits |
+| migrate   | -         | -              | Runs Drizzle migrations, then exits  |
 
-All services include health checks. The `migrate` service runs first, and dependent services wait for it to complete.
+The databases, the API, the OCPP server, the dashboard and the portal have health checks. The `migrate` service runs first, and dependent services wait for it to complete.
 
 ```bash
 docker compose up
@@ -60,7 +60,7 @@ redis-cli --user admin --pass "$REDIS_ADMIN_PASSWORD" ping
 
 ## Port Binding
 
-User-facing ports (csms, portal, api, ocpp including 8443, ocpi, and the MinIO S3 API 7114 of the tools profile) bind to `BIND_IP`. With no `BIND_IP` set, Docker Compose publishes them on `127.0.0.1` only, so only this machine reaches the stack. To reach it from other machines, set `BIND_IP=0.0.0.0` in `.env`. `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes (the default), `127.0.0.1` for no. Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, the MinIO console 7115, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
+User-facing ports (csms, portal, api, ocpp including 8443, ocpi, and the MinIO S3 API 7114 of the tools profile) bind to `BIND_IP`. With no `BIND_IP` set, Docker Compose publishes them on `127.0.0.1` only, so only this machine reaches the stack. To reach it from other machines, set `BIND_IP=0.0.0.0` in `.env`. `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes (the default), `127.0.0.1` for no. Infrastructure and tool ports (postgres 5433, pgadmin 7109, mailpit 7108 and SMTP 1025, ftp 21 and 30000-30009, sftp 2222, notify-sink 7111, file-receiver 7112 and 7113, the MinIO console 7115, prometheus 9090, grafana 7107, loki 3100) bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins. Redis (6379) and the OCPP server's Node inspector (9229) always bind to `127.0.0.1`. The inspector also listens on `127.0.0.1` inside the container; set `NODE_INSPECT=--inspect=0.0.0.0:9229` in `.env` to attach a debugger from the host.
 
 > **Warning:**
 >
@@ -86,7 +86,7 @@ Programs on the host then need the same port, for example in `DATABASE_URL` and 
 
 ### Exposing Infrastructure Ports
 
-To expose the infrastructure ports, set `INFRA_BIND_IP=0.0.0.0` (or a LAN IP) in `.env`. Do this only on a trusted network. Before you expose PostgreSQL, change its default `evtivity` / `evtivity` login. Otherwise reach them from another machine through an SSH tunnel, for example for Grafana:
+To expose the infrastructure ports, set `INFRA_BIND_IP=0.0.0.0` (or a LAN IP) in `.env`. Do this only on a trusted network. PostgreSQL then accepts its fixed `evtivity` / `evtivity` login from your network. The safer way to reach these ports from another machine is an SSH tunnel, for example for Grafana:
 
 ```bash
 ssh -N -L 7107:localhost:7107 user@your-host
@@ -190,34 +190,109 @@ Persistent data is stored in named Docker volumes. Each name starts with the pro
 
 ## Environment Variables
 
-All environment variables have shell defaults defined in `docker-compose.yml`. Override them by setting values in your shell or a `.env` file before running `docker compose up`.
+Set variables in your shell or in a `.env` file before you run `docker compose up`. `.env.example` lists most of them. Variables without a value use the default in `docker-compose.yml`. Some values are fixed there, among them the PostgreSQL user, password and database name.
 
 ```bash
-# Example: override the database password
-DATABASE_URL=postgres://user:pass@localhost:5433/evtivity docker compose up
+# Example: move the dashboard to port 7200
+CSMS_PORT=7200 CSMS_URL=http://localhost:7200 docker compose up
 ```
 
 ## Mail Server
 
-The `api`, `ocpp` and `worker` containers send email to the mail server named by `SMTP_HOST`. Without a value, they use `mailpit`, a test mail server that delivers nothing. It belongs to the [tools profile](#tools), takes mail on port 1025 and shows every message at `http://localhost:7108`.
+The mail server is set on the settings page: **Settings > Notification > SMTP Email**. A new Docker Compose stack already has `mailpit` there, a test mail server that delivers nothing. It belongs to the [tools profile](#tools) and shows every message at `http://localhost:7108`.
+
+To read the emails in Mailpit:
+
+1. Start the tools profile with `docker compose --profile tools up -d`.
+2. In the dashboard, open **Settings > Notification > SMTP Email** and click **Send Test**.
+3. Open `http://localhost:7108`.
 
 To send real email:
 
-1. Set the host name of your mail server in `.env`:
+1. In the dashboard, open **Settings > Notification > SMTP Email**.
+2. Enter the **Host**, **Port**, **Username**, **Password** and **From Address** of your mail server, then save. A blank port means 587.
+3. Click **Send Test**.
 
-   ```bash
-   SMTP_HOST=smtp.example.com
-   ```
-
-2. Run `docker compose up -d` again. Docker Compose recreates the three containers with the new value.
-3. In the dashboard, open **Settings > Notification > SMTP Email** and enter the **Port**, **Username**, **Password** and **From Address**. These always come from the dashboard.
-4. Click **Send Test**.
-
-In Docker Compose, the **Host** on that card has no effect, because `SMTP_HOST` replaces it.
+To go back to Mailpit, set **Host** to `mailpit` and **Port** to `1025`, and leave the username and password empty.
 
 > **Warning:**
 >
-> Do not set `SMTP_HOST=localhost`. Inside a container, `localhost` is the container itself, so every email fails. Use a host name or address the containers can reach.
+> Do not enter `localhost` as the host. Inside a container, `localhost` is the container itself, so every email fails. Use a host name or address the containers can reach.
+
+## OCPP TLS Certificate
+
+A station or a Local Controller that connects over TLS checks the certificate of the OCPP server. The stack starts with a test certificate that is made when the `ocpp` image is built. It names only `localhost`, `ocpp` and `127.0.0.1`, and a new build can replace it. A Local Controller or a station on another machine therefore refuses it.
+
+Give the OCPP server a certificate with the name of your CSMS. `docker-compose.yml` sets `OCPP_TLS_CERT`, `OCPP_TLS_KEY` and `OCPP_TLS_CA` to the test files, so values in `.env` have no effect. A `docker-compose.override.yml` file replaces them.
+
+1. Create a folder next to the `evtivity-csms` folder, not inside it. Docker copies files inside it into the images. Run this in the `evtivity-csms` folder:
+
+```bash
+mkdir -p ../csms-tls/server
+chmod 700 ../csms-tls ../csms-tls/server
+cd ../csms-tls
+```
+
+2. Create a certificate authority (CA). OpenSSL asks you to choose a passphrase for its key:
+
+```bash
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 \
+  -keyout csms-ca.key -out csms-ca.crt -days 3650 \
+  -subj "/O=Example CPO/CN=Example CSMS CA" \
+  -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign"
+```
+
+3. Create the server key and its certificate. Replace `csms.example.com` with the name that stations and controllers use. To connect by IP address, add the address to the first line, for example `,IP:192.168.1.20`. Keep `DNS:ocpp`, the name of the OCPP server inside the stack:
+
+```bash
+printf 'subjectAltName=DNS:csms.example.com,DNS:ocpp,DNS:localhost\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\n' > server.ext
+
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out server/ocpp-server.key
+
+openssl req -new -key server/ocpp-server.key -subj "/CN=csms.example.com" -out ocpp-server.csr
+
+openssl x509 -req -in ocpp-server.csr -CA csms-ca.crt -CAkey csms-ca.key \
+  -CAcreateserial -days 365 -sha256 -extfile server.ext -out server/ocpp-server.crt
+```
+
+4. Go back to the `evtivity-csms` folder with `cd ../evtivity-csms`. Create the file `docker-compose.override.yml` there:
+
+```yaml
+services:
+  ocpp:
+    volumes:
+      - ../csms-tls/server:/csms-tls:ro
+    environment:
+      OCPP_TLS_CERT: /csms-tls/ocpp-server.crt
+      OCPP_TLS_KEY: /csms-tls/ocpp-server.key
+```
+
+5. Start the stack again. Docker Compose reads the new file by itself:
+
+```bash
+docker compose up -d
+```
+
+6. Check the certificate. The output must contain `SSL certificate verify ok.` Any other result names the problem. The command ends after 5 seconds:
+
+```bash
+curl -sv -m 5 --cacert ../csms-tls/csms-ca.crt \
+  --resolve csms.example.com:8443:127.0.0.1 https://csms.example.com:8443/ 2>&1 | grep SSL
+```
+
+What to do with the files:
+
+- **`csms-ca.crt`** is the CA certificate for a Local Controller (its `csms-root-ca.crt`) and for stations that connect over TLS. You may give it to anyone.
+- **`csms-ca.key`** signs new certificates. Keep it in a safe place off this machine.
+- **`server/ocpp-server.key`** is not encrypted, because the OCPP server reads it at the start. Only you can open its folder.
+
+Other machines also need the name `csms.example.com` in their DNS and access to port 8443. See [Port Binding](#port-binding).
+
+The simulated stations keep working, because they reach the OCPP server by the name `ocpp`. The certificate is valid for 365 days. To renew it, repeat step 3 with the same CA and run `docker compose restart ocpp`.
+
+When you already have a certificate from another CA, copy its certificate chain and its key to the `server` folder instead of steps 2 and 3. It must also name `ocpp` when simulated stations check certificates. By default, they do not.
+
+`OCPP_TLS_CA` still names the test CA. It checks the client certificates of stations with [Mutual TLS](https://www.evtivity.com/docs/csms/security-profile-change#for-mutual-tls). To accept your own, copy the CA that signs them to the `server` folder and set `OCPP_TLS_CA` in the same file.
 
 ## Storage Image Origins
 

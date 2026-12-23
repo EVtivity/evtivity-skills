@@ -44,11 +44,11 @@ CSMS and Portal are static React builds served by nginx. Both support runtime co
 ```js
 // /runtime-config.js (injected at container startup)
 window.__RUNTIME_CONFIG__ = {
-  API_URL: "https://api.example.com",
+  apiUrl: "https://api.example.com",
 };
 ```
 
-Set the `API_URL` environment variable on the container. The entrypoint script generates `/runtime-config.js` before nginx starts.
+Set the `RUNTIME_API_URL` environment variable on the container. The entrypoint script generates `/runtime-config.js` before nginx starts.
 
 The entrypoint also renders the security headers into `/tmp`, so the containers run with a read-only root filesystem. Set `STORAGE_IMG_SRC` to add the origins of an S3-compatible storage provider to the `img-src` of the Content Security Policy. It takes space-separated origins, each `scheme://host[:port]`, with an optional `*.` wildcard. Any other value stops the container. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#frontend).
 

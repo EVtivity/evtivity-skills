@@ -134,7 +134,6 @@ npm run db:generate      # Generate migration from schema changes
 npm run typecheck        # TypeScript type checking
 npm run lint             # ESLint
 npm test                 # Unit tests (Vitest)
-npm run test:integration # Integration tests (requires running database)
 ```
 
 ## Environment variables

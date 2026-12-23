@@ -61,5 +61,6 @@ Example: one sizing method divides the heat load by the enclosure surface and re
 
 ## Next Steps
 
+- [Prepare the Gateway](https://www.evtivity.com/docs/csms/local-controller-gateway): create the folders, the key files and the first certificate.
 - [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode): start the controller and set it up for any OCPP CSMS.
 - [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register): set it up with the EVtivity CSMS.
