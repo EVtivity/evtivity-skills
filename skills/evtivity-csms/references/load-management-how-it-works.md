@@ -10,7 +10,30 @@ Load management lets a site charge more cars than its electrical supply could po
 
 Power flows from the grid down through the site's equipment to the chargers. Every step has a limit. Load management checks all of them at once, so no breaker, panel or transformer is ever asked for more than it can carry continuously. See [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management-electrical#electrical-hierarchy) and [Transformers](https://www.evtivity.com/docs/csms/load-management-electrical#transformers).
 
-![Power flows from the utility through the service transformer and the switchboard to circuits and chargers, and through a step-down transformer and a sub-panel to more circuits. An unmanaged load hangs off the switchboard, and a battery and solar feed in at their connection points. Every box has its own limit.](https://www.evtivity.com/images/load-management-hierarchy.png)
+**Power Flow and Limits of a Site**
+
+- Utility
+- Service Transformer: kVA × power factor × loading limit
+- Battery: feeds in at the transformer
+- Unmanaged Load: fixed kW draw
+- Switchboard (Panel): 80% of the breaker rating
+- Solar: feeds in at the switchboard
+- Circuit: 80% of the breaker, DC stations
+- Step-Down Transformer: kVA × power factor × loading limit
+- Sub-Panel: 80% of the breaker rating
+- Circuits: 80% of each breaker, AC stations
+
+Connections:
+
+- Utility -> Service Transformer
+- Battery -> Service Transformer
+- Service Transformer -> Switchboard (Panel)
+- Solar -> Switchboard (Panel)
+- Switchboard (Panel) -> Unmanaged Load
+- Switchboard (Panel) -> Circuit
+- Switchboard (Panel) -> Step-Down Transformer
+- Step-Down Transformer -> Sub-Panel
+- Sub-Panel -> Circuits
 
 Every box is a limit. A panel or circuit carries the continuous share of its breaker rating: 80 percent in North America (NEC), as shown, and 100 percent in IEC countries such as Germany. See [Capacity and Continuous Load](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-continuous-load). A transformer, the service transformer or a step-down transformer, carries its kVA times its power factor and loading limit. An unmanaged load takes its fixed draw from the panel it is on. Battery and solar raise the limits above their connection point only while their readings are fresh. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar).
 

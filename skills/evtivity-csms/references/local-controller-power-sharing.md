@@ -18,7 +18,37 @@ Each controller manages at most one panel. Inside it, the controller uses the si
 
 You hand one panel of the site's electrical tree to the controller. The CSMS keeps managing the grid connection, the transformers, the other panels and circuits, and their stations.
 
-![The site's electrical tree from the grid connection through the transformer and main panel. The CSMS manages the grid connection, transformer, main panel and circuit 1, and sends each of its stations its limit over the internet. The panel handed to the controller, with circuits 2 and 3 and their stations, is managed by the Local Controller. The CSMS sends the controller one budget for the panel, the controller sends each of its stations its limit on site, and the controller reports back that the panel stays within its budget.](https://www.evtivity.com/images/local-controller-takeover.png)
+**Who Manages Which Part**
+
+- Grid Connection: managed by the CSMS
+- Transformer: managed by the CSMS
+- Main Panel: managed by the CSMS
+- Circuit 1: managed by the CSMS
+- Panel Handed Over: the CSMS counts it as one load
+- Circuit 2: managed by the Local Controller
+- Circuit 3: managed by the Local Controller
+
+Connections:
+
+- Grid Connection -> Transformer
+- Transformer -> Main Panel
+- Main Panel -> Circuit 1
+- Main Panel -> Panel Handed Over
+- Panel Handed Over -> Circuit 2
+- Panel Handed Over -> Circuit 3
+
+**Who Sends the Limits**
+
+- CSMS: shares the power of the whole site
+- Local Controller: gateway on site
+- Stations on Circuit 1
+- Stations on Circuits 2 and 3
+
+Connections:
+
+- CSMS -> Stations on Circuit 1 (limit over the internet)
+- CSMS <-> Local Controller (one budget, status back)
+- Local Controller -> Stations on Circuits 2 and 3 (limit on site)
 
 | | Load management only | With a Local Controller |
 |---|---|---|
@@ -27,7 +57,33 @@ You hand one panel of the site's electrical tree to the controller. The CSMS kee
 | When the internet drops | No new limit reaches the stations until the link is back | The controller keeps sharing the last budget among its stations |
 | Strategies | Equal Share, Priority Based or Departure Aware | Equal Share or Priority Based |
 
-![On the left, load management only: the CSMS sends every station its limit over the internet. On the right, with a Local Controller: the CSMS sends one budget over the internet, the controller sends each station its limit on site and reports its status back.](https://www.evtivity.com/images/local-controller-before-after.png)
+**Load Management Only**
+
+- CSMS: internet down: no new limit
+- Station 1
+- Station 2
+- Station 3
+
+Connections:
+
+- CSMS -> Station 1 (limit)
+- CSMS -> Station 2 (limit)
+- CSMS -> Station 3 (limit)
+
+**With a Local Controller**
+
+- CSMS: shares the power of the whole site
+- Local Controller: internet down: keeps sharing the last budget
+- Station 1
+- Station 2
+- Station 3
+
+Connections:
+
+- CSMS <-> Local Controller (one budget, status back)
+- Local Controller -> Station 1 (limit)
+- Local Controller -> Station 2 (limit)
+- Local Controller -> Station 3 (limit)
 
 ## Before You Start
 
