@@ -20,14 +20,14 @@ An AC car gets 0 A or at least 6 A per phase, never a limit in between. Below 6 
 | 240 V (North America) | 1.44 kW | Not used |
 | 120 V of a 208Y/120 V panel | 0.72 kW | 2.16 kW (6 A x 120 V x 3) |
 
-A DC car gets 0 W or at least the station's **Min Power (kW)**. Min Power applies to DC EVSEs only (see [Min Power](https://www.evtivity.com/docs/csms/load-management#step-3-set-station-priorities-and-minimums)). A DC car on a station without Min Power has no floor: it takes a smaller share instead of a pause.
+A DC car gets 0 W or at least the station's **Min Power (kW)**. Min Power applies to DC EVSEs only (see [Min Power](https://www.evtivity.com/docs/csms/load-management-setup#step-3-set-station-priorities-and-minimums)). A DC car on a station without Min Power has no floor: it takes a smaller share instead of a pause.
 
 ## Sharing
 
 The site strategy shares the free power among the sessions that charge:
 
-- **Equal Share** gives each session the same share, up to what its station, EVSE and tariff allow. What a capped session leaves goes to the others.
-- **Priority Based** gives every session its floor first, then serves stations by **Priority**, highest first. On one circuit, sessions at stations of the same priority are then served by the **Load Management Priority** of their tariffs. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management#tariff-load-priority).
+- **Equal Share** gives each station with an active session the same share, up to what the station, its EVSEs and the tariff allow. What a capped session leaves goes to the others.
+- **Priority Based** gives every session its floor first, then serves stations by **Priority**, highest first. On one circuit, sessions at stations of the same priority are then served by the **Load Management Priority** of their tariffs. See [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management-tariffs#tariff-load-priority).
 - **Departure Aware** follows the depot plan. See [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
 
 A paused session and an idle charging point take no share.
@@ -54,7 +54,7 @@ A paused session resumes as soon as its floor fits again:
 1. The session with the highest station priority resumes first, and under Priority Based, then the highest tariff priority.
 2. Among sessions of equal rank, the one that started first resumes first.
 
-A paused session stays paused for at least 15 minutes. It resumes earlier only when another session at the site ends and frees power. The hold protects cars that fail to resume after repeated pauses. A 2024 study by Brinkel and others found that about a third of the car models tested did not resume after a pause. The ElaadNL 2025 smart charging test also pauses for at least 15 minutes.
+A paused session stays paused for at least 15 minutes. It resumes earlier only when another session under the same top-level panel or transformer ends and frees power. The hold protects cars that fail to resume after repeated pauses. A 2024 study by Brinkel and others found that about a third of the car models tested did not resume after a pause. The ElaadNL 2025 smart charging test also pauses for at least 15 minutes.
 
 ## A Station That Ignores a Pause
 
@@ -72,7 +72,7 @@ An idle EVSE or an idle station gets 0 A (0 W), on every limit method. No curren
 
 ## How a Charging Point Counts
 
-Each charging point counts at the higher of its limit and its latest meter reading. After a station accepts a lower limit, the charging point keeps counting at its earlier limit until a new reading shows the car follows. Meanwhile the station shows **Waiting for Reading**, and a station beside it whose higher limit waits for that reading shows **Waiting for** that station, for example **Waiting for CS-0042**. A session the station reported ended counts 0. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
+Each charging point counts at the higher of its limit and its latest meter reading. After a station accepts a lower limit, the charging point keeps counting at its earlier limit until a new reading shows the car follows. Meanwhile the station shows **Waiting for Reading**, and a station beside it whose higher limit waits for that reading shows **Waiting for** that station, for example **Waiting for CS-0042**. A session the station reported ended counts 0. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status).
 
 Example: an EVSE held at 16 A gets a new limit of 10 A. The station accepts it, but the next reading shows 14 A. The EVSE counts at 14 A until a reading shows 10 A or less. This protects the limit points from firmware that accepts a limit and keeps the old one, and from cars that climb back.
 
@@ -80,9 +80,9 @@ A limit in watts (W) bounds the total power only. A single-phase car may draw al
 
 ## Stations That Do Not Answer
 
-A station whose limit is not in force counts at its full rating until it answers. Not in force means offline, refused, timed out, not answered, rebooted or unknown. The rating is the highest connector rating of each EVSE, added up. An EVSE without a rating counts at the continuous capacity of its circuit, so enter every circuit at the rating of the real branch breaker.
+A station that is offline, or did not answer its limit in time, counts at the higher of its old and new limit, and never below its last reading. A station counts at its full rating when it refused the limit, when it restarted, or when the CSMS knows no earlier limit of it. The rating is the highest connector rating of each EVSE, added up. An EVSE without a rating counts at the continuous capacity of its circuit, so enter every circuit at the rating of the real branch breaker.
 
-After a refusal or a timeout, load management waits before it sends the limit again: 30 seconds, doubling up to 5 minutes. The station shows **Limit Refused, Retrying** or **No Reply, Retrying** as its limit status, and **Offline, Power Kept** while it is offline. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
+After a refusal or a timeout, load management waits before it sends the limit again: 30 seconds, doubling up to 5 minutes. The station shows **Limit Refused, Retrying** or **No Reply, Retrying** as its limit status, and **Offline, Power Kept** while it is offline. See [Station Limit Status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status).
 
 A station that holds a charging profile set outside load management counts at its full rating too, as long as the CSMS knows of that profile.
 
@@ -149,6 +149,6 @@ The Min Power values of all DC stations under a circuit, panel, transformer or D
 
 ## Next Steps
 
-- [Load Management](https://www.evtivity.com/docs/csms/load-management): set up the electrical hierarchy and turn load management on.
+- [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup): create the electrical hierarchy and turn load management on.
 - [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): choose how each station receives its limit.
-- [Single-Phase and Three-Phase Charging](https://www.evtivity.com/docs/csms/load-management#single-phase-and-three-phase-charging): how phases change what a car can draw.
+- [Single-Phase and Three-Phase Charging](https://www.evtivity.com/docs/csms/load-management-phases): how phases change what a car can draw.

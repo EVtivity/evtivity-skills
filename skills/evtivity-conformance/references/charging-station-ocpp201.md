@@ -12,7 +12,7 @@ A test case applies only when the simulator's PICS meets its conditions. The [PI
 
 Results as of 2026-10-20.
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed | Not applicable |
 |---|---|---|---|
@@ -91,7 +91,7 @@ OCPP 2.0.1 Part 5 (Certification Profiles) gives these test cases the same condi
 | UnsupportedDisplayMessageState | No | The Charging Station does not support all message states of the OCPP version (TC_O_18_CS prerequisite) (Reason: The simulator supports every OCPP 2.0.1 MessageStateEnumType value (Charging, Faulted, Idle, Unavailable)) |
 | NoLogInformationAvailable | No | The Charging Station can be in a state with no log information available (TC_N_34_CS prerequisite, N01.FR.05) (Reason: The simulator always has diagnostics and security log information to upload, so it cannot be put in a state without log information) |
 
-## Not applicable
+## Not Applicable
 
 The simulator's PICS excludes these test cases. They are not run and do not count as passed.
 
@@ -137,7 +137,7 @@ The simulator's PICS excludes these test cases. They are not run and do not coun
 | TC_O_17_CS | Set Display Message - NotSupportedPriority | PICS none of NOT UI-1.1, NOT UI-1.2, NOT UI-1.3 holds: Supported message priority AlwaysFront (DisplayMessageCtrlr.SupportedPriorities); Supported message priority InFront (DisplayMessageCtrlr.SupportedPriorities); Supported message priority NormalCycle (DisplayMessageCtrlr.SupportedPriorities) |
 | TC_O_18_CS | Set Display Message - NotSupportedState | PICS UnsupportedDisplayMessageState not supported: The simulator supports every OCPP 2.0.1 MessageStateEnumType value (Charging, Faulted, Idle, Unavailable) |
 
-## Test cases
+## Test Cases
 
 ### A - Security
 

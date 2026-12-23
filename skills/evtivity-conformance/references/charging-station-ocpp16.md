@@ -12,7 +12,7 @@ Modules follow the numbered sections of the OCPP 1.6 test case document. A suffi
 
 Results as of 2026-10-20.
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed |
 |---|---|---|
@@ -55,7 +55,7 @@ The simulator declares these rows of the OCPP 1.6 PICS. It supports every row, s
 | SmartCharging | Yes | Smart Charging: all profile types, including stacking |
 | AdvancedSecurity | Yes | Security Profile 3: TLS with client side certificates |
 
-## Test cases
+## Test Cases
 
 ### 01 - Cold Boot
 

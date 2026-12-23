@@ -232,6 +232,15 @@ export function convertMdx(body, { page = '', octt = null, lc = null, readConten
       continue;
     }
 
+    // <Diagram> spans several lines and closes itself with "/>" on its own line.
+    if (trimmed === '<Diagram') {
+      const end = lines.findIndex((l, n) => n > i && l.trim() === '/>');
+      if (end === -1) throw new Error(`${page}: <Diagram> is not closed`);
+      for (const l of renderDiagram(lines.slice(i + 1, end), page)) emit(l);
+      i = end;
+      continue;
+    }
+
     // Opening tag on its own line, or a self-closing component.
     const open = trimmed.match(/^<([A-Z][A-Za-z]*)\b([^>]*?)(\/?)>(.*)$/);
     if (open) {
@@ -312,6 +321,34 @@ function renderDecisionFlow(block, page) {
   if (end) out.push(`${++n}. Otherwise: ${end}${endBadge ? ` (${endBadge})` : ''}.`);
   if (notes.length > 0) out.push('', ...notes.map(({ flowNote }) => `- ${flowNote}`));
   out.push('');
+  return out;
+}
+
+/** A diagram (title, boxes, connections, one per line in the MDX) as two lists. */
+function renderDiagram(lines, page) {
+  const text = (line, key) => line.match(new RegExp(`\\b${key}: "([^"]*)"`))?.[1];
+  const title = lines.map((l) => l.trim().match(/^title="([^"]*)"$/)?.[1]).find(Boolean);
+  const names = new Map();
+  const boxes = [];
+  const connections = [];
+  for (const line of lines) {
+    const id = text(line, 'id');
+    const from = text(line, 'from');
+    if (id) {
+      const note = text(line, 'note');
+      names.set(id, text(line, 'title') ?? id);
+      boxes.push(`- ${names.get(id)}${note ? `: ${note}` : ''}`);
+    } else if (from) {
+      const to = text(line, 'to') ?? '';
+      if (!names.has(from) || !names.has(to)) throw new Error(`${page}: <Diagram> has no box for ${from} -> ${to}`);
+      const label = text(line, 'label');
+      const arrow = /\bboth: true\b/.test(line) ? '<->' : '->';
+      connections.push(`- ${names.get(from)} ${arrow} ${names.get(to)}${label ? ` (${label})` : ''}`);
+    }
+  }
+  if (!title || boxes.length === 0) throw new Error(`${page}: <Diagram> without a title or boxes`);
+  const out = ['', `**${title}**`, '', ...boxes, ''];
+  if (connections.length > 0) out.push('Connections:', '', ...connections, '');
   return out;
 }
 

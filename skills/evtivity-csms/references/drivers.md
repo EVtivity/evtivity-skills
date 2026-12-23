@@ -15,7 +15,7 @@ Drivers are EV owners who charge at your stations. Each driver has an account wi
 1. Navigate to **Drivers** in the sidebar.
 2. Click **Create Driver**.
 3. Enter the driver's name, email, and phone number.
-4. Optionally change the driver's language, timezone, and distance unit. They start at the driver defaults of [Settings > Company Info](https://www.evtivity.com/docs/csms/settings#company-info). The portal, notifications, and invoice PDFs use the language.
+4. Optionally change the driver's language, timezone, and distance unit. They start at the driver defaults of [Settings > Company Info](https://www.evtivity.com/docs/csms/settings-company). The portal, notifications, and invoice PDFs use the language.
 5. Optionally click **Edit Avatar** to give the driver an avatar. It is saved right after the driver is created.
 6. Click **Create**.
 
@@ -23,7 +23,7 @@ Drivers are EV owners who charge at your stations. Each driver has an account wi
 
 ## Driver Detail
 
-Click any driver in the list to open the detail page. The default Details view edits the driver's name, email, phone, language, timezone, and distance unit.
+Click any driver in the list to open the detail page. The default Details view edits the driver's name, email, phone, language, timezone, and distance unit. The page also shows the driver's **Reservations** and **Plug & Charge Contracts**.
 
 Clear the email or phone field to remove it. A driver with portal access keeps an email address, because they sign in with it. Changing the email cancels any open invitation, password reset, and email verification link sent to the old address. The new address counts as unverified: a driver with portal access gets a verification link at the new address and can still sign in. A change of letter case only keeps the address verified.
 
@@ -35,11 +35,11 @@ Drivers set their own avatar in the [portal](https://www.evtivity.com/docs/porta
 
 A user with the `drivers:write` permission can also set or remove a driver's avatar, for example to remove an unsuitable photo: click **Edit** on the **Details** tab and click **Edit Avatar** in the form. The change is saved at once, apart from the form's **Save**, and recorded in the driver's **History**. The driver gets no notice and can set a new avatar. Without `drivers:write`, the avatar is read-only. Erasing a driver deletes the avatar.
 
-The editor has **Create** (a generated avatar with **Random**, where **Hair or Headwear**, **Glasses** and **Facial Hair** offer **None**) and **Upload** (a JPEG, PNG or WebP image smaller than 1 MB, cropped to a square and scaled to at most 512 x 512 pixels). **Remove Avatar** asks for a confirmation. Uploads need [storage](https://www.evtivity.com/docs/csms/settings#storage). The API is `PUT` and `DELETE /v1/drivers/:id/avatar`, with `POST /v1/drivers/:id/avatar/upload-url` and `POST /v1/drivers/:id/avatar/image` for an upload.
+The editor has **Create** (a generated avatar with **Random**, where **Hair or Headwear**, **Glasses** and **Facial Hair** offer **None**) and **Upload** (a JPEG, PNG or WebP image smaller than 1 MB, cropped to a square and scaled to at most 512 x 512 pixels). **Remove Avatar** asks for a confirmation. Uploads need [storage](https://www.evtivity.com/docs/csms/settings-storage). The API is `PUT` and `DELETE /v1/drivers/:id/avatar`, with `POST /v1/drivers/:id/avatar/upload-url` and `POST /v1/drivers/:id/avatar/image` for an upload.
 
 ### Tokens
 
-View and manage the driver's authentication tokens. The tab needs the `tokens:read` permission. Add new RFID cards or app-based tokens with `tokens:write` and `drivers:write`. Toggle tokens between active and inactive. See [Tokens](https://www.evtivity.com/docs/csms/tokens) for more details on token types and management.
+View and manage the driver's authentication tokens. The tab needs the `tokens:read` permission. Add new RFID cards or app-based tokens with `tokens:write` and `drivers:write`. Open a token to turn it on or off. See [Tokens](https://www.evtivity.com/docs/csms/tokens) for more details on token types and management.
 
 ![Driver tokens](https://www.evtivity.com/screenshots/csms/driver-tokens-tab.png)
 
@@ -49,7 +49,7 @@ View the driver's saved payment methods (credit/debit cards stored by the paymen
 
 Operators can also add a card for a driver with **Create Payment Method**, set the default with **Set as default**, and delete a card. The card form is the active provider's. When the card issuer asks for 3D Secure with Adyen, the issuer's page opens, and the browser returns to the dashboard's `/payments/return` page, which saves the card and goes back to the driver.
 
-These actions need `payments:write`. A [Finance Manager](https://www.evtivity.com/docs/csms/users#finance-manager) cannot change a driver's cards, even with `payments:write`.
+These actions need `payments:write`. A [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager) cannot change a driver's cards, even with `payments:write`.
 
 ![Driver payment methods](https://www.evtivity.com/screenshots/csms/driver-payment-methods-tab.png)
 
@@ -57,19 +57,19 @@ These actions need `payments:write`. A [Finance Manager](https://www.evtivity.co
 
 View the driver's registered vehicles. Vehicles are used to estimate miles driven based on energy consumed and the vehicle's efficiency rating. The system includes a lookup table of common EV models with their mi/kWh efficiency values.
 
-Each vehicle can have a **Color** and a **Body Type** (**Sedan**, **Hatchback**, **SUV**, **Pickup Truck**, **Van**, **Box Truck**, **Bus** or **Semi Truck**). Set them when you add or edit a vehicle, or choose **Not Set** to remove one. The [site layout](https://www.evtivity.com/docs/csms/sites#layout) draws the driver's car in this color and shape while the driver charges.
+Each vehicle can have a **Color** and a **Body Type** (**Sedan**, **Hatchback**, **SUV**, **Pickup Truck**, **Van**, **Box Truck**, **Bus** or **Semi Truck**). Set them when you add or edit a vehicle, or choose **Not Set** to remove one. The [site layout](https://www.evtivity.com/docs/csms/site-layout) draws the driver's car in this color and shape while the driver charges.
 
 ![Driver vehicles](https://www.evtivity.com/screenshots/csms/driver-vehicles-tab.png)
 
 ### Sessions
 
-View all charging sessions for this driver with the same filters available on the main sessions list.
+View all charging sessions for this driver. Click a column header to sort.
 
 ![Driver sessions](https://www.evtivity.com/screenshots/csms/driver-sessions-tab.png)
 
 ### Invoices
 
-Monthly invoices for the driver's charging sessions. The tab needs the `invoices:read` permission, and **Generate Invoice** needs `invoices:write`. Click **Generate Invoice** to aggregate the driver's completed, uninvoiced sessions over a date range into one invoice. The invoice has one line per session and tax rate, plus one line for each reservation cancellation or no-show fee charged in the range. Statuses: draft, issued, paid, void, credited. An invoice is created as paid when every session on it was already charged in full to the driver's card or prepaid balance (or cost nothing), and as issued when an amount is still open. Sessions billed to a fleet (charge on account) are left out: the fleet invoice bills them. See [Fleets](https://www.evtivity.com/docs/csms/fleets). When the fleet invoices each member, the tab also lists the driver's member invoices, each with a "Via" badge that names the fleet. See [Member Invoices](https://www.evtivity.com/docs/csms/fleets#member-invoices).
+Monthly invoices for the driver's charging sessions. The tab needs the `invoices:read` permission, and **Generate Invoice** needs `invoices:write`. Click **Generate Invoice** to aggregate the driver's completed, uninvoiced sessions over a date range into one invoice. The invoice has one line per session and tax rate, plus one line for each reservation cancellation or no-show fee charged in the range. Statuses: draft, issued, paid, void, credited. An invoice is created as paid when every session on it was already charged in full to the driver's card or prepaid balance (or cost nothing), and as issued when an amount is still open. Sessions billed to a fleet (charge on account) are left out: the fleet invoice bills them. See [Fleets](https://www.evtivity.com/docs/csms/fleets). When the fleet invoices each member, the tab also lists the driver's member invoices, each with a "Via" badge that names the fleet. See [Member Invoices](https://www.evtivity.com/docs/csms/fleet-invoices#member-invoices).
 
 ![Driver invoices](https://www.evtivity.com/screenshots/csms/driver-invoices-tab.png)
 
@@ -77,7 +77,7 @@ Click an invoice number to open the detail page, which shows the billed driver, 
 
 ![Invoice detail](https://www.evtivity.com/screenshots/csms/invoice-detail.png)
 
-#### Mark paid and credit notes
+#### Mark Paid and Credit Notes
 
 An issued invoice is never changed. You record a payment or correct the invoice with these actions on the detail page:
 
@@ -92,7 +92,7 @@ The **History** section at the bottom of the detail page lists every change made
 
 Invoice and credit note numbers have no gaps: a number is used only when the invoice is saved. The running number (NNNN) continues across months and does not restart each month.
 
-#### Amounts and tax
+#### Amounts and Tax
 
 Invoice amounts are stated net, with the tax per rate, as EU invoices require:
 
@@ -108,7 +108,7 @@ A session billed across tariffs with split billing gets one line per tax rate, s
 
 **Download** produces a PDF in the driver's language (English, German, Spanish, Simplified Chinese, or Traditional Chinese), the language the driver chose in the portal or you set on the driver. Invoices without a driver render in English. Chinese PDFs use the Noto Sans CJK fonts installed in the API Docker image. Outside Docker (for example `npm run dev:api` on macOS) the fonts are missing, and those invoices render in English.
 
-Every invoice and credit note PDF shows the PDF logo at the top and the PDF footer centered at the bottom of each page, as set in [Settings](https://www.evtivity.com/docs/csms/settings#pdf-branding). The "From" block shows the company name and address and the [invoice seller details](https://www.evtivity.com/docs/csms/settings#invoice-seller-details): VAT ID, tax number, registration number, and invoice contact. Empty fields are left out. The layout follows the driver's [invoice template](#invoice-template). An issued invoice keeps the seller details, bank details, logo, footer, and template it was issued with, so its PDF never changes.
+Every invoice and credit note PDF shows the PDF logo at the top and the PDF footer centered at the bottom of each page, as set in [Settings](https://www.evtivity.com/docs/csms/settings-company#pdf-branding). The "From" block shows the company name and address and the [invoice seller details](https://www.evtivity.com/docs/csms/settings-invoices#invoice-seller-details): VAT ID, tax number, registration number, and invoice contact. Empty fields are left out. The layout follows the driver's [invoice template](#invoice-template). An issued invoice keeps the seller details, bank details, logo, footer, and template it was issued with, so its PDF never changes.
 
 ### Authorize Log
 
@@ -158,7 +158,7 @@ A driver without a password cannot register a new account with the same email, s
 
 ### Billing Address
 
-The **Billing Address** card on the Details view holds the bill-to block of the invoices a fleet addresses to this driver. See [Member Invoices](https://www.evtivity.com/docs/csms/fleets#member-invoices).
+The **Billing Address** card on the Details view holds the bill-to block of the invoices a fleet addresses to this driver. See [Member Invoices](https://www.evtivity.com/docs/csms/fleet-invoices#member-invoices).
 
 1. Click **Edit** on the card.
 2. Enter **Name on Invoice**, **Street**, **City**, **State or Region**, **Postal Code** and **Country**. Leave **Name on Invoice** empty to use the driver's first and last name. An empty field clears the stored value.
@@ -170,7 +170,7 @@ A driver without a billing address shows "No billing address. Invoices show the 
 
 ### Invoice Template
 
-The **Invoice Template** card on the Details view picks the [invoice template](https://www.evtivity.com/docs/csms/settings#invoice-templates) of the driver's invoices and credit notes. **Default Template** uses the default template.
+The **Invoice Template** card on the Details view picks the [invoice template](https://www.evtivity.com/docs/csms/settings-invoices#invoice-templates) of the driver's invoices and credit notes. **Default Template** uses the default template.
 
 1. Pick a template in **Invoice Template**.
 2. Click **Save**.
@@ -203,4 +203,4 @@ Driver emails are case-insensitive and globally unique. `Alice@example.com` and 
 
 ## Timezone
 
-The timezone field accepts any IANA timezone name (`America/New_York`, `Europe/Berlin`, `Asia/Tokyo`). Unknown values are rejected with `400 VALIDATION_ERROR`. A driver created without a timezone, distance unit, or language (in the CSMS, through `POST /v1/drivers`, or by portal or app registration) gets the defaults of Settings > Company: `system.timezone`, `system.distanceUnit` and `system.driverLanguage`. `GET /v1/drivers/defaults` returns them. Portal and app registration send the language the visitor uses, so the company language applies only to a registration that sends none.
+The timezone field accepts any IANA timezone name (`America/New_York`, `Europe/Berlin`, `Asia/Tokyo`). Unknown values are rejected with `400 VALIDATION_ERROR`. A driver created without a timezone, distance unit, or language (in the CSMS, through `POST /v1/drivers`, or by portal or app registration) gets the defaults of Settings > Company Info: `system.timezone`, `system.distanceUnit` and `system.driverLanguage`. `GET /v1/drivers/defaults` returns them. Portal and app registration send the language the visitor uses, so the company language applies only to a registration that sends none.

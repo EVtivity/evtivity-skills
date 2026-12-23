@@ -40,7 +40,7 @@ System messages are automatically generated when the case status, priority, or a
 
 ### Attachments
 
-Attach files to any message. Click the paperclip icon when composing a message, select files, and send. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings#storage)).
+Attach files to any message. Click the paperclip icon when composing a message, select files, and send. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings-storage)).
 
 Allowed file types:
 
@@ -59,11 +59,11 @@ The server checks every file before it stores it:
 
 Click an attachment to preview an image or download the file. A download always saves the file instead of opening it in the browser.
 
-With a self-managed S3 bucket, add a CORS rule that allows `POST` from the CSMS origin. The browser uploads files straight to the bucket, and uploads fail without this rule. See [Storage](https://www.evtivity.com/docs/csms/settings#storage).
+With a self-managed S3 bucket, add a CORS rule that allows `POST` from the CSMS origin. The browser uploads files straight to the bucket, and uploads fail without this rule. See [Storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 ### Linked Sessions
 
-Link charging sessions to a case for context. The case detail shows linked sessions with their transaction IDs. Add or remove session links from the sidebar controls.
+Link charging sessions to a case for context. The **Sessions** table in the case detail shows each linked session with its station, driver, status, and charged and refunded amounts. Add a session with the plus button above the table, or remove one in its row.
 
 ### Sidebar Controls
 
@@ -111,14 +111,14 @@ The right sidebar provides controls for:
 Issue a refund for any session linked to the case:
 
 1. Click **Refund** next to a linked session in the case detail.
-2. Enter a refund amount (leave blank for a full refund).
+2. Enter a refund amount. For a full refund, enter the full charged amount that is not refunded yet.
 3. Confirm the refund.
 
-Refunds can be issued on sessions with `captured` or `partially_refunded` payment status. Partial refunds are supported.
+Refunds can be issued on sessions with `captured` or `partially_refunded` payment status. Partial refunds are supported. The **Refund** button needs the `support:write` and `payments:write` permissions.
 
 ## Unread Indicators
 
-The support cases navigation item shows a green pulsing dot when there are unread cases assigned to you. A case is marked as read when you view the detail page, which needs only `support:read`. New driver messages reset the read status.
+The **Support Cases** menu item shows the number of open cases at your sites that nobody is assigned to. With the menu collapsed, a dot replaces the number. A case is marked as read when you view the detail page, which needs only `support:read`. New driver messages reset the read status.
 
 Unread cases appear with bold text in the list view.
 
@@ -133,7 +133,7 @@ The system sends notifications for support case events:
 
 ## Driver AI Support
 
-Driver AI support gives a driver an automatic first answer to a new case, but only when the driver allows it. It is off by default. Turn it on with **Offer AI analysis to drivers** in **Settings > AI > Driver Support** (see [Settings](https://www.evtivity.com/docs/csms/settings#driver-support)), and choose a provider that has an API key.
+Driver AI support gives a driver an automatic first answer to a new case, but only when the driver allows it. It is off by default. Turn it on with **Offer AI analysis to drivers** in **Settings > AI > Driver Support** (see [Settings](https://www.evtivity.com/docs/csms/settings-ai#driver-support)), and choose a provider that has an API key.
 
 > **Warning:**
 >

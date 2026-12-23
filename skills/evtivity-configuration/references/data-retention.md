@@ -61,7 +61,7 @@ The daily `log-retention-prune` job deletes rows older than these settings. Each
 
 | Setting | Default (days) | Data deleted | Job |
 |---|---|---|---|
-| `audit.retentionDays` | 1095 | Entity history of the [Audit Logs](https://www.evtivity.com/docs/guides/audit-logs) (History tabs and the Audit page) and OCPP authorization attempts (`authorize_attempts`). Range 0 or 30 to 3,650. | `audit-retention-prune` |
+| `audit.retentionDays` | 1095 | Entity history of the [Audit Logs](https://www.evtivity.com/docs/csms/audit-logs) (History tabs and the Audit page) and OCPP authorization attempts (`authorize_attempts`). Range 0 or 30 to 3,650. | `audit-retention-prune` |
 | `refreshTokens.retentionDays` | 30 | Revoked and expired sign-in refresh tokens (`refresh_tokens`) | `refresh-token-prune` |
 | `ai.conversationRetentionDays` | 30 | [AI Assistant](https://www.evtivity.com/docs/csms/ai-assistant) conversations without activity for this period, with their attachments, and MCP call logs. Range 1 to 3,650. | `ai-retention-prune` |
 | `aiInsights.retentionDays` | 90 | [Automatic insights](https://www.evtivity.com/docs/csms/ai-insights) and background AI worker runs. Range 1 to 3,650. | `ai-retention-prune` |
@@ -70,7 +70,7 @@ The daily `log-retention-prune` job deletes rows older than these settings. Each
 
 ## Where to Change Them
 
-Open **Settings > Data Retention** in the CSMS. The tab groups the settings into **Operational Logs**, **Security and Audit**, **Sign-In Sessions and Tokens**, **AI** and **SIM Data**, and shows the range and the default of each one. Click **Save** to store the changed values. The tab needs access to every site. Without the `settings.system:write` permission the fields are read-only. The **AI** fields also need `settings.ai:write`. See [Settings](https://www.evtivity.com/docs/csms/settings#data-retention).
+Open **Settings > Data Retention** in the CSMS. The tab groups the settings into **Operational Logs**, **Security and Audit**, **Sign-In Sessions and Tokens**, **AI** and **SIM Data**, and shows the range and the default of each one. Click **Save** to store the changed values. The tab needs access to every site. Without the `settings.system:write` permission the fields are read-only. The **AI** fields also need `settings.ai:write`. See [Settings](https://www.evtivity.com/docs/csms/settings-system#data-retention). To shorten the audit, sign-in or security event history, confirm the change with your second factor or password.
 
 The API offers the same settings at `GET` and `PUT /v1/settings/data-retention`, with a body such as `{ "logs.ocppMessage.retentionDays": 14 }`. Each value is a whole number of days in its range. See the [API reference](https://www.evtivity.com/api-reference).
 

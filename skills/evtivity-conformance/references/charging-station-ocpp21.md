@@ -12,7 +12,7 @@ A test case applies only when the simulator's PICS meets its conditions. The [PI
 
 Results as of 2026-10-20.
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed | Not applicable |
 |---|---|---|---|
@@ -94,7 +94,7 @@ The simulator declares these items from OCPP 2.1 Part 5 (Certification Profiles)
 | UnsupportedDisplayMessageState | Yes | The Charging Station does not support all message states of the OCPP version (TC_O_18_CS prerequisite) |
 | NoLogInformationAvailable | No | The Charging Station can be in a state with no log information available (TC_N_34_CS prerequisite, N01.FR.05) (Reason: The simulator always has diagnostics and security log information to upload, so it cannot be put in a state without log information) |
 
-## Not applicable
+## Not Applicable
 
 The simulator's PICS excludes these test cases. They are not run and do not count as passed.
 
@@ -220,7 +220,7 @@ The simulator's PICS excludes these test cases. They are not run and do not coun
 | TC_S_104_CS | Battery Swap - Charging - Variables validation | PICS HFS-13 not supported: No battery swap station model: the simulator has no battery inventory or swap bays |
 | TC_S_105_CS | Battery Swap - Charging - Battery Swap Charging | PICS HFS-13 not supported: No battery swap station model: the simulator has no battery inventory or swap bays |
 
-## Test cases
+## Test Cases
 
 ### A - Security
 

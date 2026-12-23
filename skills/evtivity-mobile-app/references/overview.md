@@ -10,7 +10,7 @@ This section has two parts. The [End User Guide](https://www.evtivity.com/docs/m
 
 ![EVtivity mobile app architecture](https://www.evtivity.com/images/mobile-app-architecture.png)
 
-## What it is
+## What It is
 
 - Expo SDK 57, React Native 0.86 on the New Architecture (Fabric and Bridgeless).
 - File-based routing with `expo-router`.
@@ -20,9 +20,9 @@ This section has two parts. The [End User Guide](https://www.evtivity.com/docs/m
 - Five languages built in (English, Spanish, Simplified Chinese, German, Traditional Chinese), driver-selectable in-app.
 - A white-label brand system so a single codebase ships under many brands.
 
-The app is a thin client. All business logic, pricing, payments, and OCPP communication live in the CSMS. The app reads and writes through the `/v1/portal/*` API and reflects real-time changes through polling and server events.
+The app is a thin client. All business logic, pricing, payments, and OCPP communication live in the CSMS. The app reads and writes through the `/v1/portal/*` API and reflects changes through polling and push notifications.
 
-## How it connects to the CSMS
+## How It Connects to the CSMS
 
 The API base URL is baked into the JavaScript bundle at build time from the `EXPO_PUBLIC_API_URL` environment variable (falling back to the active brand's `apiUrl`). Every request carries the driver's bearer token. Sensitive flows are protected by device attestation, which the CSMS verifies server-side.
 
@@ -32,9 +32,9 @@ The API base URL is baked into the JavaScript bundle at build time from the `EXP
 
 ## Languages
 
-The app ships full translations for five languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), and Traditional Chinese (繁體中文). A driver picks their language in Account, and the choice applies immediately, persists across launches, and syncs to their server profile so emails and SMS use the same language. A white-label brand can narrow the offered set to any subset of the six; see [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling).
+The app ships full translations for five languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), and Traditional Chinese (繁體中文). A driver picks their language in Account, and the choice applies when the driver saves, persists across launches, and syncs to their server profile so emails and SMS use the same language. A white-label brand can narrow the offered set to any subset of the five; see [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling).
 
-## The guides
+## The Guides
 
 - **Setup and first run** - prerequisites, install, environment, and running the dev client.
 - **Configure Expo** - `app.config.ts`, brands, environment variables, identifiers, and plugins.

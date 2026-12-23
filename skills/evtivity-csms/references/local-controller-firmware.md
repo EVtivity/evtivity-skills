@@ -35,7 +35,7 @@ The CSMS refuses the option without a checksum, and refuses to start such a camp
 ### What Happens
 
 1. For each controller with members among the target stations, the CSMS asks the controller to publish the file. An offline controller gets the request when it connects.
-2. The controller downloads the file, checks it against the MD5 checksum and serves it over its own TLS address.
+2. The controller downloads the file, checks it against the MD5 checksum and serves it over its own TLS address. A controller holds at most 4 published files of up to 1 GB each.
 3. When the controller reports the file as published, the CSMS sends each waiting member the update with the controller's download address. A member that is offline gets it when it connects.
 
 Target stations that are not members download from the **Firmware URL** as before.
@@ -71,11 +71,19 @@ The **Controller Software** card on the **Details** tab shows the **Current Vers
 
 The controller cannot replace its own container. A small service on the gateway does it.
 
-1. Install the helper with the steps in the [update helper README](https://github.com/EVtivity/evtivity-local-controller/tree/main/docker/updater#readme). It needs systemd and runs the controller with its own service in place of `docker run`. Its container is named `evtivity-lc` and uses the folders listed in the README. Stop and remove the old container with `docker rm -f local-controller`, then copy your files there before you start the service.
-2. Add the folder it shares with the controller to the bootstrap file, for example after the `storeFile` line, and restart the controller:
+1. Install the helper with the steps in the [update helper README](https://github.com/EVtivity/evtivity-local-controller/tree/main/docker/updater#readme). It needs systemd. It runs the controller with its own service, `evtivity-lc`, in place of `docker run`. Write the controller image, named by its digest, to `image.env` as the README shows.
+2. Remove the old container with `docker rm -f local-controller`.
+3. Copy your `config`, `secrets` and `data` files to the folders the README lists.
+4. Add the folder the helper shares with the controller to the copied bootstrap file, for example after the `storeFile` line:
 
 ```json
 "updates": { "spoolDir": "/updates" },
+```
+
+5. Start the controller with its new service, now and at every boot:
+
+```bash
+sudo systemctl enable --now evtivity-lc.service
 ```
 
 ### Update by Hand
@@ -118,7 +126,7 @@ Send **Reset** from the **OCPP Commands** tab of the controller's own station pa
 - `OnIdle` restarts at once when no member charges, else after the last session ends.
 - `Immediate` restarts at once.
 
-On the gateway, `docker restart local-controller` does the same at once.
+On the gateway, `docker restart local-controller` does the same at once. With the update helper, use `sudo systemctl restart evtivity-lc.service`.
 
 A restart closes the members' CSMS connections for its duration. The stations keep their current limits.
 

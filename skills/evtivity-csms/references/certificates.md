@@ -23,7 +23,7 @@ Plug and Charge is a feature-toggled capability. Enable it in **Settings > Integ
 |----------|-------------|
 | Hubject | Hubject OPCP API with OAuth2 client credentials. Automated certificate signing via EST protocol. |
 | Manual | CSRs are stored as pending. You sign them manually through the UI with your own CA. |
-| Local | The CSMS issues ISO 15118 contract certificates from its own contract CA and signs station V2G certificate requests with its CPO Sub-CA. Station TLS certificate requests are signed manually as with Manual. |
+| Local Contract CA | The CSMS issues ISO 15118 contract certificates from its own contract CA and signs station V2G certificate requests with its CPO Sub-CA. Station TLS certificate requests are signed manually as with Manual. |
 
 5. If using Hubject, enter the OAuth2 credentials (base URL, client ID, client secret, token URL).
 6. Click **Test Connection** to verify provider connectivity.
@@ -51,7 +51,7 @@ Certificates installed on charging stations for PnC (V2G) or Mutual TLS authenti
 
 - View certificate details: subject, issuer, serial number, expiration date, and source.
 - Track certificate status: active, expiring, or expired.
-- Filter by station, certificate type, or expiration status.
+- Filter by status: **All**, **Active**, **Expired**, **Revoked**.
 
 ### CSR Requests
 
@@ -69,15 +69,15 @@ For the Manual provider, pending CSRs have a **Sign** button. Paste the signed c
 
 ### History
 
-The audit trail of certificate changes: who uploaded, deleted, signed, or rejected a certificate or CSR, and when. See [Audit Logs](https://www.evtivity.com/docs/guides/audit-logs).
+The audit trail of certificate changes: who uploaded, deleted, signed, or rejected a certificate or CSR, and when. See [Audit Logs](https://www.evtivity.com/docs/csms/audit-logs).
 
 ## Local Contract CA
 
-With the **Local** provider the CSMS acts as the contract certificate provisioning service. When an EV asks its charging station for a contract (`Get15118EVCertificate`, ISO 15118-2 install or update, ISO 15118-20 install), the CSMS decodes the EXI request, checks its signature and the vehicle's OEM provisioning certificate, issues a contract certificate, encrypts its private key for the vehicle, and returns the signed EXI response.
+With the **Local Contract CA** provider, the CSMS acts as the contract certificate provisioning service. When an EV asks its charging station for a contract (`Get15118EVCertificate`, ISO 15118-2 install or update, ISO 15118-20 install), the CSMS decodes the EXI request, checks its signature and the vehicle's OEM provisioning certificate, issues a contract certificate, encrypts its private key for the vehicle, and returns the signed EXI response.
 
 1. In **Settings > Integrations & Features > Plug & Charge**, select **Local Contract CA**, enter the eMAID country code (2 letters) and provider ID (3 letters or digits), and save.
 2. Click **Create Contract CA**. The CSMS generates a Mobility Operator chain and a provisioning chain for ISO 15118-2 (secp256r1) and ISO 15118-20 (secp521r1). Private keys are stored encrypted and never shown. A CA is created once. It also creates a CPO Sub-CA under the V2G root that signs the V2G certificates stations request. A CA created before it shows an **Add CPO Sub-CA** button.
-3. Upload the OEM root certificate of each vehicle make as a CA certificate of type `OEMRootCertificate`. Requests from vehicles whose OEM provisioning certificate does not chain to an installed OEM root are refused.
+3. Upload the OEM root certificate of each vehicle make through the API: `POST /v1/pnc/ca-certificates` with the PEM text in `certificate` and `OEMRootCertificate` in `certificateType`. The **Upload CA Certificate** dialog does not offer this type. Requests from vehicles whose OEM provisioning certificate does not chain to an installed OEM root are refused.
 4. On the driver page, create a **Plug & Charge contract** for the vehicle's PCID (the common name of its OEM provisioning certificate). Each contract gets a new eMAID token.
 
 An ISO 15118-20 vehicle can install several contracts: the CSMS answers each repeated request with the next contract and the number still to come in `remainingContracts`. Revoking a contract deactivates its eMAID and reports its certificates as revoked when a station authorizes with them. The eMAID stays bound to its contract: it cannot be renamed, moved to another driver, reactivated after revocation, or deleted while the contract is active. A session started with a contract shows it in the session details.
@@ -112,7 +112,7 @@ OCPP 1.6 stations run Plug and Charge as described in the Open Charge Alliance a
 | DeleteCertificate | Remove a certificate from a station. |
 | GetInstalledCertificateIds | Query which certificates are installed on a station. |
 
-These commands are available from the station detail page **Certificates** tab (visible for OCPP 2.1 stations when PnC is enabled).
+The CSMS sends `CertificateSigned` itself after the request is signed. The other commands are on the **Certificates** tab of the station detail page, which shows for OCPP 2.0.1 and 2.1 stations.
 
 ![Station Certificates tab](https://www.evtivity.com/screenshots/csms/station-certificates-tab.png)
 
@@ -132,9 +132,9 @@ Configure warning and critical thresholds in **Settings > Integrations & Feature
 
 The Mutual TLS profile uses client certificates for station authentication. These stations present a client certificate instead of a password. The OCPP server validates the client certificate for Mutual TLS stations while allowing No Auth through TLS + Basic Auth stations to connect without one.
 
-Mutual TLS certificate management uses the same `SignCertificate` flow with `ChargingStationCertificate` type. This path is always available and does not require the PnC toggle.
+Mutual TLS certificate management uses the same `SignCertificate` flow with `ChargingStationCertificate` type. The CSMS accepts these requests while Plug & Charge is off. To sign them under **CSR Requests**, first turn on **Enable Plug & Charge (ISO 15118)**, because the Certificates page is hidden while it is off.
 
-On the station detail page, Mutual TLS stations show a Security Profile badge and hide the password field. Certificate management is done through the Certificates tab.
+On the station detail page, Mutual TLS stations show a Security Profile badge and hide the password field. OCPP 2.0.1 and 2.1 stations show their certificates on the **Certificates** tab.
 
 For the TLS versions and cipher suites the TLS port accepts, see [TLS Versions and Cipher Suites](https://www.evtivity.com/docs/configuration/ocpp-settings#tls-versions-and-cipher-suites).
 

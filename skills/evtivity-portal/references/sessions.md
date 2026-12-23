@@ -1,12 +1,12 @@
 Generated from https://www.evtivity.com/docs/portal/sessions. Do not edit.
 
-# Activity and Sessions
+# Sessions and Receipts
 
 View your monthly charging dashboard, session history, monthly statements, and session detail receipts.
 
 ## Overview
 
-The Activity tab is the central hub for your charging history. It shows a monthly dashboard with cost, energy, and distance metrics, a list of your sessions, and downloadable monthly statements.
+The Activity tab is the central hub for your charging history. It shows a monthly dashboard with cost, energy, and distance metrics, a list of your sessions, and monthly statements.
 
 ## Activity Page
 
@@ -16,7 +16,7 @@ Open the Portal and tap the **Activity** tab in the bottom navigation.
 
 ### Monthly Dashboard
 
-The top of the page displays a donut chart with your selected metric for the current month.
+The top of the page displays a bar chart of six months with your selected metric.
 
 1. Use the left and right arrows to navigate between months. Months follow your timezone setting.
 2. Tap the metric toggle to switch between **Cost**, **Energy**, and **Distance**.
@@ -25,30 +25,31 @@ The top of the page displays a donut chart with your selected metric for the cur
 |----------|-------|--------|
 | Cost     | Company currency | Sum of session final costs for the month, tax included |
 | Energy   | kWh   | Sum of energy delivered across all sessions |
-| Distance | miles | Estimated from energy and your vehicle's efficiency rating |
+| Distance | miles or km | Estimated from energy and your vehicle's efficiency rating |
 
 Distance estimation uses the efficiency value from your most recently added vehicle. If no vehicle is registered, a default of 3.5 mi/kWh is used. You can add vehicles in the **Account** page.
 
 ### Carbon Impact
 
-Below the donut chart, a card shows the CO₂ you avoided this month by charging an EV instead of using gasoline. This value is calculated based on the regional carbon intensity assigned to each station's site.
+Below the bar chart, a card shows the CO₂ you avoided this month by charging an EV instead of using gasoline. This value is calculated based on the regional carbon intensity assigned to each station's site.
 
 ### Monthly Statement Banner
 
-A banner card at the top links to a detailed monthly statement for the displayed month.
+A card above the session list links to a detailed monthly statement for the displayed month.
 
 ## Session List
 
 Below the dashboard, your sessions for the selected month are listed with:
 
-- Status dot (green for active, gray for completed, red for failed, amber for pending)
-- The charging point on one line: site, station, unit, EVSE, and connector type
-- Estimated miles driven
+- Status dot (green for active, gray for completed, red for failed, amber for faulted or invalid)
+- The site name and the city
+- Estimated distance driven, in miles or km
 - Session duration
 - Total cost, followed by "incl. tax" when the session's tariff has tax
-- The fleet and the billing state, when the session is billed to your fleet. When your fleet invoices you, the line reads "Billed to you via" and the fleet name, then the state.
 
 Tap a session to open the session detail page.
+
+Tap **View All** on the home page to open **Charging Sessions**, the list of all your sessions. A session billed to your fleet also shows the fleet and the billing state there. When your fleet invoices you, the line reads "Billed to you via" and the fleet name, then the state.
 
 ![Session list](https://www.evtivity.com/screenshots/portal/sessions.png)
 
@@ -57,7 +58,7 @@ Tap a session to open the session detail page.
 1. Tap the monthly statement banner on the Activity page, or navigate to it directly.
 2. The statement shows an itemized table with columns for date, location, energy, duration, estimated miles, and cost. The cost column reads **Cost (incl. tax)** when a session cost includes tax.
 3. A footer row shows totals for the month. Sessions your fleet pays on account show "Billed to" and the fleet name in the cost column and are left out of the total. Sessions billed in an earlier currency are left out of the total too, and a note below the table counts them.
-4. If carbon tracking is enabled, a CO₂ avoided column appears.
+4. When a session of the month has CO₂ data, a CO₂ avoided column appears.
 
 While your operator has fleet management turned off, sessions show no fleet name and no Fleet Billing card. In the monthly statement, a session billed to your fleet shows "Billed on account" in the cost column.
 
@@ -67,7 +68,7 @@ Tap any session in the list to view the full receipt.
 
 The session detail page shows:
 
-- **Status badge** - Active, Completed, Failed, or Pending
+- **Status badge** - Charging, Idle, Completed, Faulted, Failed, Invalid
 - **Duration** - Total charging time in hours and minutes
 - **Energy delivered** - Total energy in kWh
 - **Total cost** - Final cost in the session currency. While the session is active, the row shows the estimated cost. Faulted and failed sessions show their final cost, and a faulted or failed session at no cost shows **Not Charged**. See Cost and tax below.
@@ -80,7 +81,7 @@ The session detail page shows:
 
 ![Session detail with fleet billing](https://www.evtivity.com/screenshots/portal/session-detail-account-billing.png)
 
-### Cost and tax
+### Cost and Tax
 
 Session costs always include tax. When the tariff has tax, the cost row reads **Total cost (incl. tax)** (or **Estimated cost (incl. tax)** while charging) and the page also shows the tax, as your **Show prices** choice in [Account settings](https://www.evtivity.com/docs/portal/account) sets:
 
@@ -98,10 +99,10 @@ The tax comes from the tariff as billed. A session billed across tariffs with di
 | Cost | Session currency, formatted for your language | $12.50, 12,50 € |
 | Energy | 2 decimals + kWh | 45.23 kWh |
 | Duration | Hours and minutes | 3h 45m |
-| Distance | Whole number + mi | 158 mi |
-| Timestamps | M/D/YYYY, h:mm:ss AM/PM | 1/15/2026, 2:30:45 PM |
+| Distance | Whole number + Miles or km | 158 Miles |
+| Timestamps | Date and time in your language and timezone | Jan 15, 2026, 2:30 PM |
 
-Null or missing values display as `--`.
+Missing values display as `n/a`.
 
 ## Notes
 

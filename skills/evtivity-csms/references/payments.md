@@ -39,7 +39,7 @@ Click a row to open it. A recorded payment opens its own page. A credit card pay
 
 A credit card payment that paid an invoice shows twice: as a credit card payment, and as a recorded payment of method **Payment Provider**. Filter by **Source** to see one of them.
 
-### Search and filters
+### Search and Filters
 
 The search field matches the payer name or the reference.
 
@@ -53,7 +53,7 @@ The search field matches the payer name or the reference.
 
 The filters stay in the page address. The **Received**, **Refunds** and **Payments to Assign** cards on the [Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) open this page with their filters set.
 
-### Statuses of a recorded payment
+### Statuses of a Recorded Payment
 
 | Status | Meaning |
 |---|---|
@@ -66,7 +66,7 @@ The filters stay in the page address. The **Received**, **Refunds** and **Paymen
 
 Credit card payments show their provider status: **Pending**, **Pre-authorized**, **Captured**, **Partially Refunded**, **Refunded**, **Failed** or **Cancelled**. Refunds show **Pending**, **Succeeded** or **Failed**.
 
-### Payment methods
+### Payment Methods
 
 | Method | Use for |
 |---|---|
@@ -106,7 +106,7 @@ Money you do not assign stays on the payment as money to assign. Clicking **Reco
 
 Through the API, each request carries a `requestId`. Sending the same `requestId` again with the same data returns the first payment. Sending it with a different amount, currency, date, method, reference, note, payer or allocations is refused with `PAYMENT_REQUEST_ID_REUSED`. Create a new `requestId` for each new payment.
 
-### Worked example: one transfer for two invoices
+### Worked Example: One Transfer for Two Invoices
 
 A fleet sends one bank transfer of 450.00 EUR for invoice A (300.00 outstanding) and invoice B (200.00 outstanding).
 
@@ -151,7 +151,7 @@ The money is assigned. The audit log records that you confirmed another payer.
 
 The CSMS does not ask when the payment names no payer, or when the invoice is billed to neither a driver nor a fleet. Through the API, send `confirmOtherPayer: true` with the request. Without it, the API refuses the allocation with `PAYMENT_PAYER_MISMATCH`.
 
-### Worked example: a driver pays the fleet invoice
+### Worked Example: a Driver Pays the Fleet Invoice
 
 A driver of a fleet sends 120.00 EUR by bank transfer to pay the fleet's invoice C.
 

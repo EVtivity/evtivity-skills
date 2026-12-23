@@ -4,16 +4,18 @@ Generated from https://www.evtivity.com/docs/mobile-app/push. Do not edit.
 
 Wire APNs and FCM so the EVtivity mobile app delivers native push notifications.
 
-The app code for push is already in place. Live delivery needs three things tied to your accounts: an EAS project id, an Apple APNs key, and a Firebase (FCM) project. Until all three exist, the Push toggle in Account then Notifications saves a preference but no native push is delivered.
+The app code for push is already in place. Live delivery needs three things tied to your accounts: an EAS project id, an Apple APNs key, and a Firebase (FCM) project. Until all three exist, the Push switches in Account > Notifications save a preference but no native push is delivered.
 
-## How push works
+## How Push Works
 
 1. On launch the app requests permission, gets an Expo push token, and registers it with the CSMS at `/v1/portal/notifications/push-token`.
 2. When a driver event fires (session, payment, reservation, support reply, automatic support answer), the CSMS sends a native push through Expo Push, which relays to APNs on iOS and FCM on Android.
-3. Delivery only happens when the driver's `push_enabled` preference is true. The Push toggle sets that flag.
+3. Delivery only happens when the driver's `push_enabled` preference is true. The app sets that flag to true when at least one Push switch is on.
 4. The in-app notification drawer is separate and always works, regardless of this setup.
 
-## Step 1: EAS project id
+## Step 1: EAS Project ID
+
+The `default` brand holds the project ID of EVtivity, which your Expo account cannot use. Create your own brand first and leave out its `easProjectId`. See [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling). Then create the project with `ACTIVE_BRAND` set to your brand:
 
 ```bash
 npx eas-cli login
@@ -40,7 +42,9 @@ Choose iOS, then set up a Push Notifications key. EAS signs into your Apple Deve
 >
 > `google-services.json` and any service-account key are secrets. Keep them out of version control.
 
-## Step 4: Build and test
+Git ignores `google-services.json`, so EAS does not upload it. For EAS builds, store the file as an EAS environment variable of the type file and read its path from that variable in `app.config.ts`.
+
+## Step 4: Build and Test
 
 A new build is required after wiring credentials. Then verify delivery directly through Expo Push using a token from `driver_push_tokens`:
 

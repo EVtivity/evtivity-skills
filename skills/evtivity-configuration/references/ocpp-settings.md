@@ -8,7 +8,7 @@ OCPP protocol configuration, security profiles, TLS, and horizontal scaling.
 
 EVtivity supports OCPP 1.6, OCPP 2.0.1 and OCPP 2.1. All three subprotocols (`ocpp1.6`, `ocpp2.0.1`, `ocpp2.1`) are accepted on the same WebSocket server. The server picks the protocol version from the subprotocol header during the WebSocket handshake. When a station offers more than one, the server prefers 2.1, then 2.0.1, then 1.6.
 
-### OCPP 2.0.1 stations
+### OCPP 2.0.1 Stations
 
 OCPP 2.0.1 stations share the OCPP 2.x model with 2.1 stations: EVSEs, `TransactionEvent`, the device model, display messages, monitoring, certificates and smart charging work the same way. Every message the CSMS sends to a 2.0.1 station is checked against the OCPP 2.0.1 schema before it is sent.
 
@@ -58,7 +58,7 @@ OCPP_TLS_CA=/path/to/ca.crt
 - `OCPP_TLS_CERT` and `OCPP_TLS_KEY` are the server certificate and its key. The certificate must name the host that stations and Local Controllers connect to. They need the CA that signed it.
 - `OCPP_TLS_CA` is the CA that signs the client certificates of Mutual TLS stations. It has nothing to do with the server certificate.
 
-With Docker Compose, values in `.env` have no effect, because `docker-compose.yml` sets the certificate files. See [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate) for the way to replace them. With Kubernetes, the files come from a TLS secret. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
+With Docker Compose, values in `.env` have no effect, because `docker-compose.yml` sets the certificate files. See [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate) for the way to replace them. With Kubernetes, the files come from a TLS secret. See [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking#ocpp-tls).
 
 ### TLS Versions and Cipher Suites
 
@@ -91,12 +91,13 @@ The server certificate decides which TLS 1.2 suites a station can use. With an E
 | `OCPP_MAX_CONNECTIONS_PER_IP` | `2500` | Max concurrent WebSocket connections from a single IP |
 | `OCPP_MAX_MESSAGES_PER_IP_PER_SECOND` | `5000` | Message rate limit per IP |
 | `OCPP_AUTH_MAX_CONCURRENT` | Half of `DB_POOL_MAX` | Station connections authenticated at once |
+| `OCPP_MAX_PENDING_AUTH_PER_IP` | `50` | Connection requests from one address whose password check is still running |
 | `OCPP_AUTH_MAX_QUEUED` | `1000` | Station connections waiting for authentication. `0` turns the queue off. |
 | `OCPP_AUTH_MAX_WAIT_MS` | `10000` | Longest wait in the queue, in milliseconds |
 
 Connections from one IP that are still authenticating count toward `OCPP_MAX_CONNECTIONS_PER_IP`. Over the limit, the server answers 429 before it looks up the station.
 
-### Connection admission
+### Connection Admission
 
 The OCPP server admits a reconnect wave, such as one after a restart, without starving the stations already connected:
 
@@ -107,9 +108,9 @@ The OCPP server admits a reconnect wave, such as one after a restart, without st
 
 To admit more stations at once, raise `DB_POOL_MAX` rather than `OCPP_AUTH_MAX_CONCURRENT`. The rest of the pool serves the messages of connected stations.
 
-### Failed login throttling
+### Failed Login Throttling
 
-After 5 wrong passwords for one station within 60 seconds, the server refuses that station for 60 seconds with HTTP 429 and a `Retry-After` header, without checking the password. See [Stations](https://www.evtivity.com/docs/csms/stations#failed-login-throttling).
+After 5 wrong passwords for one station within 60 seconds, the server refuses that station for 60 seconds with HTTP 429 and a `Retry-After` header. See [Stations](https://www.evtivity.com/docs/csms/stations#failed-login-throttling).
 
 ## WebSocket Compression
 
@@ -130,10 +131,11 @@ These are configured through the CSMS settings UI, not environment variables:
 
 Inbound OCPP messages pass through a middleware pipeline:
 
-1. **Rate limit** - enforces per-IP message rate
+1. **Rate limit** - enforces the message rate per station and per IP address
 2. **Log** - records the raw message
-3. **Validate** - validates against the OCPP JSON schema
-4. **Route** - dispatches to the appropriate handler
+3. **Boot check** - refuses other messages until the BootNotification of the station is accepted
+4. **Validate** - validates against the OCPP JSON schema
+5. **Route** - dispatches to the appropriate handler
 
 ## Command Flow
 
@@ -159,7 +161,7 @@ To run multiple OCPP server instances:
 
 Each instance subscribes to both the global `ocpp_commands` channel and its own instance-specific channel.
 
-### Per-process health
+### Per-Process Health
 
 Each OCPP server process reports its own health: its connected stations and its ping figures. The Dashboard **OCPP Connections**, **Ping Latency** and **Ping Success Rate** cards combine all processes, so the connected station count covers every OCPP server. A process that stops drops out of the totals.
 
@@ -175,4 +177,4 @@ The API exports these values to Prometheus on its metrics port:
 
 Every API process exports the same values. Aggregate them across API processes with `max()`, or `max by (ocpp_instance)` for the per-process series, never with `sum()`.
 
-The Grafana "System Metrics" dashboard shows them in its "OCPP Health" row: "Connected Stations", "Avg Ping Latency", "Max Ping Latency", "Ping Success Rate", "Connected Stations Over Time", and "Ping Latency Over Time". "Connected Stations Over Time" has an "All" series plus one series per OCPP server (pod name or ECS task). The dashboard also has the "Overview", "HTTP", "Node.js Runtime", and "Process" rows.
+The Grafana "System Metrics" dashboard shows them in its "OCPP Health" row: "Connected Stations", "Avg Ping Latency", "Max Ping Latency", "Ping Success Rate", "Connected Stations Over Time", "Ping Latency Over Time", "OCPP Processes", and "Heartbeats (24 h)". "Connected Stations Over Time" has an "All" series plus one series per OCPP server (pod name or ECS task). The dashboard also has the "Overview", "HTTP", "Node.js Runtime", "Process", "Worker Jobs and Crons", "Object Storage", and "Authentication" rows.

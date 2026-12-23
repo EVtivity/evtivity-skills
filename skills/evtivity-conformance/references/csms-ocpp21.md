@@ -10,7 +10,7 @@ These are the OCTT test cases for the CSMS role in OCPP 2.1. The test runner act
 
 Results as of 2026-10-20.
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed |
 |---|---|---|
@@ -35,13 +35,13 @@ Results as of 2026-10-20.
 | S - Battery Swapping | 2 | 2 |
 | **Total** | **329** | **329** |
 
-## Not applicable
+## Not Applicable
 
 These test cases need a feature EVtivity does not include. They are not run and do not count as passed.
 
 Every test case in this suite applies.
 
-## Test cases
+## Test Cases
 
 ### A - Security
 

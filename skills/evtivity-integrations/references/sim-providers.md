@@ -29,11 +29,11 @@ The settings apply to every site. A user with access to some sites only sees a n
 
 ## Hologram
 
-### 1. Create an API key
+### 1. Create an API Key
 
 In the Hologram Dashboard, open the API page of your account settings and create an API key. The key needs the Editor role or higher.
 
-### 2. Enter the account
+### 2. Enter the Account
 
 1. Turn on **Enable Hologram**.
 2. Enter the **Organization ID**: the numeric ID of your Hologram organization, 1 to 15 digits.
@@ -42,13 +42,13 @@ In the Hologram Dashboard, open the API page of your account settings and create
 
 The CSMS stores the API key encrypted. No user can read it back: the field shows **Configured** when a key is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
-### 3. Test the connection
+### 3. Test the Connection
 
 Click **Test Connection**. It uses the saved values, so save your changes first. On success it shows the number of SIMs in the organization. When the stored organization has no SIMs but the API key also reaches other organizations that have SIMs, it lists them so you can check the organization ID.
 
 Test Connection runs at most 6 times a minute. While Hologram asks the CSMS to slow down, the test answers `429 SIM_PROVIDER_RATE_LIMITED` with the time to wait.
 
-### Hologram data
+### Hologram Data
 
 - Hologram reports a data session only after it closes, up to 6 hours later. The newest 6 hours show as **Pending** until then.
 - The CSMS fetches Hologram sessions up to 88 days back. Hologram refuses older periods, so a Refresh cannot fetch them. See [History Windows](#history-windows).
@@ -59,11 +59,11 @@ Test Connection runs at most 6 times a minute. While Hologram asks the CSMS to s
 
 The 1NCE card reads the SIM status, the data quota, sessions from network events and SIM alerts through the 1NCE Management API. 1NCE Insights is not needed.
 
-### 1. Create an API client
+### 1. Create an API Client
 
 In the 1NCE Portal, open **Account > Management API Access** and create an API client.
 
-### 2. Enter the account
+### 2. Enter the Account
 
 1. Turn on **Enable 1NCE**.
 2. Enter the **Client ID**: 1 to 128 printable characters without spaces or colons.
@@ -72,13 +72,13 @@ In the 1NCE Portal, open **Account > Management API Access** and create an API c
 
 The CSMS stores the client secret encrypted. No user can read it back: the field shows **Configured** when a secret is stored. It never appears in logs, and the settings audit log records it as `<redacted>`.
 
-### 3. Test the connection
+### 3. Test the Connection
 
 Click **Test Connection**. It uses the saved values, so save your changes first. On success it shows **Connected. The account has N SIMs.**
 
 Test Connection runs at most 6 times a minute. While 1NCE asks the CSMS to slow down, the test answers `429 SIM_PROVIDER_RATE_LIMITED` with the time to wait.
 
-### 1NCE data
+### 1NCE Data
 
 - Sessions come from the SIM's network events: the start and the end of each data session.
 - The CSMS fetches 1NCE sessions up to 7 days back. Refresh periods older than that are disabled for a 1NCE SIM. See [History Windows](#history-windows).
@@ -103,7 +103,7 @@ Each provider keeps SIM data for a limited time and reports a session with a del
 
 Sessions younger than the reporting delay show as **Pending**. Click **Refresh** again after the delay to fetch them.
 
-### How the CSMS picks the limit
+### How the CSMS Picks the Limit
 
 A Refresh period, from the **Period** select or **Custom Range**, on a station's **Connectivity** tab or on a SIM page, reaches back at most as far as this limit:
 
@@ -135,18 +135,18 @@ The CSMS keeps sessions and SIM alerts only for SIMs someone refreshed, on a sta
 
 The thresholds range from -140 to -40 dBm, and the good threshold must be above the fair one. **Low Signal Alert** and the OCPP 1.6 keys apply only while **Read Signal from Stations** is on.
 
-### Low signal alert
+### Low Signal Alert
 
 When you save a **Low Signal Alert** value, the CSMS sets a low threshold monitor on the modem signal of each connected OCPP 2.0.1 and 2.1 station that reports monitoring support for it. A station that connects later gets it when it connects. When the signal drops below the value, the station reports it, and the station's **Connectivity** timeline shows **Low Signal**, then **Signal Restored** when it recovers. Conformance test stations and OCPP 1.6 stations get no monitor.
 
 Clearing the value or turning **Read Signal from Stations** off removes the monitors: at once on connected stations, and on the others when they next connect.
 
-## Data use
+## Data Use
 
 - The CSMS calls the SIM provider only when a person clicks **Refresh**, **Test Connection** or **Reset Network**. No schedule, background job, station event or incoming webhook calls it. Opening a station's **Connectivity** tab, the **SIMs** list or a SIM page fetches nothing, and a CSV import calls no provider.
 - While **Read Signal from Stations** is on, each **Refresh** sends one OCPP request to the station, at most once a minute per station. It uses a small amount of the station's cellular data when the station connects over cellular. Nothing reads a station when it connects or when the tab opens.
 - The low signal monitors are configuration, sent when the alert is saved and when a station connects. They read nothing.
 
-## Error codes
+## Error Codes
 
 The SIM routes answer with the `SIM_*` and `STATION_HAS_SIM` codes listed under [Sites & Stations](https://www.evtivity.com/api-reference/error-codes#sites-stations) in the error code reference.

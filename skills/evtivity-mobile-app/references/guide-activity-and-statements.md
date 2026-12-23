@@ -10,7 +10,7 @@ The Activity tab is your charging history. It shows every session by month, a tr
 
 ![Activity tab with the trend chart](https://www.evtivity.com/screenshots/mobile/activity.png)
 
-## Browse your sessions
+## Browse Your Sessions
 
 1. Tap the **Activity** tab.
 2. Use the arrows next to the month to move between months.
@@ -25,26 +25,26 @@ A session billed to your fleet also shows the fleet and its billing state: Not i
 
 While your operator has fleet management turned off, sessions show no fleet and no fleet billing state.
 
-## Read your trends
+## Read Your Trends
 
 Above the list is a chart for the trailing six months. Use the toggle to switch what it measures:
 
 - **Cost** - what you spent.
 - **Energy** - kilowatt-hours delivered.
-- **Distance** - estimated range added, based on your vehicles.
+- **Distance** - estimated range added, in miles, at 3.5 miles per kWh.
 
 The selected month is highlighted. Tap any bar to jump to that month. Below the chart, a line shows the CO₂ you avoided for the month.
 
-## Open a monthly statement
+## Open a Monthly Statement
 
 ![Monthly statement](https://www.evtivity.com/screenshots/mobile/statement.png)
 
 1. On the Activity tab, tap **Monthly statement**.
 2. Review the itemized list: each session with its date, location, energy, cost, and CO₂. The cost reads **Cost (incl. tax)** when a session cost includes tax.
-3. The totals card at the top sums the session count, energy, cost, and CO₂ for the month.
+3. The **Totals** card below the list sums the session count, energy, cost, and CO₂ for the month.
 
 Use the statement for expense reports or to reconcile your charging spend.
 
 > **Tip:**
 >
-> Assign a vehicle to your sessions so the Distance trend and the range estimates are accurate. You manage vehicles under [Vehicles](https://www.evtivity.com/docs/mobile-app/guide/vehicles).
+> Assign a vehicle to a session so the range estimate on its detail screen is accurate. You manage vehicles under [Vehicles](https://www.evtivity.com/docs/mobile-app/guide/vehicles).

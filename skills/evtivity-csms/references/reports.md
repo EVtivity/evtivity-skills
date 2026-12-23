@@ -43,10 +43,9 @@ The **Generate** tab and the schedule form have a **Report Period** select. **Cu
 - The report shows the covered days in its **Period** line, and the file name carries them: `energy-report-2026-11-01-to-2026-11-30.csv`. A report with only a start or end day is named `<report>-from-<day>` or `<report>-until-<day>`.
 - The scheduled email names the period in each recipient's language, such as Previous month followed by its first and last day, in a **Period** row and in the subject.
 - NEVI Compliance reports keep their quarter and year and take only **Custom**.
-- Schedules created before this setting existed are **Custom** and keep their dates.
 - The API takes the period as `reportPeriod` on report generation and on schedules. It refuses fixed dates together with any period other than Custom.
 
-### Site, station and driver filters
+### Site, Station and Driver Filters
 
 The **Generate** tab and the schedule form offer the same filters. A filter left on **All** covers everything you have access to.
 
@@ -62,11 +61,13 @@ The **Generate** tab and the schedule form offer the same filters. A filter left
 - A schedule with a driver runs with the access of its owner. When the owner loses `drivers:read`, the schedule skips its runs until the owner has it again.
 - The API takes the filters as `siteId`, `stationId` and `driverId`. It refuses `driverId` on any other report type.
 
-### Money columns
+### Money Columns
+
+A report is in the interface language of the user who generates it. Scheduled emails use each recipient's language.
 
 Money columns carry the currency code in the header, for example `Revenue (incl. tax, EUR)`. In CSV files the values are plain decimals (`1234.50`, no currency symbol or grouping), and in XLSX files they are number cells with two decimals, so spreadsheets can sum them. PDF reports format amounts with the currency.
 
-### Revenue report
+### Revenue Report
 
 The Revenue report has a **By Day** and a **By Site** table with these columns:
 
@@ -81,15 +82,15 @@ The Revenue report has a **By Day** and a **By Site** table with these columns:
 
 The By Site table adds **Energy (kWh)**, and a **Payments** table totals payments by status. The PDF summary lists the same totals.
 
-### Sessions report
+### Sessions Report
 
 One row per session, with **Cost (incl. tax)** (the final cost, or the running cost while the session is active), **Cost Final** (`yes` once the session has its final cost), **Net**, **Tax**, **Tax Rate (%)**, **Refunded**, and **Currency**. Net and tax are the split stored with the session's cost. Each session's amounts are in its own currency. After the station, the CSV and Excel files list **Unit**, **EVSE**, **Connector**, and **Connector Type**, empty when unknown. After the site, they list **Pricing Group** and **Tariff**: every tariff the session used, in the order it used them, and their pricing groups.
 
-### Driver Activity report
+### Driver Activity Report
 
 **Total Spend (incl. tax)** per driver uses the revenue definition: final costs minus refunds.
 
-### Tariff Usage report
+### Tariff Usage Report
 
 One row per pricing group and tariff, for the sessions that started in the period: **Sessions**, **Energy (kWh)**, **Charging Time (h)**, **Charged (incl. tax)**, and **Currency**. A session that switched tariffs during charging counts in each tariff it used, with the energy, time, and amount of its part on that tariff. A reservation fee counts in the session's first tariff. **Charged** counts ended sessions only, before refunds, and each currency has its own rows. Sessions without a tariff show as **No Tariff**. Generating the report needs the Pricing read permission, and the **Charged** and **Currency** columns need the Payments read permission.
 
@@ -124,7 +125,7 @@ Rules:
 
 ## Sustainability Report
 
-The sustainability report calculates CO₂ avoided per session by comparing EV charging against gasoline vehicle emissions, accounting for regional grid carbon intensity.
+The sustainability report calculates CO₂ avoided per session by comparing EV charging against gasoline vehicle emissions, accounting for regional grid carbon intensity. This is the **Sustainability** tab. The **Sustainability** report type on the **Generate** tab calculates differently: it applies the factors of [Settings > Sustainability](https://www.evtivity.com/docs/csms/settings#sustainability) to every session, so its figures differ.
 
 ## Carbon Footprint Tracking
 
@@ -158,12 +159,12 @@ To clear a region assignment, select the empty option and save.
 
 ## View the Sustainability Report
 
-1. Navigate to **Reports** in the sidebar.
-2. The sustainability report loads with the following sections:
+1. Open **Reports** in the sidebar.
+2. Open the **Sustainability** tab. It shows the last 30 days:
 
 | Section | Description |
 |---------|-------------|
-| Summary cards | Total CO₂ avoided (kg or tonnes), session count, average per session, trees equivalent |
+| Summary cards | Total CO₂ avoided (kg or tonnes), energy delivered, total sessions, trees equivalent |
 | Monthly trend chart | CO₂ avoided over time, grouped by month |
 | Site breakdown table | Per-site CO₂ totals with session counts |
 
@@ -192,7 +193,7 @@ CO₂ avoided values appear throughout the CSMS:
 
 | Location | Display |
 |----------|---------|
-| Dashboard | CO₂ Avoided stat card with Leaf icon |
+| Dashboard | **CO₂ Avoided** card |
 | Sessions table | CO₂ Avoided column (right-aligned, green text) |
 | Session detail | CO₂ row with Leaf icon |
 | Sustainability report | Full breakdown with charts and tables |

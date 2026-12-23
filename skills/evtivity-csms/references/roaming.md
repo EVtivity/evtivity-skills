@@ -29,7 +29,13 @@ Registration uses the OCPI credentials handshake:
 2. Both systems exchange permanent credentials tokens.
 3. Module endpoints are discovered and stored.
 
-You can also initiate outbound registration by clicking **Register** on a partner record and providing their versions URL.
+You can also start the registration yourself. Enter the partner's **Versions URL** and **Partner Registration Token** when you create the partner. Then open the partner and click **Register**. The button shows only for a partner with a versions URL that is not connected.
+
+### Approve the Partner's Roles
+
+Open the partner, select the roles in the **Approved Roles** card and click **Save**. The CSMS acts on no role until you approve it, so a connected partner without approved roles cannot use any OCPI module. Approve **EMSP** for a partner whose drivers charge at your stations, and **CPO** for a partner whose stations your drivers use. **HUB** covers both. **NAP** and **NSP** can read your locations and tariffs only.
+
+### Status and Registration Tokens
 
 A partner gets the status `connected` only through the credentials handshake. A registration token reaches only the OCPI versions and credentials endpoints, and it stops working once the handshake completes. To issue a new one, open the partner and click **New Registration Token**, shown until the partner is connected. Registration tokens issued before stop working.
 
@@ -49,6 +55,7 @@ Select **Allow private network** when you create the partner, or on the partner 
 |--------|-------------|
 | Pending | Partner created, awaiting registration |
 | Connected | Registration complete, actively exchanging data |
+| Suspended | Partner suspended, no data exchange |
 | Disconnected | Partner disconnected or credentials revoked |
 
 Pending, suspended, and disconnected partners cannot use the OCPI modules.
@@ -58,7 +65,7 @@ Pending, suspended, and disconnected partners cannot use the OCPI modules.
 Control which sites are visible to roaming partners.
 
 1. Navigate to **Roaming > Locations**.
-2. Toggle the **Published** switch for each site you want to share.
+2. Select the **Published** checkbox for each site you want to share.
 3. Optionally restrict visibility to specific partners.
 
 ![Roaming locations](https://www.evtivity.com/screenshots/csms/roaming-locations.png)
@@ -75,7 +82,7 @@ Published locations include all EVSE and connector details, transformed to OCPI 
 |-------|--------|---------|
 | `uid` | The EVSE's internal id: `evs_` plus 12 characters. Unique across your network. | `evs_a1b2c3d4e5f6` |
 | `evse_id` | `{stationId}-EVSE-{n}`, where `stationId` is the OCPP station id | `CS-001-EVSE-1` |
-| `physical_reference` | The name of the EVSE's [unit](https://www.evtivity.com/docs/csms/stations#units), cut to 16 characters. Sent only for an EVSE in a unit. | `Box 3` |
+| `physical_reference` | The name of the EVSE's [unit](https://www.evtivity.com/docs/csms/station-units), cut to 16 characters. Sent only for an EVSE in a unit. | `Box 3` |
 | `coordinates` | The position of the EVSE's unit, when the unit has its own. Other EVSEs send none, and partners use the location coordinates. | `{ "latitude": "47.995910", "longitude": "7.852220" }` |
 
 Partners address an EVSE by its `uid` in commands and in the EVSE and connector endpoints. The EVSE must belong to the location in the request.
@@ -105,7 +112,7 @@ CDRs are immutable billing records. A CDR is generated once for each completed r
 2. View CDR details including location snapshot, energy, duration, and **Cost (excl. tax)**.
 3. Check push status to confirm the CDR was delivered to the partner.
 
-### CDR time, parking, and tariffs
+### CDR Time, Parking, and Tariffs
 
 - **Charging periods.** Each priced part of the session (the session, or each tariff segment under split billing) gets a period with ENERGY and TIME for its charging time, then PARKING_TIME periods for its time not charging: one for the idle grace period and one for the billed parking. A part without an idle fee gets one PARKING_TIME period. Each period names the tariff it was billed at in `tariff_id`.
 - **Time and parking costs.** `total_time_cost` is the time price for the charging time. `total_parking_cost` is the time price for the time not charging plus the idle fee after the idle grace period. They match the TIME and PARKING_TIME volumes and the published prices, and the dimension costs add up to `total_cost`.
@@ -140,7 +147,7 @@ Publish your tariffs and pricing groups to roaming partners as OCPI tariffs. A m
 
 ![Roaming tariffs](https://www.evtivity.com/screenshots/csms/roaming-tariffs.png)
 
-### Generated tariffs
+### Generated Tariffs
 
 Partners receive each tariff generated from your pricing:
 
@@ -155,11 +162,11 @@ Partners receive each tariff generated from your pricing:
 
 Partners pull tariffs from `GET /ocpi/{version}/cpo/tariffs`. A pricing change, and every mapping create, update, or delete, is pushed to partners automatically. Deleting a tariff or pricing group removes its mappings, and partners drop them on their next pull.
 
-### Connector tariffs
+### Connector Tariffs
 
 Each connector lists the OCPI tariff ID that applies to it in `tariff_ids`, per partner. The station's pricing group is resolved as for a driver without an assignment (station, then site, then the default group). A mapping of that pricing group is used first, otherwise the mapping of the group's tariff that applies at that moment. Connectors at free-vend sites, and stations without a published tariff, carry no `tariff_ids`.
 
-### Costs and tax
+### Costs and Tax
 
 Session and CDR costs use the OCPI price type of the partner's version:
 
@@ -172,7 +179,7 @@ A session billed across tariffs with different tax rates is split per rate. The 
 
 > **Warning:**
 >
-> `excl_vat` now holds the net amount. If a partner integration read `excl_vat` as the amount charged, check it with the partner.
+> `excl_vat` holds the net amount and `incl_vat` the charged amount. Check that your partner reads `incl_vat` as the charged amount.
 
 ## CPO Commands
 
@@ -188,7 +195,7 @@ Commands are translated to OCPP messages (`RequestStartTransaction`, `RequestSto
 
 `RESERVE_NOW` and `CANCEL_RESERVATION` are rejected. A command to an offline station is rejected. `START_SESSION` may carry the partner's own token.
 
-`START_SESSION` also returns `REJECTED` when the station is disabled, is installing firmware, has a failed firmware install, or reports a fault for itself. See [Station Status](https://www.evtivity.com/docs/csms/stations#station-status).
+`START_SESSION` also returns `REJECTED` when the station is disabled, is installing firmware, has a failed firmware install, or reports a fault for itself. See [Station Status](https://www.evtivity.com/docs/csms/station-status#station-status).
 
 ## Data Synchronization
 
@@ -208,10 +215,10 @@ Trigger a manual sync to pull data from a partner:
 
 ## OCPI Settings
 
-Configure your OCPI identity in **Settings > Integrations & Features > Roaming**:
+Turn roaming on in **Settings > Integrations & Features > Roaming** with **Enable Roaming (OCPI)**. Set your OCPI identity with environment variables of the deployment. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
 
-- Country code (e.g., US)
-- Party ID (e.g., EVT)
-- Business name
+- `OCPI_COUNTRY_CODE` - country code (default `US`)
+- `OCPI_PARTY_ID` - party ID (default `EVT`)
+- `OCPI_BUSINESS_NAME` - business name (default `EVtivity`)
 
 These values identify your system in the OCPI protocol and appear in partner credentials exchanges.

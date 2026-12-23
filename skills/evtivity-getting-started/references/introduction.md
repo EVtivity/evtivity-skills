@@ -14,7 +14,7 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 
 - **OCPP 1.6, 2.0.1 and 2.1** on one server, with [conformance tests](https://www.evtivity.com/docs/conformance/overview) for the CSMS in all three versions.
 - **[Real-time monitoring](https://www.evtivity.com/docs/csms/dashboard)** of station status, connectors and active sessions, with trend charts.
-- **[Stations](https://www.evtivity.com/docs/csms/stations)** with onboarding approval, security profiles, [units](https://www.evtivity.com/docs/csms/stations#units) for one station built from several charger boxes, and [messages on station screens](https://www.evtivity.com/docs/csms/display-messages).
+- **[Stations](https://www.evtivity.com/docs/csms/stations)** with onboarding approval, security profiles, [units](https://www.evtivity.com/docs/csms/station-units) for one station built from several charger boxes, and [messages on station screens](https://www.evtivity.com/docs/csms/display-messages).
 - **[Sites](https://www.evtivity.com/docs/csms/sites)** with a 3D and 2D layout of where each station stands.
 - **[Local Controllers](https://www.evtivity.com/docs/csms/local-controllers)** that keep a site charging, authorizing RFID cards and sharing power while its internet connection is down.
 - **[Firmware updates](https://www.evtivity.com/docs/csms/firmware-updates)** as campaigns across groups of stations, including signed firmware, and [maintenance windows](https://www.evtivity.com/docs/csms/maintenance) that take stations out of service.
@@ -58,15 +58,38 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 
 - **[Roles and permissions](https://www.evtivity.com/docs/csms/users)**: Admin, Operator, Viewer, Fleet Manager and Finance Manager roles, permissions per user and access limited to chosen sites.
 - **[Sign-in security](https://www.evtivity.com/docs/configuration/authentication)** with MFA by email, authenticator app or SMS, passkeys, recovery codes and SAML single sign-on.
-- **[Audit logs](https://www.evtivity.com/docs/guides/audit-logs)** of every operator change, and an [access log](https://www.evtivity.com/docs/csms/access-logs) of operator, driver, API and background activity.
+- **[Audit logs](https://www.evtivity.com/docs/csms/audit-logs)** of every operator change, and an [access log](https://www.evtivity.com/docs/csms/access-logs) of operator, driver, API and background activity.
 - **[Charging station simulator](https://www.evtivity.com/docs/simulator/overview)** for OCPP 1.6, 2.0.1 and 2.1 stations, to test without hardware.
 - **Deployment** with [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose), a [Helm chart](https://www.evtivity.com/docs/deployment/helm-chart) or [AWS CDK](https://www.evtivity.com/docs/deployment/aws), with optional Prometheus, Grafana and Loki monitoring.
 
 ## Architecture
 
-EVtivity is a monorepo with 18 packages. The core services are the REST API (Fastify), OCPP WebSocket server, and Worker (BullMQ), backed by PostgreSQL and Redis. Two React frontends (CSMS Dashboard and Driver Portal) connect to the API. Supporting services include the OCPI roaming server and the charging station simulator.
+EVtivity is a monorepo. The core services are the REST API (Fastify), OCPP WebSocket server, and Worker (BullMQ), backed by PostgreSQL and Redis. Two React frontends (CSMS Dashboard and Driver Portal) connect to the API. Supporting services include the OCPI roaming server and the charging station simulator.
 
-![EVtivity architecture](https://www.evtivity.com/images/architecture.png)
+**EVtivity Architecture**
+
+- Dashboard: for operators
+- Driver Portal: web
+- Mobile App: iOS and Android
+- Charging Stations: or the simulator
+- Roaming Partners: other networks
+- REST API: Fastify
+- OCPP Server: WebSocket
+- OCPI Server
+- PostgreSQL and Redis: PostgreSQL stores the data. Redis carries commands, events and jobs between the services.
+- Worker: BullMQ: jobs, email, reports
+
+Connections:
+
+- Dashboard -> REST API
+- Driver Portal -> REST API
+- Mobile App -> REST API
+- Charging Stations <-> OCPP Server
+- Roaming Partners <-> OCPI Server
+- REST API <-> PostgreSQL and Redis
+- OCPP Server <-> PostgreSQL and Redis
+- OCPI Server <-> PostgreSQL and Redis
+- Worker <-> PostgreSQL and Redis
 
 Shared packages (`lib`, `database`, `services`, `payments`, `ai`) hold the code the services share. Each service validates its own environment variables with Zod.
 

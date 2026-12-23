@@ -16,19 +16,19 @@ A Local Controller has the same **Local Auth List** tab on its page. See [Local 
 
 ## How It Works
 
-1. **Add tokens**
+1. **Add Tokens**
 
-   The operator adds tokens from the system to a station's local auth list. This is a database-only operation - no OCPP command is sent to the station. Only active tokens that are not prepaid cards can be added: a station checks a prepaid card's balance online, so prepaid cards never go on a local list.
+   The operator adds tokens from the system to a station's local auth list. This is a database-only operation - no OCPP command is sent to the station. Only active tokens that are not prepaid cards can be added: a station checks a prepaid card's balance online, so prepaid cards never go on a local list. Cards of the simulator test driver cannot be added either.
 
-2. **Remove tokens**
+2. **Remove Tokens**
 
    The operator removes tokens from the list as needed. This is also database-only.
 
-3. **Push to station**
+3. **Push to Station**
 
-   When the list is ready, the operator pushes it to the station via OCPP `SendLocalList` using the Full update type. This sends all tracked entries to the station in a single operation.
+   When the list is ready, click **Push to Station**. The CSMS first asks the station which list version it holds. When that is the version the station last accepted, the CSMS sends only the changes (`SendLocalList` with the type Differential). Otherwise it sends the whole list (type Full).
 
-The CSMS is the source of truth. Every push sends the complete list to the station, replacing whatever the station had before.
+The CSMS is the source of truth. After an accepted push, the station holds the same list as the CSMS.
 
 ## Pre-Push Reconciliation
 

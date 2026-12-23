@@ -74,7 +74,7 @@ An idle reading interval of 0 turns idle readings off: the CSMS sends `ClockAlig
 
 Ranges: heartbeat 30 to 86,400 seconds, reading interval while charging 5 to 3,600, idle reading interval 0 or 60 to 86,400, CSMS ping interval 30 to 3,600.
 
-### AC and DC stations
+### AC and DC Stations
 
 The CSMS decides AC or DC from the connector types of the station's EVSEs:
 
@@ -84,7 +84,7 @@ The CSMS decides AC or DC from the connector types of the station's EVSEs:
 
 A station with at least one DC connector gets the DC values. The reading settings apply to the whole station in OCPP 1.6, 2.0.1 and 2.1, so a station with AC and DC EVSEs reads at the DC interval on every EVSE. Set the connector types on the station's **EVSE & Connectors** tab: a station whose connectors have no type gets the AC values. When a connector type change turns a station from AC to DC, or back, an online station gets the new values at once.
 
-### CSMS ping
+### CSMS Ping
 
 The CSMS sends a WebSocket ping to a station only when it received nothing from the station for the plan's ping interval. A station that pings on its own, or sends messages more often, gets no CSMS pings. A station that answered a ping and then sends nothing for three ping intervals is disconnected: after 6 minutes on Wi-Fi or wired and 12 minutes on Cellular. A station that never answers pings is disconnected after twice its heartbeat interval without a message or ping (at least 5 minutes).
 
@@ -199,6 +199,6 @@ One dropped connection every 5 minutes adds 45 to 60 MB a month, more than the w
 - [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations)
 - [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings)
 - [Data Retention](https://www.evtivity.com/docs/configuration/data-retention)
-- [Settings](https://www.evtivity.com/docs/csms/settings#ocpp)
+- [Settings](https://www.evtivity.com/docs/csms/settings-integrations#ocpp)
 - [Sites](https://www.evtivity.com/docs/csms/sites#data-plan)
 - [Station Configurations](https://www.evtivity.com/docs/csms/station-configurations)

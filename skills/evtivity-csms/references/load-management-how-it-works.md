@@ -8,11 +8,11 @@ Load management lets a site charge more cars than its electrical supply could po
 
 ## The Site Is a Tree of Limits
 
-Power flows from the grid down through the site's equipment to the chargers. Every step has a limit. Load management checks all of them at once, so no breaker, panel or transformer is ever asked for more than it can carry continuously. See [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management#electrical-hierarchy) and [Transformers](https://www.evtivity.com/docs/csms/load-management#transformers).
+Power flows from the grid down through the site's equipment to the chargers. Every step has a limit. Load management checks all of them at once, so no breaker, panel or transformer is ever asked for more than it can carry continuously. See [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management-electrical#electrical-hierarchy) and [Transformers](https://www.evtivity.com/docs/csms/load-management-electrical#transformers).
 
 ![Power flows from the utility through the service transformer and the switchboard to circuits and chargers, and through a step-down transformer and a sub-panel to more circuits. An unmanaged load hangs off the switchboard, and a battery and solar feed in at their connection points. Every box has its own limit.](https://www.evtivity.com/images/load-management-hierarchy.png)
 
-Every box is a limit. A panel or circuit carries the continuous share of its breaker rating: 80 percent in North America (NEC), as shown, and 100 percent in IEC countries such as Germany. See [Capacity and Continuous Load](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-continuous-load). A transformer, the service transformer or a step-down transformer, carries its kVA times its power factor and loading limit. An unmanaged load takes its fixed draw from the panel it is on. Battery and solar raise the limits above their connection point only while their readings are fresh. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar).
+Every box is a limit. A panel or circuit carries the continuous share of its breaker rating: 80 percent in North America (NEC), as shown, and 100 percent in IEC countries such as Germany. See [Capacity and Continuous Load](https://www.evtivity.com/docs/csms/load-management-sharing#capacity-and-continuous-load). A transformer, the service transformer or a step-down transformer, carries its kVA times its power factor and loading limit. An unmanaged load takes its fixed draw from the panel it is on. Battery and solar raise the limits above their connection point only while their readings are fresh. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar).
 
 ## Every 10 Seconds, It Decides Again
 
@@ -30,26 +30,26 @@ Every decision follows the same short list of rules, grouped here by what they p
 
 Never over a limit.
 
-- **Every level counts.** Each circuit, panel, transformer and charger box stays within its own limit, on every phase. See [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management#electrical-hierarchy).
+- **Every level counts.** Each circuit, panel, transformer and charger box stays within its own limit, on every phase. See [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management-electrical#electrical-hierarchy).
 - **Lower before raise.** One car's limit comes down and the charger accepts it before another car's goes up, so the total never passes the limit while things change. See [Lower Limits First](https://www.evtivity.com/docs/csms/load-management-sharing#lower-limits-first).
-- **Battery and solar expire.** Extra power from them counts only while their readings are fresh, and chargers drop back on their own when the readings stop. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management#battery-and-solar).
+- **Battery and solar expire.** Extra power from them counts only while their readings are fresh, and chargers drop back on their own when the readings stop. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar).
 
 ### Caution
 
 Assume the worst when unsure.
 
-- **No answer counts as full power.** An offline charger, or one that has not answered, is counted at the most it might draw. See [Stations That Do Not Answer](https://www.evtivity.com/docs/csms/load-management-sharing#stations-that-do-not-answer).
+- **No answer counts as the higher limit.** An offline charger, or one that has not answered, is counted at the most it might draw. See [Stations That Do Not Answer](https://www.evtivity.com/docs/csms/load-management-sharing#stations-that-do-not-answer).
 - **Proof before trust.** After a limit goes down, the car still counts at its earlier draw until a meter reading shows it slowed down. See [How a Charging Point Counts](https://www.evtivity.com/docs/csms/load-management-sharing#how-a-charging-point-counts).
 - **Refusals are retried.** A charger that refuses a limit gets it again, after 30 seconds, then longer each time, and is counted high meanwhile. See [Stations That Do Not Answer](https://www.evtivity.com/docs/csms/load-management-sharing#stations-that-do-not-answer).
 - **Everything is resent every 5 minutes**, so a lost message or a rebooted charger never keeps a stale limit. See [Control Loop](https://www.evtivity.com/docs/csms/load-management#control-loop).
 
-Each station shows which of these waits it is in as its [Station Limit Status](https://www.evtivity.com/docs/csms/load-management#station-limit-status).
+Each station shows which of these waits it is in as its [Station Limit Status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status).
 
 ### Fairness
 
 Share what is left.
 
-- **Pick how to share:** equally, by priority (charger, then tariff), or by bus departure times at a depot. See [Sharing](https://www.evtivity.com/docs/csms/load-management-sharing#sharing), [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management#tariff-load-priority) and [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
+- **Pick how to share:** equally, by priority (charger, then tariff), or by bus departure times at a depot. See [Sharing](https://www.evtivity.com/docs/csms/load-management-sharing#sharing), [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management-tariffs#tariff-load-priority) and [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
 - **A real minimum or nothing.** A charging car gets at least 6 A, the least it can charge with. Below that it pauses rather than crawls. See [The 6 A Floor](https://www.evtivity.com/docs/csms/load-management-sharing#the-6-a-floor).
 - **Too many cars?** The lowest priority and newest sessions pause first, and resume in priority order when room returns. See [When Cars Do Not Fit: Pausing](https://www.evtivity.com/docs/csms/load-management-sharing#when-cars-do-not-fit-pausing) and [Resuming and the 15-Minute Hold](https://www.evtivity.com/docs/csms/load-management-sharing#resuming-and-the-15-minute-hold).
 - **Idle chargers hold nothing.** A charger with no car gets zero, so its share goes to cars that are charging. See [Idle Charging Points](https://www.evtivity.com/docs/csms/load-management-sharing#idle-charging-points).
@@ -64,6 +64,6 @@ Act clearly, fix what ignores the rules.
 
 ## Next Steps
 
-- [Load Management](https://www.evtivity.com/docs/csms/load-management): set up the electrical hierarchy and turn load management on.
+- [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup): create the electrical hierarchy and turn load management on.
 - [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing): every sharing rule in detail.
 - [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): how the limit reaches each station.

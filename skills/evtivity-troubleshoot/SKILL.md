@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity troubleshooting
 
-Not for: field problems on a running network such as a stuck session, a stale connector status or `SuspendedEV` (use evtivity-guides, `references/troubleshooting.md` here), a session the CSMS could not end (use evtivity-csms, Bill session), payment setup from scratch (use evtivity-integrations), filing a bug (use evtivity-report-issue).
+Not for: field problems on a running network such as a stuck session, a stale connector status or `SuspendedEV` (use evtivity-guides, `references/sessions-and-connectors.md` here), a session the CSMS could not end (use evtivity-csms, Bill session), payment setup from scratch (use evtivity-integrations), filing a bug (use evtivity-report-issue).
 
 Work from evidence. Run the diagnostics first, find the matching symptom below, confirm it with the listed check, then apply the fix. Ask the user before anything that deletes data.
 
@@ -161,7 +161,10 @@ Run `scripts/diagnose.sh` again and confirm every service is healthy and the sym
 
 ## References
 
-`references/troubleshooting.md` is generated from the website docs. Never edit it. Its first line is the live page URL: link it when you answer.
+The first four files are generated from the website docs. Never edit them. The first line of each is the live page URL: link it when you answer.
 
-- `references/troubleshooting.md`: field fixes for stuck sessions, stale connector status and `SuspendedEV`.
+- `references/overview.md`: the list of the troubleshooting pages.
+- `references/sessions-and-connectors.md`: field fixes for stuck sessions, stale connector status and `SuspendedEV`.
+- `references/driver-ai-support.md`: drivers do not see the AI option, or a case went straight to the team.
+- `references/installation-and-startup.md`: secrets setup, settings key, Docker Engine, ports and build memory.
 - `references/more-fixes.md`: not generated. It holds sections H to N of the decision tree and is edited here.

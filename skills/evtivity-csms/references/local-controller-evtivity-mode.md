@@ -109,7 +109,7 @@ When the page stays **Offline**, read the log of the controller. See [Troublesho
 
 ## Step 4: Add the Stations
 
-Open the **Members** tab, select each station and click **Add Member**. Install the CA on the stations first, so they trust the controller. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members) and [Install the CA on Members](https://www.evtivity.com/docs/csms/local-controller-certificates#install-the-ca-on-members).
+First install the Local Controller CA on each station, so it trusts the controller: open the **Certificates** tab of the station, click **Install Certificate** and select **CSMS Root Certificate**. Then open the **Members** tab of the controller, select each station and click **Add Member**. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members#before-you-start).
 
 ![The Members tab with the stations that connect through the controller.](https://www.evtivity.com/screenshots/csms/local-controller-members.png)
 

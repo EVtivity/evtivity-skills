@@ -2,11 +2,11 @@ Generated from https://www.evtivity.com/docs/portal/station-watches. Do not edit
 
 # Station Watch
 
-Get notified when a busy or offline station has a free connector.
+Get notified when a busy station has a free connector.
 
 ## Overview
 
-Station Watch notifies you when a station frees up. When all of a station's connectors are in use, or the station is offline, you can watch it. As soon as a connector becomes available, EVtivity sends you a notification through your configured channels (email, SMS, or push). The Watching page is reached from the eye icon in the portal header, between the favorites star and the notification bell.
+Station Watch notifies you when a station frees up. When none of a station's connectors is available, you can watch it. As soon as a connector becomes available, EVtivity sends you a notification through your configured channels (email, SMS, or push). The Watching page is reached from the eye icon in the portal header, between the favorites star and the notification bell.
 
 ![Watching page](https://www.evtivity.com/screenshots/portal/station-watches.png)
 
@@ -16,7 +16,7 @@ To watch a station:
 
 1. Open the Station Detail page for any charging station.
 2. If no connector is currently available, a **Notify Me When Free** button appears above Report Issue.
-3. Tap **Notify Me When Free**. The button changes to **Remove From Watching** to confirm. Tap it again to stop watching.
+3. Tap **Notify Me When Free**. The button changes to **Remove from Watching**. Tap it and confirm to stop watching.
 
 The **Notify Me When Free** button is shown only when the station has no available connector. If a connector is already free, the button is hidden because there is nothing to wait for and you can start charging right away.
 
@@ -33,10 +33,10 @@ The eye icon in the portal header opens the Watching page and shows a count badg
 - **Station name** - the operator-assigned station identifier
 - **Site name** - the site where the station is located
 - **Address** - full street address of the site
-- **Availability** - how many connectors are currently available
+- **Availability** - how many EVSEs are currently available
 - **Status indicator** - a green dot when the station is online, a gray dot when offline
 
-Tap the trash icon on a card to stop watching that station.
+Tap the trash icon on a card and confirm to stop watching that station.
 
 ## Notes
 

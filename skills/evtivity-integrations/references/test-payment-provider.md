@@ -12,7 +12,7 @@ The `PAYMENTS_ALLOW_SIMULATED` environment variable of the API, OCPP server, and
 
 | Deployment | Setting | Default |
 |---|---|---|
-| Node process | `PAYMENTS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development`, `test`, or unset, otherwise `false` |
+| Node process | `PAYMENTS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` |
 | Docker Compose | `PAYMENTS_ALLOW_SIMULATED` | `true` |
 | Helm | `payments.allowSimulatedProvider` | `false` |
 | CDK | `payments.allowSimulatedProvider` | `false`. Refused in the `prod` environment. |
@@ -30,8 +30,8 @@ The test provider accepts only these card numbers. The outcome is fixed per card
 | `4242424242424242` | Approved (Visa) |
 | `4111111111111111` | Approved (Visa) |
 | `5555555555554444` | Approved (Mastercard) |
-| `4000000000000002` | Declined at authorization: card declined |
-| `4000000000009995` | Declined at authorization: insufficient funds |
+| `4000000000000002` | Declined when saved or charged: card declined |
+| `4000000000009995` | Declined when saved or charged: insufficient funds |
 | `4000000000000341` | Saves, then every charge is declined |
 | `4000002500003155` | Requires authentication: a challenge when the driver is present, declined off-session |
 | `4917610000000000` | Requires authentication (3DS2), same as above |

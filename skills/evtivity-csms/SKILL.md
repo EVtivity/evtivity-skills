@@ -13,11 +13,11 @@ metadata:
 
 Not for: Stripe, Adyen or payment webhooks (use evtivity-integrations), scripts and the route catalog (use evtivity-api), end-to-end procedures such as onboarding a station (use evtivity-guides), a broken stack (use evtivity-troubleshoot).
 
-Every dashboard action calls the REST API, so each workflow also works with curl. The references (website docs) are the source of truth. Do not guess.
+Every dashboard action calls the REST API, so each workflow also works with curl. The references (website docs) are the source of truth.
 
 ## Confirm before you act
 
-Ask the user before any destructive or customer-visible action, and say what it affects:
+Ask the user before any destructive or customer-visible action, with what it affects:
 
 - Deletes of any kind (sites, tokens, tariffs, pricing groups, CA certificates, partners, templates, API keys). A station delete blocks the station.
 - Deactivating a driver or token, rejecting or blocking a station, disabling a station.
@@ -32,11 +32,11 @@ Ask the user before any destructive or customer-visible action, and say what it 
 - Notification template, SMTP, Twilio or webhook changes that reach drivers.
 - Confirming AI insight actions. Turning on system AI, AI workers, the MCP server or MCP Allow Writes.
 
-Never print secrets (API keys, station passwords, SMTP or provider credentials) unless the user asks for that value.
+Never print secrets (API keys, passwords, credentials) unless the user asks.
 
 ## API basics
 
-Get an API key with the evtivity-api skill. The examples use:
+Get an API key with evtivity-api. The examples use:
 
 ```bash
 export EVTIVITY_API=http://localhost:7102     # API base URL
@@ -48,16 +48,16 @@ Path `{id}` values are internal ids from list responses (for a station, `id`, no
 
 ## Router
 
-Each row names the reference file for the page (page id `csms/<name>`).
+Each row names the reference files for the page.
 
 | Task | Reference | Dashboard page | Permission |
 |---|---|---|---|
-| Network overview, revenue, layout (Customize), worker and cron job charts | `references/dashboard.md` | Dashboard | `dashboard:read` |
-| Payment states, Dashboard finance cards, Finance Manager | `references/finance.md` | Dashboard (Finance) | `invoices:read`, all sites |
+| Network overview, revenue, layout (Customize), worker and cron job charts | `references/dashboard.md`, `references/dashboard-figures.md` | Dashboard | `dashboard:read` |
+| Payment states, Dashboard finance cards, Finance Manager | `references/finance.md`, `references/finance-manager.md` | Dashboard (Finance) | `invoices:read`, all sites |
 | Invoice list, Record Payment, Mark Paid, credit notes | `references/invoices.md` | Invoices | `invoices:read`, pay `payments:write`, credit `creditNotes:write` |
 | Record, assign, release, refund, reverse payments | `references/payments.md` | Payments | `payments:write`, assign also `invoices:read` |
-| Create and edit sites, rates, QR codes | `references/sites.md` | Sites > site | `sites:write` |
-| Register, approve, enable stations | `references/stations.md` | Stations > station | `stations:write` |
+| Create and edit sites, rates, QR codes | `references/sites.md`, `references/site-access.md`, `references/site-layout.md`, `references/site-layout-edit.md`, `references/site-layout-equipment.md`, `references/site-layout-live.md` | Sites > site | `sites:write` |
+| Register, approve, enable stations | `references/stations.md`, `references/station-status.md`, `references/station-units.md`, `references/station-qr-codes.md`, `references/station-tariff.md`, `references/ocpp-commands.md` | Stations > station | `stations:write` |
 | Station photos | `references/station-images.md` | Station > Images | `stations:write` |
 | SIM status, signal, Reset Network | `references/station-connectivity.md` | Station > Connectivity | `stations:read`, Confirm SIM all sites |
 | SIM records, CSV import, attach | `references/sims.md` | SIMs (`/sims`) | `sims:write`, import and attach all sites |
@@ -65,15 +65,15 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | OCPP 1.6 key reference | `references/station-configurations-ocpp16.md` | Station > Configurations | `stations:read` |
 | OCPP 2.1 variable reference | `references/station-configurations-ocpp21.md` | Station > Configurations | `stations:read` |
 | Firmware campaigns | `references/firmware-updates.md` | Settings > Firmware Campaign | `settings.firmware:write` |
-| Charging profile templates | `references/smart-charging.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
+| Charging profile templates | `references/smart-charging.md`, `references/smart-charging-schedules.md` | Settings > Smart Charging | `smartCharging:write` (tab: `settings.smartCharging:read`) |
 | How load management works | `references/load-management-how-it-works.md` | Site > Load Mgmt | `loadManagement:read` |
-| Panels, circuits, limit status | `references/load-management.md` | Site > Load Mgmt | `loadManagement:write` |
+| Panels, circuits, limit status | `references/load-management.md`, `references/load-management-setup.md`, `references/load-management-electrical.md`, `references/load-management-monitor.md`, `references/load-management-phases.md`, `references/load-management-tariffs.md`, `references/load-management-battery-solar.md` | Site > Load Mgmt | `loadManagement:write` |
 | Sharing, pausing and resuming charging | `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
 | Limit methods | `references/load-management-limit-methods.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, readiness | `references/route-aware-charging.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 | Charge without ID or payment | `references/free-vend.md` | Site > Free Vend | `sites:write` |
 | Local Controllers: when, switch | `references/local-controllers.md` | Settings > Integrations & Features > Station | `settings.system:write` |
-| Local Controller CA, signing, certificates | `references/local-controller-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
+| Local Controller CA, signing, certificates | `references/local-controller-certificates.md`, `references/local-controller-universal-certificates.md` | Settings > Station, controller > Details | `settings.system:write` all sites, sign `certificates:write` |
 | Register a controller, tabs, Clear Flag, password | `references/local-controller-register.md` | Local Controllers | `stations:write` (+ `certificates:write` with a CA) |
 | Members, Connect Through Local Controller, Connect Directly | `references/local-controller-members.md` | Controller > Members, Station | `stations:write`, `settings.stationConfig:write` |
 | Delegated panel, local power sharing | `references/local-controller-power-sharing.md` | Controller > Load Management | `loadManagement:write`, `stations:write` |
@@ -90,35 +90,35 @@ Each row names the reference file for the page (page id `csms/<name>`).
 | Terms, privacy and own legal documents, versions, driver answers | `references/legal-documents.md` | Settings > Legal Documents, Drivers > driver > Legal | `legalDocuments:write` |
 | RFID cards and app tokens | `references/tokens.md` | Tokens | `tokens:write`, link to a driver also `drivers:write` |
 | Charge by plugging in (vehicle id) | `references/autocharge.md` | Settings > Integrations & Features > Autocharge, Site > Details | `settings.integrations:write`, site `sites:write` |
-| Fleets and bulk reservations | `references/fleets.md` | Fleets > fleet | `fleets:write`, `reservations:write` |
-| Pricing groups, tariffs, holidays | `references/pricing.md` | Pricing | `pricing:write` |
+| Fleets and bulk reservations | `references/fleets.md`, `references/fleet-billing.md`, `references/fleet-invoices.md`, `references/fleet-limits.md`, `references/fleet-rfid-cards.md`, `references/fleet-users.md` | Fleets > fleet | `fleets:write`, `reservations:write` |
+| Pricing groups, tariffs, holidays | `references/pricing.md`, `references/tariff-restrictions.md` | Pricing | `pricing:write` |
 | Invoice templates, letterhead, preview, assignment | `references/invoice-templates.md` | Settings > Payment > Invoices > Invoice Templates | `settings.invoiceTemplates:write` |
 | Invoice and credit note number patterns | `references/invoice-numbering.md` | Invoice template > Invoice Numbering | `settings.invoiceTemplates:write` |
 | Line table columns, Description, custom column | `references/invoice-line-table.md` | Invoice template > Line Table Columns | `settings.invoiceTemplates:write` |
 | Per-country invoice rules, checklist, exemption note | `references/invoice-rules.md` | Invoice template, Settings > Company (country) | `settings.invoiceTemplates:write` |
 | E-invoices, fleet format, Peppol endpoint, reverse charge | `references/e-invoicing.md` | Fleets > fleet > Billing Profile, invoice page | `fleets:write`, download `invoices:read` |
-| Reservations and fees | `references/reservations.md` | Reservations | `reservations:write` |
+| Reservations and fees | `references/reservations.md`, `references/reservation-fees.md` | Reservations | `reservations:write` |
 | OCPI partners, locations, CDRs | `references/roaming.md` | Roaming | `roaming:write` |
 | Plug and Charge and Mutual TLS PKI | `references/certificates.md` | Certificates | `certificates:write` |
-| Notification templates and history | `references/notifications.md` | Notifications | `notifications:write` |
+| Notification templates and history | `references/notifications.md`, `references/notification-templates.md` | Notifications | `notifications:write` |
 | Financial, energy, sustainability reports, finance exports | `references/reports.md` | Reports | `reports:read`, generate `reports:write` |
 | NEVI uptime and excluded downtime | `references/nevi-compliance.md` | Reports | `reports:write` |
 | Driver support tickets | `references/support-cases.md` | Support Cases | `support:write` |
-| Operator users, roles, site access | `references/users.md` | Users | `users:write` |
+| Operator users, roles, site access | `references/users.md`, `references/user-permissions.md` | Users | `users:write` |
 | Own avatar, password, MFA, passkeys | `references/profile.md` | Profile | any user |
-| System configuration, API keys | `references/settings.md` | Settings > tab | `settings.<tab>:write` |
-| Request and worker logs | `references/access-logs.md` | Access Logs | `logs:read` |
+| System configuration, API keys | `references/settings.md`, `references/settings-company.md`, `references/settings-payments.md`, `references/settings-invoices.md`, `references/settings-notifications.md`, `references/settings-integrations.md`, `references/settings-security.md`, `references/settings-storage.md`, `references/settings-system.md`, `references/settings-ai.md` | Settings > tab | `settings.<tab>:write` |
+| Request and worker logs | `references/access-logs.md`, `references/audit-logs.md` | Access Logs | `logs:read` |
 | OCTT conformance runs | `references/conformance-testing.md` | Settings > Conformance | `conformance:write` |
 | Ask AI, Explain a record | `references/ai-assistant.md` | AI button, Explain | `aiAssistant:write` |
-| Automatic insights, scope, insight actions | `references/ai-insights.md` | AI Insights | `aiInsights:write` |
+| Automatic insights, scope, insight actions | `references/ai-insights.md`, `references/ai-insight-actions.md` | AI Insights | `aiInsights:write` |
 | Background AI workers | `references/ai-workers.md` | Settings > AI | `settings.ai:write` |
 | AI tokens and budgets | `references/ai-usage.md` | Settings > AI > Usage | `aiUsage:read` |
 
-Default roles: admin has all permissions, operator has operational read and write without settings or `users:write`, viewer is read only, fleet_manager is a fleet user, finance_manager holds only invoices, credit notes, payments, reports and a few reads, always all sites (`references/users.md`). `references/settings.md` is long: grep it for the tab or setting key.
+Default roles: admin has all permissions, operator has operational read and write without settings or `users:write`, viewer is read only, fleet_manager is a fleet user, finance_manager holds only invoices, credit notes, payments, reports and a few reads, always all sites (`references/users.md`).
 
 ## Core workflows
 
-### Create a site and a station (`references/sites.md`, `references/stations.md`)
+### Create a site and a station
 
 1. Sites > Create Site. Enter name and address, optionally coordinates, contact info and hours.
 2. On the site: set the carbon region (CO2 tracking), the Electricity Rates periods (cost and profit), and the Pricing tab.
@@ -133,7 +133,7 @@ curl -s "$EVTIVITY_API/v1/stations" "${auth[@]}" \
 
 Confirm: the station list shows the station online after the charger connects. On OCPP 1.6, each connector is EVSE N with connector N (`CONNECTOR_ID_MISMATCH` otherwise). Set a max power on every connector, else load management cannot cap it (**Max power unknown**).
 
-### Approve, connectors and availability (`references/stations.md`)
+### Approve, connectors and availability
 
 - New stations start `pending`: they connect but cannot charge. When **Require approval for new stations** is off (Settings > Integrations & Features > OCPP), stations are auto-accepted.
 - **Approve** sets `accepted`. **Reject** sets `blocked` and drops the connection. **Unblock** returns it to `pending`. Delete never removes a station: it blocks it and keeps history.
@@ -149,7 +149,7 @@ curl -s -X POST "$EVTIVITY_API/v1/stations/<id>/approve" "${auth[@]}"
 
 Confirm: `onboardingStatus` is `accepted` in `GET /v1/stations/<id>`.
 
-### Drivers, tokens and fleets (`references/drivers.md`, `references/tokens.md`, `references/fleets.md`, `references/local-auth-list.md`)
+### Drivers, tokens and fleets
 
 - Drivers > Create Driver (name, email, phone, language). Emails are unique, case-insensitive (`409 DUPLICATE_EMAIL`).
 - **Invite to Driver Portal** sends a one-time link valid for 7 days (`POST /v1/drivers/<id>/portal-invite`). `GET /v1/drivers/<id>` shows `portalAccess.status`.
@@ -159,7 +159,7 @@ Confirm: `onboardingStatus` is `accepted` in `GET /v1/stations/<id>`.
 - Fleets > Create Fleet, then add drivers and a pricing group. A driver in several fleets gets the oldest membership's pricing. Bulk Reservations reserve one connector per station. Failed slots do not roll back the rest.
 - Local auth list: add and remove tokens (database only), then push. Every push sends the full list. Deactivated tokens go as `Blocked`.
 
-### Pricing groups and tariffs (`references/pricing.md`)
+### Pricing groups and tariffs
 
 1. Pricing > Create Pricing Group. Mark one group as default.
 2. Create Tariff: per kWh, per minute, per session, idle fee per minute, reservation fee per minute, tax rate.
@@ -175,29 +175,23 @@ Rules that trip agents:
 
 Confirm: the group Schedule tab, and the station Pricing tab or `GET /v1/stations/<id>/active-tariff`.
 
-### Smart charging and load management (`references/smart-charging.md`, `references/load-management-how-it-works.md`, `references/load-management.md`, `references/load-management-sharing.md`, `references/load-management-limit-methods.md`)
+### Smart charging and load management
 
 - Smart charging: Settings > Smart Charging > Create. Pick a purpose, Absolute or Recurring, stack level, periods and a target filter. Check **Matching Stations**, then **Push to Stations**.
 - Load management: Site > Load Mgmt. Add panels and circuits, assign stations to circuits, add unmanaged loads. Toggle **Enable Load Management**, pick Equal Share or Priority Based (1 to 10, default 5). Stations without a circuit are not managed.
 
 Confirm: push history per station (Accepted, Rejected, Failed), the Load Mgmt power bar and allocation history, Station > Charging Profiles > View Composite Schedule.
 
-### Users and settings (`references/users.md`, `references/settings.md`)
+### Users and settings
 
 - Users > Create User: first and last name, email, mobile, role. The user gets an invitation email to set a password. Role defaults are copied, then edit on the Permissions tab.
 - New users see nothing until you grant **All sites** or specific sites under Site Access. Drivers, tokens, fleets, pricing, settings and roaming are not filtered by site access.
 - Settings tab permissions: Company Info, Marketing, Content, Sustainability `settings.system`; Notification `settings.notification`; Payment `settings.payment` (provider actions also `payments:write`); Integrations & Features `settings.integrations`; Security `settings.security`; API Keys `settings.apiKeys`.
-- Changing the company currency does not relabel past records. API keys show the token once. Revoking is permanent.
-
-### Invoices and payments (`references/finance.md`, `references/invoices.md`, `references/payments.md`)
-
-- An issued invoice never changes: correct it with **Issue Credit Note** (full credit only), which releases its payments.
-- Money moves only through recorded payments. An overpayment leaves money to assign; release an allocation to move money between invoices, record a refund for money paid back outside EVtivity, reverse a payment entered by mistake. Changes are permanent and audited: confirm amounts with the user first.
-- Every ledger write takes a `requestId` (UUID): reuse the same id when you retry, so the money is recorded once. Payments of method `provider` (card captures) are refused by hand with `PROVIDER_PAYMENT_LOCKED`.
+- API keys show the token once. Revoking is permanent.
 
 ### Other pages (`references/more-workflows.md`)
 
-Maintenance windows, reservations, Local Controllers, notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read that file, then the page reference from the Router.
+Invoices and payments, maintenance windows, reservations, Local Controllers, notifications and display messages, roaming, Plug and Charge, reports and NEVI, firmware campaigns, configuration templates, free vend, sessions and refunds (Bill session), access logs, support cases, AI, conformance testing and SIMs: read that file, then the page reference from the Router.
 
 ## References
 

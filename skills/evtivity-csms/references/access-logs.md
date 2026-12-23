@@ -12,9 +12,11 @@ The Access Logs page captures every authenticated request and background job run
 
 ## Tabs
 
-- **CSMS**: operator dashboard requests authenticated with a session cookie.
-- **Portal**: driver portal requests authenticated with a driver session cookie.
-- **API**: all `/v1/*` requests, including both session-authenticated and API-key-authenticated calls. Use the **Method** and **Status** filters to narrow results. **Status** picks a class of HTTP status: **All Statuses**, `2xx`, `3xx`, `4xx` or `5xx`.
+Open **Logs** in the sidebar.
+
+- **CSMS Log**: operator dashboard requests authenticated with a session cookie.
+- **Portal Log**: driver portal requests authenticated with a driver session cookie.
+- **API Log**: all `/v1/*` requests, including both session-authenticated and API-key-authenticated calls. Use the **Method** and **Status** filters to narrow results. **Status** picks a class of HTTP status: **All Statuses**, `2xx`, `3xx`, `4xx` or `5xx`.
 - **Workers**: background job runs from the BullMQ worker. Filter by **Queue** (`cron-jobs`, `load-management`, `guest-session-events`) or **Status** (`started`, `completed`, `failed`).
 
 Each filter applies to the whole log, not only the page you see: the list, its pages and its total count show only the matching entries. A filter change opens page 1. The filters stay in the page URL, so a reload or a shared link keeps them. Switching to another tab clears them.

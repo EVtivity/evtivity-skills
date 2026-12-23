@@ -32,9 +32,9 @@ The site name appears as the page heading with the full street address displayed
 
 Shown when the operator has set hours in the site settings. This is a free-form text field, so the format varies by operator (for example, "Mon-Fri 6am-10pm" or "24/7").
 
-### Charger Count
+### Stations
 
-Displays the total number of chargers at the location and how many are currently available. This gives a quick read on whether the site has open connectors.
+Lists the stations at the location. Each row shows how many EVSEs are available, for example "2 available".
 
 A station the operator divided into units (separate charger boxes of one station) counts one charger per unit, and each unit is listed with the unit name as its title and the station ID under it.
 
@@ -69,6 +69,6 @@ Displayed in a card at the bottom of the page when the operator has marked the s
 
 ## Notes
 
-- All data on this page is set by the operator in the CSMS site settings.
+- The operator sets the site details in the CSMS. Availability is live, and popular times come from the sessions of the past 4 weeks.
 - The page loads without authentication, so guest drivers can view location details before deciding to charge.
 - If the site has no images, hours, or coordinates configured, those sections are hidden rather than showing empty placeholders.

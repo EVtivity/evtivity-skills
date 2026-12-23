@@ -12,7 +12,7 @@ OCPP 1.6 test cases use numeric IDs such as `TC_003_CSMS`. A suffix such as `_1`
 
 Results as of 2026-10-20.
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed |
 |---|---|---|
@@ -25,7 +25,7 @@ Results as of 2026-10-20.
 | Security | 15 | 15 |
 | **Total** | **77** | **77** |
 
-## Test cases
+## Test Cases
 
 ### Core
 

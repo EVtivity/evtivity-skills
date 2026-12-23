@@ -24,7 +24,7 @@ Opening the tab fetches nothing: it shows what was stored by the last **Refresh*
 | **Reset Network**, **Detach SIM**, **Read Device Model**, editing the ICCID | `stations:write` and access to the station's site |
 | **View SIM** | `sims:read`, and a confirmed attachment or access to every site |
 
-## SIM attachment
+## SIM Attachment
 
 The CSMS keeps one record per SIM card on the [SIMs](https://www.evtivity.com/docs/csms/sims) page. The tab shows the SIM attached to the station. A SIM is attached to one station at a time, and a station has one SIM at a time.
 
@@ -60,11 +60,11 @@ While a confirmed attachment is open, the station uses the **Cellular** data pla
 
 When the station's SIM is attached to another station or is inactive, the tab says so and shows no SIM data.
 
-### SIM history
+### SIM History
 
 The **SIM History** card lists the station's SIMs, newest first: the SIM (ICCID shortened to its first 6 and last 4 digits), when it was attached and detached, why it was detached and where the attachment came from. An unconfirmed attachment shows **Unconfirmed**. When the station booted with another SIM, a **SIM Changed** notice above the **Connectivity** card names the old and the new SIM. A user with access to some sites only sees the attachments from the station's time at their sites.
 
-### Data from earlier attachments
+### Data from Earlier Attachments
 
 The tab shows the SIM's status, sessions, alerts and fetched days only from the last time an attachment of the SIM ended: detached, replaced, moved, deactivated, or ended because the station reported another ICCID. So a SIM that comes from another station shows none of its time there. A SIM never attached elsewhere shows everything stored for it, also the days the first **Refresh** fetched before **Confirm SIM**. The SIM page shows the full history to users with access to every site.
 
@@ -106,7 +106,7 @@ While **Read Signal from Stations** is on, the card shows what the station's mod
 
 An OCPP 2.0.1 or 2.1 station that has not reported its modem yet shows **Read Device Model**. It asks the station for its full device model (`GetBaseReport`). Click **Refresh** a minute later. For an OCPP 1.6 station the card lists the configuration keys named in the settings as the station reported them.
 
-### Signal grade
+### Signal Grade
 
 The grade is **Good** at or above the good threshold (default -65 dBm), **Fair** at or above the fair threshold (default -85 dBm) and **Poor** below. These are RSSI thresholds. OCPP does not say which measure a modem reports, so an LTE modem that reports RSRP reads 20 to 30 dB lower and grades lower than its link. The info icon next to the grade says the same.
 
@@ -126,7 +126,7 @@ Events are grouped by day under a date heading, in the time zone of the station'
 
 The note above the timeline says when SIM data was last fetched and that the provider reports a data session only after it closes (Hologram: up to 6 hours later, 1NCE: about 1 hour later).
 
-### Data coverage
+### Data Coverage
 
 A strip of days shows what is stored for each day:
 
@@ -141,7 +141,7 @@ A strip of days shows what is stored for each day:
 
 Click a **Not Fetched** or **Partly Fetched** day to open the custom range for it. Runs of days that were not fetched show as one timeline row with **Fetch**.
 
-### Likely cause of a disconnect
+### Likely Cause of a Disconnect
 
 Each **Disconnected** row shows a likely cause, worked out from stored data when the timeline is read. A disconnect never calls the provider.
 
@@ -165,6 +165,6 @@ Each **Disconnected** row shows a likely cause, worked out from stored data when
 - For a 1NCE SIM, 1NCE queues the reset and the tab shows **Network reset queued, it runs within a few minutes.** A reset 1NCE refuses shows an error.
 - The station **History** tab records each reset (command `SimNetworkReset`) with its outcome.
 
-## Error codes
+## Error Codes
 
 The SIM routes answer with the `SIM_*` and `STATION_HAS_SIM` codes listed under [Sites & Stations](https://www.evtivity.com/api-reference/error-codes#sites-stations) in the error code reference.

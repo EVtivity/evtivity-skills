@@ -13,7 +13,7 @@ Authenticated drivers can start charging sessions by scanning a QR code at a sta
 Every charging station has a QR code that links to the Portal.
 
 1. Scan the QR code with your phone camera. The URL format is `/charge/:stationId/:evseId` (specific connector) or `/charge/:stationId` (station level).
-2. If you are logged in, the Portal redirects you to the authenticated charging page at `/start/:stationId`. If a specific connector was in the QR code, the page shows only that connector, preselected. Tap **Show All Ports** to see the others. The mobile app does the same.
+2. If you are logged in, the Portal redirects you to the authenticated charging page at `/start/:stationId`. If a specific connector was in the QR code, the page shows only that connector, preselected. Tap **Show All 4 Ports** (with the number of ports of the station) to see the others. The mobile app does the same.
 3. If you are not logged in, you see the guest landing page. Tap **Sign In** to log in and continue with authenticated charging, or charge as a guest (see [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging)).
 
 ## Search for a Station
@@ -23,11 +23,13 @@ Every charging station has a QR code that links to the Portal.
 3. Use the search bar to find stations by name, ID, or address.
 4. Tap a station to open the station detail page.
 
+When the operator has roaming turned on, choose **Our Network** or **Partner Networks** above the results.
+
 ![Station search](https://www.evtivity.com/screenshots/portal/charger-search.png)
 
 If location access is denied, a banner prompts you to enable location services. You can still search by name or address.
 
-Nearby station results are cached in localStorage for 24 hours.
+The Portal remembers your rounded location for 24 hours in the browser, not the results.
 
 When the operator has divided a station into units (separate charger boxes of one station), each unit is its own result, with the unit name as its title and the station ID under it. Tap a unit to open the station detail page for that unit.
 
@@ -37,7 +39,7 @@ When the operator has divided a station into units (separate charger boxes of on
 
 The station detail page at `/start/:stationId` shows everything you need to start a session.
 
-For a unit, the page opens at `/start/:stationId?unit=<unit id>`. It shows the unit name at the top with the station ID below it, and the EVSE grid shows only the connectors of that unit. The favorites star and **Notify me when free** apply to that unit. A QR code of a connector opens the page with that connector's unit named at the top. Starting, the session and billing stay with the station and its connector, as at any other station.
+For a unit, the page opens at `/start/:stationId?unit=<unit id>`. It shows the unit name at the top with the station ID below it, and the EVSE grid shows only the connectors of that unit. The favorites star and **Notify Me When Free** apply to that unit. A QR code of a connector opens the page with that connector's unit named at the top. Starting, the session and billing stay with the station and its connector, as at any other station.
 
 ![Station detail page of a unit](https://www.evtivity.com/screenshots/portal/portal-charger-unit.png)
 
@@ -47,7 +49,7 @@ For a unit, the page opens at `/start/:stationId?unit=<unit id>`. It shows the u
 - **Online/offline status** - indicator showing whether the station is communicating with the CSMS
 - **Address** - tap to view the [Location Detail](https://www.evtivity.com/docs/portal/location-detail) page with map and popular times
 - **Site contact information** - shown when the operator marks the contact as public
-- **Favorites star** - tap to add or remove the station from your [Favorites](https://www.evtivity.com/docs/portal/favorites)
+- **Favorites star** - shows whether the station is in your [Favorites](https://www.evtivity.com/docs/portal/favorites). Tap **Add to Favorites** or **Remove from Favorites** to change it
 - **Report Issue** - link to create a support case about this station, shown while the operator has Support turned on
 
 ### Pricing
@@ -56,7 +58,7 @@ The pricing section displays the resolved tariff for your account. This is the p
 
 Prices are shown excluding or including tax, depending on your **Show prices** choice in [Account settings](https://www.evtivity.com/docs/portal/account) or, until you choose, the operator default. When the tariff has tax, a note below the price says which one you see, for example "Prices include 19% tax" or "Prices exclude 19% tax, which is added to the amount charged". Prices show 2 to 4 decimals, so a price such as 0.357 per kWh is not rounded. The pricing section appears once the Portal knows which display applies.
 
-When the resolved tariff has time-of-day or other restrictions, a one-line summary appears below the rate, for example "Mon, Tue, Wed 09:00-17:00" or "Holiday rate". For a time or day restriction, the summary names the timezone of the time window, for example "Times in Europe/Berlin". If the site is in free vend mode, the section shows a **Free charging** badge instead of a rate.
+When the resolved tariff has time-of-day or other restrictions, a one-line summary appears below the rate, for example "Mon, Tue, Wed 09:00-17:00" or "Holiday rate". For a time or day restriction, the summary names the timezone of the time window, for example "Times in Europe/Berlin". If the site is in free vend mode, the section shows **Free charging at this site** instead of a rate.
 
 When the price can change during the session, a note says so: "The price can change during the session (time of day, day or energy charged)." This happens when the operator bills each tariff change separately and the station has tariffs for other times or amounts of energy.
 
@@ -79,11 +81,13 @@ The EVSE grid shows every port (EVSE) at the station. Each tile displays:
 | Status       | Color  | Meaning                                    |
 |--------------|--------|--------------------------------------------|
 | Available    | Green  | Ready for use, no cable detected           |
-| Occupied     | Blue   | Active charging session in progress        |
+| Charging | Blue | Active charging session in progress |
+| Occupied | Blue | In use, or a cable is plugged in |
+| Finishing | Violet | Session ended, cable still connected |
 | Preparing    | Cyan   | Cable connected, waiting for authorization |
 | EV Connected | Cyan   | Cable connected to the vehicle             |
 | Reserved     | Orange | Held by a reservation until the time shown |
-| Suspended    | Yellow | Session paused by vehicle or station       |
+| Suspended EV, Suspended EVSE | Yellow | Session paused by the vehicle or the station |
 | Faulted      | Red    | Hardware or communication error            |
 | Unavailable  | Red    | Taken out of service by operator           |
 
@@ -94,9 +98,9 @@ When the whole station is unavailable, the page shows "This station is unavailab
 ## Select a Connector
 
 1. On the station detail page, tap an available connector tile.
-2. Only connectors with a startable status (available, occupied, preparing, or ev_connected) can be selected. A connector you reserved can also be selected. A connector reserved by another driver cannot. No connector can be selected while the station is unavailable.
+2. Only connectors with a startable status (available, occupied, preparing, ev_connected, or finishing) can be selected. A connector you reserved can also be selected. A connector reserved by another driver cannot. No connector can be selected while the station is unavailable.
 3. The selected connector is highlighted with a border.
-4. After a QR scan, only the scanned connector is shown. Tap **Show All Ports** to pick another one.
+4. After a QR scan, only the scanned connector is shown. Tap **Show All 4 Ports** (with the number of ports of the station) to pick another one.
 
 ## Pre-Start Status Check
 
@@ -113,7 +117,7 @@ On an OCPP 2.1 station, you can also start from the Portal when your cable is al
 ## Select a Payment Method
 
 1. After selecting a connector, your default payment method is shown.
-2. To use a different card, tap the payment method selector dropdown and choose from your saved cards.
+2. To use a different card, select it in the list of your saved cards.
 3. If you have no payment method on file and the tariff is not free, you must add one before starting. See [Payment Methods](https://www.evtivity.com/docs/portal/payment-methods). You also need one when the current tariff is free but a paid tariff can apply later in the session.
 
 ### Charge on Account
@@ -125,7 +129,7 @@ If your fleet bills your sessions on account, the station page shows **Billed to
 ## Start Charging
 
 1. Tap **Start Charging**.
-2. The Portal sends a `RequestStartTransaction` command to the station.
+2. The Portal sends a `RequestStartTransaction` / `RemoteStartTransaction` (OCPP 1.6) command to the station.
 3. The session detail page opens automatically.
 
 ### Start on Your Reservation
@@ -135,6 +139,8 @@ When you hold a reservation on the station, start as usual on the reserved conne
 ## Reserve a Connector
 
 When the operator has turned on reservations, you can hold a connector before you arrive.
+
+You need a default payment method to reserve, because a no-show or cancellation fee can apply. See [Payment Methods](https://www.evtivity.com/docs/portal/payment-methods).
 
 1. Tap the **Reserve** tab, then **New reservation**.
 2. Search for the station and select it.
@@ -156,7 +162,7 @@ After starting, the Portal shows the session detail page with live charging data
 
 The session detail page updates via polling to show the latest data from the station. The polling interval is a few seconds during active charging.
 
-When the session completes (either by tapping Stop or when the vehicle stops drawing power), the page shows the final session summary with total energy, duration, and cost.
+When the session completes (when you stop it or the station ends it), the page shows the final session summary with total energy, duration, and cost. You can have one active session at a time.
 
 When the station refuses the stop, the page shows "The station rejected the stop request. The session is still charging." When the station is offline, the page reports that too, and the session keeps running until the station ends it.
 

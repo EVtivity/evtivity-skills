@@ -33,11 +33,19 @@ Select **Missing** in the electricity cost filter to list the billed sessions th
 | completed | Secondary (gray) | Session finished normally |
 | failed | Destructive (red) | Session ended with an error |
 | faulted | Destructive (red) | Session ended by a failure the system detected during charging |
-| pending | Warning (yellow) | Session awaiting confirmation |
+| invalid | - | Session record marked as not valid |
+
+## Session Lifecycle
+
+Sessions follow the OCPP `TransactionEvent` flow:
+
+1. **Started** - The station sends a `TransactionEvent` with `eventType: Started`. The CSMS creates the session record.
+2. **Updated** - Periodic `TransactionEvent` messages with `eventType: Updated` deliver meter values (energy, power, SoC). The CSMS updates the session in real time.
+3. **Ended** - A final `TransactionEvent` with `eventType: Ended` closes the session. The CSMS calculates the final cost and marks the session complete.
 
 ## Session Detail
 
-Click any session to view its full detail page. While the session is active and its station is online, users with the `stations:write` permission see a **Stop Session** button. It asks the station to stop the transaction after the **Stop This Session?** confirmation, and the driver is billed for the energy delivered so far. A stop sent to an offline station waits until the station reconnects, and the CSMS says the station is offline. While the station is offline, users with the `sessions:write` permission see an **End Session** button instead. After the **End This Session Without the Station?** confirmation, the CSMS closes the session without the station and bills it at its last metered energy. A stop or end message the station sends after it reconnects does not reopen or bill the session again. The detail page has three tabs. Users with the `audit:read` permission also see a **History** tab that lists the audited changes to the session, such as a billing by an operator. Users with the `aiInsights:read` permission see an **AI Insights** tab while AI Insights are on.
+Click any session to view its full detail page. While the session is active and its station is online, users with `stations:write` and `sessions:write` see a **Stop Session** button. It asks the station to stop the transaction after the **Stop This Session?** confirmation, and the driver is billed for the energy delivered so far. A stop sent to an offline station waits until the station reconnects, and the CSMS says the station is offline. While the station is offline, users with the `sessions:write` permission see an **End Session** button instead. After the **End This Session Without the Station?** confirmation, the CSMS closes the session without the station and bills it at its last metered energy. A stop or end message the station sends after it reconnects does not reopen or bill the session again. The detail page has three tabs, and a guest session also has a **Guest Session** tab. Users with the `audit:read` permission also see a **History** tab that lists the audited changes to the session, such as a billing by an operator. Users with the `aiInsights:read` permission see an **AI Insights** tab while AI Insights are on.
 
 ![Session detail](https://www.evtivity.com/screenshots/csms/session-detail.png)
 
@@ -47,11 +55,11 @@ Click any session to view its full detail page. While the session is active and 
 
 ### Details
 
-The overview of the session including its charging point on one line in the **Station** row (site, station, unit, EVSE and connector type, linked to the station), driver, start/end times, energy delivered, duration, idle time, cost, and CO₂ avoided (when the site has a carbon region configured).
+The overview of the session including its charging point on one line in the **Station** row (site, station, unit, EVSE and connector type, linked to the station), driver, start/end times, energy delivered, duration, when idling started, cost, and CO₂ avoided (when the site has a carbon region configured).
 
 Faulted and failed sessions show their final cost.
 
-Contains a transaction events timeline showing OCPP events (Started, Updated, Ended) with trigger reasons and charging state (OCPP 2.1).
+Contains a transaction events timeline showing OCPP events (Started, Updated, Ended) with trigger reasons.
 
 The cost includes tax. With the default tax calculation method (net), the calculator adds these net components and then the tariff tax rate. With the gross method, each component is the gross price times the quantity, and the tax is taken out. Each session stores its net amount and tax with its cost.
 
@@ -63,7 +71,7 @@ The cost includes tax. With the default tax calculation method (net), the calcul
 
 When split billing is enabled and the tariff changed during the session, each tariff segment is costed and taxed at its own rate. The driver's invoice lists the net amount and tax per rate. See [Drivers](https://www.evtivity.com/docs/csms/drivers).
 
-#### Station cost (OCPP 2.1)
+#### Station Cost (OCPP 2.1)
 
 An OCPP 2.1 station that calculates the cost locally reports the tariff ID it applies and its own cost. The CSMS stores both with the session. When the session ends, it stores the difference between the station's total and the bill: the station's amount including tax against the final cost, or its amount excluding tax against the net amount when the station sends no amount including tax. A difference above 2 cents or 1% of the bill, whichever is larger, is logged as a warning. The driver is charged the bill, not the station's cost.
 
@@ -96,6 +104,24 @@ See [Adyen captures and refunds](https://www.evtivity.com/docs/integrations/adye
 ### AI Insights
 
 Lists the [automatic insights](https://www.evtivity.com/docs/csms/ai-insights#ai-insights-tab) about the session, newest first, such as a failed session or a stuck session with a suggested stop. Click a row to open the insight. The light bulb button above the assistant button opens this tab and pulses while an insight is open or its action waits for a decision.
+
+## Cost Calculation
+
+Each session is billed against a tariff with these components:
+
+| Component | Description |
+|---|---|
+| `sessionFee` | Flat fee charged once per session |
+| `pricePerKwh` | Energy cost per kilowatt-hour |
+| `pricePerMinute` | Time cost per minute of the session, charging or idle |
+| `idleFeePricePerMinute` | Fee per minute while idle (after grace period) |
+| `taxRate` | Tax rate as a decimal fraction (`0.19` for 19%). Tariff prices exclude or include tax, as the company tax calculation method sets. |
+
+### Split Billing
+
+Split billing is on by default. When a tariff changes mid-session (e.g., time-of-use pricing), the CSMS tracks costs per segment. A cron job runs every minute to check for tariff transitions and close the current billing segment.
+
+Each segment is taxed at its own tariff tax rate. The driver's invoice shows the net amount and tax per rate, and the total matches the amount charged.
 
 ## Sessions Lost When a Station Reboots
 
@@ -163,7 +189,11 @@ Idle time is billed only while the EV pauses charging itself (SuspendedEV). A pa
 
 Any other charging state or status (Charging, SuspendedEVSE, Faulted, Finishing) ends an idle period, and so does the end of the session.
 
-Higher-priority signals are never overwritten by lower-priority ones. The idle grace period (Settings > Idling) makes the first idle minutes of the session free, across all of its idle periods and wherever its tariff segments split. The grace period is applied during cost calculation, not during detection.
+Higher-priority signals are never overwritten by lower-priority ones. The idle grace period (Settings > Integrations & Features > Idling) makes the first idle minutes of the session free, across all of its idle periods and wherever its tariff segments split. The grace period is applied during cost calculation, not during detection.
+
+## Real-Time Updates
+
+The CSMS streams session updates to the frontend via Server-Sent Events (SSE). When a `TransactionEvent` arrives from a station, the update propagates to every connected browser session viewing that station or session. No polling required.
 
 ## Reporting an Issue
 

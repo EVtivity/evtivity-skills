@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/evses-and-connectors. Do not edit.
+Generated from https://www.evtivity.com/docs/basics/evses-and-connectors. Do not edit.
 
 # EVSEs and Connectors
 
@@ -54,7 +54,7 @@ The charger has one outlet with two connector types. In OCPP 2.x it reports one 
 
 ### Master and Extender Site
 
-A master charger and its extenders report as one station with many EVSEs. See [Charging Site Connection Setups](https://www.evtivity.com/docs/guides/charging-site-connection-setups) for how this compares with other setups, and [Units](https://www.evtivity.com/docs/csms/stations#units) for how EVtivity shows each physical charger.
+A master charger and its extenders report as one station with many EVSEs. See [Charging Site Connection Setups](https://www.evtivity.com/docs/basics/charging-site-connection-setups) for how this compares with other setups, and [Units](https://www.evtivity.com/docs/csms/station-units) for how EVtivity shows each physical charger.
 
 ![A master and three extenders form 1 station with EVSE 1 to 8, one connector each.](https://www.evtivity.com/images/docs-evse-example-c.png)
 
@@ -70,5 +70,5 @@ A master charger and its extenders report as one station with many EVSEs. See [C
 - **EVSE & Connectors tab:** one card per EVSE, with its connectors inside. See [EVSE & Connectors](https://www.evtivity.com/docs/csms/stations#evse--connectors) and [OCPP 1.6 stations](https://www.evtivity.com/docs/csms/stations#ocpp-16-stations).
 - **Driver portal:** the station page shows one tile per EVSE with the connector types of that EVSE. The driver picks an EVSE, and the charge starts on that station and EVSE number. See [EVSE Grid](https://www.evtivity.com/docs/portal/charging#evse-grid).
 - **2D site layout:** each station card shows the connector pictograms grouped by EVSE.
-- **3D site layout:** a charger with two or more EVSEs shows a number plate per EVSE, and a charger with a light per port shows each port in its own EVSE's state. A car stands at each EVSE with a connector plugged in. A charger model draws at most two EVSEs: one connector each for AC, up to two each for DC. See [Layout](https://www.evtivity.com/docs/csms/sites#layout).
-- **Station units:** for a master and extender station, units group the EVSEs by physical charger, so each charger shows on its own in the portal, the app and the site layout. See [Units](https://www.evtivity.com/docs/csms/stations#units).
+- **3D site layout:** a charger with two or more EVSEs shows a number plate per EVSE, and a charger with a light per port shows each port in its own EVSE's state. A car stands at each EVSE with a connector plugged in. A charger model draws at most two EVSEs: one connector each for AC, up to two each for DC. See [Layout](https://www.evtivity.com/docs/csms/site-layout).
+- **Station units:** for a master and extender station, units group the EVSEs by physical charger, so each charger shows on its own in the portal, the app and the site layout. See [Units](https://www.evtivity.com/docs/csms/station-units).

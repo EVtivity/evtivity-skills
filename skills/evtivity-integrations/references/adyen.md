@@ -59,7 +59,7 @@ Open Settings > Payment > Adyen and fill in the fields:
 
 The secret fields never show the stored value, to any user. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save. Click **Save**, then **Test connection**. The test calls Adyen Checkout with your API key and lists the roles of the credential. A warning appears when the webhook role is missing.
 
-Set the company country too. Adyen's card form does not start without a country, so open **Settings > Company Info** and enter **Country** as a two-letter ISO code (`company.country`), for example `NL` or `US`. Without it, adding a card in the portal shows "Card setup failed", and the guest charger page offers only **Sign In** and **Register**.
+Set the company country too. Adyen's card form does not start without a country, so open **Settings > Company Info** and select the **Country** (`company.country`, stored as a two-letter ISO code). Without it, adding a card in the portal shows "Card setup failed", and the guest charger page offers only **Sign In** and **Register**.
 
 Enter the plain values in the dashboard. On Helm, you can pass the secrets as `appSettings.sensitive.adyenApiKey`, `adyenHmacKey`, `adyenHmacKeyPrevious`, and `adyenWebhookPassword`. On AWS (CDK), enter the secrets in the dashboard. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart) and [AWS](https://www.evtivity.com/docs/deployment/aws).
 
@@ -87,7 +87,7 @@ The URL must be public HTTPS with a host name that resolves on the internet. Ady
 
 The webhook is switched on only after the credentials are stored, so no event arrives that EVtivity cannot verify.
 
-EVtivity manages only the webhook at the URL you enter (same host and path). If a webhook already exists at that URL, EVtivity asks before it replaces it. Replacing updates the same webhook in place, and leaves it switched on, with a new username, password, and HMAC key. The previous HMAC key stays accepted (`adyen.hmacKeyPreviousEnc`), so events Adyen signed before the change still verify. An event that arrives during the change and fails the credential check is retried by Adyen. Several EVtivity deployments can share one merchant account: the EVtivity webhooks of another deployment, at another URL, are listed under **Other EVtivity deployments** and are never changed. If your deployment moves to a new URL, delete its old webhook in the Customer Area.
+EVtivity manages only the webhook at the URL you enter (same host and path). If a webhook already exists at that URL, EVtivity asks before it replaces it. Replacing updates the same webhook in place, and leaves it switched on, with a new username, password, and HMAC key. The previous HMAC key stays accepted (`adyen.hmacKeyPreviousEnc`), so events Adyen signed before the change still verify. An event that arrives during the change and fails the credential check is retried by Adyen. Several EVtivity deployments can share one merchant account: the EVtivity webhooks of another deployment, at another URL, are listed under **Other EVtivity Deployments** and are never changed. If your deployment moves to a new URL, delete its old webhook in the Customer Area.
 
 | Answer | Cause | Fix |
 |---|---|---|
@@ -126,6 +126,7 @@ Every request must carry the Basic auth username and password, and every event i
 | 200 `[accepted]` | Every event verified. Each event is processed once, and a repeated delivery is acknowledged and skipped. |
 | 401 `WEBHOOK_SIGNATURE_MISSING` or `WEBHOOK_AUTH_INVALID` | Basic auth credentials missing or wrong |
 | 400 `WEBHOOK_SIGNATURE_INVALID` | An event has a wrong HMAC signature, or the merchant account or live flag does not match |
+| 400 `WEBHOOK_SIGNATURE_MISSING` | An event has no HMAC signature |
 | 500 `WEBHOOK_NOT_CONFIGURED` | No HMAC key, username, or password stored. Adyen retries later. |
 
 Adyen retries failed deliveries for up to 30 days. Adyen publishes no IP ranges and advises against IP allowlists, so do not restrict the endpoint by address. On AWS (CDK), the WAF exempts exactly this path from the country rule and gives it its own rate limit.
@@ -160,7 +161,7 @@ Adyen cannot reach `localhost`. Expose the local API through a public HTTPS tunn
 2. Copy the `https://<random>.trycloudflare.com` address it prints.
 3. In Settings > Payment > Adyen, set the **Webhook URL** to `https://<random>.trycloudflare.com/v1/webhooks/payments/adyen` and click **Create Webhook**. The test event result appears in the card.
 
-A quick tunnel gets a new address each time it starts. Click **Create Webhook** again after each restart. EVtivity creates a webhook for the new address and leaves the old one, which then appears under **Other EVtivity deployments**. Delete it in the Customer Area. Use a named Cloudflare tunnel for a stable address.
+A quick tunnel gets a new address each time it starts. Click **Create Webhook** again after each restart. EVtivity creates a webhook for the new address and leaves the old one, which then appears under **Other EVtivity Deployments**. Delete it in the Customer Area. Use a named Cloudflare tunnel for a stable address.
 
 ## 8. Going Live
 
@@ -174,7 +175,7 @@ A quick tunnel gets a new address each time it starts. Click **Create Webhook** 
 
 Select Adyen in Settings > Payment. Helm and CDK refuse `payments.provider: adyen`, so the dashboard is the only place to select it.
 
-1. Finish steps 1 to 5: the settings are saved, **Test connection** succeeds, the webhook test shows `success`, and **Settings > Company Info > Country** holds a two-letter code.
+1. Finish steps 1 to 5: the settings are saved, **Test connection** succeeds, the webhook test shows `success`, and **Settings > Company Info > Country** is set.
 2. In Settings > Payment > General, choose **Adyen** in **Provider for New Payments** and click **Save**.
 
 Adyen cannot be selected while services of an earlier release are still connected, and earlier releases cannot process Adyen payments. A tool of your own that connects with the application's database user through the Node.js `postgres` library counts as such a service. Stop it, or connect it with another database user.
@@ -207,7 +208,7 @@ If the guest confirms at the issuer but never comes back, Adyen still reports th
 
 Adyen confirms a capture or a cancellation later, through the webhook. EVtivity does not wait:
 
-- When a session ends, the payment shows `captured` at once. The session's Payment tab marks it **Capture awaiting confirmation** under **Provider confirmation** until the `CAPTURE` event arrives, usually within minutes. A cancellation shows **Cancellation awaiting confirmation** the same way.
+- When a session ends, the payment shows `captured` at once. The session's Payment tab marks it **Capture awaiting confirmation** under **Provider Confirmation** until the `CAPTURE` event arrives, usually within minutes. A cancellation shows **Cancellation awaiting confirmation** the same way.
 - When Adyen reports `CAPTURE_FAILED` for that capture, the payment becomes `failed`, and the driver gets the capture failed notification. A later `CAPTURE` event does not undo the failure.
 - A cancelled hold shows `cancelled` at once. If Adyen cannot cancel it, EVtivity logs the error, and the hold expires at the issuer.
 - When an open hold expires at Adyen (`EXPIRE`), the payment becomes `cancelled` with the reason `Adyen authorisation expired`. The driver gets no notification.
@@ -239,7 +240,8 @@ Turn it on only after Adyen enables authorisation adjustment for your merchant c
 | `EXPIRE` | Cancels an open hold that expired |
 | `REFUND` | Confirms a refund and raises the refunded amount |
 | `REFUND_FAILED` | Marks the refund failed |
-| `CHARGEBACK`, `NOTIFICATION_OF_CHARGEBACK` | Records the dispute and shows it to operators |
+| `CHARGEBACK` | Writes a dispute warning to the log |
+| `NOTIFICATION_OF_CHARGEBACK` | Accepted, no action |
 
 An event that does not match the operation EVtivity waits for, or that arrives out of order, changes nothing. Each event applies once.
 

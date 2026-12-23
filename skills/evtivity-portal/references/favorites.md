@@ -6,7 +6,7 @@ Save and manage favorite charging stations for quick access.
 
 ## Overview
 
-Drivers can save favorite stations for quick access. The Favorites page is accessible from the star icon in the portal header, located to the left of the notification bell.
+Drivers can save favorite stations for quick access. The Favorites page is accessible from the star icon in the portal header, located to the left of the eye icon.
 
 ![Favorites page](https://www.evtivity.com/screenshots/portal/favorites.png)
 
@@ -15,10 +15,10 @@ Drivers can save favorite stations for quick access. The Favorites page is acces
 To add a station to your favorites:
 
 1. Open the Station Detail page for any charging station.
-2. Tap the star icon next to the station ID, or tap the **Add to Favorites** button.
-3. The star icon fills in to confirm the station was saved.
+2. Tap the **Add to Favorites** button.
+3. A filled star appears to confirm the station was saved.
 
-Favorited stations show a filled star icon on the Station Detail page. Stations that have not been favorited show an outlined star.
+Favorited stations show a filled star icon on the Station Detail page.
 
 When the station detail page shows one unit of a station (a separate charger box the operator set up), the star saves that unit only. Its card shows the station ID and the unit name, and the counts cover the unit's connectors.
 
@@ -29,9 +29,8 @@ The Favorites page lists all saved stations as cards. Each card displays the fol
 - **Station name** - the operator-assigned station identifier
 - **Site name** - the site where the station is located
 - **Address** - full street address of the site
-- **EVSE count** - total number of connectors at the station
-- **Available count** - how many connectors are currently available for charging
-- **Connector types** - the connector standards supported (CCS2, CHAdeMO, Type 2, etc.)
+- **EVSE count** - total number of EVSEs (ports) at the station
+- **Available count** - how many EVSEs are currently available, for example "2/4 Available"
 
 ### Status Indicators
 
@@ -48,9 +47,9 @@ To remove a station from your favorites:
 
 1. Open the Favorites page from the star icon in the portal header.
 2. Tap the trash icon on the station card you want to remove.
-3. The station is removed from the list immediately.
+3. Tap **Remove from Favorites** to confirm. The station leaves the list.
 
-You can also unfavorite a station by tapping the filled star icon on the Station Detail page.
+You can also tap **Remove from Favorites** on the Station Detail page.
 
 ## Notes
 

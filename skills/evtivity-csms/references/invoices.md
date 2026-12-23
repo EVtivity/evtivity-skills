@@ -44,7 +44,7 @@ The [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager
 
 Click a column header to sort by it. Click it again to reverse the order.
 
-### Search and filters
+### Search and Filters
 
 The search field matches the start of an invoice number or part of the recipient, driver or fleet name.
 
@@ -61,7 +61,7 @@ The search field matches the start of an invoice number or part of the recipient
 
 The filters and the search stay in the page address, so a reload, the browser Back button and a shared link keep them. The finance cards on the [Dashboard](https://www.evtivity.com/docs/csms/finance#finance-cards-on-the-dashboard) open this page with their filters set.
 
-### Export the list
+### Export the List
 
 1. Set the filters you need.
 2. Click **Export CSV**.
@@ -91,6 +91,7 @@ The page has these cards:
 - **Payments** - the money assigned to the invoice: payment date, method, reference, amount and whether each allocation is **Assigned**, **Released** or **Reversed**. Click a row to open the payment. It needs `payments:read` and does not show on credit notes.
 - **Line Items** and **Tax Summary** - the billed lines and the tax per rate. See [Drivers](https://www.evtivity.com/docs/csms/drivers#invoices) for how invoices bill sessions and tax.
 - **Billed Sessions** - the charging session of each line with its station, start, energy and net amount. Click a session to open it. It needs `sessions:read`.
+- **E-Invoice** - the electronic invoice file, when the invoice has one.
 - **History** - every change to the invoice, with who made it and when. It needs `audit:read`.
 
 Use the arrows next to the title to move to the previous or next invoice.

@@ -12,14 +12,14 @@ An RFID card lets you start a charge by tapping the card on the station reader, 
 
 Each card is listed with its identifier masked except the last few characters, its standard (for example ISO14443), and an active toggle.
 
-## Add a card
+## Add a Card
 
 1. Open the **Account** tab and tap **RFID Cards**.
 2. Tap **Add RFID Card**.
 3. Enter the card identifier printed on the card.
 4. Tap **Add**. The card appears in your list, ready to use.
 
-## Activate or deactivate a card
+## Activate or Deactivate a Card
 
 Each card has a toggle:
 
@@ -27,6 +27,8 @@ Each card has a toggle:
 - **Deactivate** turns it off, for example if you misplace it.
 
 When you deactivate a card, the app asks you to confirm. The toggle then settles on the new state. You can reactivate the card later if you find it.
+
+Tap **Rename RFID Card** to give a card a name of up to 100 characters.
 
 > **Tip:**
 >
@@ -38,6 +40,6 @@ A fleet you belong to can give you one of its RFID cards. The card shows in your
 
 While your operator has fleet management turned off, a fleet RFID card shows no fleet name. Instead, a note says that stations refuse the card right now. You still cannot change the card. Contact your operator if you need to charge with it.
 
-## When the operator manages your cards
+## When the Operator Manages Your Cards
 
 Your operator can choose to manage RFID cards for you. The RFID Cards screen then lists your cards with a note, and shows no **Add RFID Card**, rename or toggle. To add, change or remove a card, or to block a lost card, contact the operator.

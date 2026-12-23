@@ -64,8 +64,8 @@ To read the documents at any time, open **Account** > **Legal Information**.
 
 For each document the page shows:
 
-- The current version and the date it was published, for example "Version 2, published 2026-12-05".
-- Your answer, for example "You accepted version 2 on 2026-12-05", or **Not answered**.
+- The current version and the date it was published, for example "Version 2, published Dec 5, 2026, 2:30 PM".
+- Your answer, for example "You accepted version 2 on Dec 5, 2026, 2:30 PM", or **Not answered**.
 - **Read the full text**, which shows the whole document below it.
 
 The page lists every document that has a published version, in the provider's order. A document without text in your language shows the English text. While your provider has published no document, the page says "No legal documents are published yet."

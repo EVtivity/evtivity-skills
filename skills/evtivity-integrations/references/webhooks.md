@@ -16,15 +16,17 @@ For each event type, enable the webhook channel and set a recipient URL. When th
 
 ```json
 {
-  "eventType": "StatusNotification",
-  "timestamp": "2026-04-05T14:30:00Z",
+  "eventType": "ocpp.StatusNotification",
+  "occurredAt": "2026-04-05T14:30:00Z",
   "stationId": "STATION-001",
   "connectorId": 1,
-  "status": "Available"
+  "connectorStatus": "Available"
 }
 ```
 
-The payload includes `eventType`, `timestamp`, `stationId`, and event-specific fields that vary by event type.
+The payload includes `subject`, `body`, `eventType`, `occurredAt`, `stationId`, the company fields, and event-specific fields that vary by event type. The example shows a part of them.
+
+When a signing secret is set, each request has the header `X-EVtivity-Signature: t=<unix seconds>,v1=<signature>`. The signature is the hex HMAC-SHA256 of `<t>.<raw body>` with your secret. Private addresses are blocked unless you allow them, and a delivery times out after 10 seconds. See [Notification Settings](https://www.evtivity.com/docs/csms/settings-notifications).
 
 ## Incoming Webhooks
 
@@ -37,7 +39,7 @@ Payment providers send events to one endpoint per provider. Both answer 200 only
 
 | Status | Code | Meaning |
 |---|---|---|
-| 400 | `WEBHOOK_SIGNATURE_MISSING` | No signature (Stripe) |
+| 400 | `WEBHOOK_SIGNATURE_MISSING` | No signature (Stripe, or an Adyen event without an HMAC signature) |
 | 400 | `WEBHOOK_SIGNATURE_INVALID` | Wrong signature, or an Adyen event for another merchant account or environment |
 | 401 | `WEBHOOK_SIGNATURE_MISSING`, `WEBHOOK_AUTH_INVALID` | Adyen Basic auth credentials missing or wrong |
 | 500 | `WEBHOOK_NOT_CONFIGURED` | The secrets are not stored yet. The provider retries later. |
@@ -60,14 +62,14 @@ Event types:
 
 | Event | Description |
 |---|---|
-| `station.statusChanged` | Station or connector status update |
+| `station.status` | Station or connector status update |
 | `session.started` | New charging session began |
 | `session.updated` | Session metrics updated (energy, power, SoC) |
 | `session.ended` | Charging session completed |
 | `supportCase.created` | New support case opened |
 | `supportCase.updated` | Support case status changed |
 | `supportCase.newMessage` | New message on a support case |
-| `certificate.*` | Certificate lifecycle events (created, expiring, revoked) |
+| `certificate.*` | Certificate events (`certificate.signed`, `certificate.expiring`) |
 | `octt.progress` | OCPP conformance test progress updates |
 
 ### Driver Portal Stream
@@ -79,6 +81,7 @@ GET /v1/portal/events
 | Event | Description |
 |---|---|
 | `notification.created` | New notification for the driver (triggers bell icon update) |
+| `supportCase.*` | Events of the driver's own support cases |
 
 ## Redis Pub/Sub Channels
 

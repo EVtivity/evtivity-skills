@@ -114,7 +114,7 @@ A case the AI resolved stays open for messages. When you write a message on it, 
    - Subject
    - Status badge (Open, In Progress, Awaiting Your Reply, Resolved, Closed, Automatic answer)
    - Category
-   - Date created
+   - Date of the last update
 
 Tap a case to open the detail view.
 
@@ -134,10 +134,6 @@ Internal operator notes are hidden from drivers.
 2. Tap **Send**.
 
 The operator is notified of your reply via email.
-
-### Attached Sessions
-
-If a session was attached to the case, it appears in the case info section with a link to the session detail.
 
 ## Close a Case
 
@@ -172,7 +168,7 @@ You receive notifications when:
 - The case status changes to resolved.
 - The automatic answer to your case is ready.
 
-Notifications are delivered via email and/or SMS based on your notification preferences.
+Notifications are delivered by email, SMS and push, based on your notification preferences.
 
 ## Notes
 

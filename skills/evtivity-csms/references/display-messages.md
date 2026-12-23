@@ -16,11 +16,11 @@ Display messages push pricing information and custom text to station screens usi
 
 ## Managing Messages
 
-Operators can perform three actions from the Station Detail page:
+Open the station and select the **Messages** tab. Operators can perform three actions:
 
 | Action | Description |
 |--------|-------------|
-| Create and send | Compose a message with text, priority, state, and optional transaction or component targeting, then send it to the station |
+| Create and send | Compose a message with its content, priority and display state, and send it to the station. A transaction or an EVSE is optional |
 | Clear | Remove an accepted message from the station |
 | Refresh | Query the station via `GetDisplayMessages` to update the message list |
 
@@ -34,11 +34,15 @@ Operators can perform three actions from the Station Detail page:
 
 | Field | Description |
 |-------|-------------|
-| Text | The message content displayed on the station screen |
-| Priority | Message priority level |
-| State | Display state (e.g., charging, idle) |
-| Transaction ID | Optional - target a specific transaction |
-| Component | Optional - target a specific station component |
+| Priority | Priority of the message |
+| Format | ASCII, HTML, URI, UTF8 or QRCODE |
+| Content | The message shown on the station screen |
+| Language | Optional. Language of the message |
+| Display State | Optional. The station state in which the message shows: charging, faulted, idle, unavailable, suspended or discharging |
+| Start Time | Optional. When the message starts to show |
+| End Time | Optional. When the message stops showing |
+| Transaction ID | Optional. Show the message for one transaction |
+| EVSE ID | Optional. Show the message on one EVSE |
 
 ## Status Lifecycle
 
@@ -49,10 +53,11 @@ Each display message has a status that tracks its lifecycle:
 | pending | Sent to the station but not yet confirmed |
 | accepted | Station confirmed receipt and will display the message |
 | rejected | Station refused the message |
-| unknown | Status could not be determined |
+| cleared | The station removed the message |
+| expired | The message is past its end time |
 
 ## Automated Pricing Messages
 
-The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/guides/station-display-messages).
+The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/basics/station-display-messages).
 
 When enabled, stations display current pricing information without manual operator intervention.

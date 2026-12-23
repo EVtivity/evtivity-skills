@@ -14,21 +14,21 @@ Toggle free vend per site from the **Free Vend** tab on the Site Detail page.
 
 ## How It Works
 
-1. **Enable free vend**
+1. **Enable Free Vend**
 
-   An operator enables the free vend toggle on a site. The system sets the `free_vend` flag on the site record.
+   An operator enables the free vend toggle on a site. The system sets the `free_vend_enabled` flag on the site record.
 
-2. **Config templates are created**
+2. **Config Templates Are Created**
 
    The system generates OCPP configuration templates for both 2.1 and 1.6 with autostart variables. These templates configure stations to begin charging on plug-in without authorization.
 
-3. **Templates push to stations**
+3. **Templates Push to Stations**
 
    The generated templates are pushed to all online stations at that site. Offline stations receive the configuration when they reconnect.
 
 ## Enforcement Layers
 
-Free vend uses three enforcement layers so a session starts without identification regardless of which path the station takes:
+Free vend uses these enforcement layers so a session starts without identification regardless of which path the station takes:
 
 | Layer | Behavior |
 |-------|----------|
@@ -48,7 +48,7 @@ The site lookup behind the first two layers is cached in-process for 60 seconds,
 | `AuthCtrlr.Enabled` | `false` |
 | `TxCtrlr.TxStartPoint` | `EVConnected` |
 
-### OCPP 1.6 (best-effort)
+### OCPP 1.6 (Best-Effort)
 
 | Variable | Value |
 |----------|-------|
@@ -72,4 +72,4 @@ Operators can edit the generated config templates to add vendor-specific keys. T
 
 ## No Pricing Group Required
 
-A site with `free_vend_enabled=true` does not need a pricing group or tariff assigned. Guest checkout and the authenticated start endpoint both short-circuit on `freeVendEnabled` before any tariff lookup. The Portal pricing display shows a **Free charging** badge in this case, even when no pricing group resolves.
+A site with `free_vend_enabled=true` does not need a pricing group or tariff assigned. At such a site, a session starts without a tariff lookup, for guests and for signed-in drivers. The portal shows **Free charging at this site** instead of prices, even when no pricing group resolves.

@@ -24,7 +24,7 @@ In the CSMS, you see the outage as one controller event, not one alert per stati
 
 - The controller page shows **Offline**.
 - Each member that went offline with its controller shows **Offline (via local controller)** on the station list, the station page and the controller's **Members** tab.
-- You get one **Local Controller Offline** email naming the controller, its member count and the time it went offline, instead of a station offline notification for each member.
+- You get one **Local Controller Offline** alert, by email and SMS, naming the controller, its member count and the time it went offline, instead of a station offline notification for each member.
 - With AI insights on, the outage gives one insight for the controller, and the members' offline insights are attached to it.
 
 A member counts as part of the controller's outage when it went offline within 90 seconds of the controller, before or after it. A member that goes offline while its controller stays online, or long after the controller, gets its own station offline notification.
@@ -40,7 +40,7 @@ The **Local Controller Offline** email goes out at most once per controller ever
 The controller looks for the CSMS by itself. It first tries again after about 2 seconds, then waits longer after each try, up to 5 minutes. After a long outage, it can therefore take up to 5 minutes until the controller shows **Online**. A restart of the controller makes it connect at once.
 
 - The controller page shows **Online**, and each member shows its own status again.
-- You get one **Local Controller Back Online** email, with the time the controller went offline and came back. It goes out only after an offline email for the same outage.
+- You get one **Local Controller Back Online** alert, with the time the controller went offline and came back. It goes out only after an offline email for the same outage.
 - The controller sends the stored transaction messages of each member in their original order, with the station's own times, marked as offline. Each session appears once in **Sessions**, also when the controller sends a message twice.
 
 When a stored transaction message carries an RFID card the CSMS refuses, the CSMS stops that transaction once, with the reason `DeAuthorized`. The same applies when an OCPP 1.6 member starts a transaction late with an ID tag that is blocked, expired or invalid.
@@ -73,7 +73,7 @@ The controller page then shows, above the **Details** tab content, how many tran
 3. On the controller page, click **Retry Held Messages**.
 4. Click **Retry Held Messages** in the dialog.
 
-The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write` and a connected controller.
+The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write`, `settings.stationConfig:write` and a connected controller.
 
 To keep a record, open **Refused Messages** on the controller's admin page. In EVtivity mode, open that page first as described in [EVtivity Mode](https://www.evtivity.com/docs/csms/local-controller-evtivity-mode#step-3-start-the-controller). Then click **Export JSON**. After an export, you can delete the exported messages there with the admin password. The controller cannot send deleted messages to the CSMS any more.
 
@@ -104,19 +104,19 @@ Turn on time synchronization (NTP) on the gateway, and check it after the instal
 
 ## Troubleshooting
 
-### A member shows Offline but not Offline (via local controller)
+### A Member Shows Offline but Not Offline (via local controller)
 
 Cause: the controller is online, so the member lost its own connection to the controller. Check: open the controller page. It shows **Online**. Fix: check the station's power and network, and that it still has the controller's address.
 
-### Sessions from the outage are missing
+### Sessions from the Outage Are Missing
 
 Cause: the controller has not delivered its stored messages yet, or the CSMS refused them. Check: the controller page for held transaction messages. Fix: wait for the controller to send them, or fix the cause and click **Retry Held Messages**.
 
-### A driver could not start charging during the outage
+### A Driver Could Not Start Charging During the Outage
 
 Cause: the RFID card was in neither the controller's **Local Auth List** nor its cache. Check: the controller's **Local Auth List** tab and its **Functions**. Fix: add the card to the controller's list and push it, or turn on **Authorization Cache**.
 
-### A station charges at 0 kW after a controller restart
+### A Station Charges at 0 kW After a Controller Restart
 
 Cause: the controller could not read the session limits it stored for its stations. It holds each station that had session limits at 0 kW, because it no longer knows them. Without a readable list of those stations, it holds every station with a session. Check: look for the security event `HeldChargingProfilesLost`. In EVtivity mode, open the controller page, click **Open its connection, logs and commands** on the **Details** tab and click the **Security** tab. The event names the held stations. In Universal mode, the controller writes it to its container log. Fix: have the CSMS set or clear a session limit for each held station, for example by sending its `TxProfile` again. Each station is released as soon as the CSMS writes its limits again. Then check the gateway storage, because the store did not read.
 
@@ -144,7 +144,7 @@ This applies in Universal mode. Cause: the controller no longer serves a certifi
 | It shows | Cause | Fix |
 |---|---|---|
 | Only `RSA` | An RSA certificate was uploaded under **Station-Facing Server Certificate** and replaced the EC certificate of the bootstrap file | Upload an EC certificate under **Station-Facing Server Certificate** and the RSA certificate under **Station-Facing RSA Server Certificate** |
-| Only `EC`, and the station supports only RSA | The controller has no RSA certificate | [Add an RSA server certificate](https://www.evtivity.com/docs/csms/local-controller-universal-mode#add-an-rsa-server-certificate) |
+| Only `EC`, and the station supports only RSA | The controller has no RSA certificate | [Certificates in Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#add-an-rsa-server-certificate) |
 | `EC` and `RSA`, and only the stations that support only RSA fail | The RSA certificate lacks the key usage `keyEncipherment`, or the stations do not trust its CA | Issue it again with `keyEncipherment`, or install its CA certificate on the stations |
 | The new certificate, and every station fails | The stations do not trust the CA that signed the new certificate | Install that CA certificate on the stations, or upload a certificate from the CA they trust |
 
@@ -173,7 +173,7 @@ This applies in Universal mode. Cause: the controller has no valid client certif
 
 ## Next Steps
 
-- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-certificate-sign-in-for-stations)
+- [Certificates in Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-certificates#set-up-certificate-sign-in-for-stations)
 - [Local Auth List](https://www.evtivity.com/docs/csms/local-auth-list)
 - [Notifications](https://www.evtivity.com/docs/csms/notifications)
 - [Local Controller Firmware](https://www.evtivity.com/docs/csms/local-controller-firmware)

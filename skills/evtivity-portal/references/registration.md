@@ -44,9 +44,9 @@ Your existing charging sessions, RFID cards, payment methods, and invoices are a
 
 After registration, the system sends a verification email to the address you provided.
 
-1. Open the email from EVtivity.
+1. Open the verification email from your charging provider. The link is valid for 24 hours.
 2. Click the verification link.
-3. You are redirected to the Portal login page with a confirmation message.
+3. The page shows "Email verified. Redirecting...", then opens the Portal home page, or the sign-in page when you are signed out.
 
 You cannot start authenticated charging sessions until your email is verified.
 
@@ -77,7 +77,7 @@ When you owe an answer to a legal document, the portal shows **Review the Legal 
 3. Tap **Send Reset Link**.
 4. Open the email and click the reset link (valid for 1 hour, single use).
 5. Enter a new password that meets the listed requirements and confirm it.
-6. You are redirected to the login page.
+6. A confirmation shows. Tap **Back to Sign In**.
 
 Completing the reset revokes every existing session on your account, so any device you previously signed in on will be logged out and require re-authentication.
 

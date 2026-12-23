@@ -10,11 +10,11 @@ For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/g
 
 ## Prerequisites
 
-- Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm.
+- Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm. On a minimal Linux system, Node.js 26 can also need the package `libatomic1`.
 - Docker Desktop 4.29 or later, or Docker Engine 26 or later (for PostgreSQL, Redis and the dev tools)
 - Git and OpenSSL. macOS and most Linux distributions include both.
 
-## 1. Clone and install
+## 1. Clone and Install
 
 ```bash
 git clone https://github.com/EVtivity/evtivity-csms.git
@@ -24,7 +24,7 @@ npm install
 
 The default branch `main` holds the newest stable release, the version these docs describe. Prereleases are on the `next` branch. `npm install` also builds every package once. npm 11 can print a notice that some packages have install scripts not covered by `allowScripts`. The install still completes, and you need to do nothing.
 
-## 2. Start infrastructure
+## 2. Start Infrastructure
 
 ```bash
 npm run dev:infra
@@ -48,21 +48,21 @@ Wait until the migrate container has finished before you start the services. Thi
 docker compose ps -a migrate
 ```
 
-## 3. Seed the database
+## 3. Seed the Database
 
 ```bash
 npm run db:seed
 ```
 
-`db:seed` adds the roles and the settings. It reads `SEED_DEMO` from your `.env` file. Set `SEED_DEMO=false` (default) for a clean install. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data).
+`db:seed` adds any missing roles and settings. It reads `SEED_DEMO` from your `.env` file. Set `SEED_DEMO=false` (default) for a clean install. Set `SEED_DEMO=true` to also load demo stations, sessions, drivers, and payments. See [Demo Data](https://www.evtivity.com/docs/getting-started/demo-data).
 
-The seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
+With `SEED_DEMO=true`, the seed prints a notice that it skips the security profile 3 certificates, because `packages/css/test-certs/` exists only inside the Docker images. This is expected.
 
 > **Warning:**
 >
 > Re-running `db:seed` adds only missing settings, roles, and users. It keeps existing settings, the admin password, and role permissions. Stations, sessions, and drivers are not deleted. `npm run db:seed -- --apply-config` writes the values from `packages/database/seed.config.json` over existing settings, and dashboard changes to those settings are lost.
 
-## 4. Start services
+## 4. Start Services
 
 Open a separate terminal for each service you need:
 
@@ -85,7 +85,7 @@ npm run dev:ocpi         # OCPI roaming server
 
 The native simulator starts in standby mode (`CSS_MODE` in `.env`). It starts only stations whose target is its OCPP server, `ws://localhost:7103` (`OCPP_SERVER_URL` in `.env`). The seed points simulated stations at `ws://ocpp:7103`, the Docker Compose host name, so the native simulator refuses them and logs that the target is not the OCPP server. To run demo stations natively, set `SEED_CSS_TARGET_URL=ws://localhost:7103` in `.env` before you load the demo data. For the default stations `CS-0001` and `CS-0002`, use the Docker stack from [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start).
 
-## 5. Open in browser
+## 5. Open in Browser
 
 | Service | URL | Credentials |
 |---|---|---|
@@ -95,7 +95,7 @@ The native simulator starts in standby mode (`CSS_MODE` in `.env`). It starts on
 
 Auto-login is off by default. To skip the login page, uncomment `VITE_CSMS_AUTO_LOGIN` and `VITE_PORTAL_AUTO_LOGIN` in `.env`, then restart `dev:csms` and `dev:portal`.
 
-## All services
+## All Services
 
 | Command | Service | Port |
 |---|---|---|
@@ -108,7 +108,7 @@ Auto-login is off by default. To skip the login page, uncomment `VITE_CSMS_AUTO_
 | `npm run dev:css` | Charging station simulator | - |
 | `npm run dev:ocpi` | OCPI roaming server | 7104 |
 
-## Dev tools
+## Dev Tools
 
 Started automatically by `npm run dev:infra`:
 
@@ -118,17 +118,23 @@ Started automatically by `npm run dev:infra`:
 | Mailpit | http://localhost:7108 | - |
 | Prometheus | http://localhost:9090 | - |
 
-`dev:infra` also starts Loki and Alloy, which collect the container logs for Grafana.
+`dev:infra` also starts Loki and Alloy, which collect the container logs for Grafana. They and Prometheus reach only containers. Grafana therefore shows no metrics and no logs of the services you start on your machine.
 
-## Database commands
+## Database Commands
 
 ```bash
 npm run db:migrate       # Apply pending migrations
 npm run db:seed          # Add missing seed data (keeps existing settings, respects SEED_DEMO env var)
-npm run db:generate      # Generate migration from schema changes
 ```
 
-## Code quality
+`db:migrate` reads `DATABASE_URL` from your shell, not from `.env`. Without it, it uses port 5433. When your PostgreSQL uses another port, load `.env` first. Otherwise the migrations run on the database at port 5433, which can belong to another stack:
+
+```bash
+set -a; . ./.env; set +a
+npm run db:migrate
+```
+
+## Code Quality
 
 ```bash
 npm run typecheck        # TypeScript type checking
@@ -136,7 +142,7 @@ npm run lint             # ESLint
 npm test                 # Unit tests (Vitest)
 ```
 
-## Environment variables
+## Environment Variables
 
 The `.env` file (created by `npm run dev:infra` in step 2) provides default values for every environment variable used by the local dev scripts. Edit it to override database URLs, ports, secrets, or feature toggles. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables) for the full reference.
 
@@ -156,7 +162,7 @@ The data stays in the Docker volumes.
 
 Stop individual services with Ctrl+C in each terminal.
 
-## Next steps
+## Next Steps
 
 - [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for codebase orientation
 - [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables) for configuration options

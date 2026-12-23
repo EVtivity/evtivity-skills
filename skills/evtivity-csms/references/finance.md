@@ -56,7 +56,7 @@ Every issued invoice has a payment state. EVtivity works it out from the invoice
 
 Drafts, void invoices, credited invoices and credit notes have no payment state. An invoice without a due date is never overdue.
 
-The due date is the issue date plus **Payment Terms (days)** under **Settings** > **Payment** > **Invoices** (default 30 days). A fleet invoice uses the payment terms of its fleet when the fleet has its own. See [Invoices settings](https://www.evtivity.com/docs/csms/settings#invoices).
+The due date is the issue date plus **Payment Terms (days)** under **Settings** > **Payment** > **Invoices** (default 30 days). A fleet invoice uses the payment terms of its fleet when the fleet has its own. See [Invoices settings](https://www.evtivity.com/docs/csms/settings-invoices#invoices).
 
 Drivers keep seeing their invoices in the portal and the mobile app as issued or paid.
 
@@ -68,7 +68,7 @@ Money reaches an invoice in three ways:
 2. **Recorded payment** - you record money that arrived and assign it to one or more invoices. See [Record a Payment](https://www.evtivity.com/docs/csms/payments#record-a-payment).
 3. **Mark Paid** - a shortcut on the invoice that records one **Bank Transfer** payment of the outstanding amount. See [Mark an Invoice Paid](https://www.evtivity.com/docs/csms/invoices#mark-an-invoice-paid).
 
-### Worked example
+### Worked Example
 
 A fleet invoice totals 1,190.00 EUR (1,000.00 net plus 19% tax of 190.00). It is due on March 31.
 
@@ -82,13 +82,13 @@ A fleet invoice totals 1,190.00 EUR (1,000.00 net plus 19% tax of 190.00). It is
 - An issued invoice never changes. To correct it, issue a credit note. See [Issue a Credit Note](https://www.evtivity.com/docs/csms/invoices#issue-a-credit-note).
 - A credit note releases every payment assigned to the invoice. Recorded money becomes money to assign on its payments. Credit card money stays held for the new invoice of the same sessions.
 - A payment entered by mistake is reversed with a reason, never deleted. See [Reverse a Payment](https://www.evtivity.com/docs/csms/payments#reverse-a-payment).
-- Every finance action is recorded in the audit trail with who did it, when, what was done, the invoice or payment, and the values before and after. See [Audit Logs](https://www.evtivity.com/docs/guides/audit-logs).
+- Every finance action is recorded in the audit trail with who did it, when, what was done, the invoice or payment, and the values before and after. See [Audit Logs](https://www.evtivity.com/docs/csms/audit-logs).
 
 ## Finance Cards on the Dashboard
 
 The Dashboard shows a **Finance** block in the Live view for the Finance Manager only: users who hold the `invoices:read` permission, have access to every site and have no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
 
-A Finance Manager with the `payments:read` permission also sees seven revenue cards above the **Invoiced** card, in rows that wrap to the screen. They follow the block's **Date Range** and count session revenue: charging sessions and reservation fees, less refunds, by the session start or fee charge. Admins and operators see the financial row of the Dashboard instead (see [Dashboard](https://www.evtivity.com/docs/csms/dashboard#stat-cards)). The other **Finance** cards count invoices and payments, so no figure shows twice.
+A Finance Manager with the `payments:read` permission also sees seven revenue cards above the **Invoiced** card, in rows that wrap to the screen. They follow the block's **Date Range** and count session revenue: charging sessions and reservation fees, less refunds, by the session start or fee charge. Admins and operators see the financial row of the Dashboard instead (see [Dashboard](https://www.evtivity.com/docs/csms/dashboard-figures#stat-cards)). The other **Finance** cards count invoices and payments, so no figure shows twice.
 
 | Card | Shows |
 |---|---|
@@ -100,7 +100,7 @@ A Finance Manager with the `payments:read` permission also sees seven revenue ca
 | Electricity Cost | Electricity cost of the billed sessions in the revenue, from the site electricity rates. A paid account session counts on its invoice payment date, with its revenue. |
 | Profit | Revenue without tax minus the electricity cost. Sessions without an electricity cost, and unpaid account sessions until their invoice is paid, are left out. |
 
-The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency and include tax. Invoices and payments in another currency are left out of the figures.
+The block has its own **Date Range** (default the last 30 days). All amounts are in the company currency. They include tax, except **Revenue (excl. tax)**, **Electricity Cost** and **Profit**. Invoices and payments in another currency are left out of the figures.
 
 | Card | Shows | Period |
 |---|---|---|
@@ -127,7 +127,7 @@ The Historical and Trend views do not show the finance cards.
 
 **Finance Manager** is a built-in role for accounting staff. A Finance Manager signs in to the CSMS like every other user and sees only the finance pages and the records an invoice refers to. It has no **Sites** or **Stations** pages and no access to station details or Station Units, starting or stopping sessions, Load Management, tariffs, RFID cards, drivers' saved credit cards, driver or fleet memberships, settings, or user accounts and permissions.
 
-The role always covers every site, because invoices and payments span the whole network. See [Users](https://www.evtivity.com/docs/csms/users#finance-manager) to create a Finance Manager and for its permissions.
+The role always covers every site, because invoices and payments span the whole network. See [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager) to create a Finance Manager and for its permissions.
 
 A Finance Manager sees these sidebar entries:
 
@@ -142,16 +142,16 @@ A Finance Manager sees these sidebar entries:
 | Reports | The finance exports only |
 | Audit | The audit trail, read only |
 
-The sidebar has no **Sites** or **Stations** entry. A Finance Manager can still pick a site or a station in the filters and pickers of these pages, for example the site filter on **Sessions**. The search shows basic information only: for a site, its ID, name, and full address, and for a station, its station ID, model, online status, and site name. The role holds `sites:search` and `stations:search` for this, not `sites:read` or `stations:read`. See [Site and Station Search](https://www.evtivity.com/docs/csms/users#site-and-station-search).
+The sidebar has no **Sites** or **Stations** entry. A Finance Manager can still pick a site or a station in the filters and pickers of these pages, for example the site filter on **Sessions**. The search shows basic information only: for a site, its ID, name, and full address, and for a station, its station ID, model, online status, and site name. The role holds `sites:search` and `stations:search` for this, not `sites:read` or `stations:read`. See [Site and Station Search](https://www.evtivity.com/docs/csms/user-permissions#site-and-station-search).
 
 ## Notes
 
 - The Invoices and Payments pages, the finance cards and the finance exports need access to every site. A user restricted to some sites does not see them.
-- Each invoice and payment shows in its own currency. Totals and the Dashboard count the company currency only, set in **Currency** under [Company Info](https://www.evtivity.com/docs/csms/settings#company-info).
+- Each invoice and payment shows in its own currency. Totals and the Dashboard count the company currency only, set in **Currency** under [Company Info](https://www.evtivity.com/docs/csms/settings-company).
 - The AI assistant can read payments but never records, assigns, reverses or refunds money.
 
 ## Next Steps
 
 - [Invoices](https://www.evtivity.com/docs/csms/invoices): find an invoice, record a payment and correct an invoice.
 - [Payments](https://www.evtivity.com/docs/csms/payments): record and assign incoming money.
-- [Users](https://www.evtivity.com/docs/csms/users#finance-manager): create a Finance Manager.
+- [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager): create a Finance Manager.

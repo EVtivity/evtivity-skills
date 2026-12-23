@@ -14,11 +14,11 @@ When you need help, the app lets you open a support case and chat with the opera
 
 Tap the bell at the top of the home, charge, or account screen to open your notifications. They cover session receipts, when a charge starts and completes, reservation changes, and replies on your support cases. Opening the inbox marks the notifications as read and clears the badge. You choose which channels you receive (push, email, SMS) under [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings).
 
-## Open a support case
+## Open a Support Case
 
 ![New support case](https://www.evtivity.com/screenshots/mobile/support-new.png)
 
-1. Open the **Account** tab and tap **Support**, or tap the **Support** card on the home screen.
+1. Open the **Account** tab and tap **Support**, or tap the **Support** card on the home screen if you added it under **Account** > **Home Screen**.
 2. Tap **New Case**.
 3. If the screen asks **How should we handle your request?**, choose first (see [Ask AI first](#ask-ai-first)).
 4. Enter a subject, choose a category, and describe the problem.
@@ -26,7 +26,7 @@ Tap the bell at the top of the home, charge, or account screen to open your noti
 
 You can also reach support from a charging session, which links the case to that session so the operator has the details.
 
-## Ask AI first
+## Ask AI First
 
 When the operator offers it, a new case starts with a choice: let an AI analyze your issue first, or send the case straight to the support team. You choose for each case. The option shows only when the operator turned it on.
 
@@ -51,7 +51,7 @@ The form shows your choice at the top. Tap **Change** to choose again before you
 
 With **Send to the team**, the case goes to the support team at once and nothing is sent to the AI.
 
-### The automatic answer
+### The Automatic Answer
 
 ![Automatic answer](https://www.evtivity.com/screenshots/mobile/support-ai-answer.png)
 
@@ -64,19 +64,19 @@ The answer appears in the chat as **Automatic answer**, sometimes with suggested
 
 The support team also takes over when you write a message before you answer, when you do not answer within the time the operator set (24 hours by default), or when the AI cannot answer, for example because of a provider error or a usage limit. The case then shows **We sent your request to the support team.** A case the AI resolved opens again and goes to the support team when you write a message on it.
 
-## Chat on a case
+## Chat on a Case
 
 ![Support case chat](https://www.evtivity.com/screenshots/mobile/support-chat.png)
 
 A case is a chat thread. Your messages appear on the right, the operator replies on the left, and grey system messages mark status changes. Type in the box at the bottom and send. You keep replying until the case is resolved.
 
-The case header shows the case number, the category, and a status badge so you always know where it stands. Open any case again from the Support list, where cases are sorted with the most recently updated on top.
+The case header shows the case number, the category, and a status badge so you always know where it stands. Open any case again from the Support list, where the newest cases are on top.
 
 > **Tip:**
 >
 > Open a case from the charging session that had the problem. The operator sees the station, connector, and time without you having to describe them.
 
-## Close a case
+## Close a Case
 
 When your issue is solved, tap **Close Case** under the case details and confirm. The case shows **Resolved**, the chat shows **Closed by the driver**, and the support team is notified. A resolved or closed case keeps its message box with the note **Sending a message reopens this case.** Send a message and the case opens again for the support team.
 

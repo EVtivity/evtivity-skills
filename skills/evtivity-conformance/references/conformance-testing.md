@@ -29,6 +29,34 @@ In a CSMS run, the test runner acts as a simulated charging station. It connects
 
 The conformance section lists every OCTT test case EVtivity runs, by OCPP version and module, with its current status. See [OCPP Conformance Testing](https://www.evtivity.com/docs/conformance/overview).
 
+### Test Modules
+
+OCPP 2.0.1 and 2.1 tests are organized by OCPP functional module:
+
+| Module | Coverage |
+|---|---|
+| A - Security | SecurityEventNotification, SignCertificate, CertificateSigned |
+| B - Provisioning | BootNotification, GetVariables, SetVariables, GetBaseReport, Reset |
+| C - Authorization | Authorize, ClearCache |
+| D - Local Authorization List | SendLocalList, GetLocalListVersion |
+| E - Transactions | TransactionEvent, GetTransactionStatus |
+| F - Remote Control | RequestStartTransaction, RequestStopTransaction, UnlockConnector, TriggerMessage |
+| G - Availability | ChangeAvailability, StatusNotification, Heartbeat |
+| H - Reservation | ReserveNow, CancelReservation |
+| I - Tariff and Cost | CostUpdated, SetDefaultTariff |
+| J - Meter Values | MeterValues |
+| K - Smart Charging | SetChargingProfile, GetCompositeSchedule, ClearChargingProfile |
+| L - Firmware Management | UpdateFirmware, FirmwareStatusNotification |
+| M - Certificate Management | InstallCertificate, GetInstalledCertificateIds, DeleteCertificate |
+| N - Diagnostics | GetLog, LogStatusNotification, SetVariableMonitoring |
+| O - Display Message | SetDisplayMessage, GetDisplayMessages |
+| P - Data Transfer | DataTransfer |
+| Q - Bidirectional Power Transfer | NotifyAllowedEnergyTransfer |
+| R - DER Control | SetDERControl, GetDERControl |
+| S - Battery Swapping | BatterySwap |
+
+OCPP 1.6 tests have their own modules, such as cold boot, core, firmware, reservation and security.
+
 ## Running Tests
 
 ### From the Dashboard
@@ -37,7 +65,7 @@ Navigate to **Settings** and select the **Conformance** tab.
 
 1. In **System Under Test**, choose **CSMS** to test this CSMS, or **Charging Station Simulator** to test the simulator with the charging station test cases.
 2. Choose **OCPP 2.1**, **OCPP 2.0.1**, **OCPP 1.6**, or **Run All Tests**.
-3. Click **Run Tests** and confirm to start the run.
+3. Click **Run Tests** and confirm to start the run. You need `conformance:write` and access to all sites. One run can be active at a time.
 
 The run list shows the system under test of every run. A run removes its test data when it ends.
 
@@ -46,7 +74,7 @@ The run list shows the system under test of every run. A run removes its test da
 The results page shows:
 
 - Overall pass/fail/skip/error counts
-- Per-module breakdown with expandable test details
+- **Module Breakdown** tab with the counts per module, and **Test Results** tab with expandable test details
 - Each test's step-by-step execution log
 - Duration and error messages for failed tests
 
@@ -69,3 +97,20 @@ Test statuses:
 | Failed | One or more assertions did not match expected behavior |
 | Skipped | Test preconditions not met or test intentionally excluded |
 | Error | Test could not complete due to a connection or runtime error |
+| Not Applicable | The test does not apply, was not run, and does not count in the pass rate |
+
+## Quick Failures vs. Timeouts
+
+- **Quick failure** (under 1 second): Usually a validation issue. The CSMS returned a wrong field value or status.
+- **10-second error**: The test waited for a message that never arrived. The CSMS did not send the message, sent it in another order, or the test read it too early.
+- **30+ second error**: Timeout on a feature that requires timer behavior, power cycle simulation, or offline queue processing.
+
+## Testing Workflow
+
+A recommended workflow after a change to the CSMS:
+
+1. **Run conformance tests** to check baseline OCPP compliance.
+2. **Review failures** by module. Fix handler or configuration issues.
+3. **Send individual commands** from the OCPP Commands tab to test specific behaviors.
+4. **Check configurations** to verify the station accepted configuration changes.
+5. **Run the tests again** after fixing issues to confirm the fix.

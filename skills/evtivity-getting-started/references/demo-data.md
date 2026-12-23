@@ -14,7 +14,7 @@ The demo data set fills an empty install with test data: sites, simulated chargi
 
 ## Turn It On
 
-### Docker Compose and local development
+### Docker Compose and Local Development
 
 Set `SEED_DEMO=true` in your `.env` file, then seed the database. With the Docker Compose stack of [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start), the seed runs inside Docker and needs no Node.js on your machine:
 
@@ -28,7 +28,7 @@ It restarts a running simulator, so the simulator loads the demo stations. For l
 npm run db:seed
 ```
 
-With `SEED_DEMO=false` (the default) the seed creates only the roles and the settings. The migrate container has already created the admin and driver accounts. See [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start) and [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
+With `SEED_DEMO=false` (the default) the seed adds only missing roles and settings. The migrate container has already created the roles, the default settings, and the admin and driver accounts. See [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start) and [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
 
 ### Helm
 
@@ -42,9 +42,9 @@ seedDemo:
 
 The chart runs the demo seed as a post-install job only when both are true. `enabled` without `confirmed` fails the install. The demo also needs `payments.allowSimulatedProvider: true`, because demo drivers pay with simulated cards. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
 
-### When the demo is created
+### When the Demo is Created
 
-The demo is created only in an empty inventory. The built-in Main Office site and the stations `CS-0001` and `CS-0002` count as empty. Any other site or station skips the demo and the seed prints a notice.
+The seed creates the demo only while the station `CS-0003` does not exist. It does not check for your own sites and stations. With `SEED_DEMO=true`, it adds the demo next to them. Never turn it on for a database that holds real data. When `CS-0003` exists, the seed skips the demo and prints a notice.
 
 ## Accounts
 
@@ -59,7 +59,7 @@ The demo is created only in an empty inventory. The built-in Main Office site an
 
 ## Sites and Stations
 
-### Base network
+### Base Network
 
 | Item | Count |
 |---|---|
@@ -75,7 +75,7 @@ The demo is created only in an empty inventory. The built-in Main Office site an
 - About one in five stations starts switched off by an operator.
 - Security profiles: OCPP 2.x stations use profile 0 (`CS-0003` to `CS-0202`), 1, 2 or 3 (`CS-0953` to `CS-1002`). OCPP 1.6 stations use profile 0 (`CS-1003` to `CS-1502`) or 1. The simulators of profile 3 stations start disabled.
 
-### Feature sites
+### Feature Sites
 
 | Site | Location | Stations |
 |---|---|---|
@@ -84,9 +84,9 @@ The demo is created only in an empty inventory. The built-in Main Office site an
 
 With these two sites the demo has 22 sites and 2,009 stations outside the site layout demo. With the built-in Main Office site, its stations `CS-0001` and `CS-0002` and the nine site layout demo sites below, the install has 32 sites and 2,074 stations.
 
-### Site layout demo
+### Site Layout Demo
 
-Nine sites show the [site layout](https://www.evtivity.com/docs/csms/sites) of each site type. Their stations run OCPP 2.1, except the Parkhaus Lindenhof and Tiefgarage Schlossberg stations, which run OCPP 1.6.
+Nine sites show the [site layout](https://www.evtivity.com/docs/csms/site-layout) of each site type. Their stations run OCPP 2.1, except the Parkhaus Lindenhof and Tiefgarage Schlossberg stations, which run OCPP 1.6.
 
 | Site | Site type | Stations |
 |---|---|---|
@@ -115,7 +115,7 @@ The simulator sets the phases and voltage of each EVSE by its connector type and
 
 US demo AC connectors are rated at the current of their 208 V circuit: 16 A is 3.33 kW, 32 A is 6.66 kW, 48 A is 9.98 kW.
 
-### Power equipment of US sites
+### Power Equipment of US Sites
 
 Every base and free vend site gets a load management tree sized to its connected load: one service transformer and one 480Y/277 V switchboard per group of nearby stations, DC chargers on switchboard breakers, and AC chargers on 225 A or 400 A panelboards with 42 spaces. Each panelboard has its own step-down transformer. The site layout demo sites have their own equipment plans.
 
@@ -130,11 +130,11 @@ The European site runs on the 230/400 V system. Each station has one EVSE on its
 | `CS-4005`, `CS-4006` | 1.6 | 7.4 kW Type 2, 32 A single-phase on L1 and L2 |
 | `CS-4007` | 2.1 | 150 kW CCS2 |
 
-EVSE 1 of `CS-4001` and `CS-4003` reports `SmartChargingCtrlr.ACPhaseSwitchingSupported` as true, so it can switch a single-phase car between phases. The simulators of this site start disabled. Enable them in the simulator list for live sessions.
+EVSE 1 of `CS-4001` and `CS-4003` reports `SmartChargingCtrlr.ACPhaseSwitchingSupported` as true, so it can switch a single-phase car between phases. The simulators of this site start disabled. Enable them with `POST /v1/css/stations/{stationId}/enable` for live sessions.
 
-### Station units
+### Station Units
 
-The Parkhaus Lindenhof station `EM4-MASTER-01` is one master with seven extenders behind one Charge Point ID: 16 Type 2 22 kW EVSEs, three-phase 230 V, grouped into 8 [units](https://www.evtivity.com/docs/csms/stations#units) `Box 1` to `Box 8` of 2 EVSEs each. It hangs on one feeder circuit of a 400 A main distribution board under a 225 kVA transformer.
+The Parkhaus Lindenhof station `EM4-MASTER-01` is one master with seven extenders behind one Charge Point ID: 16 Type 2 22 kW EVSEs, three-phase 230 V, grouped into 8 [units](https://www.evtivity.com/docs/csms/station-units) `Box 1` to `Box 8` of 2 EVSEs each. It hangs on one feeder circuit of a 400 A main distribution board under a 225 kVA transformer.
 
 The Tiefgarage Schlossberg station `EM4-MASTER-02` has the same master, extenders and units. It hangs on one 115 A three-phase circuit of a 125 A main distribution board, so load management shares that circuit among its 16 EVSEs. Three AC tariffs that apply only at this site hold sessions to 8, 16 or 20 A for the drivers of six demo RFID cards.
 
@@ -160,7 +160,7 @@ See [Fleets](https://www.evtivity.com/docs/csms/fleets).
 
 The OCPP 2.1 stations `CS-0979` and `CS-0980` report the ISO 15118 configuration. Four demo drivers hold contracts with eMAID tokens, and one contract is revoked. 36 completed sessions over the last 30 days started with these contracts. See [Certificates](https://www.evtivity.com/docs/csms/certificates).
 
-### Free vend
+### Free Vend
 
 Riverside Community Center has free vend on, with the four configuration templates free vend creates. `CS-2003` and `CS-2004` each have one 6.66 kW Type 1 connector. The site has 30 free sessions over the last 30 days. See [Free Vend](https://www.evtivity.com/docs/csms/free-vend).
 
@@ -168,21 +168,25 @@ Riverside Community Center has free vend on, with the four configuration templat
 
 The stations `CS-0983` to `CS-0986` each hold one Hologram SIM with usage, data sessions and alerts. The inventory also holds a spare SIM and a deactivated one. No provider credential is seeded, so no Refresh reaches a provider. See [SIMs](https://www.evtivity.com/docs/csms/sims).
 
-### Payment terminals
+### Payment Terminals
 
 Two simulated card readers: a VP6825 (Lobby Card Reader) paired to EVSE 1 of `CS-0981`, and a VP7200 (Garage Entrance Card Reader) paired to a whole station at another site. They hold six payments: three captured, two voided and one refunded. See [Payment Terminals](https://www.evtivity.com/docs/integrations/payment-terminals).
 
-### AI insights
+### AI Insights
 
 Offline profile 3 stations hold 19 insights that show each insight kind and status, and `CS-0993` holds four reservations with reservation insights. See [AI Insights](https://www.evtivity.com/docs/csms/ai-insights).
 
-### Settings the demo turns on
+### Local Controllers
 
-Plug and Charge, the Hologram SIM provider, route-aware charging, station units and roaming.
+Three sites have a registered Local Controller with a few member stations. The first site also delegates a panel to its controller. No controller program runs in the demo, so the controllers show **Offline** and their members connect to the CSMS directly. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers).
+
+### Settings the Demo Turns on
+
+Plug and Charge, the Hologram SIM provider, route-aware charging, station units, Local Controllers and roaming.
 
 ## Running the Seed Again
 
-The seed (`npm run db:seed` or `./scripts/docker-seed.sh`) never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments.
+The seed (`npm run db:seed` or `./scripts/docker-seed.sh`) never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments, and the demo legal documents. It also sets a missing company tax ID, and accepts `CS-0001` and `CS-0002` when they are pending.
 
 To add the feature examples to an existing demo install, run:
 

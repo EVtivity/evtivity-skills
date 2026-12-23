@@ -49,7 +49,7 @@ The header shows **Online** or **Offline**, and **Unsupported Version** when the
 
 | Tab | What it holds | Needs |
 |---|---|---|
-| **Details** | The controller fields, the **Member List**, the **Server Certificate**, **Controller Software** and **Functions** | `stations:read` |
+| **Details** | The controller fields, the **Member List**, the **Server Certificate**, **Controller Software** and **Functions**. It also holds **CSMS Password**, **Station Certificate Organization** and **Certificate Requests Supported**. | `stations:read` |
 | **Members** | The member stations and **Add Member** | `stations:read` |
 | **Load Management** | The **Delegated Panel** | `loadManagement:read` |
 | **Local Auth List** | The RFID cards the controller authorizes while the CSMS is unreachable | `tokens:read` |
@@ -93,7 +93,7 @@ A new controller gets **Authorization Cache** and **Local Authorization List**. 
 
 The controller reports the OCPP variable `SmartChargingCtrlr.Enabled` as true whenever its software supports power sharing, with or without **Local Load Balancing**. **Functions** show whether power sharing runs.
 
-The CSMS sends the functions to a connected controller at once. An offline controller gets them at its next boot. When the controller reports other functions than the CSMS set, the card says so, and the CSMS sends them again at the next boot. Editing needs `stations:write`.
+The CSMS sends the functions to a connected controller at once. An offline controller gets them at its next boot. When the controller reports other functions than the CSMS set, the card says so, and the CSMS sends them again at the next boot. Editing needs `stations:write` and `settings.stationConfig:write`.
 
 ## Change the CSMS Password
 

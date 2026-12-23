@@ -28,7 +28,7 @@ Your avatar shows in the sidebar user area, on the Users list and on your user p
 The avatar editor has two modes:
 
 - **Create** - pick the hair or headwear, glasses, eyebrows, eyes, mouth, facial hair, clothes, colors, background and direction. **Hair or Headwear**, **Glasses** and **Facial Hair** start with a **None** option. Click **Random** for a new random avatar, then **Save**.
-- **Upload** - click **Choose Image** and pick a JPEG, PNG or WebP image smaller than 1 MB. It is cropped to a centered square, scaled to at most 512 x 512 pixels, saved without its metadata, and stored as soon as it uploads. Uploads need [storage](https://www.evtivity.com/docs/csms/settings#storage).
+- **Upload** - click **Choose Image** and pick a JPEG, PNG or WebP image smaller than 1 MB. It is cropped to a centered square, scaled to at most 512 x 512 pixels, saved without its metadata, and stored as soon as it uploads. Uploads need [storage](https://www.evtivity.com/docs/csms/settings-storage).
 
 **Remove Avatar** asks for a confirmation, deletes an uploaded image and shows initials again. One avatar is kept at a time: saving a generated avatar replaces an uploaded image, and the other way around.
 
@@ -75,7 +75,7 @@ A password change signs out your other sessions. Accounts created through SSO ha
 
 ## Two-Factor Authentication
 
-The **Two-Factor Authentication** tab shows whether your account uses a second factor and lets you add, change or remove one. The methods offered are the ones an admin switched on in Settings > Security > MFA (see [MFA settings](https://www.evtivity.com/docs/csms/settings#mfa)).
+The **Two-Factor Authentication** tab shows whether your account uses a second factor and lets you add, change or remove one. The methods offered are the ones an admin switched on in Settings > Security > MFA (see [MFA settings](https://www.evtivity.com/docs/csms/settings-security#mfa)).
 
 ![Two-Factor Authentication tab of the profile](https://www.evtivity.com/screenshots/csms/profile-mfa.png)
 
@@ -130,5 +130,5 @@ Turning MFA off also removes your passkeys and recovery codes and signs out your
 ## Notes
 
 - Every change to your sign-in methods, a recovery code used, a phone number change and a new API key send you a security notice. See [Security Notices](https://www.evtivity.com/docs/configuration/authentication#security-notices).
-- Wrong codes entered on this page do not lock your sign-in, but a wrong current password counts toward the sign-in lock. See [Sign-In Lockout](https://www.evtivity.com/docs/configuration/authentication#sign-in-lockout).
-- API keys cannot use this page's actions. See [API Keys](https://www.evtivity.com/docs/csms/settings#api-keys).
+- Wrong codes entered on this page do not lock your sign-in, but a wrong current password counts toward the sign-in lock. See [Sign-In Lockout](https://www.evtivity.com/docs/configuration/multi-factor-authentication#sign-in-lockout).
+- API keys cannot use this page's actions. See [API Keys](https://www.evtivity.com/docs/csms/settings-security#api-keys).

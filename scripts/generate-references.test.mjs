@@ -259,3 +259,26 @@ test('converts imported content in place and renders the Local Controller confor
   assert.match(withResults, /\| LC\.100 .* \| Pending \(Depends on IS-09\) \| No duty \|/);
   assert.throws(() => convertMdx('<LcConformanceSummary />\n', { page: 'x/y' }), /needs the Local Controller conformance data/);
 });
+
+test('converts a diagram to its boxes and connections', () => {
+  const diagram = [
+    '<Diagram',
+    '  title="How It Connects"',
+    '  nodes={[',
+    '    { id: "api", at: [0, 0], span: 2, title: "REST API", note: "Fastify", tone: "primary" },',
+    '    { id: "db", at: [0, 1], title: "Database" },',
+    '  ]}',
+    '  edges={[',
+    '    { from: "api", to: "db", both: true, label: "SQL" },',
+    '    { from: "db", to: "api" },',
+    '  ]}',
+    '/>',
+  ];
+  const md = convertMdx(['Before.', '', ...diagram, '', 'After.'].join('\n'), { page: 'x/y' });
+  assert.equal(
+    md,
+    'Before.\n\n**How It Connects**\n\n- REST API: Fastify\n- Database\n\nConnections:\n\n- REST API <-> Database (SQL)\n- Database -> REST API\n\nAfter.\n',
+  );
+  assert.throws(() => convertMdx(diagram.slice(0, -1).join('\n'), { page: 'x/y' }), /not closed/);
+  assert.throws(() => convertMdx(diagram.join('\n').replace('to: "db"', 'to: "x"'), { page: 'x/y' }), /no box/);
+});

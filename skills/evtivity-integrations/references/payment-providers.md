@@ -11,7 +11,7 @@ EVtivity takes card payments through a payment provider. Every payment flow (car
 | Provider | Status | Use |
 |---|---|---|
 | [Stripe](https://www.evtivity.com/docs/integrations/stripe) | Available | Production card payments, including Stripe Connect payouts per site |
-| [Adyen](https://www.evtivity.com/docs/integrations/adyen) | Select it in Settings > Payment. | Alternative to Stripe for one merchant account, without payouts per site |
+| [Adyen](https://www.evtivity.com/docs/integrations/adyen) | Available. Select it in Settings > Payment. | Alternative to Stripe for one merchant account, without payouts per site |
 | [Test (simulated)](https://www.evtivity.com/docs/integrations/test-payment-provider) | Available in development and test deployments | Development, demos, and automated tests. Moves no money. |
 
 Each provider has its own step-by-step setup page.

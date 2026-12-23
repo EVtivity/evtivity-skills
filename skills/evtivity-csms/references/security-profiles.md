@@ -80,5 +80,5 @@ Stations behind a [Local Controller](https://www.evtivity.com/docs/csms/local-co
 ## Next Steps
 
 - [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change) to prepare and change a station
-- [Station Onboarding](https://www.evtivity.com/docs/guides/station-onboarding) to connect a new station
+- [Station Onboarding](https://www.evtivity.com/docs/setup/station-onboarding) to connect a new station
 - [Station Passwords](https://www.evtivity.com/docs/csms/stations#station-passwords)

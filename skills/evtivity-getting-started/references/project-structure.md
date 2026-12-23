@@ -10,7 +10,7 @@ EVtivity is a monorepo managed with npm workspaces. All packages use the `@evtiv
 
 ## Packages
 
-The repository holds 18 packages in `packages/`.
+The repository holds 20 packages in `packages/`.
 
 | Package      | Path                    | Purpose                                              |
 |--------------|-------------------------|------------------------------------------------------|
@@ -23,7 +23,9 @@ The repository holds 18 packages in `packages/`.
 | `ocpi-simulator` | `packages/ocpi-simulator` | Simulated OCPI roaming partners for testing |
 | `css`        | `packages/css`          | Charging station simulator                           |
 | `database`   | `packages/database`     | Drizzle ORM schema, migrations, and seeds            |
-| `lib`        | `packages/lib`          | Shared utilities: logger, errors, events, DI, encryption, cost calculator |
+| `lib`        | `packages/lib`          | Shared utilities: logger, errors, events, encryption, cost calculator |
+| `load-rules` | `packages/load-rules`   | Load management rules, shared with the Local Controller |
+| `ocpp-protocol` | `packages/ocpp-protocol` | OCPP message framing, and the types and validators generated from the schemas |
 | `services`   | `packages/services`     | Domain services shared by the API and the worker     |
 | `payments`   | `packages/payments`     | Payment provider interface with the Stripe, Adyen and simulated providers |
 | `payment-terminals` | `packages/payment-terminals` | Payment terminal providers, ID TECH and simulated |
@@ -40,8 +42,8 @@ The `worker` package runs 20 BullMQ workers. Their jobs come from the worker's o
 | Area                    | Purpose                                                                                                                                                                                                                                                              |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Cron jobs**           | Reads the `cronjobs` table on startup and schedules every handler. Includes payment reconciliation, dashboard snapshots, stale-session cleanup, guest-session expiry sweeps, tariff boundary checks, and reservation expiry. None of these run without the worker.   |
-| **Load management**     | Site-level smart-charging coordinator. Runs every 10 seconds, computes per-station power allocations, and dispatches `ChargingStationMaxProfile` limits. Without it, load distribution never updates.                                                     |
-| **Guest sessions**      | Subscribes to `csms_events` for `TransactionStarted` and `TransactionEnded`. On start, links the guest session to the charging session. On end, captures or cancels the Stripe pre-auth and sends a receipt.                                                         |
+| **Load management**     | Site-level smart-charging coordinator. Runs every 10 seconds, computes per-station power allocations, and dispatches the limits as charging profiles, for the whole station and for charging EVSEs. Without it, load distribution never updates.                                                     |
+| **Guest sessions**      | Subscribes to `csms_events` for `TransactionStarted` and `TransactionEnded`. On start, links the guest session to the charging session. On end, captures or cancels the pre-authorization and sends a receipt.                                                         |
 | **Reservation activation** | Subscribes to `reservation_schedule`. When the API creates a reservation with a future `startsAt`, the worker schedules a delayed BullMQ job. At `startsAt` it sends `ReserveNow` to the station and flips the reservation from `scheduled` to `active`.          |
 | **Remote start timeout** | Times out a portal or guest start that the station accepted but never began.                                                                                                                                                                                                           |
 | **Payments**            | Applies delayed payment provider events and payment terminal events, and runs the delayed stop of a start refused for missing fleet credit.                                                                                                                         |
@@ -67,11 +69,15 @@ evtivity-csms/
 
 ## TypeScript Configuration
 
-All packages share a base TypeScript config with these settings:
+The backend packages share a base TypeScript config with these settings:
 
 - **Strict mode** enabled
 - **Project references** for cross-package builds
 - **ES2022** target
 - **NodeNext** module and module resolution
 
-Each package extends the base config and adds its own paths and references.
+Each of them extends the base config and adds its own paths and references. The two frontends, `csms` and `portal`, have their own config with `ESNext` modules and `Bundler` module resolution.
+
+## Adding an Environment Variable
+
+When adding a new environment variable, update all 5 locations: Zod config schema, `.env.example`, `docker-compose.yml`, Helm `values.yaml`, and Helm `configmap.yaml`.

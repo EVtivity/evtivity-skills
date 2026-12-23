@@ -6,7 +6,7 @@ Project structure, conventions, and how to add a screen to the EVtivity mobile a
 
 This guide orients you in the codebase so you can make a change with confidence.
 
-## Project structure
+## Project Structure
 
 - `app/` - file-based routes (`expo-router`). Route groups in parentheses, such as `(auth)` and `(tabs)`, organize screens under a shared layout without adding a URL segment.
 - `src/features/` - data hooks (TanStack Query) per domain: sessions, account, support, payments, favorites, charge.
@@ -24,16 +24,16 @@ This guide orients you in the codebase so you can make a change with confidence.
 
 > **Warning:**
 >
-> Do not use the React Native `Modal` component on this build. On the New Architecture (Fabric and Bridgeless) it renders blank and freezes the screen. Render overlays in-tree instead: confirm dialogs as a root absolute view, and sheets through the in-app `Portal` host. See the app's `docs/modal-freeze-newarch.md`.
+> Do not use the React Native `Modal` component on this build. On the New Architecture (Fabric and Bridgeless) it renders blank and freezes the screen. Render overlays in-tree instead: confirm dialogs as a root absolute view, and sheets through the in-app `Portal` host.
 
-## Adding a screen
+## Adding a Screen
 
 1. Create a file under `app/`. The path becomes the route. For example, `app/(tabs)/account/about.tsx` is `/account/about`.
 2. Render with the shared `Screen` and design-system components so the screen inherits the backdrop, safe areas, and theming.
 3. Fetch data with a hook in `src/features/` rather than calling the API inline.
 4. Add any new strings to the locale files.
 
-## Verifying a change
+## Verifying a Change
 
 Most edits hot-reload through Metro. Some changes need a full relaunch:
 

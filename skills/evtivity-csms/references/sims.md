@@ -16,11 +16,11 @@ The page and its navigation entry show only while a SIM provider or **Read Signa
 
 The CSMS calls the SIM provider only when a person clicks **Refresh** or **Reset Network**. Opening the list or a SIM page fetches nothing, and importing, attaching, confirming, detaching, deactivating or deleting a SIM calls no provider.
 
-## How SIMs get into the list
+## How SIMs Get into the List
 
 - **Import CSV** on the list page.
 - An ICCID entered on a station's **Details** tab. The CSMS creates the SIM when it is new and attaches it to the station.
-- An ICCID the station reports when it boots. The CSMS stores it on the station, and the next **Refresh** on the station's **Connectivity** tab creates the SIM when it is new and attaches it to the station, unconfirmed.
+- An ICCID the station reports when it boots. The CSMS stores it on the station. While a SIM provider is turned on, the CSMS then creates the SIM when it is new and attaches it to the station, unconfirmed. With every provider off, the next **Refresh** on the station's **Connectivity** tab does this.
 
 The API also adds one SIM without a station with `POST /v1/sims`.
 
@@ -36,7 +36,7 @@ The API also adds one SIM without a station with `POST /v1/sims`.
 
 The operator role has `sims:read` and `sims:write` by default, the viewer role `sims:read`.
 
-### What a site-restricted user sees
+### What a Site-Restricted User Sees
 
 A user with access to some sites only sees a SIM while it has a confirmed attachment to a station of those sites. SIMs without a station, SIMs with an unconfirmed attachment and SIMs at a station without a site are visible only to users with access to every site. Any other SIM answers `404 SIM_NOT_FOUND`.
 
@@ -44,7 +44,7 @@ On the page of a visible SIM, this user sees the status, sessions, alerts and fe
 
 This user can detach a SIM from a station of their sites. The SIM then leaves their list.
 
-## SIM list
+## SIM List
 
 Each row shows:
 
@@ -64,7 +64,7 @@ The CSMS status and the provider status are separate. Deactivating a SIM in the 
 
 Search by ICCID, IMSI or label. The filters are **Provider**, **Attachment** (**Attached**, **Not Attached**, **Attached, Not Confirmed**), **CSMS Status**, **Provider Status** and **Station**. The search and filters stay in the page address, so a reload or a shared link keeps them. Click a row to open the SIM page.
 
-## Import and export
+## Import and Export
 
 ![Import SIMs dialog](https://www.evtivity.com/screenshots/csms/sims-import.png)
 
@@ -90,7 +90,7 @@ The result lists the SIMs created, updated and attached, and each refused row as
 
 **Export CSV** downloads the SIMs that match the search and filters on screen. With no search or filter it downloads every SIM you can see. The export adds the CSMS status, the provider, the provider status, the attached station and whether the attachment is confirmed.
 
-## SIM page
+## SIM Page
 
 The header shows the label, or the ICCID when the SIM has no label, with **Prev** and **Next** to move through the list.
 
@@ -117,7 +117,7 @@ The header shows the label, or the ICCID when the SIM has no label, with **Prev*
 
 **Attachments** shows the station, its site, the source, who attached the SIM and whether the attachment is confirmed. The source is one of:
 
-- **Reported by the station**: the station reported the ICCID at boot, and a **Refresh** attached it.
+- **Reported by the station**: the station reported the ICCID at boot, and the CSMS attached it, at boot or at a **Refresh**.
 - **Entered on the station**: a user entered the ICCID on the station's **Details** tab.
 - **Attached on the SIM page**: a user clicked **Attach to Station**.
 - **Imported from a CSV file**: a row of an import named the station.
@@ -133,7 +133,7 @@ The header shows the label, or the ICCID when the SIM has no label, with **Prev*
 | **The SIM was deactivated** | A user clicked **Deactivate** |
 | **The station moved to another site** | The station was moved to another site. The SIM stays attached in a new attachment |
 
-## Attach, confirm and detach
+## Attach, Confirm and Detach
 
 A SIM is attached to one station at a time, and a station has one SIM at a time.
 
@@ -154,7 +154,7 @@ When a station moves to another site, its SIM stays attached and keeps its confi
 
 Example: a station moves from site A to site B on 1 March. A user with access to site B only sees the SIM sessions and alerts from 1 March on.
 
-## Deactivate and reactivate
+## Deactivate and Reactivate
 
 **Deactivate** on the **Details** tab opens the **Deactivate SIM** dialog. It marks the SIM **Inactive** in the CSMS, for example for a SIM taken out of service. It ends the SIM's attachment to its station, keeps the SIM and its data, and calls no SIM provider: the SIM keeps its state at the provider. While a SIM is inactive it cannot be attached, refreshed or reset (`409 SIM_INACTIVE`), and an ICCID entered on a station for it attaches nothing.
 
@@ -168,6 +168,6 @@ Example: a station moves from site A to site B on 1 March. A user with access to
 
 The **History** tab lists each change to the SIM: created, updated, attached, attachment confirmed, detached with the reason, deactivated, reactivated, network reset and deleted. No row stores the ICCID, the IMSI or the provider's SIM ID. An IMSI change shows only that the IMSI changed.
 
-## Error codes
+## Error Codes
 
 The SIM routes answer with the `SIM_*` and `STATION_HAS_SIM` codes listed under [Sites & Stations](https://www.evtivity.com/api-reference/error-codes#sites-stations) in the error code reference.

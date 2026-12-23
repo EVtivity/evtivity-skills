@@ -34,9 +34,9 @@ Tap a row to open the invoice.
 
 The detail page shows:
 
-- **Period**: the month the invoice bills
+- **Period**: the month the invoice bills, on invoices of your fleet
 - **Issued**, **Due**, and **Paid** dates
-- **Bill To**: the name, address, and email printed on the invoice
+- **Bill To**: the name, address, and email printed on the invoice, on invoices of your fleet
 - **Items**: the lines of the invoice, then the **Net** amount, the tax, and the **Total**
 - For a credit note, the invoice it credits and the **Reason**. A credited invoice names the credit note that cancels it.
 

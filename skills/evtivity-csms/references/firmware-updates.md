@@ -55,6 +55,8 @@ Define which stations receive the update:
 
 Filters can be combined. Leave them empty to target all stations. The **Matching Stations** tab lists every matching station, online and offline. Through the API, `targetFilter.firmwareVersion` also limits the campaign to stations that run that firmware version.
 
+A user without access to all sites must choose a site or a station.
+
 ## Start the Campaign
 
 1. Open the campaign detail page.
@@ -64,6 +66,8 @@ Filters can be combined. Leave them empty to target all stations. The **Matching
 5. Each matching station that is offline gets the same update the next time it connects. The CSMS sends it once per station, also when the station reconnects several times.
 
 The campaign status changes from **Draft** to **Active**.
+
+The campaign does not start when no station matches (`409 NO_TARGETS`). Only a draft can be deleted. Viewing campaigns needs `settings.firmware:read`, changes need `settings.firmware:write`.
 
 ## Track Progress
 
@@ -80,7 +84,7 @@ Each station in the campaign progresses through these statuses:
 
 The campaign detail page shows a summary of station statuses and a per-station breakdown. Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
 
-When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). Cancel the campaign to stop waiting for it.
+When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station.
 
 Cancelling cannot stop an update a station already received, because OCPP has no firmware cancel. Updates still queued for an offline station are dropped: they are never sent, and their stations show Failed.
 
@@ -159,7 +163,7 @@ The station checks the rest:
 - The signing certificate must be valid (not expired).
 - The signature must match the downloaded file and the signing certificate's key.
 
-Stations usually ship with the manufacturer root certificate. To install one on an OCPP 2.1 station, use **Install Certificate** on the station **Certificates** tab (shown when Plug and Charge is enabled) or the `InstallCertificate` command on the **OCPP Commands** tab. For an OCPP 1.6 station, use the API endpoint `POST /v1/ocpp/commands/v16/InstallCertificate`. Without a manufacturer root certificate, a station cannot install signed firmware.
+Stations usually ship with the manufacturer root certificate. To install one on an OCPP 2.1 station, use **Install Certificate** on the station **Certificates** tab or the `InstallCertificate` command on the **OCPP Commands** tab. For an OCPP 1.6 station, use the API endpoint `POST /v1/ocpp/commands/v16/InstallCertificate`. Without a manufacturer root certificate, a station cannot install signed firmware.
 
 ### Signature Failures
 

@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/mobile-app/api-reference. Do not ed
 
 The EVtivity CSMS APIs the mobile app uses, broken down by functionality, with links to the full API reference.
 
-The mobile app is a client of the EVtivity CSMS REST API. Everything the app does maps to a driver-facing endpoint under the `/v1/portal/` prefix. This page lists the APIs by app area and links to the full reference for request and response shapes.
+The mobile app is a client of the EVtivity CSMS REST API. Everything the app does maps to a driver-facing endpoint under the `/v1/portal/` prefix. This page lists the main APIs by app area and links to the full reference for request and response shapes.
 
 ## Conventions
 
@@ -15,7 +15,7 @@ The mobile app is a client of the EVtivity CSMS REST API. Everything the app doe
 
 The complete, generated reference lives under [API Reference](https://www.evtivity.com/api-reference). The sections below point at the relevant tag.
 
-## Request headers
+## Request Headers
 
 The app sends a few custom headers in addition to the bearer token:
 
@@ -27,11 +27,11 @@ During device attestation (on sensitive auth endpoints such as login, register, 
 
 - `X-Attest-Platform: ios | android`
 - `X-Attest-Challenge: <nonce>` - the single-use nonce from the challenge endpoint.
-- `X-Device-Attestation: <token>` - the signed Apple App Attest assertion (iOS) or Google Play Integrity token (Android). iOS also sends `X-Attest-KeyId`.
+- `X-Device-Attestation: <token>` - the signed Apple App Attest assertion (iOS) or Google Play Integrity token (Android).
 
 `X-Client: mobile` is client-supplied and therefore spoofable. With attestation enabled, the signed attestation token is the hard control; with it disabled, the login rate limit is the control for every client.
 
-## Authentication and account access
+## Authentication and Account Access
 
 What it powers: the login, registration, MFA, and biometric-unlock flows, plus device attestation.
 
@@ -41,7 +41,7 @@ What it powers: the login, registration, MFA, and biometric-unlock flows, plus d
 
 Reference: [Portal Auth](https://www.evtivity.com/api-reference/portal-auth).
 
-## App configuration and branding
+## App Configuration and Branding
 
 What it powers: the operator's name, logo, and feature flags, fetched at startup so the app reflects the network it points at.
 
@@ -50,7 +50,7 @@ What it powers: the operator's name, logo, and feature flags, fetched at startup
 
 Reference: [Settings](https://www.evtivity.com/api-reference/settings).
 
-## Finding and starting a charge
+## Finding and Starting a Charge
 
 What it powers: the Charge tab, charger search, the QR-scan landing, the station detail screen, and the live charging session.
 
@@ -61,7 +61,7 @@ What it powers: the Charge tab, charger search, the QR-scan landing, the station
 
 Reference: [Portal Chargers](https://www.evtivity.com/api-reference/portal-chargers).
 
-## Sessions and activity
+## Sessions and Activity
 
 What it powers: the Activity tab, the session detail screen, and the monthly statement.
 
@@ -82,7 +82,7 @@ What it powers: the Payment Methods screen and the card forms of each payment pr
 
 Reference: [Portal Payments](https://www.evtivity.com/api-reference/portal-payments).
 
-## Account, preferences, and favorites
+## Account, Preferences, and Favorites
 
 What it powers: the Account tab profile, notification preferences, and saved chargers.
 
@@ -100,7 +100,7 @@ What it powers: the Vehicles screen and the mileage-estimate vehicle picker.
 
 Reference: [Portal Vehicles](https://www.evtivity.com/api-reference/portal-vehicles).
 
-## RFID cards
+## RFID Cards
 
 What it powers: the RFID screen where a driver adds and activates a charging card.
 
@@ -110,15 +110,15 @@ Reference: [Portal Tokens](https://www.evtivity.com/api-reference/portal-tokens)
 
 ## Support
 
-What it powers: the Support tab and the case chat.
+What it powers: the support screens, opened from Home and Account, and the case chat.
 
-- List and create support cases, post messages, and upload and download attachments.
+- List and create support cases, and post messages. The API also has attachment routes, which the app does not use.
 - `POST /v1/portal/support-cases` takes an optional `aiConsent` (`decision` `granted` or `declined`, `noticeVersion`, `language`), sent only after the driver chose. An outdated `noticeVersion` answers 409 `DRIVER_AI_NOTICE_OUTDATED`: the app loads the features again and shows the new notice. Without `aiConsent` the case goes to the support team.
 - `POST /v1/portal/support-cases/:id/ai-feedback` with `{ satisfied }` answers the question under the automatic answer: `true` resolves the case, `false` sends it to the support team. It answers 409 `SUPPORT_CASE_AI_NOT_AWAITING_FEEDBACK` when the case no longer waits for feedback, and 404 for a case of another driver.
 
 Reference: [Portal Support](https://www.evtivity.com/api-reference/portal-support).
 
-## Notifications and push
+## Notifications and Push
 
 What it powers: the notification bell, the in-app drawer, and native push delivery.
 
@@ -127,9 +127,9 @@ What it powers: the notification bell, the in-app drawer, and native push delive
 
 Reference: [Portal Notifications](https://www.evtivity.com/api-reference/portal-notifications).
 
-## Real-time updates
+## Real-Time Updates
 
-What it powers: live updates such as an operator reply appearing in a support chat.
+The app does not use this stream. It polls instead (the support chat every 4 seconds). The web portal uses it.
 
 - A Server-Sent Events stream of driver-scoped events.
 

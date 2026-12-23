@@ -14,7 +14,7 @@ These are the OCTT test cases for the CSMS role in OCPP 2.0.1 (Edition 4, Part 6
 
 Results as of 2026-10-20.
 
-## Results by certification profile
+## Results by Certification Profile
 
 OCPP 2.0.1 Part 5 (Certification Profiles) lists each test case in one or more profiles: Core, Advanced Security, Smart Charging, and ISO 15118 Support. Within a profile, a test case is mandatory or conditional. Test cases that Part 6 defines but no profile lists are informative. A test case listed in more than one profile counts in each.
 
@@ -29,7 +29,7 @@ OCPP 2.0.1 Part 5 (Certification Profiles) lists each test case in one or more p
 | ISO 15118 Support | Conditional | 1 | 1 |
 | Informative (no profile) | - | 20 | 20 |
 
-## Results by module
+## Results by Module
 
 | Module | Total | Passed |
 |---|---|---|
@@ -51,13 +51,13 @@ OCPP 2.0.1 Part 5 (Certification Profiles) lists each test case in one or more p
 | P - Data Transfer | 2 | 2 |
 | **Total** | **251** | **251** |
 
-## Not applicable
+## Not Applicable
 
 These test cases need a feature EVtivity does not include. They are not run and do not count as passed.
 
 Every test case in this suite applies.
 
-## Test cases
+## Test Cases
 
 ### A - Security
 

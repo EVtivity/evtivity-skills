@@ -19,7 +19,7 @@ Each operator uses its own merchant account with the terminal provider. EVtivity
 | Provider | Status | Use |
 |---|---|---|
 | Simulated | Available in development and test deployments | Development, demos and automated tests. Moves no money. |
-| ID TECH Payment Services Gateway (PSG) | Not yet available in production | ID TECH VP6825 and VP7200 terminals |
+| ID TECH Payment Service Gateway (PSG) | Not yet available in production | ID TECH VP6825 and VP7200 terminals |
 
 The ID TECH provider can be turned on only in development and test deployments until it has passed a check against the ID TECH sandbox. Elsewhere, saving it as enabled answers `400 PAYMENT_TERMINAL_PROVIDER_UNVERIFIED`.
 
@@ -36,7 +36,7 @@ Configure the ID TECH account on the **Settings > Payment > Payment Terminals** 
 
 | Field | Description |
 |---|---|
-| Enabled | Turns the ID TECH provider on or off |
+| ID TECH Enabled | Turns the ID TECH provider on or off |
 | Environment | `sandbox` or `production` |
 | Merchant ID | Your merchant ID at the gateway |
 | API Key | Stored encrypted |
@@ -65,7 +65,7 @@ Enter this URL on your API host at the gateway, and enter the signing secret of 
 ## Add and Pair a Terminal
 
 1. Add the terminal to the CSMS. Pick it from the devices the provider lists for your merchant account, or enter it by its device ID. Give it a label.
-2. Pair it to a station. By default a terminal is paired to one connector. A station-wide terminal serves every connector of the station: the driver picks the connector on the terminal screen, or on the station display for a VP7200.
+2. Pair it to a station. By default a terminal is paired to one connector. A station-wide terminal serves every connector of the station: the driver picks the connector on the terminal screen. For a VP7200, which has no screen, the driver plugs in at any connector.
 3. A terminal with its own cellular SIM can have the SIM attached, as a station can. See [SIMs](https://www.evtivity.com/docs/csms/sims).
 
 The **Payment Terminals** tab of a station lists the terminals paired to it. **Pair** pairs an active unpaired terminal, and **New Payment Terminal** adds a terminal for that station.
@@ -96,7 +96,7 @@ Charging never runs without a hold: when a hold is released during a session, th
 
 After the capture, the driver gets a receipt link. It shows as a QR code on the terminal screen or on the station display, and goes by email when the driver gave an email address. The link opens the session receipt in the driver portal. It always uses the `PORTAL_URL` of the deployment, never the **Driver Portal URL** of Settings > Company Info. There is no paper receipt.
 
-The texts on the station display (card prompt, payment result, receipt link) come from station message templates in the six display languages. See [Messages](https://www.evtivity.com/docs/csms/settings#messages).
+The texts on the station display (card prompt, payment result, receipt link) come from station message templates in the six display languages. See [Messages](https://www.evtivity.com/docs/csms/settings-integrations#messages).
 
 ### Refunds
 
@@ -106,7 +106,7 @@ Refund a terminal payment from the session, like any other session payment. The 
 
 ## Offline Alerts
 
-The CSMS reads the status of every terminal every 5 minutes. When a terminal stays offline for 15 minutes, the active users with `paymentTerminals:write` and access to its site get the **Payment Terminal Offline** notification once for that offline period.
+The CSMS reads the status of every active cloud terminal every 5 minutes. When a terminal stays offline for 15 minutes, the active users with `paymentTerminals:write` and access to its site get the **Payment Terminal Offline** notification once for that offline period.
 
 ## Permissions
 

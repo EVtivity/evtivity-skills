@@ -1,4 +1,4 @@
-Generated from https://www.evtivity.com/docs/guides/audit-logs. Do not edit.
+Generated from https://www.evtivity.com/docs/csms/audit-logs. Do not edit.
 
 # Audit Logs
 
@@ -6,11 +6,11 @@ Per-entity history of every operator-initiated change across sites, stations, dr
 
 ## Overview
 
-EVtivity records every operator-initiated mutation across the major management entities into per-entity audit tables. Operators view per-entity history on each detail page (the new History tab) and search across all entities from the global Audit Log page.
+EVtivity records every operator-initiated mutation across the major management entities into per-entity audit tables. Operators view per-entity history on the **History** tab of each detail page and search across all entities from the global Audit Log page.
 
-## What gets audited
+## What Gets Audited
 
-Seventeen entity types have dedicated audit tables. Each row records who acted, what changed (full before/after JSON snapshot), when, and any contextual notes.
+Each audited entity type has its own audit table. The table below lists the main ones. The **Entity Type** filter on the audit log page lists all of them. Each row records who acted, what changed (full before/after JSON snapshot), when, and any contextual notes.
 
 | Category | Entities |
 | --- | --- |
@@ -21,18 +21,18 @@ Seventeen entity types have dedicated audit tables. Each row records who acted, 
 
 Every audit table uses the same shape. Tokens, reservations, and pricing (split into pricing groups, tariffs, holidays, and pricing assignments) follow the same schema and the same endpoint as every other audited entity.
 
-## Where to find it
+## Where to Find It
 
 - **Per-entity History tab.** Open any Site, Station, Driver, Fleet, User, Support Case, Roaming Partner, Smart Charging Template, Config Template, Firmware Campaign, or Invoice Template detail page. Click the History tab to see every change ever made to that entity, newest first.
-- **Global Audit Log page.** From the operator dashboard nav, choose Audit Log. Filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
+- **Global Audit Log page.** Choose **Audit** in the sidebar. Filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
 
-Both views require the `audit:read` permission. Admins receive it by default; operators do too. The history of a resource shows only to users who also hold that resource's read permission, for example `sessions:read` for session history, `pricing:read` for tariff and pricing group history, `invoices:read` for invoice history, and `payments:read` for the history of a recorded payment. This covers sessions, reservations, tariffs, pricing groups, holidays and pricing assignments, support cases, roaming partners, certificates, smart charging and configuration templates, firmware campaigns, maintenance events, AI insights and proposals, notification and station message templates and SIMs. History rows of the automatic site simulation leave out the chosen driver for users without `drivers:read`.
+Both views require the `audit:read` permission. Admins, Operators, Viewers and Finance Managers have it by default. The history of a resource shows only to users who also hold that resource's read permission, for example `sessions:read` for session history, `pricing:read` for tariff and pricing group history, `invoices:read` for invoice history, and `payments:read` for the history of a recorded payment. This covers sessions, reservations, tariffs, pricing groups, holidays and pricing assignments, support cases, roaming partners, certificates, smart charging and configuration templates, firmware campaigns, maintenance events, AI insights and proposals, notification and station message templates and SIMs. History rows of the automatic site simulation leave out the chosen driver for users without `drivers:read`.
 
 Entity types, actions, and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action without a label shows its code in words.
 
 ![Audit Log page](https://www.evtivity.com/screenshots/csms/audit.png)
 
-### Invoice templates
+### Invoice Templates
 
 Invoice template entries record:
 
@@ -43,7 +43,7 @@ Invoice template entries record:
 
 **Go to Entity** opens the template for users with the `settings.invoiceTemplates:read` permission. A template assigned to a fleet or a driver is recorded in that fleet's or driver's history. A live preview and a letterhead upload are not recorded: the letterhead becomes part of a template only when you save it, which records a `revision_created` entry.
 
-## Reading an audit row
+## Reading an Audit Row
 
 Each row shows:
 
@@ -58,7 +58,7 @@ Each row shows:
 - **Notes.** Free-text context like "Pushed to 4 station(s)" or "cascade from pricing_group pgr_x".
 - **Before / after.** Full JSON snapshots of the entity before and after the change. For `created` actions `before` is null. For `deleted`, `after` is null.
 
-## Entry details
+## Entry Details
 
 Click a row on the Audit Log page or on any History tab to open the entry. The dialog shows the action and entity, the time, the entity id (or **Deleted** when the entity no longer exists), the actor, the AI channel when the change came through the AI assistant, MCP or a confirmed AI action, and the notes.
 
@@ -68,9 +68,9 @@ The **Changes** table lists each changed field with its **Before** and **After**
 
 ![Audit entry details](https://www.evtivity.com/screenshots/csms/audit-entry-detail.png)
 
-## Sensitive data
+## Sensitive Data
 
-Audit rows never persist password hashes, encrypted secrets, certificate private keys, or API key hashes. The redactor replaces those fields with the literal string `<redacted>` before writing. Setting values whose key ends in `Enc` or `SecretKey` are also redacted.
+Audit rows never persist password hashes, encrypted secrets, certificate private keys, or API key hashes. The redactor replaces those fields with the literal string `<redacted>` before writing. Setting values whose key ends in `Enc` or `_enc` are also redacted.
 
 If you ever query audit JSONB directly in SQL, the redaction is already applied:
 
@@ -91,7 +91,7 @@ ORDER BY created_at DESC;
 
 Audit rows older than 1095 days (`audit.retentionDays`) are deleted by a daily job. Change the period in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) for every retention setting.
 
-## API access
+## API Access
 
 Two endpoints under `/v1/audit`. Both require the `audit:read` permission, and each entity's history also needs its own read permission (see above).
 
@@ -100,7 +100,7 @@ Two endpoints under `/v1/audit`. Both require the `audit:read` permission, and e
 
 See the [API reference](https://www.evtivity.com/api-reference/audit) for the full schemas.
 
-## When something looks missing
+## When Something Looks Missing
 
 A few changes intentionally do NOT appear in the audit log:
 

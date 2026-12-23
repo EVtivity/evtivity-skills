@@ -59,25 +59,25 @@ Invoices issued after the save use the new patterns. Issued invoices keep their 
 
 ## Troubleshooting
 
-### The save is refused with an overlap message
+### The Save is Refused with an Overlap Message
 
 Cause: the pattern could print a number that another template or an earlier series prints.
 Check: read the example number and the other pattern in the message.
 Fix: add a different prefix, for example `RE2-` instead of `RE-`, or use the same pattern, reset, and start number as the other template to share its counter.
 
-### An invoice is refused with INVOICE_NUMBER_TAKEN
+### An Invoice is Refused with INVOICE_NUMBER_TAKEN
 
 Cause: the number the pattern produced is already issued, for example by an invoice created before the pattern existed.
 Check: search the invoice list for the number in the error.
 Fix: change the pattern or its start number so that it continues after the issued numbers. No invoice is created, and the counter keeps its value.
 
-### An invoice is refused with INVOICE_NUMBERING_INVALID
+### An Invoice is Refused with INVOICE_NUMBERING_INVALID
 
 Cause: the saved pattern no longer passes the pattern rules.
 Check: open the template. The **Invoice Numbering** card shows the problem.
 Fix: correct the pattern and save the template. No invoice is issued until then.
 
-Each refusal also raises an operator alert. See [Error Codes](https://www.evtivity.com/api-reference/error-codes).
+Each refusal also fires the Grafana alert **Invoice Issue Refused**. See [Error Codes](https://www.evtivity.com/api-reference/error-codes).
 
 ## Next Steps
 
