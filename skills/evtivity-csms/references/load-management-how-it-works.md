@@ -41,7 +41,19 @@ Every box is a limit. A panel or circuit carries the continuous share of its bre
 
 Load management runs a short loop every 10 seconds, and right away when something changes: a car plugs in or leaves, a charger goes offline, a setting changes. See [Control Loop](https://www.evtivity.com/docs/csms/load-management#control-loop).
 
-![The loop: see what is happening, work out the share of each charger, lower limits first, then raise once the lowered ones are accepted, then repeat.](https://www.evtivity.com/images/docs-lm-loop.png)
+**The Loop Repeats Every 10 Seconds, or Sooner When Something Changes**
+
+- 1. See What Is Happening: cars, readings, chargers
+- 2. Work Out Each Share: within every limit
+- 3. Lower Limits First: wait for chargers to accept
+- 4. Then Raise: where room was made
+
+Connections:
+
+- 1. See What Is Happening -> 2. Work Out Each Share
+- 2. Work Out Each Share -> 3. Lower Limits First
+- 3. Lower Limits First -> 4. Then Raise
+- 4. Then Raise -> 1. See What Is Happening
 
 Each pass lowers limits first and raises others only after the chargers accepted the lowered ones. See [Lower Limits First](https://www.evtivity.com/docs/csms/load-management-sharing#lower-limits-first).
 
