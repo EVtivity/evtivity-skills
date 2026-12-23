@@ -44,7 +44,7 @@ The Personal Info page holds your profile and display settings.
    - **Timezone** (affects how timestamps are displayed)
    - **Theme** (Default, Soft, or High Contrast, see [Themes](https://www.evtivity.com/docs/csms/profile#themes))
    - **Mode** (Light or Dark)
-   - **Distance Unit** (miles or km, affects vehicle range estimates and session summaries)
+   - **Distance Unit** (miles or km, affects station distances, vehicle range estimates and session summaries)
    - **Show prices** (**Operator default**, **Including tax (gross)**, or **Excluding tax (net)**)
 3. Tap **Save** to apply changes. All fields persist in one request, and the language bundle reloads in place if you switched it.
 

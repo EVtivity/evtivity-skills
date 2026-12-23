@@ -28,7 +28,7 @@ Tap **Personal Info** to edit your first and last name and your phone number. Yo
 
 - **Language** - the app changes its language when you save.
 - **Theme** - **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile#themes). The app follows the light or dark setting of your phone.
-- **Distance unit** - miles or kilometers. The app shows the distance to a station and the estimated range in this unit. The driver portal uses the same setting for the estimated range.
+- **Distance unit** - miles or kilometers. The app and the driver portal show the distance to a station and the estimated range in this unit.
 - **Timezone** - used for session and statement times.
 - **Show prices** - **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It sets whether charger prices and session costs are shown with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too.
 
