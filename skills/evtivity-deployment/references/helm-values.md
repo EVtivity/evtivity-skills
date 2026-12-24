@@ -87,6 +87,8 @@ Full image reference: `{registry}/{component}:{tag}`. Example: `ghcr.io/evtivity
 
 ## Values Reference
 
+[Helm Options](https://www.evtivity.com/docs/deployment/helm-options) lists every option with its default.
+
 Key sections in `values.yaml`:
 
 | Section | Description |

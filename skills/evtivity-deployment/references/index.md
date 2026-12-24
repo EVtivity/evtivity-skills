@@ -15,8 +15,10 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `helm-secrets.md`: Helm Secrets. Store the secrets of the chart and rotate the database and Redis credentials.
 - `helm-operations.md`: Helm Operations. Size the database storage, run migrations, scale the services and monitor them.
 - `helm-values.md`: Helm Values. The values of the chart and the environment variables they set.
+- `helm-options.md`: Helm Options. Every option of the Helm chart, with its default.
 - `helm-upgrade.md`: Upgrade and Roll Back with Helm. Move an installation to another chart version, or return to an earlier revision.
 - `minikube.md`: Minikube. Run the EVtivity CSMS on a local Kubernetes cluster with minikube, for development and testing.
 - `aws.md`: AWS Deployment. Deploy EVtivity to AWS using CDK (ECS Fargate).
 - `aws-deploy.md`: Deploy to AWS. Deploy the CDK stacks to your AWS account, sign in and choose how stations connect.
 - `aws-config.md`: AWS Configuration. The options of the CDK config file for sizing, settings, payments, sign-in and storage.
+- `aws-options.md`: AWS Options. Every option of the CDK config file, with its default and its value in production.

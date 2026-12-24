@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/deployment/aws-config. Do not edit.
 
 The options of the CDK config file for sizing, settings, payments, sign-in and storage.
 
-This page lists the options of an environment's config file, `config/{dev,qa,prod}.yaml`, in the CDK repository.
+This page lists the options of an environment's config file, `config/{dev,qa,prod}.yaml`, in the CDK repository. [AWS Options](https://www.evtivity.com/docs/deployment/aws-options) lists every option with its default.
 
 ## Worker Sizing and Autoscaling
 

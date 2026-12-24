@@ -295,6 +295,7 @@
   "evtivity-deployment": [
     "deployment/aws-config",
     "deployment/aws-deploy",
+    "deployment/aws-options",
     "deployment/aws",
     "deployment/docker-compose-mail",
     "deployment/docker-compose-ports",
@@ -304,6 +305,7 @@
     "deployment/helm-chart",
     "deployment/helm-networking",
     "deployment/helm-operations",
+    "deployment/helm-options",
     "deployment/helm-secrets",
     "deployment/helm-upgrade",
     "deployment/helm-values",
