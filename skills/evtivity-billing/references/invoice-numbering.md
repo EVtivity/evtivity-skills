@@ -52,7 +52,7 @@ Example: the pattern `RE-{YYYY}-{SEQ:5}` with **Every Year** and start number 1 
 5. Check **Next invoice number** and **Next credit note number** under the patterns.
 6. Save the template.
 
-![Editor tab of an invoice template with its settings on the left and the live preview on the right](https://www.evtivity.com/screenshots/csms/invoice-template-language-picker.png)
+![Invoice Numbering card with the number patterns, the counter reset and the next numbers](https://www.evtivity.com/screenshots/csms/invoice-template-numbering.png)
 
 Invoices issued after the save use the new patterns. Issued invoices keep their numbers.
 

@@ -19,7 +19,7 @@ On this page you hold a connector before you arrive, so it is free when you get 
 3. Optionally select a connector, then set **Starts at** and **Expires at**.
 4. Tap **Reserve Port**.
 
-![Home page of the Portal with the Reserve tab in the bottom navigation](https://www.evtivity.com/screenshots/portal/home.png)
+![Reserve Port form of a station with the start and end time](https://www.evtivity.com/screenshots/portal/reservation-new.png)
 
 A reservation that starts now is sent to the station, and the Portal waits for the station to confirm the hold. If the station refuses or does not answer, the Portal shows an error and the reservation is cancelled with no fee. A reservation that starts later is sent to the station at its start time.
 

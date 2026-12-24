@@ -24,7 +24,7 @@ The controller page then shows, above the **Details** tab content, how many tran
 
 The message **The controller sends N messages again** appears, and the held list clears once the CSMS accepts them. Retrying needs `stations:write`, `settings.stationConfig:write` and a connected controller.
 
-![The Details tab of a connected Local Controller.](https://www.evtivity.com/screenshots/csms/local-controller-details.png)
+![Details tab of a Local Controller with the list of held messages and the Retry Held Messages button](https://www.evtivity.com/screenshots/csms/local-controller-held.png)
 
 ## Keep a Record
 

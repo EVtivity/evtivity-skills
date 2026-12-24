@@ -24,4 +24,6 @@ A variable monitor makes the station report an event when a device model variabl
 2. Enter the **Component** and **Variable** (for example `EVSE` and `Power`), the **Monitor Type**, the **Value** and the **Severity** (0 to 9).
 3. Click **Create**.
 
+![Add Monitor dialog with the component, variable, monitor type, value and severity](https://www.evtivity.com/screenshots/csms/station-add-monitor.png)
+
 The CSMS sends the monitor to the station and stores its answer: Active with the station's **Monitor ID**, or Error with the reason. Delta and periodic monitors need a value above 0. **Clear Monitor** removes an active monitor from the station first; the station must be online, and a monitor the station refuses to clear stays Active. Adding and clearing monitors needs `stations:write` and `settings.stationConfig:write`.

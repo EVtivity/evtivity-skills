@@ -21,7 +21,7 @@ A letterhead is one PDF of one or two A4 pages, at most 2 MB, printed under the 
 3. Set **Space Above the Content (mm)** and **Space Below the Content (mm)** (0 to 100) to keep the letterhead's own header and footer free.
 4. Save the template.
 
-![Editor tab of an invoice template with its settings on the left and the live preview on the right](https://www.evtivity.com/screenshots/csms/invoice-template-language-picker.png)
+![Letterhead settings of an invoice template with the Upload Letterhead button and the live preview](https://www.evtivity.com/screenshots/csms/invoice-template-letterhead.png)
 
 **Remove Letterhead** takes it off the template. The ZUGFeRD e-invoice PDF also draws the letterhead. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing#zugferd-and-the-letterhead).
 

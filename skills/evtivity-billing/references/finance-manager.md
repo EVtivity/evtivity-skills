@@ -22,7 +22,7 @@ Only a user with access to all sites can give a user the **Finance Manager** rol
 3. Click **Create** or **Save**.
 4. Confirm it's you with a code of your second factor or a passkey, else your password.
 
-![Create User form with the name, role, permissions and access of the new user](https://www.evtivity.com/screenshots/csms/users-create.png)
+![Create User form with the Finance Manager role and its permissions](https://www.evtivity.com/screenshots/csms/users-create-finance-manager.png)
 
 The new user gets the role's default permissions and the invitation email. You get a security notice by email that you created a privileged user. When you give the role to an existing user, that user and you each get a security notice by email.
 
