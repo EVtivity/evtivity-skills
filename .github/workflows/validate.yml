@@ -145,3 +145,5 @@ jobs:
         run: bash scripts/setup-release.test.sh
       - name: diagnose.sh redaction tests
         run: bash scripts/diagnose-redaction.test.sh
+      - name: Agent eval runner tests (fake agent) and fact check of the prompt list
+        run: bash scripts/run-trigger-evals.test.sh

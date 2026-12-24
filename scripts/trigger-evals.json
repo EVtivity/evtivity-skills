@@ -1,5 +1,5 @@
 {
-  "about": "Prompts and the skill that should handle each. scripts/check-triggers.py checks them with a keyword heuristic: the expected skill's description must contain every listed term and must score higher than every other skill on the prompt's words. It does not run an agent.",
+  "about": "Prompts and the skill that should handle each. scripts/check-triggers.py checks them with a keyword heuristic: the expected skill's description must contain every listed term and must score higher than every other skill on the prompt's words. It does not run an agent. scripts/run-trigger-evals.py asks a real agent these prompts, and the answers list, where the answer must hold every fact.",
   "evals": [
     { "prompt": "Stand up EVtivity locally", "expect": "evtivity-getting-started", "terms": ["stand up", "locally"] },
     { "prompt": "Try a demo of EVtivity with Docker on my laptop", "expect": "evtivity-getting-started", "terms": ["demo", "docker"] },
@@ -33,6 +33,25 @@
     { "prompt": "Connect an AI agent to EVtivity with the MCP server", "expect": "evtivity-integrations", "terms": ["ai agent", "mcp"] },
     { "prompt": "Issue a credit note for an invoice", "expect": "evtivity-billing", "terms": ["credit note", "invoice"] },
     { "prompt": "Onboard a driver and register an RFID card in the dashboard", "expect": "evtivity-csms", "terms": ["rfid card", "dashboard"] },
-    { "prompt": "Link our Hologram SIM provider", "expect": "evtivity-integrations", "terms": ["hologram", "sim provider"] }
+    { "prompt": "Link our Hologram SIM provider", "expect": "evtivity-integrations", "terms": ["hologram", "sim provider"] },
+    { "prompt": "Publish our driver app in the App Store", "expect": "evtivity-mobile-app", "terms": ["app store"] },
+    { "prompt": "Report a bug in EVtivity on GitHub", "expect": "evtivity-report-issue", "terms": ["bug", "github"] }
+  ],
+  "answers": [
+    { "prompt": "Which email and password sign me in to the EVtivity dashboard with the demo data?", "expect": "evtivity-getting-started", "facts": ["admin@evtivity.local", "admin123"] },
+    { "prompt": "EVtivity sign-in answers 403 RECAPTCHA_FAILED on our new host name. What do I change?", "expect": "evtivity-troubleshoot", "facts": ["site key", "domain"] },
+    { "prompt": "Which card number of the EVtivity test payment provider is declined for insufficient funds?", "expect": "evtivity-billing", "facts": ["4000000000009995"] },
+    { "prompt": "What percentage of the breaker rating does EVtivity use for a circuit with a continuous load?", "expect": "evtivity-energy", "facts": ["80%"] },
+    { "prompt": "Which OCPP versions can I run the EVtivity conformance tests for?", "expect": "evtivity-conformance", "facts": ["1.6", "2.0.1", "2.1"] },
+    { "prompt": "helm upgrade of EVtivity gives up while the migration job still runs on our large database. Which flag do I change?", "expect": "evtivity-deployment", "facts": ["--timeout"] },
+    { "prompt": "Which environment variable sets the API address of the EVtivity mobile app?", "expect": "evtivity-mobile-app", "facts": ["EXPO_PUBLIC_API_URL"] },
+    { "prompt": "Which EVtivity API request creates an API key, and which permission does it need?", "expect": "evtivity-api", "facts": ["/v1/api-keys", "settings.apiKeys:write"] },
+    { "prompt": "Which simulator mode makes the simulated EVtivity stations act on their own?", "expect": "evtivity-simulator", "facts": ["chaos"] },
+    { "prompt": "How many characters must the EVtivity JWT secret have at least?", "expect": "evtivity-configuration", "facts": ["32"] },
+    { "prompt": "A driver watches a busy station in the EVtivity portal. After how long does the watch expire?", "expect": "evtivity-portal", "facts": ["24 hours"] },
+    { "prompt": "How many slots can one bulk reservation of an EVtivity fleet hold?", "expect": "evtivity-csms", "facts": ["100"] },
+    { "prompt": "In which mode does the EVtivity Local Controller work with the CSMS of another vendor?", "expect": "evtivity-local-controller", "facts": ["Universal"] },
+    { "prompt": "How does an MCP client sign in to EVtivity, and which setting lets it change data?", "expect": "evtivity-integrations", "facts": ["Bearer", "Allow Writes"] },
+    { "prompt": "Where do I report a bug in EVtivity?", "expect": "evtivity-report-issue", "facts": ["github.com/EVtivity/evtivity-csms/issues"] }
   ]
 }
