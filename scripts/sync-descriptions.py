@@ -8,7 +8,7 @@ SKILL.md is the source. This script writes:
   .cursor-plugin/marketplace.json    the Cursor marketplace entry
   .agents/plugins/marketplace.json   the Codex repo marketplace
   plugin.json                        the portable plugin manifest (agent-plugins.org)
-  README.md                          the skill table and the skill count badge
+  README.md                          the skill table
   AGENTS.md                          the skill table
 
 Run from the repo root: python3 scripts/sync-descriptions.py [--check]
@@ -156,8 +156,6 @@ def render(skills: list[skillmeta.Skill]) -> dict[str, str]:
     rows = ["| Skill | Description |", "|---|---|"]
     rows += [f"| `{s.name}` | {cell(s.description)} |" for s in skills]
     readme = replace_block(readme, "\n".join(rows) + "\n", "README.md")
-    readme = re.sub(r"badge/Skills-\d+-", f"badge/Skills-{len(skills)}-", readme)
-    readme = re.sub(r'alt="Skills: \d+"', f'alt="Skills: {len(skills)}"', readme)
     out["README.md"] = readme
 
     agents = Path("AGENTS.md").read_text(encoding="utf-8")
