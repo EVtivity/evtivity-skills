@@ -80,32 +80,11 @@ curl -s "$EVTIVITY_API/v1/stations" -H "Authorization: Bearer $EVTIVITY_TOKEN"
 
 ## Permissions
 
-Permissions are `resource:action`, with `read` and `write`. `write` includes `read` for the same resource. `sites` and `stations` also have `search`, which `read` and `write` include: it opens only the site and station search of the pickers, with basic fields (site ID, name and address; station ID, model, online status and site name). The Finance Manager holds `sites:search` and `stations:search`, never `sites:read` or `stations:read`. Default roles: Admin (all), Operator (operations, no settings, `users:read`), Viewer (read only), Fleet Manager (fleet user permissions only), Finance Manager (invoices, credit notes, payments, reports and a few reads only, always all sites; a permission outside that list answers 400 `FINANCE_ROLE_PERMISSION_NOT_ALLOWED`). `GET /v1/permissions` returns the live catalog. The route files list the exact permission per route.
+Permissions are `resource:action`, with `read` and `write`. `write` includes `read`. Give a script's API key only the permissions it needs. Before you create a key or explain a 403, read `references/permissions.md` (hand-written): the permission of each route group, the Finance Manager limits, settings keys that need a second permission, and how reads mask stored secrets.
 
-| Route group | Permission |
-|---|---|
-| Stations, EVSEs, connectors, station images, local auth list, event alerts, display messages, OCPP commands | `stations:read` / `stations:write` |
-| SIM inventory (import, attach and confirm also need access to every site) | `sims:read` / `sims:write` |
-| Sites | `sites:read` / `sites:write` |
-| Sessions, transactions, meter values | `sessions:read` / `sessions:write` |
-| Drivers | `drivers:read` / `drivers:write` |
-| RFID cards and app tokens, Authorize Log (driver names on cards also need `drivers:read`, linking a card to a driver `drivers:write`) | `tokens:read` / `tokens:write` |
-| Fleets, reservations, pricing | `fleets:*`, `reservations:*`, `pricing:*` |
-| Invoices: list, PDF, generate, resend, void (credit note `creditNotes:write`, Mark Paid also `payments:write`) | `invoices:*` |
-| Payments: session card payments and refunds, recorded payments (tag Received Payments, assigning also `invoices:read`), finance figures (tag Finance, `invoices:read` or `payments:read`); all sites only. A driver's saved card writes and `POST /v1/sessions/{id}/pre-authorize` are refused to the Finance Manager and its keys | `payments:*` |
-| Reports, NEVI, sustainability, dashboard metrics | `reports:*`, `sustainability:*`, `dashboard:*` |
-| Load management, smart charging, maintenance | `loadManagement:*`, `smartCharging:*`, `maintenance:*` |
-| OCPI roaming, certificates and Plug and Charge, conformance runs | `roaming:*`, `certificates:*`, `conformance:*` |
-| Notifications, support cases, users and roles | `notifications:*`, `support:*`, `users:*` |
-| Audit log, access logs | `audit:*`, `logs:*` |
-| AI assistant, insights and their actions, usage, MCP | `aiAssistant:*`, `aiInsights:*`, `aiUsage:read`, `aiMcp:*` |
-| Settings tabs | `settings.system`, `settings.notification`, `settings.payment`, `settings.invoiceTemplates`, `settings.integrations`, `settings.security`, `settings.apiKeys`, `settings.firmware`, `settings.stationConfig`, `settings.smartCharging`, `settings.ai`, `settings.conformance` (each `:read` / `:write`) |
+## Examples
 
-Some generic settings keys need a second permission. `PUT`, `PATCH` and `DELETE /v1/settings/{key}` of an AI key (`ai.*`, `chatbotAi.*`, `supportAi.*`, `opsAi.*`, `driverAi.*`, `aiInsights.*`, `aiWorkers.*`) also need `settings.ai:write`, and `vdv463.enabled` needs `settings.integrations:write` (403 `INSUFFICIENT_PERMISSIONS`). Without `settings.ai:read`, `GET /v1/settings` leaves out the AI provider API keys. A change of `ai.<provider>.baseUrl` answers 403 `SESSION_REQUIRED` to an API key, needs a fresh `proof` from a session, and removes the company key and every personal key of that provider. The generic routes refuse `pnc.*` keys (400 `VALIDATION_ERROR`): write them with `PUT /v1/pnc/settings` (`settings.integrations:write`). A site's own AI budget (`aiMonthlyTokenBudget` in `PATCH /v1/sites/{id}`) needs access to every site (else 404), `sites:write` and `settings.ai:write` (else 403 `INSUFFICIENT_PERMISSIONS`).
-
-No settings read returns a stored secret, to any caller with any permissions. The generic routes return each `*Enc` key as `null` with a `<key without Enc>Configured` flag (`smtp.passwordEnc: null`, `smtp.passwordConfigured: true`). The dedicated routes (Stripe, Adyen, payment terminals, SIM providers, Plug and Charge, security, SSO) return each secret field as `null` with `<field>Configured`. A write that leaves a secret out keeps it, and a new value replaces it. Exception: a `PUT /v1/settings/smtp` that changes the host or port without a password clears the stored password.
-
-`*` stands for `read` and `write`. Give a script's API key only the permissions it needs.
+`references/examples.md` (hand-written) has tested curl calls: list stations and sessions, meter values, start and stop a session remotely, set a tariff, generate a report, record a payment, overdue invoices, Bill session.
 
 ## OCPP commands
 
@@ -127,80 +106,6 @@ curl -s "$EVTIVITY_API/v1/ocpp/commands/v21/TriggerMessage" -H "Authorization: B
 ```
 
 Commands that change a live station (Reset, ChangeAvailability, remote start and stop, UnlockConnector, ClearCache, firmware) need the user's confirmation first. Station operations without OCPP payloads are routes too, for example `POST /v1/stations/{id}/evses/{evseId}/refresh-status` and `POST /v1/stations/{id}/evses/{evseId}/stop-active-session`.
-
-## Examples
-
-Set once: `H=(-H "Authorization: Bearer $EVTIVITY_TOKEN" -H 'Content-Type: application/json')` and use `curl -s "${H[@]}" ...` in bash.
-
-List stations (online, with OCPP identity and protocol), then one station and its connectors:
-
-```bash
-curl -s "${H[@]}" "$EVTIVITY_API/v1/stations?isOnline=true&limit=100" \
-  | jq '.total, (.data[] | {id, stationId, ocppProtocol, status})'
-curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456"
-curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456/connectors"
-```
-
-List sessions and one session's meter values:
-
-```bash
-curl -s "${H[@]}" "$EVTIVITY_API/v1/sessions?status=active&limit=100" \
-  | jq '.data[] | {id, stationName, transactionId, energyDeliveredWh}'
-curl -s "${H[@]}" "$EVTIVITY_API/v1/sessions?status=completed&page=1&limit=50"
-curl -s "${H[@]}" "$EVTIVITY_API/v1/sessions/<sessionId>/meter-values"
-```
-
-Start a session remotely (confirm first). OCPP 2.1 needs an `idToken` and a `remoteStartId`. OCPP 1.6 needs an `idTag`:
-
-```bash
-curl -s "${H[@]}" "$EVTIVITY_API/v1/ocpp/commands/v21/RequestStartTransaction" \
-  -d '{"stationId":"CS-001","evseId":1,"remoteStartId":1001,"idToken":{"idToken":"RFID-0001","type":"ISO14443"}}'
-curl -s "${H[@]}" "$EVTIVITY_API/v1/ocpp/commands/v16/RemoteStartTransaction" \
-  -d '{"stationId":"CS-016","connectorId":1,"idTag":"RFID-0001"}'
-```
-
-Stop a session (confirm first): `RequestStopTransaction` with the string `transactionId` (2.1), `RemoteStopTransaction` with the integer `transactionId` (1.6), or stop whatever runs on an EVSE:
-
-```bash
-curl -s "${H[@]}" "$EVTIVITY_API/v1/ocpp/commands/v21/RequestStopTransaction" \
-  -d '{"stationId":"CS-001","transactionId":"<transactionId>"}'
-curl -s "${H[@]}" -X POST "$EVTIVITY_API/v1/stations/sta_abc123def456/evses/1/stop-active-session"
-```
-
-Set a tariff. Prices are decimal strings in the company currency, `taxRate` a decimal fraction:
-
-```bash
-GROUP=$(curl -s "${H[@]}" "$EVTIVITY_API/v1/pricing-groups" -d '{"name":"Public AC"}' | jq -r .id)
-curl -s "${H[@]}" "$EVTIVITY_API/v1/pricing-groups/$GROUP/tariffs" \
-  -d '{"name":"Standard","pricePerKwh":"0.45","pricePerSession":"1.00","idleFeePricePerMinute":"0.40","taxRate":"0.08","isActive":true,"isDefault":true}'
-curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456/pricing-groups" -d "{\"pricingGroupId\":\"$GROUP\"}"
-curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/sta_abc123def456/active-tariff"
-```
-
-Generate and download a report. Types: `revenue`, `energy`, `sessions`, `utilization`, `stationHealth`, `sustainability`, `driverActivity`, `tariffUsage`, `nevi`, and the finance exports `invoices`, `outstandingInvoices`, `invoiceRevenue`, `invoiceTax`, `invoicePdfs`, `receivedPayments`, `refunds` (all sites only, `csv` or `xlsx`, `invoicePdfs` a `zip` of at most 2000 PDFs). Formats: `csv`, `pdf`, `xlsx` (NEVI is always `xlsx`). `GET /v1/reports/types` lists each type's formats. Filters: `dateFrom`, `dateTo` and `siteId` (most types), `stationId` and `status` (some), `year` and `quarter` (NEVI, required, else 400 `VALIDATION_ERROR`). The worker generates reports, so a report stays `pending` until it runs:
-
-```bash
-REPORT=$(curl -s "${H[@]}" "$EVTIVITY_API/v1/reports/generate" \
-  -d '{"name":"September revenue","reportType":"revenue","format":"csv","filters":{"dateFrom":"2026-09-01","dateTo":"2026-09-30"}}' | jq -r .id)
-curl -s "${H[@]}" "$EVTIVITY_API/v1/reports/$REPORT" | jq -r .status   # pending, generating, completed, failed
-curl -s "${H[@]}" -o revenue.csv "$EVTIVITY_API/v1/reports/$REPORT/download"
-```
-
-Dashboard numbers without a file: `GET /v1/dashboard/stats`, `GET /v1/dashboard/financial-stats`. The invoice and payment figures of the Dashboard finance cards are the routes of the Finance tag (`invoices:read`, all sites).
-
-Record money that arrived outside EVtivity and assign it to invoices with the routes of the Received Payments tag (confirm with the user first: a payment is never deleted, only reversed). They need `payments:write`, plus `invoices:read` to assign, and `drivers:read` or `fleets:read` to name a payer driver or fleet (403 `INSUFFICIENT_PERMISSIONS`). Every write takes a new UUID as `requestId`: reuse it on a retry with the same body, and a repeat returns the first result with 200 instead of recording the money twice. The same `requestId` with a different body is 409 `PAYMENT_REQUEST_ID_REUSED`: create a new one for a new payment. The currency must be the company currency or a supported one (400 `PAYMENT_CURRENCY_UNSUPPORTED`). Assigning a payment that names a payer to an invoice billed to another driver or fleet is 409 `PAYMENT_PAYER_MISMATCH`: check the invoice with the user, then resend with `confirmOtherPayer: true` (the audit log records it). Money not assigned stays on the payment to assign later. 409 `INVOICE_PAYMENT_EXCEEDS_OUTSTANDING` or `PAYMENT_ALLOCATION_EXCEEDS_REMAINDER` means an amount is too high, 400 `PAYMENT_CURRENCY_MISMATCH` a currency other than the invoice's, 409 `PROVIDER_PAYMENT_LOCKED` a card payment that only the payment provider changes.
-
-List overdue invoices, oldest due date first:
-
-```bash
-curl -s "${H[@]}" "$EVTIVITY_API/v1/invoices?paymentState=overdue&sort=dueAt&order=asc" | jq '.data[] | {invoiceNumber, outstandingCents, dueAt}'
-```
-
-Bill a session the CSMS could not end (status `faulted`, stopped reason `EndRequestFailed`). Needs `sessions:write` and `payments:write`. It charges the driver's saved card or debits the prepaid balance, so confirm with the user first. 409 `SESSION_REBILL_NOT_ELIGIBLE`, `SESSION_REBILL_PAYMENT_PENDING` or `SESSION_REBILL_IN_PROGRESS` means it cannot be billed now:
-
-```bash
-curl -s "${H[@]}" -X POST "$EVTIVITY_API/v1/sessions/<sessionId>/rebill"
-```
 
 ## AI routes and MCP
 

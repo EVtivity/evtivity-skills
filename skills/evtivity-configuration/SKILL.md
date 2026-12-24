@@ -61,57 +61,14 @@ This skill tells you where a setting lives and how to change it safely. The webs
 3. Restart the services that read it. Compose: `docker compose up -d <service>` recreates a container whose environment changed.
 4. Confirm: `docker compose exec <service> printenv <VAR>`, `curl -s http://localhost:7102/v1/health`, and `docker compose logs <service> --tail=50`, which shows a startup error when a value fails validation (each service validates its variables at start and exits on an invalid value).
 
-## Workflow: production secrets
+## Other workflows
 
-- `JWT_SECRET` signs operator and driver tokens. Outside Docker Compose it has no default: the API refuses to start with a value shorter than 32 characters or a published example value. Use a long random value, for example `openssl rand -hex 32`.
-- `SETTINGS_ENCRYPTION_KEY` encrypts every secret setting (`*Enc` keys). The API, OCPP server, OCPI server and worker refuse to start without it. Use the same value in every service, the migrate container included. Use a long random value, for example `openssl rand -base64 32`.
-- Docker Compose generates both, and the Redis passwords, on the first start and keeps them in the `<project>_secrets` volume. A value in `.env` or the shell wins. A `SETTINGS_ENCRYPTION_KEY` in `.env` must equal the stored key, or the services refuse to start. `./scripts/compose-secrets-env.sh` copies the stored settings key and Redis admin password into `.env` for services started on the host (the Docker Compose page of evtivity-deployment, "Secrets").
-- Keep `NODE_ENV=production` in production. The published API, OCPP, OCPI and worker images set it, and Docker Compose sets `development`.
-
-Before you change `SETTINGS_ENCRYPTION_KEY` on an existing install, stop and confirm with the user. Settings encrypted with the old key cannot be decrypted with the new one, so every stored integration credential (payment keys, SMTP and Twilio credentials, TOTP secrets) must be entered again.
-
-## Workflow: authentication and access (`references/authentication.md`)
-
-- Two realms. Operators get the `csms_token` and `csms_refresh` cookies. Drivers get `portal_token`, `portal_refresh` and `portal_csrf` (path `/v1/portal/`). A token from one realm is rejected on the other realm's routes.
-- API keys: created per user in the dashboard, sent as `Authorization: Bearer <key>`. A key inherits its creator's role and can be scoped down. Endpoint details: evtivity-api.
-- RBAC: permissions use `resource:action` (for example `stations:write`). Write implies read. Default roles are Admin, Operator and Viewer. Manage roles in the dashboard (evtivity-csms).
-- MFA: email, TOTP or SMS through Twilio, plus passkeys and FIDO2 security keys (HTTPS or localhost only: elsewhere, or in a browser without passkey support, the apps offer no passkey option and, where an account depends on one, a note says why) and ten single-use recovery codes. An admin switches methods on in Settings > Security > MFA and can require MFA for all operators, selected roles or every driver. Each user sets up their own factors: operators on the Profile, drivers in the portal. SMS needs Twilio, email needs SMTP. A code is single-use. Five failed attempts return `MFA_CHALLENGE_EXHAUSTED`. Pages: `references/multi-factor-authentication.md` (required MFA, recovery codes), `references/mfa-sign-in.md` (sign-in, lockout).
-- Security changes need a fresh proof (`references/mfa-security-changes.md`): adding a factor takes a factor the account holds, else the password. Removing a passkey or turning MFA off takes a factor or a recovery code, never the password alone. While required MFA covers an account, it cannot turn MFA off (409 `MFA_REQUIRED_BY_POLICY`). When the MFA settings cannot be read, accounts without MFA cannot sign in (503 `MFA_POLICY_UNAVAILABLE`).
-- Passkey relying party ID (`references/passkeys.md`): `WEBAUTHN_RP_ID`, else the CSMS and portal hosts. Never a parent domain with subdomains you do not control. Changing it later makes registered passkeys unusable.
-- reCAPTCHA v3: invisible and score-based. Turn it on and enter the site key and secret key in Settings > Security. Turning it on for a host that is not on the site key's domain list blocks every sign-in (fix: evtivity-troubleshoot).
-- Password policy (`references/passwords-and-sessions.md`): one policy for operators and drivers in Settings > Security > Passwords and Sessions. Minimum length 8 to 64 (default 12), uppercase, lowercase and number required by default, symbol optional, at most 128 characters. It applies the next time someone sets a password. Sign-in never checks it.
-- Sessions: access tokens last 60 minutes and refresh tokens 30 days by default. An admin sets both, separately for operators and drivers, in the same tab. Refresh tokens rotate on every use, and each rotation starts a new lifetime. A reused refresh token returns `401 INVALID_REFRESH_TOKEN`.
-- Auth endpoints have their own rate limit: `AUTH_RATE_LIMIT_MAX` per `AUTH_RATE_LIMIT_WINDOW`.
-
-## Workflow: database, migrations and seed (`references/database-setup.md`)
-
-1. Use PostgreSQL 17. Set `DATABASE_URL` (default `postgres://evtivity:evtivity@localhost:5433/evtivity`). Compose publishes Postgres on host port 5433 on 127.0.0.1; `INFRA_BIND_IP` exposes it (see the evtivity-getting-started skill, "Network exposure").
-2. Apply migrations with `npm run db:migrate`. In Compose the `migrate` service runs them before the other services start. Helm and CDK run them in a job.
-3. Seed with `npm run db:seed`. `SEED_DEMO=true` adds demo sites, stations, sessions and drivers. Re-running adds only what is missing and keeps existing values. `npm run db:seed -- --apply-config` writes `seed.config.json` over existing settings: confirm with the user before running it on a database with real data.
-4. Confirm: `psql "$DATABASE_URL" -c 'select 1'` and the API health check.
-
-Connection pools: `DB_POOL_MAX` is per process. Keep the sum across all processes and replicas below Postgres `max_connections`.
-
-Redis carries pub/sub, BullMQ job queues and caches. Each service connects as its own ACL user (`api`, `ocpp`, `ocpi`, `worker`, `css`) through its own `REDIS_URL`. On a shared host, set `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD` and `REDIS_CSS_PASSWORD` (URL-safe characters). For `rediss://` with a private CA, set `REDIS_TLS_CA_PEM` or `REDIS_TLS_CA_FILE`.
-
-## Workflow: OCPP server and security profiles (`references/ocpp-settings.md`)
-
-1. Create the station in the dashboard first. The station ID in the URL must match.
-2. Station URL: `ws://<host>:7103/<stationId>` or `wss://<host>:8443/<stationId>`. OCPP 1.6, 2.0.1 and 2.1 use the same server. The subprotocol header selects the version (2.1 over 2.0.1 over 1.6 when a station offers several).
-3. Security profile:
-
-| Profile | Name | Port | Needs |
-| --- | --- | --- | --- |
-| 0 | No Auth | 7103 | Nothing. Development only. |
-| 1 | Basic Auth | 7103 | Station password stored in the station record |
-| 2 | TLS + Basic Auth | 8443 | Server certificate the station trusts, plus the password |
-| 3 | Mutual TLS | 8443 | Server certificate and a client certificate signed by the CA |
-
-4. Profiles 2 and 3: the TLS listener on `OCPP_TLS_PORT` (8443) with `OCPP_TLS_CERT`, `OCPP_TLS_KEY` and `OCPP_TLS_CA` (file paths) or the `*_PEM` variants (`references/ocpp-tls.md`). One port serves both profiles.
-5. To move a connected OCPP 2.x station from `ws://` to TLS, set `OCPP_STATION_TLS_URL` on the API to the public `wss://` address without the station ID. Unset, the API refuses those upgrades. An OCPP 2.0.1 upgrade also needs the station's network interface (`ocppInterface`, `Wired0` to `Wireless3`; the CSMS dialog defaults to Wired 0). Changing a profile step by step: evtivity-csms, Change a Security Profile.
-6. Confirm: the station shows as connected, and `docker compose logs ocpp` shows the connection.
-
-Limits: `OCPP_MAX_CONNECTIONS_PER_IP` and `OCPP_MAX_MESSAGES_PER_IP_PER_SECOND`. Raise them when many stations share one NAT address. Heartbeat interval and offline command queue TTL are dashboard settings. Horizontal scaling: a unique `OCPP_INSTANCE_ID` per instance (the pod name in Kubernetes, `references/ocpp-server.md`).
+| Task | File |
+|---|---|
+| Production secrets | `references/workflow-secrets.md` |
+| Sign-in, MFA, SSO, roles, reCAPTCHA | `references/workflow-authentication.md` |
+| Database, migrations, seed, retention | `references/workflow-database.md` |
+| OCPP ports, TLS, security profiles | `references/workflow-ocpp-server.md` |
 
 ## Safety
 
@@ -120,3 +77,5 @@ Confirm with the user before you change or rotate `SETTINGS_ENCRYPTION_KEY`, run
 ## References
 
 Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
+
+The `references/workflow-*.md` files are hand-written: they hold the steps of this skill and are edited here.

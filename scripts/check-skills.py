@@ -4,7 +4,7 @@
 Complements the skills-ref validator (run in CI) with checks that need no install:
 - name: 1 to 64 characters, lowercase letters, digits and single hyphens, equal to the directory
 - description: 1 to 350 characters, with a "Not for" clause
-- SKILL.md at most 20000 characters (about 5000 tokens), with no correction of the
+- SKILL.md at most 14000 characters (about 3500 tokens), with no correction of the
   website docs ("Page says", "Code does", "the docs say")
 - license: MIT
 - metadata.evtivity-version: present, X.Y.Z, the same in every skill
@@ -15,6 +15,8 @@ Complements the skills-ref validator (run in CI) with checks that need no instal
 - scripts/coverage.json matches the generated references
 - a skill with generated references has references/index.md, which lists no other
   page, and its SKILL.md links that index
+- every hand-written reference (its first lines say "skill, hand-written.") is linked in
+  SKILL.md, and the files it names exist
 - every generated reference is linked in SKILL.md or listed in references/index.md
 
 Run from the repo root: python3 scripts/check-skills.py
@@ -33,12 +35,14 @@ NUM = r"(0|[1-9][0-9]*)"
 RELEASE_RE = re.compile(rf"^v{NUM}\.{NUM}\.{NUM}(-(alpha|beta)(\.{NUM})?)?$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 DESCRIPTION_MAX = 350  # characters: every description is loaded into the agent's context
-SKILL_MAX = 20000  # characters, about 5000 tokens: the body loads when the skill triggers
+SKILL_MAX = 14000  # characters, about 3500 tokens: the whole body loads when the skill triggers
 # The website docs are the single source of truth. A skill never corrects them: a wrong
 # page is fixed on the website, and the references are regenerated.
 CORRECTION_RE = re.compile(r"page says|code does|the docs say|docs and the code differ", re.I)
 REF_RE = re.compile(r"`((?:scripts|references|assets)/[A-Za-z0-9._/-]+)`")
 
+# In the first lines of every reference that is edited here, not generated.
+HAND_WRITTEN = " skill, hand-written."
 INDEX_LINE_RE = re.compile(r"^- `([A-Za-z0-9._-]+\.md)`: ", re.M)
 
 
@@ -96,7 +100,7 @@ def main() -> int:
             errors.append(f"{path}: description has no 'Not for' clause naming the other skill")
         text = path.read_text(encoding="utf-8")
         if len(text) > SKILL_MAX:
-            errors.append(f"{path}: {len(text)} characters (at most {SKILL_MAX}, about 5000 tokens)")
+            errors.append(f"{path}: {len(text)} characters (at most {SKILL_MAX}: move steps to a references/workflow-*.md file)")
         for match in CORRECTION_RE.finditer(text):
             errors.append(f"{path}: correction text {match.group(0)!r}. Fix the website page instead")
         if meta.get("license") != "MIT":
@@ -161,6 +165,17 @@ def main() -> int:
         for name in sorted(generated - expected):
             errors.append(f"{skill}: references/{name} is not in scripts/coverage.json")
         body = (skill / "SKILL.md").read_text(encoding="utf-8")
+        for f in sorted(refs.glob("*.md")) if refs.is_dir() else []:
+            text = f.read_text(encoding="utf-8")
+            if HAND_WRITTEN not in text[:600]:
+                continue
+            if f"references/{f.name}" not in body:
+                errors.append(f"{skill}/SKILL.md: does not link the hand-written references/{f.name}")
+            for ref in sorted(set(REF_RE.findall(text))):
+                if not (skill / ref).exists():
+                    errors.append(f"{f}: references missing file {ref}")
+            for match in CORRECTION_RE.finditer(text):
+                errors.append(f"{f}: correction text {match.group(0)!r}. Fix the website page instead")
         index = refs / "index.md"
         indexed: set[str] = set()
         if index.is_file():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every /v1 API path a SKILL.md mentions exists in the CSMS release.
+"""Check that every /v1 API path a SKILL.md or a hand-written reference mentions exists in the CSMS release.
 
 The paths come from the OpenAPI spec of the CSMS release the skills record
 (metadata evtivity-release). By default the check reads them from the generated
@@ -23,6 +23,8 @@ from pathlib import Path
 
 ROUTE_ROW = re.compile(r"^\| [A-Z]+ \| `(/[^`]+)` \|", re.M)
 MENTION = re.compile(r"/v1(?:/[A-Za-z0-9_.:{}<>$|*-]+)*/?")
+# In the first lines of every reference that is edited here, not generated (check-skills.py).
+HAND_WRITTEN = " skill, hand-written."
 # Paths the skills name on purpose although the release no longer has them.
 ALLOWED_MISSING = {
     "/v1/webhooks/stripe": "removed in v0.1.38; the skills name it so users move off it",
@@ -64,7 +66,13 @@ def main() -> int:
 
     errors = []
     checked = 0
-    for skill_md in sorted(Path("skills").glob("*/SKILL.md")):
+    files = sorted(Path("skills").glob("*/SKILL.md"))
+    files += [
+        f
+        for f in sorted(Path("skills").glob("*/references/*.md"))
+        if HAND_WRITTEN in f.read_text(encoding="utf-8")[:600]
+    ]
+    for skill_md in files:
         for lineno, line in enumerate(skill_md.read_text(encoding="utf-8").splitlines(), 1):
             for raw in MENTION.findall(line):
                 prefix = raw.endswith("/") or raw.endswith("...")

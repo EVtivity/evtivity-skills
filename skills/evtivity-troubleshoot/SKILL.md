@@ -37,124 +37,29 @@ curl -s http://localhost:7102/v1/health
 
 ## 2. Decision tree
 
-Start at the first symptom that matches.
+Start at the first symptom that matches and open the fix file it names.
 
-- `migrate` exited with a non-zero code, and api, ocpp and worker are `created` but never start: go to A.
-- `secrets-setup` exited with code 1, or api, ocpp or worker exits at start with a `load.sh:` message (settings key differs, Docker Engine 26 required): go to L.
-- A port is already allocated, or a container will not bind: go to F.
-- api, ocpp or worker restarts, and its log shows Redis errors (`WRONGPASS`, `NOPERM`, `ECONNREFUSED ...:6379`): go to D.
-- The stack is healthy but sign-in fails with `RECAPTCHA_REQUIRED` or `RECAPTCHA_FAILED`: go to C.
-- A charging station stays offline or reconnects in a loop: go to B.
-- Card payments, guest checkout or webhooks fail with `PAYMENT_PROVIDER_NOT_CONFIGURED` or `WEBHOOK_NOT_CONFIGURED`: go to E.
-- The problem started after `git pull`, a checkout of a new tag, or an image upgrade: go to G.
-- A cellular station shows no SIM data on its Connectivity tab, or the SIM routes answer `SIM_FEATURE_DISABLED`, `SIM_INACTIVE` or `SIM_ATTACHED_ELSEWHERE`: go to H.
-- The database disk fills up, or Postgres stops with `No space left on device`: go to I.
+- `migrate` exited with a non-zero code, and api, ocpp and worker are `created` but never start: `references/fix-migrate.md`.
+- `secrets-setup` exited with code 1, or api, ocpp or worker exits at start with a `load.sh:` message (settings key differs, Docker Engine 26 required): `references/fix-secrets-setup.md`.
+- A port is already allocated, or a container will not bind: `references/fix-ports.md`.
+- api, ocpp or worker restarts, and its log shows Redis errors (`WRONGPASS`, `NOPERM`, `ECONNREFUSED ...:6379`): `references/fix-redis.md`.
+- The stack is healthy but sign-in fails with `RECAPTCHA_REQUIRED` or `RECAPTCHA_FAILED`: `references/fix-recaptcha.md`.
+- A charging station stays offline or reconnects in a loop: `references/fix-station-connection.md`.
+- Card payments, guest checkout or webhooks fail with `PAYMENT_PROVIDER_NOT_CONFIGURED` or `WEBHOOK_NOT_CONFIGURED`: `references/fix-payment-provider.md`.
+- The problem started after `git pull`, a checkout of a new tag, or an image upgrade: `references/fix-stale-images.md`.
+- A cellular station shows no SIM data on its Connectivity tab, or the SIM routes answer `SIM_FEATURE_DISABLED`, `SIM_INACTIVE` or `SIM_ATTACHED_ELSEWHERE`: `references/fix-sim-data.md`.
+- The database disk fills up, or Postgres stops with `No space left on device`: `references/fix-database-disk.md`.
 - A session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert): this is a field problem, not a stack failure. See `references/session-not-billed.md` and bill it with the evtivity-csms skill (Bill session).
-- Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: go to D.
-- A driver does not get a notification (v0.1.51 and later): go to J.
-- A firmware campaign stays Active, or a station shows Pending for a long time: go to K.
-- A camera scan of a station QR code opens the browser instead of the operator's mobile app: go to M.
+- Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: `references/fix-redis.md`.
+- A driver does not get a notification (v0.1.51 and later): `references/fix-driver-notification.md`.
+- A firmware campaign stays Active, or a station shows Pending for a long time: `references/fix-firmware-campaign.md`.
+- A camera scan of a station QR code opens the browser instead of the operator's mobile app: `references/fix-qr-code-app.md`.
 - A Local Controller from another vendor (**Extension**: **OCA Standard**): connected OCPP 2.0.1 or 2.1 members join through SetNetworkProfile without the member list, so the controller must admit them in its own setup. Refused messages on its connection and **Unsupported Version** are expected. Handing it a panel fails with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED`: only the EVtivity Local Controller in EVtivity mode takes a delegated panel. `409 STATION_OFFLINE` on a join: the controller refused the member list or the CSMS could not read it. A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
-- A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), a profile 3 station gets 503, or stations no longer connect after a server certificate upload or a **Station Certificate Organization** change: go to N.
-- A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: go to O.
+- A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), a profile 3 station gets 503, or stations no longer connect after a server certificate upload or a **Station Certificate Organization** change: `references/fix-controller-certificate.md`.
+- A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: `references/fix-controller-held-commands.md`.
 - Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-csms.
 - Drivers do not see the AI option on a support case, or a case went straight to the team: `references/driver-ai-support.md`.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
-
-### A. Migrate container failed
-
-The API, OCPP server and worker wait for `migrate` to exit with code 0 (`service_completed_successfully`). A failed migration keeps them down on purpose.
-
-Confirm: `docker compose ps -a migrate` shows `Exited (1)`, then `docker compose logs migrate | tail -n 40`.
-
-Fix by cause:
-
-- Database not reachable: check `docker compose ps postgres` is healthy. Start it with `docker compose up -d postgres`, wait, then go on.
-- Upgrade path: some releases must be installed in order. The release notes state it, for example installs on v0.1.37 or earlier must run v0.1.38 before the release after it. Check out the required intermediate tag, run it once, then upgrade. Notes: https://github.com/EVtivity/evtivity-csms/releases.
-- Downgrade: the database has migrations newer than the checkout. Check out the version the database was last migrated with.
-- Migration verifier error (a migration file not recorded): rebuild the migrate image from a clean checkout of the tag (`git status` clean, then `docker compose build migrate`).
-
-Then `docker compose up migrate` (watch it exit 0) and `docker compose up -d`.
-
-### B. Station cannot connect (`references/station-does-not-connect.md`)
-
-EVtivity never creates a station on its own. An unknown station gets HTTP 404 at the WebSocket upgrade.
-
-Confirm in the dashboard: open the station, Security tab, Security Event Log. **Authentication Failed** entries (`auth_failed` in the API) name the reason. Also `docker compose logs --tail 200 ocpp | grep -i <stationId>`.
-
-Check in this order:
-
-1. Station exists: it is listed under Stations, with the exact OCPP identity. The URL path is case-sensitive.
-2. URL: profile 0 or 1 uses `ws://<host>:7103/<stationId>`. Profile 2 or 3 uses `wss://<host>:8443/<stationId>`. The `/<stationId>` suffix is required. Behind a load balancer, use the public host and port. AWS CDK: `ws://ocpp.<zone>/<stationId>` (only with `alb.ocppPlainWs`; otherwise port 80 answers 301 to HTTPS), `wss://ocpp.<zone>/<stationId>`, and for profile 3 `wss://ocpp-tls.<zone>:8443/<stationId>` (only with `ocppTls.enabled`). Helm: evtivity-deployment.
-3. Security profile: the station's profile equals the profile on the station record.
-4. Basic Auth: the username is the station identity, the password is the one set on the Security tab. 16 to 40 characters for OCPP 2.0.1 and 2.1, 16 to 20 for OCPP 1.6, letters, digits and `* - _ = : + | @ .`. Set a new one with Change Password and enter the same value on the station.
-5. TLS (profile 2 and 3): the station must trust the CA that signed the server certificate, and the certificate must name the host the station dials. The Compose certificate is a self-signed test certificate for `localhost` and `ocpp` only. For a real station, set `OCPP_TLS_CERT`, `OCPP_TLS_KEY` and `OCPP_TLS_CA` to your own files and install your CA on the station. Profile 3 also needs a client certificate signed by the CA the server trusts. Check the server with `openssl s_client -connect <host>:8443 -servername <host> </dev/null | head -n 20`.
-6. HTTP 403 at connect: the station was rejected (blocked). Unblock it on the station page.
-7. Connects but stays Pending: `approval-required` registration policy. Approve the station under Stations, filter Pending.
-
-Onboarding steps: evtivity-guides. Security profiles and TLS: evtivity-configuration.
-
-### C. reCAPTCHA blocks sign-in
-
-Sign-in answers 400 `RECAPTCHA_REQUIRED` or 403 `RECAPTCHA_FAILED`. reCAPTCHA v3 is off by default. When an operator turns it on (Settings > Security), Google only issues valid tokens on the domains listed for the site key. A host not on that list, such as a new domain, an IP address or a LAN name, fails every sign-in.
-
-Confirm: the browser console shows a reCAPTCHA domain error, or the API log shows the codes above. `curl -s http://<api>/v1/security/public` shows `recaptchaEnabled: true`.
-
-Fix, best first:
-
-1. Add the host to the site key's domain list in the Google reCAPTCHA admin console. Sign in again.
-2. If no operator can sign in, turn reCAPTCHA off in the database (ask the user first), then let the cache expire (60 seconds) or restart the API:
-
-   ```bash
-   docker compose exec postgres psql -U evtivity -d evtivity -c \
-     "UPDATE settings SET value = 'false'::jsonb, updated_at = now() WHERE key = 'security.recaptcha.enabled';"
-   docker compose restart api
-   ```
-
-   Sign in, fix the domain list, then turn reCAPTCHA back on in Settings > Security.
-
-### D. Redis connection or ACL errors
-
-Each service connects to Redis as its own ACL user (`api`, `ocpp`, `ocpi`, `worker`, `css`). Compose creates the users from `docker/redis/acl-rules.conf` at every Redis start, with passwords from `REDIS_<USER>_PASSWORD` in `.env`, else the random ones `secrets-setup` stored in the secrets volume.
-
-Confirm: `docker compose logs --tail 100 api ocpp worker | grep -iE 'redis|WRONGPASS|NOPERM'` and `docker compose logs --tail 50 redis`.
-
-- `WRONGPASS invalid username-password pair`: Redis and a service disagree on a password, usually after a `REDIS_*_PASSWORD` change in `.env` with only some containers recreated. `docker compose up -d --force-recreate redis api ocpp worker simulator`.
-- Redis exits at start with a missing password message: a `REDIS_*_PASSWORD` is set to an empty value in `.env`. Set it or remove the line.
-- `NOPERM`: use the ACL file of the same release as the images. A mixed checkout or old Helm values cause this. v0.1.40 adds the `report_generate` channel (api, ocpp, worker) and worker read access to `ocpp:conn:*`. Helm and CDK installs must upgrade the chart or stack with the images.
-- `ECONNREFUSED` or `ENOTFOUND redis`: Redis is down or unhealthy. `docker compose up -d redis` and check its log.
-- Passwords must be URL-safe: they go into each service's `REDIS_URL`.
-- Helm and external Redis: create the five users with the chart's `redis/acl-rules.conf` and set one URL per service (evtivity-deployment). `rediss://` with a private CA needs `REDIS_TLS_CA_PEM` or `REDIS_TLS_CA_FILE`.
-
-### E. Payment provider not configured
-
-`payments.provider` starts at `none`. Saving keys does not select a provider.
-
-Confirm: the error code is `PAYMENT_PROVIDER_NOT_CONFIGURED` (400), or webhooks answer 500 `WEBHOOK_NOT_CONFIGURED`. Settings > Payment > General shows the selected provider and which providers are ready.
-
-Fix: enter the provider's keys (Settings > Payment > Stripe or Adyen), then pick it in **Provider for New Payments**. Create the webhooks from the same page. Adyen also needs the company country (Settings > Company Info). The test provider needs `PAYMENTS_ALLOW_SIMULATED=true` (development only). A saved card stays with the provider that created it, so keep the old provider's keys until its payments settle. Full setup: evtivity-integrations.
-
-### F. Ports in use (`references/installation-and-startup.md`)
-
-Compose publishes 5433 (PostgreSQL), 6379 (Redis, loopback only), 7100 to 7104, 8443 and 9229, plus 7107 to 7109 and 9090 with profiles. Every `*_PORT` variable moves only the host port; the containers keep theirs.
-
-Confirm: `docker compose up` reports `port is already allocated` or `address already in use`. `diagnose.sh` lists ports held by other processes. By hand: `lsof -nP -iTCP:<port> -sTCP:LISTEN`.
-
-Fix: stop the other process or container, or move EVtivity with `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`, then `docker compose up -d`. A moved `CSMS_PORT` or `PORTAL_PORT` also needs `CSMS_URL` and `PORTAL_URL` with the new port. A second EVtivity checkout uses the same Compose project name (`evtivity`). Stop one with `docker compose -p evtivity down`, or give it its own `COMPOSE_PROJECT_NAME`, free ports and URLs.
-
-### G. Stale images or volume after an upgrade
-
-Compose builds images from the checkout. After a new tag, `docker compose up -d` without `--build` keeps running the old images.
-
-Confirm: API `/v1/version` differs from `package.json` in the checkout, or the UI lacks a change the release notes list.
-
-Fix: `git status` (clean, at the new tag), then `docker compose up -d --build`.
-
-Stale volume: the data in a volume does not fit the release, for example after a downgrade, a skipped required upgrade step, or a PostgreSQL major version change (`database files are incompatible with server`). Read the release notes for the upgrade path first. For data you must keep, back up first: `docker compose exec postgres pg_dump -U evtivity evtivity > backup.sql`. For disposable data only, and only after the user agrees: `docker compose down --volumes` (deletes all data), then `docker compose up -d`.
-
-### H to O. More fixes (`references/more-fixes.md`)
-
-No SIM data (H), database disk filling up (I), a missing driver notification (J), a firmware campaign that stays Active (K), secrets setup or a service that refuses to start (L), a QR code scan that opens the browser (M) a Local Controller that refuses a station's client certificate (N) and a Local Controller that holds back CSMS commands or counts a station at its full rating (O): read the section of the same letter in `references/more-fixes.md`.
 
 ## 3. After the fix
 
@@ -164,4 +69,4 @@ Run `scripts/diagnose.sh` again and confirm every service is healthy and the sym
 
 Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
 
-Only `references/more-fixes.md` is hand-written: it holds sections H to O of the decision tree and is edited here.
+The `references/fix-*.md` files are hand-written: they hold the steps of this skill and are edited here.
