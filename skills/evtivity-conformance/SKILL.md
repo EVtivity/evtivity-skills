@@ -46,11 +46,11 @@ Use `v21` routes for `ocppProtocol: "ocpp2.1"` or `"ocpp2.0.1"` and `v16` routes
 
 - Ask the user before any command that disrupts a live station: `Reset`, `ChangeAvailability` to `Inoperative`, `UpdateFirmware` or `SignedUpdateFirmware`, `SetNetworkProfile`, `ClearChargingProfile`, `ClearCache`, `DeleteCertificate`, `RequestStopTransaction` or `RemoteStopTransaction` on a real driver's session, and `SendLocalList` with `updateType: "Full"`.
 - A command to an offline station is queued, not dropped. It runs when the station reconnects, within the offline queue TTL (setting, default 24 hours). A queued Reset still resets the station later. Tell the user.
-- Run conformance tests only against a development or test deployment. The runner writes test stations, tokens, a test driver, a temporary API key and settings while it runs (`references/overview.md`).
+- Run conformance tests only against a development or test deployment. The runner writes test stations, tokens, a test driver, a temporary API key and settings while it runs (`references/run-tests.md`).
 
 ## 1. Send an OCPP command and read the result (`references/ocpp-commands.md`)
 
-Dashboard: station detail, **OCPP Commands** tab. Quick actions cover the common commands. The advanced section lists every command with a form built from the JSON schema, or a raw JSON payload. A yellow **Queued** badge means the station was offline.
+Dashboard: station detail, **OCPP Commands** tab. Quick actions cover the common commands. What each command does: `references/ocpp-command-list.md`. The advanced section lists every command with a form built from the JSON schema, or a raw JSON payload. A yellow **Queued** badge means the station was offline.
 
 API: `POST /v1/ocpp/commands/{v21|v16}/{Action}` with the OCPP request payload plus `stationId`. Payload schema: `GET /v1/ocpp/commands/v21/{action}/schema` (or `v16`).
 
@@ -103,7 +103,7 @@ curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/$STA/security-logs?limit=50" \
 - A critical security event disables the station when `security.autoDisableOnCritical` is on (default). **Enable Station** restores it.
 - Other evidence: `GET /v1/stations/{id}/events` (OCPP 2.1 NotifyEvent), `GET /v1/sessions/{id}/transaction-events`, the **Authorize Log** tab.
 
-## 3. Run the OCTT conformance runner (`references/overview.md`, `references/conformance-testing.md`)
+## 3. Run the OCTT conformance runner (`references/run-tests.md`, `references/conformance-testing.md`)
 
 - Check the CSMS or the simulator quickly, no source checkout: dashboard or API (`sutType` `csms` or `cs`).
 - TLS reconnect steps, one module or selected tests: command line from a CSMS checkout.
@@ -138,7 +138,7 @@ npx tsc -b packages/css && npm run octt:cs:2.1   # charging station suite agains
 | Skipped | Applies but could not run here | Missing TLS server URL or OCSP responder |
 | Not applicable | Excluded by PICS or a missing feature | Not run, not counted as passed |
 
-Compare a run with the published results of the release: the totals, the per-module tables and every test case are in `references/csms-ocpp21.md`, `references/csms-ocpp201.md`, `references/csms-ocpp16.md`, `references/charging-station-ocpp21.md`, `references/charging-station-ocpp201.md` and `references/charging-station-ocpp16.md`, with the run date. The OCPP 2.0.1 CSMS reference also counts the results per certification profile. A charging station test reported not applicable is expected when the simulator's PICS excludes it: the charging station references give the PICS item and reason for each. After a fix, re-run the affected module, then the full suite.
+Compare a run with the published results of the release: the totals, the per-module tables and every test case are in `references/csms-ocpp21.md`, `references/csms-ocpp201.md`, `references/csms-ocpp16.md`, `references/charging-station-ocpp21.md`, `references/charging-station-ocpp201.md` and `references/charging-station-ocpp16.md`, with the run date. The OCPP 2.0.1 CSMS reference also counts the results per certification profile. How results are counted: `references/overview.md`. A charging station test reported not applicable is expected when the simulator's PICS excludes it: the charging station references give the PICS item and reason for each. After a fix, re-run the affected module, then the full suite.
 
 ## 4. Connect a real station for testing
 
@@ -190,13 +190,6 @@ The `/v1/ocpp/commands/{version}/...` routes send the payload as written. They d
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
 
-- `references/overview.md`: how the runner works, suites, statuses, PICS and not applicable rules, command-line flags.
-- `references/conformance-testing.md`: the dashboard Conformance tab and results page.
-- `references/ocpp-commands.md`: manual testing with the OCPP Commands and Configurations tabs.
-- `references/csms-ocpp21.md`, `references/csms-ocpp201.md`, `references/csms-ocpp16.md`: published CSMS results per module and test case, and for 2.0.1 per certification profile (grep them).
-- `references/charging-station-ocpp21.md`, `references/charging-station-ocpp201.md`, `references/charging-station-ocpp16.md`: published simulator results, PICS and not applicable cases (grep them).
-- `references/local-controller-overview.md`, `references/local-controller-requirements.md`: the Local Controller suite, how to run it, and each requirement (`LC.060`) with its cases.
-- `references/local-controller-evtivity-mode.md`, `references/local-controller-universal-mode.md`: cases and release results per mode.
-- `references/local-controller-tests-a.md`, `references/local-controller-tests-b.md`, `references/local-controller-tests-c.md`, `references/local-controller-tests-d.md`, `references/local-controller-tests-e.md`, `references/local-controller-tests-f.md`, `references/local-controller-tests-g.md`, `references/local-controller-tests-h.md`, `references/local-controller-tests-i.md`: the steps of each case (grep `TC_LC_C_02`).
+The steps of each Local Controller case are in `references/local-controller-tests-a.md` to `references/local-controller-tests-i.md`, one file per module: grep the case, for example `grep -n TC_LC_C_02 references/local-controller-tests-c.md`.

@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity troubleshooting
 
-Not for: field problems on a running network such as a stuck session, a stale connector status or `SuspendedEV` (use evtivity-guides, `references/sessions-and-connectors.md` here), a session the CSMS could not end (use evtivity-csms, Bill session), payment setup from scratch (use evtivity-integrations), filing a bug (use evtivity-report-issue).
+Not for: field problems on a running network such as a stuck session, a stale connector status or `SuspendedEV` (use evtivity-guides, here `references/session-does-not-end.md`, `references/connector-status-stuck.md`, `references/session-without-power.md`), a session the CSMS could not end (`references/session-not-billed.md`, then evtivity-csms, Bill session), payment setup from scratch (use evtivity-integrations), filing a bug (use evtivity-report-issue).
 
 Work from evidence. Run the diagnostics first, find the matching symptom below, confirm it with the listed check, then apply the fix. Ask the user before anything that deletes data.
 
@@ -49,7 +49,7 @@ Start at the first symptom that matches.
 - The problem started after `git pull`, a checkout of a new tag, or an image upgrade: go to G.
 - A cellular station shows no SIM data on its Connectivity tab, or the SIM routes answer `SIM_FEATURE_DISABLED`, `SIM_INACTIVE` or `SIM_ATTACHED_ELSEWHERE`: go to H.
 - The database disk fills up, or Postgres stops with `No space left on device`: go to I.
-- A session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert): this is a field problem, not a stack failure. Bill it with the evtivity-csms skill (Bill session), or see evtivity-guides field troubleshooting.
+- A session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert): this is a field problem, not a stack failure. See `references/session-not-billed.md` and bill it with the evtivity-csms skill (Bill session).
 - Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: go to D.
 - A driver does not get a notification (v0.1.51 and later): go to J.
 - A firmware campaign stays Active, or a station shows Pending for a long time: go to K.
@@ -58,6 +58,7 @@ Start at the first symptom that matches.
 - A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), a profile 3 station gets 503, or stations no longer connect after a server certificate upload or a **Station Certificate Organization** change: go to N.
 - A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: go to O.
 - Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-csms.
+- Drivers do not see the AI option on a support case, or a case went straight to the team: `references/driver-ai-support.md`.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
 ### A. Migrate container failed
@@ -75,7 +76,7 @@ Fix by cause:
 
 Then `docker compose up migrate` (watch it exit 0) and `docker compose up -d`.
 
-### B. Station cannot connect
+### B. Station cannot connect (`references/station-does-not-connect.md`)
 
 EVtivity never creates a station on its own. An unknown station gets HTTP 404 at the WebSocket upgrade.
 
@@ -133,7 +134,7 @@ Confirm: the error code is `PAYMENT_PROVIDER_NOT_CONFIGURED` (400), or webhooks 
 
 Fix: enter the provider's keys (Settings > Payment > Stripe or Adyen), then pick it in **Provider for New Payments**. Create the webhooks from the same page. Adyen also needs the company country (Settings > Company Info). The test provider needs `PAYMENTS_ALLOW_SIMULATED=true` (development only). A saved card stays with the provider that created it, so keep the old provider's keys until its payments settle. Full setup: evtivity-integrations.
 
-### F. Ports in use
+### F. Ports in use (`references/installation-and-startup.md`)
 
 Compose publishes 5433 (PostgreSQL), 6379 (Redis, loopback only), 7100 to 7104, 8443 and 9229, plus 7107 to 7109 and 9090 with profiles. Every `*_PORT` variable moves only the host port; the containers keep theirs.
 
@@ -161,10 +162,6 @@ Run `scripts/diagnose.sh` again and confirm every service is healthy and the sym
 
 ## References
 
-The first four files are generated from the website docs. Never edit them. The first line of each is the live page URL: link it when you answer.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
 
-- `references/overview.md`: the list of the troubleshooting pages.
-- `references/sessions-and-connectors.md`: field fixes for stuck sessions, stale connector status and `SuspendedEV`.
-- `references/driver-ai-support.md`: drivers do not see the AI option, or a case went straight to the team.
-- `references/installation-and-startup.md`: secrets setup, settings key, Docker Engine, ports and build memory.
-- `references/more-fixes.md`: not generated. It holds sections H to N of the decision tree and is edited here.
+Only `references/more-fixes.md` is hand-written: it holds sections H to O of the decision tree and is edited here.

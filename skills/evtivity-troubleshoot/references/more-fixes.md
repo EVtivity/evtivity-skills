@@ -14,7 +14,7 @@ Fix, by state:
 - No provider knows the ICCID: check the ICCID and the provider account (Test Connection), then **Look Up Again**.
 - Older data missing: the station tab shows a SIM's data only from its last detach, move or deactivation. The SIM page shows the full history to users with access to every site.
 
-Detail: evtivity-csms (Station Connectivity, SIMs), evtivity-integrations (SIM providers).
+Detail: evtivity-csms (Station Connectivity, Attach a SIM to a Station), evtivity-integrations (SIM Providers, Connect Hologram, Connect 1NCE).
 
 ## I. Database disk filling up
 
@@ -36,7 +36,7 @@ From v0.1.51 three settings decide each channel, in this order:
 
 Confirm: in Notifications > History, a row with `smtp_not_configured` or `twilio_not_configured` means the channel is not set up (Settings > Notifications); no row at all means a setting above stopped it. Account and security messages (password reset, sign-in codes) are always sent.
 
-Detail: evtivity-csms (Notifications), evtivity-portal (Notification Preferences).
+Detail: evtivity-csms (Driver Choice of Notifications, Sent Notifications), evtivity-portal (Notification Preferences).
 
 ## K. A firmware campaign stays Active
 
@@ -48,7 +48,7 @@ A campaign completes when every target station is Installed or Failed. Open the 
 
 Detail: evtivity-csms (Firmware Updates).
 
-## L. Secrets setup or a service refuses to start
+## L. Secrets setup or a service refuses to start (`references/installation-and-startup.md`)
 
 Compose stores `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords in the `<project>_secrets` volume on the first start (`secrets-setup`). Each Node service loads them through `load.sh` and exits with a `load.sh:` message when they do not fit.
 
@@ -92,7 +92,7 @@ Fix, by reason:
 - Stations refused after a server certificate upload, before they sign in (Universal mode): read **Served Server Certificates** on the Certificate page. Only `RSA`: an RSA certificate was uploaded under **Station-Facing Server Certificate** and replaced the bootstrap EC certificate. Upload an EC certificate there and the RSA one under **Station-Facing RSA Server Certificate**. Only `EC` and the station supports only RSA: add an RSA certificate (2048 bits or more, key usage `keyEncipherment`). It serves beside the EC one. Otherwise the stations do not trust the CA that signed the certificate: install that CA on them.
 - In EVtivity mode the controller requests an EC and an RSA server certificate. With a Local Controller CA the CSMS signs both. Without one, sign both waiting requests, or stations that support only RSA cannot connect.
 
-Every certificate change and the profile 3 list need the admin password again. Detail: evtivity-csms (`references/local-controller-universal-mode.md`, `references/local-controller-offline.md`, `references/local-controller-how-it-works.md`).
+Every certificate change and the profile 3 list need the admin password again. Detail: evtivity-csms (`references/local-controller-troubleshooting.md`, `references/local-controller-universal-certificates.md`, `references/local-controller-universal-rsa.md`, `references/local-controller-certificate-checks.md`).
 
 ## O. A Local Controller holds back CSMS commands or counts a station at its full rating
 
@@ -103,4 +103,4 @@ This applies to the EVtivity Local Controller in Universal mode (EVtivity mode h
 - **Repeated CSMS lifts** names a station whose CSMS sent 3 or more lifting commands in the last hour, often a CSMS that clears charging profiles it did not set. The controller re-sends its limit at most 6 times an hour, so the station stays at its full rating in between. Fix the CSMS setting so it clears only its own profiles.
 - An unknown action name gets `NotImplemented`, and a CSMS command still queued when the CSMS has timed out is dropped without a reply: both are expected.
 
-Detail: evtivity-csms (`references/local-controller-how-it-works.md`, `references/local-controller-offline.md`).
+Detail: evtivity-csms (`references/local-controller-troubleshooting.md`, `references/local-controller-limit.md`, `references/local-controller-universal-limits.md`).

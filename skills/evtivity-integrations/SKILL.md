@@ -63,7 +63,7 @@ Decision:
 - Production card payments, or payouts to site hosts: step 3.
 - Production on one Adyen merchant account, without payouts per site: step 4.
 - Webhooks or event streams for other systems: step 9. Site power limits or carbon reporting: step 10.
-- Payments already work and something failed: step 11.
+- Payments already work and something failed: step 15.
 
 Rules for every provider:
 
@@ -87,7 +87,7 @@ Rules for every provider:
 ### 3. Stripe (`references/stripe.md`)
 
 1. Keys: the user enters the Secret Key (or a restricted key with the listed permissions) and Publishable Key in Settings > Payment > Stripe, **Save**, then **Test Connection**.
-2. Webhooks: two endpoints (platform and Connect) at `https://<api host>/v1/webhooks/payments/stripe`. **Create webhook** creates both and stores both secrets. It needs Stripe Connect turned on. Without Connect, create the platform endpoint by hand as the page shows. API (confirm first):
+2. Webhooks: two endpoints (platform and Connect) at `https://<api host>/v1/webhooks/payments/stripe`. **Create webhook** creates both and stores both secrets. It needs Stripe Connect turned on. Without Connect, create the platform endpoint by hand (`references/stripe-webhooks.md`). API (confirm first):
 
    ```bash
    curl -s -X POST "$EVTIVITY_API/v1/settings/stripe/webhook" -H "Authorization: Bearer $EVTIVITY_TOKEN" \
@@ -95,9 +95,9 @@ Rules for every provider:
    ```
 
    409 `PAYMENT_WEBHOOK_EXISTS` means endpoints exist at that URL. Ask before you resend with `"replace":true`: Stripe issues new secrets.
-3. Local stack: Stripe cannot reach `localhost`. Use `stripe listen` with `--forward-to` and `--forward-connect-to` as the page shows, and enter its one `whsec_...` in both secret fields.
+3. Local stack: Stripe cannot reach `localhost`. Use `stripe listen` with `--forward-to` and `--forward-connect-to` as `references/stripe-webhooks.md` shows, and enter its one `whsec_...` in both secret fields.
 4. Select Stripe (confirm first): `PUT /v1/settings/payments` with `{"provider":"stripe"}`.
-5. Going live: repeat with live keys and create the webhooks again in live mode.
+5. Going live: repeat with live keys and create the webhooks again in live mode. Apple Pay and Google Pay for guests: `references/stripe-wallets.md`.
 
 Confirm: Stripe shows `configured: true`, a test session paid with `4242 4242 4242 4242` reaches `captured`, and the webhook deliveries succeed.
 
@@ -107,11 +107,11 @@ Confirm: Stripe shows `configured: true`, a test session paid with `4242 4242 42
 2. Customer Area: API credential with the roles the page lists, API key, client key, and allowed origins for the portal and dashboard hosts.
 3. Settings > Payment > Adyen: merchant account, environment, client key, API key. **Save**, then **Test connection**.
 4. Settings > Company Info > **Country** must hold a two-letter ISO code. Adyen's card form does not start without it.
-5. **Create webhook** at `https://<api host>/v1/webhooks/payments/adyen`. Local stack: a public HTTPS tunnel.
+5. **Create webhook** at `https://<api host>/v1/webhooks/payments/adyen`. Local stack: a public HTTPS tunnel (`references/adyen-webhooks.md`).
 6. Ask Adyen Support for the enablements the page lists before going live.
 7. Select Adyen in the dashboard or with `PUT /v1/settings/payments` `{"provider":"adyen"}`. Helm and CDK refuse it. 409 `PAYMENT_PROVIDER_UPGRADE_PENDING` means an older process is connected or was seen in the last 10 minutes.
 
-Limits: no platform fees or payouts per site, cards only, IDR not supported. Captures, cancellations and refunds are confirmed later by webhook.
+Limits: no platform fees or payouts per site, cards only, IDR not supported. Captures, cancellations and refunds are confirmed later by webhook (`references/adyen-payments.md`). Card setup in app builds: `references/adyen-mobile-app.md`.
 
 ### 5. Amounts, currency and price display (`references/payment-providers.md`)
 
@@ -120,7 +120,7 @@ Limits: no platform fees or payouts per site, cards only, IDR not supported. Cap
 - `company.taxBasis` (`net` or `gross`) decides how tariff prices are entered. `company.priceDisplay` decides only what drivers see. Session costs always include tax.
 - Change the currency (confirm first) with `PUT /v1/settings/company.currency` and `{"value":"EUR"}`. An unsupported code answers 400 `VALIDATION_ERROR`. Past records keep their currency. Check with the public `GET /v1/portal/branding`.
 
-### 6. Site payment config and Stripe Connect payouts (`references/stripe.md`)
+### 6. Site payment config and Stripe Connect payouts (`references/stripe-connect.md`)
 
 ```bash
 curl -s -X PUT "$EVTIVITY_API/v1/sites/$SITE_ID/payment-config" -H "Authorization: Bearer $EVTIVITY_TOKEN" \
@@ -136,7 +136,7 @@ Send a connected account in `payoutAccountId` (the removed `stripeConnectedAccou
 
 Confirm: `status` is `active`. Until then, holds at the site are refused (409 `PAYOUT_ACCOUNT_NOT_READY`) and sessions there do not start.
 
-### 7. Holds, capture, top-ups and refunds (`references/payment-providers.md`)
+### 7. Holds, capture, top-ups and refunds (`references/payment-providers.md`, `references/stripe-payments.md`, `references/adyen-payments.md`)
 
 The normal flow needs no API call: hold at session start, capture of the final cost up to the hold at session end, a top-up charge for any cost above the hold, and a daily retry of failed top-ups.
 
@@ -145,7 +145,7 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION_ID/payment" -H "Authorization: Beare
   | jq '{status, provider, providerPaymentId, preAuthAmountCents, capturedAmountCents, refundedAmountCents, pendingOperation, failureReason, currency}'
 ```
 
-Refund a payment (confirm session, amount and reason first). Omit `amountCents` for a full refund of the remaining amount:
+Refund a payment, here or on the session Payment tab (`references/session-page.md`; confirm session, amount and reason first). Omit `amountCents` for a full refund of the remaining amount:
 
 ```bash
 curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization: Bearer $EVTIVITY_TOKEN" \
@@ -157,7 +157,7 @@ curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization
 - 409 `PAYMENT_OPERATION_PENDING`: an Adyen capture is not confirmed yet. Retry later.
 - Failed top-up shortfall: `POST /v1/payments/{id}/retry-capture` (confirm first). 409 `PAYMENT_RECORD_NOT_RECOVERABLE` means no shortfall.
 
-### 8. Guest, QR and prepaid payments (`references/payment-providers.md`, `references/adyen.md`)
+### 8. Guest, QR and prepaid payments (`references/payment-providers.md`)
 
 - The guest hold is the cost ceiling. A cost above it is not collected.
 - Stripe guest checkout has no 3D Secure step, so a card that needs it is declined (400 `PAYMENT_FAILED`). Adyen runs 3D Secure.
@@ -171,7 +171,7 @@ curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization
 - Outgoing webhooks for OCPP events: Notifications page, OCPP Events tab. Enable the webhook channel per event type and set a recipient URL.
 - Real-time streams over SSE: `GET /v1/events/stream` (operators) and `GET /v1/portal/events` (drivers).
 
-### 10. Energy management (`references/load-management.md`, `references/smart-charging.md`)
+### 10. Energy management (`references/load-management-setup.md`, `references/smart-charging-templates.md`)
 
 1. Model the site: panels, circuits, unmanaged loads, and stations assigned to circuits.
 2. Turn on load management with a strategy (confirm first):
@@ -181,7 +181,7 @@ curl -s -X POST "$EVTIVITY_API/v1/sessions/$SESSION_ID/refund" -H "Authorization
      -H 'Content-Type: application/json' -d '{"strategy":"equal_share","isEnabled":true}'
    ```
 
-   `priority_based` uses each station's priority: `PATCH /v1/sites/{id}/stations/{stationId}/load-priority` `{"loadPriority":7}` (1 to 10).
+   `priority_based` uses each station's priority (`references/load-management-stations.md`): `PATCH /v1/sites/{id}/stations/{stationId}/load-priority` `{"loadPriority":7}` (1 to 10).
 3. The worker recalculates every 10 seconds and sends each changed limit as a charging profile. Check with `POST /v1/stations/{id}/charging-profiles/composite`.
 4. Carbon tracking: `PUT /v1/sites/{id}/carbon-region` `{"regionCode":"<code>"}`. Codes: `GET /v1/carbon/factors`.
 
@@ -193,7 +193,7 @@ Connects an MCP client (an AI agent with its own model) to EVtivity. Off by defa
 
 1. Confirm with the user, then turn on **Turn on the MCP server** in Settings > AI > MCP server.
 2. Create an API key with `aiMcp:read` plus the read permissions the agent needs. Add `aiMcp:write`, `stations:read` and each command's permission only when the agent may send OCPP commands, and turn on **Allow Writes** in Settings > AI > MCP.
-3. Point the client at the endpoint the MCP server section shows, with `Authorization: Bearer <key>`. Pick toolsets with `?toolsets=`.
+3. Point the client at the endpoint the MCP server section shows, with `Authorization: Bearer <key>`. Pick toolsets with `?toolsets=` (`references/mcp-server-tools.md`: tools, limits, errors).
 
 Rules that trip agents:
 
@@ -203,10 +203,10 @@ Rules that trip agents:
 
 ### 12. SIM providers (`references/sim-providers.md`)
 
-Shows a cellular station's SIM status, data sessions and SIM alerts on the station Connectivity tab and the SIMs page. Off by default: while Hologram and **Read Signal from Stations** are both off, nothing changes.
+Hologram: `references/hologram.md`. 1NCE: `references/1nce.md`. Shows a cellular station's SIM status, data sessions and SIM alerts on the station Connectivity tab and the SIMs page. Off by default: while Hologram and **Read Signal from Stations** are both off, nothing changes.
 
 1. Confirm with the user. The user creates a Hologram API key and enters the organization id and key in Settings > Integrations & Features > SIM Providers (needs access to every site). Never ask for the key in chat.
-2. **Test Connection** checks the saved account. Then set Session History (Refresh period; the retention is in Settings > Data Retention) and, optionally, Station Signal and the low signal alert.
+2. **Test Connection** checks the saved account. Then set Session History (Refresh period; the retention is in Settings > Data Retention) and, optionally, Station Signal and the low signal alert (`references/station-signal.md`).
 3. Only a person's click calls Hologram: Refresh on the Connectivity tab, Test Connection, Reset Network. A SIM attached from the ICCID the station reported fetches nothing until a user with access to every site confirms the attachment (Confirm SIM). SIM records, CSV import and attachments: evtivity-csms (SIMs page).
 
 Confirm: `GET /v1/settings/sim-providers` (filter the key out with jq), then Refresh on one station (evtivity-csms, Station Connectivity).
@@ -215,7 +215,11 @@ Confirm: `GET /v1/settings/sim-providers` (filter the key out with jq), then Ref
 
 Credit card readers at a station, run through the ID TECH cloud. Set up the account in Settings > Payment > Payment Terminals (access to every site), then pair each terminal with a station on the Payment Terminals page. The session cost is capped at the hold.
 
-### 14. Troubleshoot a payment failure
+### 14. Bus depot systems (`references/bus-depot-setup.md`, `references/bus-depot-requests.md`)
+
+Connects a bus depot management system or ITCS over the VDV 463 interface.
+
+### 15. Troubleshoot a payment failure
 
 ```bash
 curl -s "$EVTIVITY_API/v1/settings/payments" -H "Authorization: Bearer $EVTIVITY_TOKEN" | jq '{provider, providers}'
@@ -227,29 +231,18 @@ docker compose logs --tail 200 api worker | grep -i -E 'payment|webhook|stripe|a
 | 400 `PAYMENT_PROVIDER_NOT_CONFIGURED` | The selected provider cannot be used (credentials missing): paid sessions stop unbilled | Save the provider credentials (payment-providers) |
 | Session stopped `MissingPaymentMethod`, 400 `PAYMENT_METHOD_REQUIRED` | The saved credit card belongs to a provider no longer set up | The driver adds a new credit card, or restore the old keys (payment-providers) |
 | "Payment processing is not available at this time." | `payments.provider` is `none` | Select a provider (payment-providers) |
-| 500 `WEBHOOK_NOT_CONFIGURED` | Signing secrets or Adyen webhook credentials not stored | Create the webhook again (stripe, adyen) |
-| `WEBHOOK_SIGNATURE_*`, `WEBHOOK_AUTH_INVALID` | Wrong secret or Adyen Basic auth, or an event of another mode or merchant | Recreate the webhook in the same mode (webhooks) |
-| Stripe deliveries fail after an upgrade from v0.1.37 or earlier | Endpoint still on the removed `/v1/webhooks/stripe` | Move it to `/v1/webhooks/payments/stripe` (stripe) |
-| 409 `PAYOUT_ACCOUNT_NOT_READY` | Payout account not `active` | Finish onboarding, refresh (stripe) |
+| 500 `WEBHOOK_NOT_CONFIGURED` | Signing secrets or Adyen webhook credentials not stored | Create the webhook again (stripe-webhooks, adyen-webhooks) |
+| `WEBHOOK_SIGNATURE_*`, `WEBHOOK_AUTH_INVALID` | Wrong secret or Adyen Basic auth, or an event of another mode or merchant | Recreate the webhook in the same mode (stripe-webhooks, adyen-webhooks) |
+| Stripe deliveries fail after an upgrade from v0.1.37 or earlier | Endpoint still on the removed `/v1/webhooks/stripe` | Move it to `/v1/webhooks/payments/stripe` (stripe-webhooks) |
+| 409 `PAYOUT_ACCOUNT_NOT_READY` | Payout account not `active` | Finish onboarding, refresh (stripe-connect) |
 | 409 `PAYMENT_PROVIDER_UPGRADE_PENDING` | An older process is connected | Finish the upgrade, wait 10 minutes (adyen) |
 | Adyen card form fails | Missing company country or allowed origin | Company Info > Country and the client key origins (adyen) |
-| Adyen payments stuck awaiting confirmation | Webhook missing or failing | Customer Area webhook event log (adyen) |
-| Adyen hold adjustment never confirmed | The answer to the raise was lost | The daily reconciliation re-sends it after 1 hour with the same idempotency key; run it now with `POST /v1/payments/reconciliation/run`. Act only when listed as `pending_confirmation` after 24 hours (adyen) |
+| Adyen payments stuck awaiting confirmation | Webhook missing or failing | Customer Area webhook event log (adyen-webhooks, adyen-payments) |
+| Adyen hold adjustment never confirmed | The answer to the raise was lost | The daily reconciliation re-sends it after 1 hour with the same idempotency key; run it now with `POST /v1/payments/reconciliation/run`. Act only when listed as `pending_confirmation` after 24 hours (adyen-payments) |
 | Test provider events never arrive | Worker not running | Start the worker (test-payment-provider) |
 
 Run reconciliation on demand (also daily over the last 48 hours): `POST /v1/payments/reconciliation/run`. Stack failures: evtivity-troubleshoot. Never include keys, card numbers or webhook secrets in a bug report.
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
-
-- `references/payment-providers.md`: provider choice, payment settings, pinning, lifecycle, statuses, reconciliation.
-- `references/stripe.md`: Stripe keys, webhooks, local testing, Stripe Connect payouts.
-- `references/adyen.md`: Adyen credential, webhook, enablements, selection after upgrade, async confirmations, adjustment re-send.
-- `references/test-payment-provider.md`: simulated provider, test cards, sync and async modes.
-- `references/webhooks.md`: incoming payment webhooks, outgoing OCPP event webhooks, SSE streams.
-- `references/load-management.md`, `references/smart-charging.md`: load management and smart charging profiles. Carbon tracking: evtivity-csms (Reports).
-- `references/payment-terminals.md`: ID TECH terminals, pairing, receipts, refunds.
-- `references/bus-depot-systems.md`: connecting a bus depot management system or ITCS over the VDV 463 interface.
-- `references/sim-providers.md`: Hologram SIM provider, session history, station signal and low signal alert, off by default.
-- `references/mcp-server.md`: MCP server for AI agents (`POST /v1/mcp`, API key with `aiMcp:*`), off by default.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).

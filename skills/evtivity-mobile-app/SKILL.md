@@ -37,8 +37,8 @@ Two audiences: operators and developers who build, brand and ship the app (Part 
 1. Add or edit a brand under `brands/` (name, slug, scheme, `iosBundleId`, `androidPackage`, `apiUrl`, `easProjectId`, legal URLs, colors, icons, languages). You rarely edit `app.config.ts` itself.
 2. Select it with `ACTIVE_BRAND`.
 3. Configure branding in the CSMS settings too (company name, logo, colors, legal pages).
-4. With Adyen as the payment provider, add each published brand's `scheme` to `mobile.app.urlSchemes` and its `androidPackage` to `mobile.app.androidPackageNames` on the CSMS. These JSON list settings have no dashboard field: set them through Helm, CDK or `PUT /v1/settings/:key`. A missing brand gets 400 `VALIDATION_ERROR` when saving an Adyen card that needs 3D Secure.
-5. To let station QR codes and charger links open the app (iOS Universal Links, Android App Links): set `linkDomains` (the host of the CSMS Driver Portal URL), `appleTeamId` and `androidSha256CertFingerprints` on the brand, turn on Associated Domains for the iOS App ID, run `npm run app-links` and put the two printed values on the CSMS (Helm `appSettings.mobile.app.iosAppIds` and `androidAppLinks`, CDK `mobileAppLinks`, or `PUT /v1/settings/:key`). Steps, requirements and tests: the "Portal links open the app" section of `references/white-labeling.md`. An http LAN portal never opens the app from the camera; the in-app scanner still works.
+4. With Adyen as the payment provider (evtivity-integrations, Adyen in the Mobile App), add each published brand's `scheme` to `mobile.app.urlSchemes` and its `androidPackage` to `mobile.app.androidPackageNames` on the CSMS. These JSON list settings have no dashboard field: set them through Helm, CDK or `PUT /v1/settings/:key`. A missing brand gets 400 `VALIDATION_ERROR` when saving an Adyen card that needs 3D Secure.
+5. To let station QR codes and charger links open the app (iOS Universal Links, Android App Links): set `linkDomains` (the host of the CSMS Driver Portal URL), `appleTeamId` and `androidSha256CertFingerprints` on the brand, turn on Associated Domains for the iOS App ID, run `npm run app-links` and put the two printed values on the CSMS (Helm `appSettings.mobile.app.iosAppIds` and `androidAppLinks`, CDK `mobileAppLinks`, or `PUT /v1/settings/:key`). Steps, requirements and tests: `references/portal-links.md`. An http LAN portal never opens the app from the camera; the in-app scanner still works.
 
 - Brand and `app.config.ts` changes take effect only after restarting Metro or rebuilding.
 - Set the bundle id and package before the first store submission. Changing them later creates a new store listing.
@@ -121,4 +121,4 @@ Common answers:
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer. The developer pages are named in Part A, the driver guide pages in Part B.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
