@@ -34,7 +34,7 @@ If the bank refuses the card or the verification fails, the card is not saved an
 
 ### Test Mode
 
-When the operator runs the test payment provider, the app shows a **Test mode** badge ("No real card is charged. The test card you pick decides the outcome.") and a **Choose a test card** list instead of the card form. A card that requires authentication asks you to **Confirm the card** with **Approve** or **Fail authentication**.
+When the operator runs the test payment provider, no real card is charged and the app does not say so. The card form asks for the card number, the expiration date and the CVC, and accepts only the numbers of the test cards. Any other card is declined and its number is not sent. A card that requires authentication asks you to **Confirm the card** with **Approve** or **Fail authentication**.
 
 ### Older App Versions
 

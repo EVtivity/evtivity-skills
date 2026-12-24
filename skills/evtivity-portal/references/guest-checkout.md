@@ -23,9 +23,7 @@ When the tariff requires payment:
 5. The pre-authorization amount is displayed above the button: "A hold of ... will be placed on your card. You will only be charged for the energy used."
 6. Tap **Start Charging** to authorize the hold and begin the session.
 
-![Guest Checkout page with the email field, the payment form in test mode, the hold amount and Start Charging](https://www.evtivity.com/screenshots/portal/guest-checkout.png)
-
-The picture shows test mode. On a real charger, the card form of the operator's payment provider takes the place of the test card.
+![Guest Checkout page with the email field, the card form, the hold amount and Start Charging](https://www.evtivity.com/screenshots/portal/guest-checkout.png)
 
 The system places a pre-authorization hold on your credit card. The final charge is captured when the session ends based on actual energy consumed and time elapsed. If the final amount is less than the hold, the difference is released. A guest has no saved credit card, so a cost above the hold is not charged. When the station's QR code sets a maximum cost below the hold, that maximum is the limit instead: the session stops there and you are charged no more than it.
 
@@ -55,7 +53,7 @@ With Stripe, guest checkout has no verification step: a credit card that require
 
 ### Test Mode
 
-When the operator runs the test payment provider, the checkout shows "Test mode, no real money. Pick a test card." and a **Test card** list instead of card fields. See [Test Payment Provider](https://www.evtivity.com/docs/integrations/test-payment-provider).
+When the operator runs the test payment provider, no real money moves and the page does not say so. The card form looks like a real one and accepts only the numbers of the test cards. Any other card is declined and its number is not sent. See [Test Payment Provider](https://www.evtivity.com/docs/integrations/test-payment-provider).
 
 ## Legal Documents
 

@@ -46,7 +46,7 @@ If the bank refuses the card, or the verification fails, the card is not saved. 
 
 ### Test Mode
 
-When the operator runs the test payment provider, the form shows "Test mode, no real money. Pick a test card." and a **Test card** list instead of card fields. Each test card has a fixed outcome. A card that requires authentication shows a challenge with **Approve** and **Fail**. See [Test Payment Provider](https://www.evtivity.com/docs/integrations/test-payment-provider).
+When the operator runs the test payment provider, no real money moves and the page does not say so. The card form looks like a real one and accepts only the numbers of the test cards. Any other card is declined and its number is not sent. Each test card has a fixed outcome. A card that requires authentication shows a challenge with **Approve** and **Fail**. See [Test Payment Provider](https://www.evtivity.com/docs/integrations/test-payment-provider).
 
 When the operator has not selected a payment provider, the page shows "Payment processing is not available at this time." and no card can be added.
 

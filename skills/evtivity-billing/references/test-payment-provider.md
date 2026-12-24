@@ -45,11 +45,10 @@ Any other number is refused. Cards seeded by the demo data have no fixed outcome
 
 ## Test Card Forms
 
-Where the test provider is active, the card forms show a test card list instead of card fields:
+Where the test provider is active, the card forms accept only the test cards above:
 
-- **Portal**, Payment Methods and guest checkout: the notice "Test mode, no real money. Pick a test card." and a **Test card** select with each card's outcome, for example "Approves" or "Declined: insufficient funds".
-- **Dashboard**, a driver's payment methods: the same select, for an operator who adds a card for a driver.
-- **Mobile app**: a **Test mode** badge and a **Choose a test card** list.
+- **Portal**, Payment Methods and guest checkout, and the **mobile app**: an empty form with the card number, the expiration date and the CVC, like a real one. Nothing on the screen says that it is a test. Type the number of a test card, any date in the future and any 3 digits. A number that is not a test card is declined on the device and never sent.
+- **Dashboard**, a driver's payment methods: the notice "Test mode, no real money. Pick a test card." and a **Test card** select with each card's outcome, for an operator who adds a card for a driver.
 
 A card that requires authentication opens a challenge, as a bank would with 3-D Secure: **Approve** saves the card, and **Fail** (in the app **Fail authentication**) refuses it, so the card is not saved.
 
