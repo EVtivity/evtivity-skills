@@ -28,17 +28,17 @@ Permissions: `stations:read` for `GET /v1/css/stations`, `stations:write` for ev
 
 Treat simulator station output as secret. `GET /v1/css/stations` and `GET /v1/css/stations/{stationId}` return each station's Basic Auth password, TLS private key and certificates to any caller with `stations:read`. Do not paste that output into tickets, logs or chats. Filter it: `jq '.data[] | {stationId, status, enabled, targetUrl}'`.
 
-## 1. Check the simulator runs and pick a mode (`references/overview.md`)
+## 1. Check the simulator runs and pick a mode (`references/operating-modes.md`)
 
 1. `docker compose ps simulator` shows it running. It has no Docker health check and its health port (8082) is not published.
 2. `docker compose logs --tail 50 simulator`: expect `SimulatorManager started. Mode: standby` (or `chaos`) and one `Started simulator: <stationId>` line per enabled station.
 3. Modes:
    - `standby` (default): stations connect and idle until you send an action or the CSMS sends a command. Use it for predictable tests.
    - `chaos`: every `CSS_ACTION_INTERVAL_MS` one random valid action runs on a random simulated station. Use it for demos and load. It interferes with manual tests on the same stations.
-4. Change the mode in the checkout's `.env` (`CSS_MODE=chaos`, optional `CSS_STATION_LIMIT`, `CSS_ACTION_INTERVAL_MS`), then `docker compose up -d simulator`. `CSS_MODE` accepts only `standby` or `chaos`. Ask the user before switching a shared environment to chaos.
-5. To keep one site's simulated stations charging without chaos (for example to test load management), use the site's Automatic Simulation card (Load Management > Station Live View, needs `stations:write` and `loadManagement:write`, refused while payments are live). See "Automatic Simulation" in `references/overview.md`.
+4. Change the mode in the checkout's `.env` (`CSS_MODE=chaos`, optional `CSS_STATION_LIMIT`, `CSS_ACTION_INTERVAL_MS`), then `docker compose up -d simulator`. `CSS_MODE` accepts only `standby` or `chaos`. Every variable: `references/configuration.md`. Ask the user before switching a shared environment to chaos.
+5. To keep one site's simulated stations charging without chaos (for example to test load management), use the site's Automatic Simulation card (Load Management > Station Live View, needs `stations:write` and `loadManagement:write`, refused while payments are live). See `references/automatic-simulation.md`.
 
-## 2. Create a simulated station (`references/stations.md`)
+## 2. Create a simulated station (`references/stations.md`, API fields `references/station-reference.md`)
 
 A simulated station is two rows: `charging_stations` (identity, `is_simulator = true`, security profile, password hash) and `css_stations` (simulator runtime: `targetUrl`, password, certificates, `enabled`). The simulator picks up enabled rows within 5 seconds.
 
@@ -153,7 +153,7 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 
 - While charging: `status` `active`, `energyDeliveredWh` rises every tick, `currentCostCents` follows the tariff.
 - After stop: `status` `completed`, `finalCostCents` and `endedAt` set. `faulted` or `failed` means a fault, the payment flow or a lost stop (evtivity-guides, field troubleshooting).
-- Energy check: AC power is about 85 to 95 percent of `maxPowerW`. A 22 kW EVSE adds about 55 Wh per 10 s tick.
+- Energy check: AC power is about 85 to 95 percent of `maxPowerW`. A 22 kW EVSE adds about 55 Wh per 10 s tick. Formula: `references/meter-values.md`.
 
 ## 5. Faults, offline and station messages (`references/actions.md`)
 
@@ -162,7 +162,7 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 - Station-initiated messages, version prefixed: `/v1/css/actions/v16/<action>` (for example `sendStatusNotification`, `sendMeterValues`) and `/v1/css/actions/v21/<action>` (for example `sendTransactionEvent`, `sendNotifyEvent`). Bodies: grep the evtivity-api route files `routes-css-ocpp-1-6-actions.md` and `routes-css-ocpp-2-1-actions.md`. Use them to reproduce states such as `SuspendedEV`.
 - To restart a simulated station, use `goOffline` and `comeOnline`, or an OCPP Reset command.
 
-## 6. Security profiles and TLS for simulated stations (`references/overview.md`)
+## 6. Security profiles and TLS for simulated stations (`references/configuration.md`)
 
 - Profile 0: no credentials, plain URL, development only. Profile 1: Basic Auth over `ws://`. Profile 2: Basic Auth over `wss://`. Profile 3: client certificate over `wss://`, no password.
 - A `wss://` `targetUrl` uses TLS. With the Compose self-signed certificate keep `TLS_REJECT_UNAUTHORIZED=false` on the simulator.
@@ -170,7 +170,7 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 - Change the password or profile through the station's **Security** tab or `POST /v1/stations/$STA/credentials` and `PATCH /v1/stations/$STA` (`securityProfile`). An online simulated station receives the change over OCPP like a real station. A lower profile is refused while it is online: `goOffline` first.
 - `PATCH /v1/css/stations/{stationId}` changes simulator fields but not the stored password hash. Prefer the station security routes so both sides match.
 
-## 7. Disable, delete, real stations (`references/stations.md`)
+## 7. Disable, delete, real stations (`references/stations.md`, `references/real-stations.md`)
 
 - Disable or enable: `POST /v1/css/stations/{stationId}/disable` or `/enable`, or the dashboard toggle. The rows stay.
 - `DELETE /v1/css/stations/{stationId}` removes only the simulator row. To remove the whole station, use Delete Station in the dashboard. Both are irreversible: confirm first.
@@ -178,8 +178,4 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
-
-- `references/overview.md`: architecture, modes, per-site automatic simulation, environment variables, meter value physics, TLS, reconnects.
-- `references/stations.md`: creating, enabling, disabling and deleting simulated stations, real stations on a simulator row.
-- `references/actions.md`: each action, its body, the OCPP messages sent and the connector status per version.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).

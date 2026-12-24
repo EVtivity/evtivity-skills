@@ -4,8 +4,6 @@ Generated from https://www.evtivity.com/docs/csms/free-vend. Do not edit.
 
 Enable free charging at a site without driver identification or payment.
 
-## Overview
-
 Free vend is a site-level mode where stations charge without driver identification or payment. When enabled, any driver can plug in and start a session without presenting a token or completing a payment flow.
 
 Toggle free vend per site from the **Free Vend** tab on the Site Detail page.
@@ -37,7 +35,7 @@ Free vend uses these enforcement layers so a session starts without identificati
 | TransactionEvent Started projection | Skips the payment gate and sets `free_vend=true` on the session record |
 | OCPP config template push | Configures stations to start charging on plug-in without asking for a token |
 
-The site lookup behind the first two layers is cached in-process for 60 seconds, so toggling free vend takes effect immediately on the pod handling the toggle and within a minute everywhere else.
+The site lookup behind the first two layers is cached in-process for 60 seconds. So toggling free vend takes effect immediately on the pod handling the toggle and within a minute everywhere else.
 
 ## OCPP Variables
 
@@ -58,7 +56,7 @@ The site lookup behind the first two layers is cached in-process for 60 seconds,
 
 ## Disabling Free Vend
 
-Turning free vend off pushes authorization back to the online stations through two restore config templates (**Free Vend Off - site name (OCPP 2.1)** and **(OCPP 1.6)**), with push results like any config push. OCPP 2.1 stations get `AuthCtrlr.Enabled = true` and the `TxCtrlr.TxStartPoint` most of the site's stations reported when free vend was turned on. OCPP 1.6 stations get `AllowOfflineTxForUnknownId = false` and the `LocalPreAuthorize` and `LocalAuthorizeOffline` values they reported then. OCPP defines no defaults for these values, so a value no station reported restores to `PowerPathClosed` (2.1), `LocalPreAuthorize = false` and `LocalAuthorizeOffline = true` (1.6). A station that was offline at the switch keeps the free vend configuration until you push the restore template again from its template page.
+Turning free vend off pushes authorization back to the online stations through two restore config templates. They are named **Free Vend Off - site name (OCPP 2.1)** and **(OCPP 1.6)** and show push results like any config push. OCPP 2.1 stations get `AuthCtrlr.Enabled = true` and the `TxCtrlr.TxStartPoint` most of the site's stations reported when free vend was turned on. OCPP 1.6 stations get `AllowOfflineTxForUnknownId = false` and the `LocalPreAuthorize` and `LocalAuthorizeOffline` values they reported then. OCPP defines no defaults for these values, so a value no station reported restores to `PowerPathClosed` (2.1), `LocalPreAuthorize = false` and `LocalAuthorizeOffline = true` (1.6). A station that was offline at the switch keeps the free vend configuration until you push the restore template again from its template page.
 
 ## Customization
 
@@ -73,3 +71,9 @@ Operators can edit the generated config templates to add vendor-specific keys. T
 ## No Pricing Group Required
 
 A site with `free_vend_enabled=true` does not need a pricing group or tariff assigned. At such a site, a session starts without a tariff lookup, for guests and for signed-in drivers. The portal shows **Free charging at this site** instead of prices, even when no pricing group resolves.
+
+## Next Steps
+
+- [Site Page](https://www.evtivity.com/docs/csms/site-page)
+- [How a Token Is Authorized](https://www.evtivity.com/docs/csms/token-authorization)
+- [Which Pricing Group Prices a Session](https://www.evtivity.com/docs/csms/pricing-assignment)

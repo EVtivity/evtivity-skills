@@ -12,8 +12,10 @@ Complements the skills-ref validator (run in CI) with checks that need no instal
   and its 40-hex commit, the same in every skill
 - body under 500 lines, files referenced from SKILL.md exist
 - every skill is listed in .claude-plugin/marketplace.json and README.md
-- scripts/coverage.json matches the generated references, and each SKILL.md
-  links every reference file of its skill
+- scripts/coverage.json matches the generated references
+- a skill with generated references has references/index.md, which lists no other
+  page, and its SKILL.md links that index
+- every generated reference is linked in SKILL.md or listed in references/index.md
 
 Run from the repo root: python3 scripts/check-skills.py
 """
@@ -36,6 +38,8 @@ SKILL_MAX = 20000  # characters, about 5000 tokens: the body loads when the skil
 # page is fixed on the website, and the references are regenerated.
 CORRECTION_RE = re.compile(r"page says|code does|the docs say|docs and the code differ", re.I)
 REF_RE = re.compile(r"`((?:scripts|references|assets)/[A-Za-z0-9._/-]+)`")
+
+INDEX_LINE_RE = re.compile(r"^- `([A-Za-z0-9._-]+\.md)`: ", re.M)
 
 
 def frontmatter(text: str) -> tuple[dict[str, object], str]:
@@ -157,9 +161,19 @@ def main() -> int:
         for name in sorted(generated - expected):
             errors.append(f"{skill}: references/{name} is not in scripts/coverage.json")
         body = (skill / "SKILL.md").read_text(encoding="utf-8")
-        for name in sorted(expected):
+        index = refs / "index.md"
+        indexed: set[str] = set()
+        if index.is_file():
+            indexed = set(INDEX_LINE_RE.findall(index.read_text(encoding="utf-8")))
+            if "references/index.md" not in body:
+                errors.append(f"{skill}/SKILL.md: does not link references/index.md")
+            for name in sorted(indexed - expected):
+                errors.append(f"{index}: lists {name}, which is not in scripts/coverage.json")
+        elif expected:
+            errors.append(f"{index} missing (run scripts/generate-references.mjs)")
+        for name in sorted(expected - indexed):
             if f"references/{name}" not in body:
-                errors.append(f"{skill}/SKILL.md: does not link references/{name}")
+                errors.append(f"{skill}: references/{name} is neither in SKILL.md nor in references/index.md")
     for name in coverage:
         if not (Path("skills") / name).is_dir():
             errors.append(f"scripts/coverage.json: unknown skill {name}")

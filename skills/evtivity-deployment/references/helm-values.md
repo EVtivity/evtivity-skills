@@ -26,7 +26,7 @@ Non-sensitive environment variables are stored in a shared ConfigMap that the AP
 
 `CORS_ORIGIN` is automatically derived from gateway route hostnames. No manual configuration needed.
 
-`api.env.trustProxy` applies to the API and the OCPI server. Set it to the addresses or CIDR ranges of your gateway or load balancer pods, for example `10.0.0.0/8`, so rate limits, the guest charging limits per IP address, and audit and access logs see the real client address. Empty trusts no proxy, and the guest charging limits per IP address are then off. A hop count or `true` is refused when the chart renders. An entry that trusts every address is refused too: a `/0` range, or an IPv6 range that holds every IPv4-mapped address, such as `::ffff:0.0.0.0/96`. Behind a gateway with an HTTPS listener, or a Gateway the chart does not create, the chart refuses to render while it is empty: without it sign-in cookies get no Secure flag.
+`api.env.trustProxy` applies to the API and the OCPI server. Set it to the addresses or CIDR ranges of your gateway or load balancer pods, for example `10.0.0.0/8`. Rate limits, the guest charging limits per IP address, and audit and access logs then see the real client address. Empty trusts no proxy, and the guest charging limits per IP address are then off. A hop count or `true` is refused when the chart renders. An entry that trusts every address is refused too: a `/0` range, or an IPv6 range that holds every IPv4-mapped address, such as `::ffff:0.0.0.0/96`. Behind a gateway with an HTTPS listener, or a Gateway the chart does not create, the chart refuses to render while it is empty: without it sign-in cookies get no Secure flag.
 
 ## Runtime Config
 
@@ -130,7 +130,7 @@ An empty value is skipped, so the stored value stays. A rerun with the same valu
 | `appSettings.guest.declinesPerIpPerHour` | Whole number, 0 to 10000 (0 means no limit) | empty (5 on a fresh install) | Settings > Integrations & Features > Guest Charging > Declined Cards per IP per Hour. Needs `api.env.trustProxy` behind a gateway or load balancer. |
 | `appSettings.system.updateCheckEnabled` | `true` or `false` | empty (on on a fresh install) | Settings > System > Update Check. See [Update check](https://www.evtivity.com/docs/csms/settings-system#update-check). |
 
-Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, notifications, sustainability, smart charging, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every upgrade. The publishable and identifier values (the Stripe publishable key, the reCAPTCHA site key, the Twilio account SID and number, the Hubject URLs and client ID, the Google tags) are dashboard settings too.
+Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, notifications, sustainability, smart charging, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every upgrade. The publishable and identifier values are dashboard settings too: the Stripe publishable key, the reCAPTCHA site key, the Twilio account SID and number, the Hubject URLs and client ID, and the Google tags.
 
 A values file that still sets a dashboard setting does not fail. The chart ignores the value:
 
@@ -146,7 +146,7 @@ From v0.2.0, the chart refuses a values file that sets a dashboard setting.
 |-----|--------|---------|---------|
 | `api.env.webauthnRpId` | A domain name | empty | `WEBAUTHN_RP_ID`. Empty uses the CSMS host for operators and the portal host for drivers. |
 
-`api.env.webauthnRpId` must be the CSMS route host or a parent domain of it. An IP address, a single label other than `localhost`, or any value while the CSMS host is an IP address fails the render, since browsers refuse passkeys there. The portal shares the ID only when it is also a parent of the portal host. Otherwise the portal uses its own host, and the install notes say so. Changing the value later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/multi-factor-authentication#passkeys-and-security-keys).
+`api.env.webauthnRpId` must be the CSMS route host or a parent domain of it. An IP address, a single label other than `localhost`, or any value while the CSMS host is an IP address fails the render, since browsers refuse passkeys there. The portal shares the ID only when it is also a parent of the portal host. Otherwise the portal uses its own host, and the install notes say so. Changing the value later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/passkeys).
 
 ```yaml
 api:
@@ -173,7 +173,7 @@ Set the bucket and the access keys in the dashboard, or with `appSettings.s3.buc
 
 | Key | Values | Default | Setting |
 |-----|--------|---------|---------|
-| `loadManagement.allowSimulatedEnergyAssets` | `true` or `false` | `false` | Sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker. Allows simulated battery and solar readings, which credit supply that no real equipment gives. Keep it `false` in production. The chart fails to render with any other value. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar). |
+| `loadManagement.allowSimulatedEnergyAssets` | `true` or `false` | `false` | Sets `ENERGY_ASSETS_ALLOW_SIMULATED` on the API and worker. Allows simulated battery and solar readings, which credit supply that no real equipment gives. Keep it `false` in production. The chart fails to render with any other value. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar). |
 
 ### Payment Settings
 
@@ -184,7 +184,7 @@ Select the payment provider and set the payment amounts, the test provider, and 
 | `payments.allowSimulatedProvider` | `true` or `false` | `false` | Sets `PAYMENTS_ALLOW_SIMULATED` on the API, OCPP server, and worker. Allows the test payment provider, which moves no money. Required when demo data is seeded (`seedDemo`). Keep it `false` in production. |
 | `appSettings.mobile.app.urlSchemes` | List of lowercase app URL schemes, not `http`, `https`, or `adyencheckout` | `[evtivity]` | `mobile.app.urlSchemes`. The `scheme` of each mobile app brand. The API accepts an Adyen 3D Secure return to the iOS app only for these. |
 | `appSettings.mobile.app.androidPackageNames` | List of Android application ids | `[com.evtivity.driver]` | `mobile.app.androidPackageNames`. The `androidPackage` of each mobile app brand, for the Adyen 3D Secure return on Android. |
-| `appSettings.mobile.app.iosAppIds` | List of iOS app ids: the 10 character Apple team id, a dot and the bundle id | `[]` | `mobile.app.iosAppIds`. The iOS builds that portal links (`/qr/`, `/charge/`) open. The API serves them in `/.well-known/apple-app-site-association` on the portal host. See [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app). |
+| `appSettings.mobile.app.iosAppIds` | List of iOS app ids: the 10 character Apple team id, a dot and the bundle id | `[]` | `mobile.app.iosAppIds`. The iOS builds that portal links (`/qr/`, `/charge/`) open. The API serves them in `/.well-known/apple-app-site-association` on the portal host. See [Open Portal Links in the App](https://www.evtivity.com/docs/mobile-app/portal-links). |
 | `appSettings.mobile.app.androidAppLinks` | List of `packageName` and `sha256CertFingerprints` (at least one, 32 uppercase hex bytes separated by colons), one entry per package | `[]` | `mobile.app.androidAppLinks`. The Android builds that portal links open, served in `/.well-known/assetlinks.json` on the portal host. |
 
 The mobile app lists have defaults, so every upgrade writes them. Set them to your brands.

@@ -27,8 +27,8 @@ On Helm or AWS the hosts come from the deployment. Use placeholders such as `htt
 
 1. Self-registration: "Create an Account". If the form shows a "contact your operator" message, or the API answers `PORTAL_REGISTRATION_DISABLED`, the operator must create the driver and send an invitation (evtivity-csms). The driver then follows "Accept an Invitation".
 2. The email must be verified before an authenticated charge. Accepting an invitation also verifies it.
-3. Sign in. With MFA, the driver enters a code after the password.
-4. Optional MFA under Account > Security: one code method, passkeys and security keys, and ten recovery codes. To switch methods, disable MFA first (`MFA_ALREADY_ENABLED` otherwise). Disabling MFA or removing a passkey needs a code of a factor or a recovery code, never the password alone. When the operator requires MFA for drivers, the portal asks for the setup at sign-in.
+3. Sign in (`references/sign-in.md`, forgotten password too). With MFA, the driver enters a code after the password.
+4. Optional MFA under Account > Security (`references/mfa.md`): one code method, passkeys and security keys, and ten recovery codes. To switch methods, disable MFA first (`MFA_ALREADY_ENABLED` otherwise). Disabling MFA or removing a passkey needs a code of a factor or a recovery code, never the password alone. When the operator requires MFA for drivers, the portal asks for the setup at sign-in.
 
 Passwords follow the operator's password policy (Settings > Security > Passwords and Sessions, evtivity-configuration). By default: at least 12 characters with an uppercase letter, a lowercase letter and a number, no symbol required. The form lists the rules in effect. A password that misses one answers 400 `WEAK_PASSWORD`, whose `missing` list names the rules. An invitation link works once and expires after 7 days. A reset link is valid for 1 hour and signs the driver out on every device.
 
@@ -46,13 +46,14 @@ curl -s "$EVTIVITY_API/v1/portal/auth/me" -H "Authorization: Bearer $DRIVER_TOKE
 - With device attestation enabled, this header without an attestation token is refused with `ATTESTATION_FAILED`.
 - `mfaRequired: true` means no token yet: complete `POST /v1/portal/auth/mfa/verify`. The access token lasts one hour: rotate with `POST /v1/portal/auth/refresh`. Auth rules: evtivity-api.
 
-## Workflow 3: find a station and start a charge (`references/charging.md`, `references/location-detail.md`)
+## Workflow 3: find a station and start a charge (`references/charging.md`, `references/station-page.md`, `references/location-detail.md`)
 
 1. Entry: the station QR code (`/charge/:stationId/:evseId` or `/charge/:stationId`; a signed-in driver goes to `/start/:stationId`, a signed-out one to the guest page), or the Charge tab search (nearby within 10 miles with location access, else by name, ID or address).
 2. On the station page check: online and not unavailable, and pricing (gross or net per the driver's Show prices choice) or a **Free charging** badge.
 3. Select a connector tile with a startable status (available, occupied, preparing, ev_connected). The portal runs a status check: if no cable is detected, it asks the driver to plug in.
 4. Confirm the payment method. A paid tariff needs a saved card (Workflow 5).
 5. **Start Charging** opens the session page with energy, estimated cost and duration. **Stop Charging** ends it, or it ends when the vehicle stops drawing power.
+6. To hold a connector before arrival: `references/reservations.md`.
 
 ```bash
 curl -s "$EVTIVITY_API/v1/portal/chargers/search?q=CS-001"
@@ -63,7 +64,7 @@ curl -s "$EVTIVITY_API/v1/portal/chargers/sessions/active" -H "Authorization: Be
 
 Starting sends a real command to a station: confirm with the user on a live network, or use evtivity-simulator stations. A start at an unavailable station returns `409 STATION_UNAVAILABLE`. If the station rejects the start because of a transaction the CSMS does not know, the system stops it and retries once.
 
-## Workflow 4: guest charging by QR (`references/guest-charging.md`)
+## Workflow 4: guest charging by QR (`references/guest-charging.md`, `references/guest-checkout.md`, `references/guest-session.md`)
 
 1. The driver scans the QR code: `/charge/:stationId/:evseId` (one connector) or `/charge/:stationId` (pick one).
 2. Free tariff: **Start Charging** starts at once. Paid tariff: **Pay with card** opens guest checkout with the provider's card form and shows the hold amount. An optional email gets the receipt.
@@ -97,12 +98,13 @@ Account > RFID Cards > **Add RFID Card**, enter the printed number (alphanumeric
 1. Best path: Activity > session > **Report Issue**, so the session is attached. Otherwise `/support` > **New Case**.
 2. Pick a category, enter Subject and Description, **Submit Case**. The case gets a number such as CASE-00001.
 3. Reply in the thread with **Send**. Drivers never see internal operator notes.
+4. When the operator offers an AI first answer: `references/support-ask-ai.md`.
 
 ## Workflow 10: join a fleet by invitation (`references/fleet-invitations.md`)
 
 - A fleet manager invites a driver by email; the driver opens the link, signs in or registers, and accepts on the Join a Fleet page. Pending invitations show in the portal until accepted, declined or expired.
 
-## Account (`references/account.md`)
+## Account (`references/account.md`, `references/personal-info.md`, `references/notification-preferences.md`)
 
 Personal Info (Edit Avatar: Create with Random, or Upload a JPEG, PNG or WebP under 1 MB; name, email, phone, language, timezone, theme, distance unit, Show prices), Security, Notification preferences, the notification bell, sign out.
 
@@ -116,4 +118,4 @@ Download My Data (the driver's own records as JSON, 3 exports in 10 minutes, an 
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer. Every portal page is named once in the headings above.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).

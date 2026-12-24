@@ -18,14 +18,14 @@ A new controller starts in Universal mode unless its bootstrap file says `"mode"
 - A gateway that meets the [hardware requirements](https://www.evtivity.com/docs/csms/local-controller-hardware), with Docker.
 - A DNS name for the controller that the stations reach on the site network, for example `lc01.lc.example.com`.
 - The key files, the first server certificate and the CA certificate of the CSMS on the gateway. [Prepare the Gateway](https://www.evtivity.com/docs/csms/local-controller-gateway) shows how to create them.
-- A CSMS whose server certificate names the address the controller uses. A CSMS on Docker Compose starts with a test certificate that works only on its own machine. See [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate).
+- A CSMS whose server certificate names the address the controller uses. A CSMS on Docker Compose starts with a test certificate that works only on its own machine. See [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/ocpp-tls-certificate).
 
 To test the mode on one machine with simulated stations, see [Try It Without a Charger](https://www.evtivity.com/docs/csms/local-controller-try#evtivity-mode).
 
 ## Step 1: Prepare the CSMS
 
-1. Turn on **Enable Local Controllers**. See [Turn On Local Controllers](https://www.evtivity.com/docs/csms/local-controllers#turn-on-local-controllers).
-2. Set up the **Local Controller CA**, so the CSMS signs the controller's certificate by itself. See [Set Up the Local Controller CA](https://www.evtivity.com/docs/csms/local-controller-certificates#set-up-the-local-controller-ca).
+1. Turn on **Enable Local Controllers**. See [Turn On Local Controllers](https://www.evtivity.com/docs/csms/local-controller-turn-on).
+2. Set up the **Local Controller CA**, so the CSMS signs the controller's certificate by itself. See [Set Up the Local Controller CA](https://www.evtivity.com/docs/csms/local-controller-ca#set-up-the-local-controller-ca).
 
 ![The Local Controllers switch and the Local Controller CA card in the settings.](https://www.evtivity.com/screenshots/csms/settings-local-controllers.png)
 
@@ -95,7 +95,7 @@ The controller also has an admin page in this mode. You need it only to export o
 ```
 
 2. Add `-p 9443:9443` to the start command. Remove a controller that already runs with `docker rm -f local-controller` first.
-3. Read the first-run code with `sudo cat data/admin-first-run-code` and follow [Set Up the Admin Page](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-the-admin-page).
+3. Read the first-run code with `sudo cat data/admin-first-run-code` and follow [Set Up the Admin Page](https://www.evtivity.com/docs/csms/local-controller-universal-start#set-up-the-admin-page).
 
 The [controller repository](https://github.com/evtivity/evtivity-local-controller#running-the-controller) lists every field.
 

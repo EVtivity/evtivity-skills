@@ -56,7 +56,7 @@ The first run builds every image from source and takes several minutes. The Comp
 
 ## Network exposure
 
-The release's `docker-compose.yml` binds its ports in three groups (`references/quick-start.md`; the full list is on the Docker Compose page of the evtivity-deployment skill):
+The release's `docker-compose.yml` binds its ports in three groups (`references/quick-start.md`; the full list is on the Docker Compose Ports page of the evtivity-deployment skill):
 
 - `BIND_IP` binds the user-facing ports: dashboard, portal, API, OCPP (including 8443), OCPI and the MinIO S3 API 7114 of the tools profile. With no `BIND_IP` set, Compose publishes them on 127.0.0.1 only. `BIND_IP=0.0.0.0` in `.env` makes them reachable from other machines; change the default admin password first. `setup.sh` sets it to 127.0.0.1 unless you pass `--lan` or `.env` sets `BIND_IP`. Run by hand, `./scripts/docker-build.sh` asks once (default yes: `0.0.0.0`) and saves the answer as `BIND_IP` in `.env`.
 - `INFRA_BIND_IP` (default 127.0.0.1) binds PostgreSQL 5433, pgAdmin, Mailpit, FTP, the MinIO console 7115, Prometheus, Grafana and Loki. These use default logins (PostgreSQL `evtivity` / `evtivity`). Set it in `.env` only on a trusted network, and change the PostgreSQL login first. Otherwise use an SSH tunnel.
@@ -81,7 +81,7 @@ The `migrate` container creates both accounts on the first start. Change these p
 
 ## Next steps
 
-- Demo data: set `SEED_DEMO=true` in `.env` and run `./scripts/docker-seed.sh` in the checkout (a release without it: `npm run db:seed`), or pass `--demo` on a fresh install.
+- Demo data (`references/demo-data.md`): set `SEED_DEMO=true` in `.env` and run `./scripts/docker-seed.sh` in the checkout (a release without it: `npm run db:seed`), or pass `--demo` on a fresh install.
 - Simulated stations that charge: `CSS_MODE=chaos docker compose up -d` in the checkout (evtivity-simulator). `.env` holds `CSS_MODE=standby`, so the next `docker compose up` returns to standby; set `CSS_MODE=chaos` in `.env` to keep it.
 - Connect a real station: evtivity-guides. Operate the dashboard: evtivity-csms. Payments: evtivity-integrations. Script it: evtivity-api. OCPP tests: evtivity-conformance.
 
@@ -107,11 +107,6 @@ Confirm with the user before `--volumes`.
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).
 
-- `references/introduction.md`: what EVtivity is, features, architecture, tech stack, license.
-- `references/quick-start.md`: Docker-only start, demo accounts, service URLs, profiles, demo data, simulator, LAN access.
-- `references/demo-data.md`: what the optional demo data set creates, how to turn it on, how a rerun treats it.
-- `references/agent-skills.md`: installing these skills in a coding agent.
-- `references/installation.md`: native development with hot reload, `npm run dev:*`, dev tools, database commands.
-- `references/project-structure.md`: packages, ports, what the worker does, key directories.
+More: `references/introduction.md` (features, architecture, license), `references/project-structure.md` (packages, ports, directories), `references/agent-skills.md` (installing these skills).

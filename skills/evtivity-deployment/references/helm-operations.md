@@ -4,6 +4,8 @@ Generated from https://www.evtivity.com/docs/deployment/helm-operations. Do not 
 
 Size the database storage, run migrations, scale the services and monitor them.
 
+This page explains how the chart runs migrations, how the services scale and what the monitoring shows, so you can size and run an installation.
+
 ## Database Storage
 
 The chart itself does not run PostgreSQL. The install script installs the Bitnami PostgreSQL chart with its default volume size (8 Gi), which a large network outgrows. Size the database disk for your station count: set `primary.persistence.size` on that PostgreSQL release, or size your own database. Every OCPP message is a row in `ocpp_message_logs`, heartbeats included, and every meter reading is a row in `meter_values`. On a test network of about 2,000 simulated stations that stayed connected, the database reached 90 GB: 57 GB in `ocpp_message_logs` and 32 GB in `meter_values`. The demo data (`seedDemo`) has 2,000 simulated stations. The chart does not set data retention: lower the retention of these tables in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
@@ -18,7 +20,13 @@ Database migrations run as a Helm hook job with the migrate image:
 - Init container waits for PostgreSQL
 - `backoffLimit: 1`
 
-The job runs on both `helm install` and `helm upgrade` before Helm creates or updates the Deployments, so pods never start against an empty or old schema. If a migration fails, the release fails and the old pods keep running. During an install the chart ConfigMap and Secret do not exist yet, so the job reads `DATABASE_URL` from a short-lived hook Secret rendered from `secrets.databaseUrl` and removed after the hooks succeed, from `secrets.existingSecret`, or, with credential rotation, from the owner connection in `<fullname>-credentials`. The settings job (`post-install`, `post-upgrade`, weight 1) runs after the migration and writes the deployment settings. See [Settings in Deployment Values](https://www.evtivity.com/docs/deployment/helm-values#settings-in-deployment-values).
+The job runs on both `helm install` and `helm upgrade` before Helm creates or updates the Deployments, so pods never start against an empty or old schema. If a migration fails, the release fails and the old pods keep running. During an install the chart ConfigMap and Secret do not exist yet. The job therefore reads `DATABASE_URL` from one of these sources:
+
+- a short-lived hook Secret, rendered from `secrets.databaseUrl` and removed after the hooks succeed
+- `secrets.existingSecret`
+- with credential rotation, the owner connection in `<fullname>-credentials`
+
+The settings job (`post-install`, `post-upgrade`, weight 1) runs after the migration and writes the deployment settings. See [Settings in Deployment Values](https://www.evtivity.com/docs/deployment/helm-values#settings-in-deployment-values).
 
 Helm waits for the job up to the `--timeout` of the `helm` command (default 5 minutes). Some migrations build indexes concurrently, which can take a long time on a large database, so run `helm upgrade` on a large database with a longer timeout, for example `--timeout 60m`. If Helm times out, the release fails while the job keeps working. The next `helm upgrade` runs the job again, which waits for a migration still in progress and skips the work already done.
 
@@ -87,7 +95,7 @@ monitoring:
 Components:
 
 - **Prometheus** - scrapes two targets: the API metrics port (9091, job `evtivity-api`) and the worker metrics port (`worker.env.metricsPort`, default 9092, job `evtivity-worker`). The worker port is set and its `ClusterIP` Service exists only while `monitoring.enabled` is true. The worker endpoint reports the jobs in each worker queue by state (waiting, delayed, active and failed). This queue depth shows in Grafana only, not on the CSMS Dashboard.
-- **Grafana** - provisions Prometheus and Loki datasources with four pre-built dashboards (system metrics, business metrics, alerts, and logs when Loki is on). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management-monitor#station-limit-status). The system metrics dashboard also shows the worker jobs, cron jobs and queue depth, and the alert rules **Worker Jobs Unfinished**, **Cron Job Overdue** and **Worker Queue Backlog** watch them (see [Docker Compose monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring)). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-settings#per-process-health).
+- **Grafana** - provisions Prometheus and Loki datasources with pre-built dashboards (system metrics, business metrics, alerts, and logs when Loki is on). The system metrics dashboard shows connected stations per OCPP server. The business metrics dashboard shows the load-managed stations by [limit status](https://www.evtivity.com/docs/csms/load-management-station-status). The system metrics dashboard also shows the worker jobs, cron jobs and queue depth. The alert rules **Worker Jobs Unfinished**, **Cron Job Overdue** and **Worker Queue Backlog** watch them (see [Docker Compose monitoring](https://www.evtivity.com/docs/deployment/docker-compose-profiles#monitoring)). See [Per-process health](https://www.evtivity.com/docs/configuration/ocpp-server#per-process-health).
 - **Loki** - log aggregation (sub-toggled under monitoring)
 - **Alloy** - ships container logs to Loki (sub-toggled under monitoring)
 
@@ -100,3 +108,8 @@ kubectl port-forward -n evtivity svc/evtivity-loki 3100:3100
 ```
 
 This is deliberate: Prometheus and Loki have no built-in auth. Expose them through the Gateway only after adding access controls.
+
+## Next Steps
+
+- [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) to limit how much the database grows
+- [Upgrade and Roll Back with Helm](https://www.evtivity.com/docs/deployment/helm-upgrade) to move to another chart version

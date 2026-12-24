@@ -44,7 +44,7 @@ Payment providers send events to one endpoint per provider. Both answer 200 only
 | 401 | `WEBHOOK_SIGNATURE_MISSING`, `WEBHOOK_AUTH_INVALID` | Adyen Basic auth credentials missing or wrong |
 | 500 | `WEBHOOK_NOT_CONFIGURED` | The secrets are not stored yet. The provider retries later. |
 
-Settings > Payment can create both webhooks in the provider for you. The URL must be public HTTPS. See [Stripe](https://www.evtivity.com/docs/integrations/stripe#2-webhooks) and [Adyen](https://www.evtivity.com/docs/integrations/adyen#5-webhook) for the setup, the events, and local testing.
+Settings > Payment can create both webhooks in the provider for you. The URL must be public HTTPS. See [Stripe](https://www.evtivity.com/docs/integrations/stripe-webhooks) and [Adyen](https://www.evtivity.com/docs/integrations/adyen-webhooks) for the setup, the events, and local testing.
 
 The [test payment provider](https://www.evtivity.com/docs/integrations/test-payment-provider#events) has no HTTP endpoint. The worker delivers its events into the same pipeline.
 
@@ -97,7 +97,7 @@ Internal event routing uses Redis pub/sub. These channels are not exposed extern
 | `ocpi_register` | Handles OCPI registration handshakes |
 | `ocpi_sync` | Triggers bulk OCPI data synchronization |
 
-Requests to the background worker, such as signed test payment provider events, go to its BullMQ job queues instead of pub/sub, so they wait in the queue while the worker is down.
+Requests to the background worker, such as signed test payment provider events, go to its BullMQ job queues instead of pub/sub. They wait in the queue while the worker is down.
 
 ## OCPI Push Notifications
 

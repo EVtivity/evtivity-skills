@@ -4,7 +4,11 @@ Generated from https://www.evtivity.com/docs/mobile-app/develop. Do not edit.
 
 Project structure, conventions, and how to add a screen to the EVtivity mobile app.
 
-This guide orients you in the codebase so you can make a change with confidence.
+This guide shows how the codebase is organized and how you add a screen.
+
+## Before You Start
+
+- The app runs on a simulator or a device from your computer. See [Mobile App Setup](https://www.evtivity.com/docs/mobile-app/setup).
 
 ## Project Structure
 
@@ -41,3 +45,9 @@ Most edits hot-reload through Metro. Some changes need a full relaunch:
 - Brand or `app.config.ts` changes (restart Metro or rebuild).
 
 Run a typecheck and lint before you consider a change done. See [Testing](https://www.evtivity.com/docs/mobile-app/testing).
+
+## Next Steps
+
+- [Testing](https://www.evtivity.com/docs/mobile-app/testing): check a change before you build.
+- [Run on a Real Device](https://www.evtivity.com/docs/mobile-app/real-device): run the app on a phone.
+- [Build](https://www.evtivity.com/docs/mobile-app/build): make a build for testers or the stores.

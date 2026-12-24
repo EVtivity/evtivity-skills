@@ -4,11 +4,14 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/find-a-charger. Do
 
 Search for a station, find chargers near you, or scan a QR code on the charger.
 
-## Overview
-
 The Charge tab is where you find a place to charge. You can search by name or address, see chargers near your location, or scan the QR code printed on a charger. Each result leads to the station detail, where you pick a connector and start.
 
 ![Charge tab with a search result](https://www.evtivity.com/screenshots/mobile/charge-search.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
+- To scan a QR code, the app needs your camera. To list nearby stations, it needs your location.
 
 ## Search for a Station
 
@@ -28,7 +31,7 @@ Under the search box is a **Nearby** section. The first time you use it, the app
 
 ## Scan a QR Code
 
-![QR scanner](https://www.evtivity.com/screenshots/mobile/qr-scan.png)
+![QR scanner with the code of the charger inside the frame](https://www.evtivity.com/screenshots/mobile/qr-scan.png)
 
 1. On the Charge tab, tap **Scan QR**.
 2. Allow camera access the first time.
@@ -42,6 +45,12 @@ The app reads the code, opens that station, and preselects the connector printed
 
 ## What You See at a Station
 
-Opening a result takes you to the station detail: the address, the price, your default payment card, and a tile for each connector with its type, power, and live status. Prices are shown with or without tax as your **Show prices** choice in [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings) sets, with a note such as "Prices include 19% tax". From there you select an available connector and start. See [Start and stop a charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge).
+Opening a result takes you to the station detail: the address, the price, your default credit card, and a tile for each connector with its type, power, and live status. Prices are shown with or without tax as your **Show prices** choice in [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings) sets, with a note such as "Prices include 19% tax". From there you select an available connector and start. See [Start and stop a charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge).
 
 For a unit, the detail shows the unit name with the station ID, and only the connectors of that unit. Starting, the session and billing stay with the station and its connector, as at any other station.
+
+## Next Steps
+
+- [Start and Stop a Charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge): start, watch and stop a session.
+- [Reservations](https://www.evtivity.com/docs/mobile-app/guide/reservations): hold a connector for later.
+- [Favorites](https://www.evtivity.com/docs/mobile-app/guide/favorites): save the stations you use most.

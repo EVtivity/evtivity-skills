@@ -4,6 +4,11 @@ Generated from https://www.evtivity.com/docs/deployment/helm-networking. Do not 
 
 Set up the gateway, DNS, your own domain and OCPP TLS.
 
+## Before You Start
+
+- The chart is installed. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
+- For your own domain, you can change its DNS records.
+
 ## Gateway API
 
 The chart uses `gateway.networking.k8s.io/v1` (GA) for ingress routing. Each service gets its own hostname via HTTPRoute resources. All hostnames share a single LoadBalancer IP.
@@ -95,7 +100,7 @@ Turn the interface on in the CSMS settings (off on a fresh install). See [Bus De
 
 ## OCPP TLS
 
-The install script turns on OCPP TLS for station connections on port 8443. In the chart itself it is off (`ocpp.tls.enabled: false`). When it is on, the chart creates a separate LoadBalancer Service for direct TLS access, supporting both Mutual TLS (client certificate) and TLS + Basic Auth (no client certificate) on the same port.
+The install script turns on OCPP TLS for station connections on port 8443. In the chart itself it is off (`ocpp.tls.enabled: false`). When it is on, the chart creates a separate LoadBalancer Service for direct TLS access. It supports both Mutual TLS (client certificate) and TLS + Basic Auth (no client certificate) on the same port.
 
 The install script generates self-signed certificates automatically:
 
@@ -130,3 +135,8 @@ Stations connect through up to three entry points:
 The gateway terminates TLS for security profile 2 and forwards `X-Forwarded-Proto`. The OCPP server trusts that header only from the CIDRs in `ocpp.env.trustedProxyCidrs`, so set them to the gateway pod range. Security profile 2 stations can also connect to the LoadBalancer on port 8443 without a client certificate. A server certificate must name the host stations connect to exactly: stations refuse a wildcard certificate by default.
 
 The API needs the public TLS address to move a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS. Set `api.env.stationTlsUrl` (for example `wss://<tls-lb-ip>:8443`). When it is empty and the gateway serves HTTPS, the chart uses `wss://<ocpp route host>`. Otherwise those upgrades are refused.
+
+## Next Steps
+
+- [Helm Secrets](https://www.evtivity.com/docs/deployment/helm-secrets) to replace the generated secrets
+- [Station Onboarding](https://www.evtivity.com/docs/setup/station-onboarding) to connect your first station

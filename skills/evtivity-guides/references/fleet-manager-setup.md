@@ -9,12 +9,12 @@ A fleet manager is a CSMS user who sees only the fleets assigned to them: when a
 ## Before You Start
 
 - Turn on **Enable Fleet** (see [Fleet](https://www.evtivity.com/docs/csms/settings-integrations#fleet)). While it is off, a fleet manager sees only a page saying fleet management is turned off.
-- [Create the fleet](https://www.evtivity.com/docs/csms/fleets#create-a-fleet) and add its members on the **Drivers** tab.
-- To bill the fleet for its charging, turn on [charge on account](https://www.evtivity.com/docs/csms/fleet-billing) on the **Billing Settings** sub-tab of the **Billing** tab, fill in the billing profile, and set a [credit limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit) if you want one.
+- [Create the fleet](https://www.evtivity.com/docs/csms/fleet-create#create-a-fleet) and add its members on the **Drivers** tab.
+- To bill the fleet for its charging, open the **Billing Settings** sub-tab of the **Billing** tab. Turn on [charge on account](https://www.evtivity.com/docs/csms/fleet-billing), fill in the billing profile, and set a [credit limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit) if you want one.
 
 ## 1. Add the Fleet's RFID Cards
 
-Open the fleet and select the **RFID Cards** tab. Add cards one at a time with **Add RFID Card**, or many at once with **Import CSV**. Give a card to a member, or leave it with no member so it charges to the fleet account. You can set a **Monthly Limit** on each card (see [Monthly Limit](https://www.evtivity.com/docs/csms/fleet-rfid-cards#monthly-limit)). The fleet manager can also do this later.
+Open the fleet and select the **RFID Cards** tab. Add cards one at a time with **Add RFID Card**, or many at once with **Import CSV**. Give a card to a member, or leave it with no member so it charges to the fleet account. You can set a **Monthly Limit** on each card (see [Monthly Limit](https://www.evtivity.com/docs/csms/fleet-rfid-card-limits#monthly-limit)). The fleet manager can also do this later.
 
 ## 2. Create the Fleet Manager
 
@@ -36,7 +36,7 @@ The fleet manager receives an invitation email with a link to set the password. 
 
 ## 4. Sign In and the Dashboard
 
-After setting the password, the fleet manager signs in to the CSMS and lands on the **Dashboard**, which shows the fleet's sessions, energy, and, with the `payments:read` permission, cost and credit limit used. A fleet picker and a date range apply to every card and chart. The fleet cards and charts show only to fleet users. Admins and operators use the [Fleets](https://www.evtivity.com/docs/csms/fleets) pages.
+After setting the password, the fleet manager signs in to the CSMS and lands on the **Dashboard**. It shows the fleet's sessions and energy and, with the `payments:read` permission, cost and credit limit used. A fleet picker and a date range apply to every card and chart. The fleet cards and charts show only to fleet users. Admins and operators use the [Fleets](https://www.evtivity.com/docs/csms/fleets) pages.
 
 ![Fleet manager Dashboard](https://www.evtivity.com/screenshots/csms/fleet-guide-dashboard.png)
 
@@ -48,7 +48,7 @@ On the fleet's **RFID Cards** tab, the fleet manager adds cards, gives them to m
 
 ![RFID Cards tab](https://www.evtivity.com/screenshots/csms/fleet-guide-cards.png)
 
-The **Monthly Limit** field of the edit dialog sets the most a card may cost in a calendar month. **This Month** shows what it spent. The same dialog sets the card's **Daily Session Limit**, **Sessions at Once Limit** and **Monthly Energy Limit (kWh)**, and **Where This RFID Card Charges**: the whole network, the fleet's stations, or chosen sites (see [Where an RFID Card Charges](https://www.evtivity.com/docs/csms/fleet-rfid-cards#where-an-rfid-card-charges)).
+The **Monthly Limit** field of the edit dialog sets the most a card may cost in a calendar month. **This Month** shows what it spent. The same dialog sets the card's **Daily Session Limit**, **Sessions at Once Limit** and **Monthly Energy Limit (kWh)**, and **Where This RFID Card Charges**: the whole network, the fleet's stations, or chosen sites (see [Where an RFID Card Charges](https://www.evtivity.com/docs/csms/fleet-rfid-card-limits#where-an-rfid-card-charges)).
 
 ![Monthly limit of an RFID card](https://www.evtivity.com/screenshots/csms/fleet-guide-card-limit.png)
 
@@ -56,7 +56,7 @@ The **Monthly Limit** field of the edit dialog sets the most a card may cost in 
 
 The **Sessions** tab lists the sessions billed to the fleet at every site. Filter by member, RFID card, or date, and download the list with **Export CSV**. Click a session for its details.
 
-![Fleet sessions](https://www.evtivity.com/screenshots/csms/fleet-guide-sessions.png)
+![Sessions tab of a fleet with filters and completed sessions](https://www.evtivity.com/screenshots/csms/fleet-guide-sessions.png)
 
 ## 7. Download the First Invoice
 
@@ -68,7 +68,7 @@ With the **Manage Fleet Billing Profile** permission (`fleetBilling:write`), whi
 
 Click an invoice to open it and click **Download** for its PDF.
 
-![Fleet invoice](https://www.evtivity.com/screenshots/csms/fleet-guide-invoice.png)
+![Issued fleet invoice with its line items and tax rates](https://www.evtivity.com/screenshots/csms/fleet-guide-invoice.png)
 
 ## 8. Invite Members
 
@@ -77,12 +77,18 @@ With the **Manage Fleet Members** permission, which the **Fleet Manager** role s
 1. Click **Invite Driver**.
 2. Enter the driver's email address and click **Send Invitation**.
 
-The driver accepts in the driver portal, or creates an account from the email link. The **Invitations** card shows each invitation's status, and **Revoke** closes a pending one. The fleet manager can also remove members. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleets#invite-a-driver).
+The driver accepts in the driver portal, or creates an account from the email link. The **Invitations** card shows each invitation's status, and **Revoke** closes a pending one. The fleet manager can also remove members. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleet-create#invite-a-driver).
 
 ## 9. Set Usage Limits
 
-With `fleetBilling:write`, which you grant on the user's **Permissions** tab, the fleet manager sets the fleet's usage limits on the **Usage Limits** sub-tab of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleet-limits#usage-limits).
+With `fleetBilling:write`, which you grant on the user's **Permissions** tab, the fleet manager sets the fleet's usage limits on the **Usage Limits** sub-tab of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleet-usage-limits).
 
 ## What a Fleet Manager Cannot Do
 
 A fleet manager reaches no other page: no stations, sites, drivers, or other fleets, and of the settings only its own API keys (see [Fleet User API Keys](https://www.evtivity.com/docs/csms/fleet-users#fleet-user-api-keys)). It never sees RFID card values outside its fleet's RFID Cards tab, payment records, or the members' contact details. See [What a Fleet User Sees](https://www.evtivity.com/docs/csms/fleet-users#what-a-fleet-user-sees).
+
+## Next Steps
+
+- [Fleet Users](https://www.evtivity.com/docs/csms/fleet-users) for the permissions of a fleet manager and what each one opens.
+- [Charge on Account](https://www.evtivity.com/docs/csms/fleet-billing) for monthly invoices and the billing profile.
+- [Fleet RFID Cards](https://www.evtivity.com/docs/csms/fleet-rfid-cards) for the limits and sites of each RFID card.

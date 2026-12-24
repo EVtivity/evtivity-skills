@@ -1,14 +1,14 @@
 Generated from https://www.evtivity.com/docs/csms/settings-security. Do not edit.
 
-# Security and API Key Settings
+# Security Settings
 
-Set up reCAPTCHA, MFA, single sign-on, password rules, sessions and API keys.
+Set up reCAPTCHA, MFA, single sign-on, password rules, and sessions.
 
 ## Security
 
 **Permission:** `settings.security:read` / `settings.security:write`
 
-Security settings with four sub-tabs.
+Each part of the security settings has its own sub-tab.
 
 ### ReCAPTCHA
 
@@ -41,7 +41,7 @@ The sign-in methods operators and drivers can use, and who must use MFA. See [Mu
 
 Notes:
 
-- Switching a method off also applies at sign-in. Accounts that use it sign in with another factor, or set up an allowed method after proving the old one. See [Switched-Off Methods](https://www.evtivity.com/docs/configuration/multi-factor-authentication#switched-off-methods).
+- Switching a method off also applies at sign-in. Accounts that use it sign in with another factor, or set up an allowed method after proving the old one. See [Switched-Off Methods](https://www.evtivity.com/docs/configuration/mfa-sign-in#switched-off-methods).
 - **Require MFA** and **Require MFA for Drivers** need **Email Code** or **Authenticator App (TOTP)** on. Otherwise the tab shows "Turn on email codes or the authenticator app before you require MFA." and does not save.
 - When the MFA settings cannot be read, accounts that must use MFA and have none cannot sign in until the settings can be read again.
 - Saving needs access to all sites.
@@ -70,7 +70,7 @@ Notes:
 - A SAML reply is accepted only when it answers a sign-in request the CSMS made, and only once.
 - A user with MFA completes the second factor after the SSO sign-in. When **Require MFA** covers a user without MFA, the user sets it up after the SSO sign-in.
 - The sign-in must finish in the browser that started it. A reply posted to another browser shows "The single sign-on reply did not match a sign-in started in this browser." and starts no session.
-- Over plain HTTP, Chrome accepts the reply only within two minutes of the start of the sign-in. Use HTTPS, or start a slow sign-in again. See [SSO Accounts](https://www.evtivity.com/docs/configuration/multi-factor-authentication#sso-accounts).
+- Over plain HTTP, Chrome accepts the reply only within two minutes of the start of the sign-in. Use HTTPS, or start a slow sign-in again. See [SSO Accounts](https://www.evtivity.com/docs/configuration/mfa-security-changes#sso-accounts).
 
 ### Passwords and Sessions
 
@@ -97,30 +97,8 @@ The rules apply the next time someone sets a password. Current passwords keep wo
 
 The values apply when someone signs in or the app renews their sign-in. Active sessions take on the new values within one check interval. A session no one uses keeps its old expiry. A deactivated account is signed out within a minute, whatever the check interval.
 
-Saving needs access to all sites. For the API, see [Password Policy](https://www.evtivity.com/docs/configuration/authentication#password-policy) and [Session Management](https://www.evtivity.com/docs/configuration/authentication#session-management).
+Saving needs access to all sites. For the API, see [Password Policy](https://www.evtivity.com/docs/configuration/passwords-and-sessions#password-policy) and [Session Management](https://www.evtivity.com/docs/configuration/passwords-and-sessions#session-management).
 
-## API Keys
+## In This Section
 
-**Permission:** `settings.apiKeys:read` / `settings.apiKeys:write`
-
-Manage API keys for programmatic access to the REST API.
-
-- **Create API Key** button - opens a dialog to create a new key with:
-  - Key name
-  - Expiration period (no expiry, 30/60/90/180/365 days, or custom)
-  - Permission picker - select which permissions the key should have (defaults to all of the creating user's permissions)
-- **Key table** - lists existing keys with columns:
-  - Name
-  - Key suffix (last characters of the token)
-  - Created date
-  - Last used date
-  - Expiration date (with expired badge)
-  - Actions (edit permissions, revoke)
-- **Token display dialog** - shown once after creation with a copy button. The raw token is only visible at creation time.
-- **Quick Start** card - code examples in cURL, JavaScript, and Python showing how to use the API key with Bearer authentication.
-
-Creating a key, or widening the permissions of a key, asks you to confirm first with a code of your current second factor or a passkey, else your current password. An SSO account without a second factor signs in again with SSO. A request made with an API key needs no confirmation. See [API Keys](https://www.evtivity.com/docs/configuration/authentication#api-keys).
-
-API keys inherit the creating user's site access at request time. Revoking a key is permanent. API keys cannot use the account routes of the signed-in user (profile, password, MFA, notification preferences, and personal AI configuration). Deactivating or deleting a user revokes the user's API keys, and the user page shows them on its [Security tab](https://www.evtivity.com/docs/csms/users#security-tab).
-
-A [fleet user](https://www.evtivity.com/docs/csms/fleet-users) sees only this tab of Settings. It creates and revokes its own keys here, and each key carries its fleets and holds only the permissions a fleet user can have.
+- [API Key Settings](https://www.evtivity.com/docs/csms/settings-api-keys): Create, limit and revoke the API keys for programmatic access to the REST API.

@@ -8,7 +8,7 @@ View charging history with cost, energy, and distance metrics by month.
 
 The Activity tab is the third item in the portal's bottom navigation (Home, Charge, Activity, Reserve while reservations are on, Account). It shows your charging history organized by month with summary metrics and a session list.
 
-![Activity page](https://www.evtivity.com/screenshots/portal/activity.png)
+![Activity page with the monthly bar chart, the CO₂ card and the sessions](https://www.evtivity.com/screenshots/portal/activity.png)
 
 ## Page Layout
 
@@ -84,4 +84,4 @@ A totals row at the bottom sums energy, distance and cost for the month.
 - Distance calculations depend on your vehicle efficiency setting. See [Vehicles](https://www.evtivity.com/docs/portal/vehicles).
 - Sessions are grouped by the month in which they started, in your timezone.
 - The session detail of a faulted or failed session at no cost shows **Not Charged**.
-- The Activity page loads session data for the selected month on each navigation.
+- The Activity page loads the sessions of the selected month each time you open it or change the month.

@@ -84,3 +84,8 @@ npm run conformance -- --mode universal
 ```
 
 Each run prints one line per test case and writes a result file per mode. Each [release](https://github.com/EVtivity/evtivity-local-controller/releases/latest) carries its results and the test case documents.
+
+## Next Steps
+
+- [Local Controller Requirements](https://www.evtivity.com/docs/conformance/local-controller-requirements): which test case covers which requirement
+- [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers): what the controller does at a site

@@ -73,7 +73,7 @@ Example: 40 stations connect over cellular routers. All of them support TLS and 
 
 Stations behind a [Local Controller](https://www.evtivity.com/docs/csms/local-controllers) use TLS + Basic Auth or Mutual TLS. A station on No Auth or Basic Auth cannot join.
 
-- The station checks the certificate of the controller, not of the CSMS. It must trust the CA of the controller. See [Install the CA on Members](https://www.evtivity.com/docs/csms/local-controller-certificates#install-the-ca-on-members).
+- The station checks the certificate of the controller, not of the CSMS. It must trust the CA of the controller. See [Install the CA on Members](https://www.evtivity.com/docs/csms/local-controller-ca#install-the-ca-on-members).
 - With TLS + Basic Auth, the controller passes the station's own password to the CSMS.
 - With Mutual TLS, the station shows its certificate to the controller, and the controller shows its own certificate to the CSMS. See [Rules for Members](https://www.evtivity.com/docs/csms/local-controller-members#rules-for-members).
 
@@ -81,4 +81,4 @@ Stations behind a [Local Controller](https://www.evtivity.com/docs/csms/local-co
 
 - [Change a Security Profile](https://www.evtivity.com/docs/csms/security-profile-change) to prepare and change a station
 - [Station Onboarding](https://www.evtivity.com/docs/setup/station-onboarding) to connect a new station
-- [Station Passwords](https://www.evtivity.com/docs/csms/stations#station-passwords)
+- [Station Passwords](https://www.evtivity.com/docs/csms/station-passwords)

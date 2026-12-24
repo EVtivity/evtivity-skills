@@ -7,6 +7,8 @@
 // scripts/coverage.json and scripts/references-source.json (the website commit
 // of every reference). A reference file is rewritten only when its content
 // changes, so a website commit that leaves a page alone leaves its reference alone.
+// Each skill also gets references/index.md: one line per page (file, title,
+// description) in website menu order. It is no page and not in coverage.json.
 //
 // Usage: node scripts/generate-references.mjs --website <dir> [--commit <sha>]
 //   --website  a checkout (or exported tree) of the website repository
@@ -624,6 +626,39 @@ export function renderPage(pageId, source, { octt, lc = null, readContent = null
   return collapseBlank(lines.join('\n').split('\n')).join('\n').trim() + '\n';
 }
 
+export const INDEX_NAME = 'index.md';
+
+/** Page ids in website menu order, read from the hrefs of app/lib/sidebar.ts. */
+export function menuOrder(sidebarSource) {
+  return [...sidebarSource.matchAll(/\bhref:\s*["']\/docs\/([^"'#?]+)["']/g)].map((m) => m[1]);
+}
+
+/**
+ * The index of a skill: one line per page. `pages` holds { pageId, source }, `menu` the page ids in
+ * menu order. A page the menu does not name comes last, sorted by id.
+ */
+export function renderIndex(pages, menu) {
+  const rank = new Map(menu.map((pageId, i) => [pageId, i]));
+  const at = (p) => rank.get(p.pageId) ?? menu.length;
+  const sorted = [...pages].sort((a, b) => at(a) - at(b) || (a.pageId < b.pageId ? -1 : 1));
+  const lines = sorted.map(({ pageId, source }) => {
+    const { meta } = splitFrontmatter(source);
+    if (!meta.title) throw new Error(`${pageId}: no title for the index`);
+    const description = meta.description ? `. ${decodeEntities(meta.description)}` : '';
+    return `- \`${referenceName(pageId)}\`: ${decodeEntities(meta.title)}${description}`;
+  });
+  return [
+    `Generated from the page titles and descriptions of ${SITE}/docs. Do not edit.`,
+    '',
+    '# Page index',
+    '',
+    'Every documentation page of this skill, in website menu order. The files are in this directory.',
+    '',
+    ...lines,
+    '',
+  ].join('\n');
+}
+
 // ------------------------------------------------------------------ main
 
 function listPages(docsRoot) {
@@ -669,6 +704,10 @@ function main() {
 
   const config = JSON.parse(fs.readFileSync(path.join(repoRoot, 'scripts/sections.json'), 'utf8'));
   const pages = listPages(docsRoot);
+  const sidebarPath = path.join(website, 'app/lib/sidebar.ts');
+  if (!fs.existsSync(sidebarPath)) throw new Error(`${sidebarPath} not found (the menu order of the index)`);
+  const menu = menuOrder(fs.readFileSync(sidebarPath, 'utf8'));
+  if (menu.length === 0) throw new Error(`${sidebarPath}: no docs pages found`);
 
   const sectionsSeen = [...new Set(pages.map((p) => p.split('/')[0]))];
   const unmapped = sectionsSeen.filter((s) => !(s in config.sections));
@@ -717,20 +756,24 @@ function main() {
     if (!fs.existsSync(path.join(skillDir, 'SKILL.md'))) throw new Error(`skills/${skill}/SKILL.md not found`);
     const refDir = path.join(skillDir, 'references');
     fs.mkdirSync(refDir, { recursive: true });
-    const keep = new Set();
+    const keep = new Set([INDEX_NAME]);
+    const indexed = [];
+    const write = (name, rendered) => {
+      const file = path.join(refDir, name);
+      if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === rendered) return;
+      fs.writeFileSync(file, rendered);
+      changed += 1;
+    };
     for (const pageId of skillPages) {
       const name = referenceName(pageId);
       if (keep.has(name)) throw new Error(`${skill}: two pages map to references/${name}`);
       keep.add(name);
       const source = fs.readFileSync(path.join(docsRoot, `${pageId}.mdx`), 'utf8');
-      const file = path.join(refDir, name);
-      const rendered = renderPage(pageId, source, { octt, lc, readContent });
-      if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== rendered) {
-        fs.writeFileSync(file, rendered);
-        changed += 1;
-      }
+      write(name, renderPage(pageId, source, { octt, lc, readContent }));
+      indexed.push({ pageId, source });
       written += 1;
     }
+    write(INDEX_NAME, renderIndex(indexed, menu));
     // Remove generated files of pages that no longer exist.
     for (const file of fs.readdirSync(refDir)) {
       if (keep.has(file) || !file.endsWith('.md')) continue;

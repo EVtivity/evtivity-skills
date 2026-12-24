@@ -4,22 +4,26 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/rfid-cards. Do not
 
 Add a tap-to-charge RFID card and activate or deactivate it.
 
-## Overview
-
 An RFID card lets you start a charge by tapping the card on the station reader, without opening the app. You manage your cards under **Account &gt; RFID Cards**.
 
 ![RFID Cards screen](https://www.evtivity.com/screenshots/mobile/rfid-cards.png)
 
 Each card is listed with its identifier masked except the last few characters, its standard (for example ISO14443), and an active toggle.
 
-## Add a Card
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
+- You have an RFID card with its number printed on it.
+- Your operator lets drivers manage their own RFID cards.
+
+## Add an RFID Card
 
 1. Open the **Account** tab and tap **RFID Cards**.
 2. Tap **Add RFID Card**.
 3. Enter the card identifier printed on the card.
 4. Tap **Add**. The card appears in your list, ready to use.
 
-## Activate or Deactivate a Card
+## Activate or Deactivate an RFID Card
 
 Each card has a toggle:
 
@@ -40,6 +44,11 @@ A fleet you belong to can give you one of its RFID cards. The card shows in your
 
 While your operator has fleet management turned off, a fleet RFID card shows no fleet name. Instead, a note says that stations refuse the card right now. You still cannot change the card. Contact your operator if you need to charge with it.
 
-## When the Operator Manages Your Cards
+## When the Operator Manages Your RFID Cards
 
 Your operator can choose to manage RFID cards for you. The RFID Cards screen then lists your cards with a note, and shows no **Add RFID Card**, rename or toggle. To add, change or remove a card, or to block a lost card, contact the operator.
+
+## Next Steps
+
+- [Start and Stop a Charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge): start, watch and stop a session.
+- [Activity and Statements](https://www.evtivity.com/docs/mobile-app/guide/activity-and-statements): see past sessions and monthly statements.

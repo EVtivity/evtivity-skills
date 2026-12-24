@@ -27,7 +27,7 @@ On the controller's own connection, the CSMS accepts only BootNotification, Hear
 
 ## Before You Start
 
-- Turn on **Enable Local Controllers**. See [Turn On Local Controllers](https://www.evtivity.com/docs/csms/local-controllers#turn-on-local-controllers).
+- Turn on **Enable Local Controllers**. See [Turn On Local Controllers](https://www.evtivity.com/docs/csms/local-controller-turn-on).
 - Set up the **Local Controller CA** for automatic certificate signing, or have your own CA ready. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
 - You need `stations:write`. While a Local Controller CA is set up, you also need `certificates:write`.
 - The controller supports OCPP 2.0.1 or 2.1 on its own connection, and security profile 2 or 3.
@@ -42,6 +42,8 @@ On the controller's own connection, the CSMS accepts only BootNotification, Hear
    - **Profile 2: TLS with a password**: enter the **Password**, 16 to 40 characters. Enter the same password on the controller.
    - **Profile 3: TLS with a client certificate**: install the controller's client certificate on its station page before it connects.
 6. Click **Register Local Controller**.
+
+![The Register Local Controller form.](https://www.evtivity.com/screenshots/csms/local-controller-register.png)
 
 See [Register a Local Controller](https://www.evtivity.com/docs/csms/local-controller-register) for the field rules.
 
@@ -67,16 +69,16 @@ The controller requests its server certificate as the OCA note describes:
 - It sends SignCertificate on its own connection, without `certificateType`, with the custom data vendor `org.openchargealliance.othercertificate` and `otherCertificateType` `LCCertificate`.
 - The request names exactly the controller's registered DNS name.
 
-With a Local Controller CA, the CSMS signs the request at once, when the DNS name is under the Controller Domain Suffix. Otherwise the request waits on the controller's **Details** tab for you to sign. The CSMS refuses a request that comes on another connection or names another DNS name. See [Sign a Request by Hand](https://www.evtivity.com/docs/csms/local-controller-certificates#sign-a-request-by-hand).
+With a Local Controller CA, the CSMS signs the request at once, when the DNS name is under the Controller Domain Suffix. Otherwise the request waits on the controller's **Details** tab for you to sign. The CSMS refuses a request that comes on another connection or names another DNS name. See [Sign a Request by Hand](https://www.evtivity.com/docs/csms/local-controller-sign-certificate#sign-a-request-by-hand).
 
-The stations must trust the CA that signed the certificate. See [Install the CA on Members](https://www.evtivity.com/docs/csms/local-controller-certificates#install-the-ca-on-members).
+The stations must trust the CA that signed the certificate. See [Install the CA on Members](https://www.evtivity.com/docs/csms/local-controller-ca#install-the-ca-on-members).
 
 ## Add Members
 
 Add stations on the controller's **Members** tab or with **Connect Through Local Controller** on the station page. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members). A member uses security profile 2 or 3 and belongs to the controller's site.
 
 - **OCPP 1.6 station, or a station that is offline**: the CSMS stores the membership and shows the controller's `wss://` address. Enter it on the station. Make sure the controller admits the station in its own setup.
-- **Connected OCPP 2.0.1 or 2.1 station**: the CSMS first reads the controller's variables. When the controller answers `UnknownComponent` or `UnknownVariable` for `EVtivityLocalController.ZoneConfigSchemaVersions`, it gets no member list: the CSMS sends the station SetNetworkProfile with the controller's address and resets it when idle. Make sure the controller admits the station in its own setup. After any other answer, or no answer, for example while the controller is offline, the station moves only when the controller accepts the EVtivity member list, a DataTransfer message with vendor `com.evtivity.lc` and message `MemberList`. If the controller does not accept the list, or the CSMS cannot read a controller that answered as a standard controller before, the reply is `409 STATION_OFFLINE`, and the station stays connected to the CSMS directly.
+- **Connected OCPP 2.0.1 or 2.1 station**: the CSMS first reads the controller's variables. When the controller answers `UnknownComponent` or `UnknownVariable` for `EVtivityLocalController.ZoneConfigSchemaVersions`, it gets no member list: the CSMS sends the station SetNetworkProfile with the controller's address and resets it when idle. Make sure the controller admits the station in its own setup. After any other answer, or no answer, the station moves only when the controller accepts the EVtivity member list. No answer comes, for example, while the controller is offline. The list is a DataTransfer message with vendor `com.evtivity.lc` and message `MemberList`. The reply is `409 STATION_OFFLINE` when the controller does not accept the list. It is the same when the CSMS cannot read a controller that answered as a standard controller before. The station then stays connected to the CSMS directly.
 
 A security profile 2 member signs in with its own password, which the controller passes to the CSMS. The CSMS cannot tell which security profile 2 stations a controller from another vendor relays: its own setup decides which stations it admits, and each station still needs its own password. For a security profile 3 member, the controller connects to the CSMS with its own client certificate. The CSMS accepts it only when it is the controller's active certificate and the member belongs to that controller.
 

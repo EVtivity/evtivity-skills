@@ -4,17 +4,19 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/reservations. Do n
 
 Reserve a station now or for later, view your reservations, and cancel one.
 
-## Overview
-
 A reservation holds a connector so it is free when you arrive. The Reserve tab lists your upcoming and past reservations and lets you book a new one. Reservations are available only if your operator has turned them on.
 
-![Reservations list](https://www.evtivity.com/screenshots/mobile/reservations.png)
+![Reserve tab with two upcoming reservations](https://www.evtivity.com/screenshots/mobile/reservations.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
+- Your operator has turned on reservations.
+- You have a default payment method, because a no-show or cancellation fee can apply. See [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments).
 
 ## Make a Reservation
 
 ![New reservation form](https://www.evtivity.com/screenshots/mobile/reservation-new.png)
-
-You need a default payment method to reserve, because a no-show or cancellation fee can apply. See [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments).
 
 1. Tap the **Reserve** tab, then **New Reservation**.
 2. Search for a station by name or address and select it.
@@ -52,3 +54,9 @@ If the station goes offline or reports a fault during your reservation, the rese
 > **Warning:**
 >
 > Some operators charge a fee if you cancel close to the start time or let a reservation expire unused. If a cancellation fee applies, the app warns you before you confirm. A no-show fee applies only when the station confirmed the hold and stayed available, and you did not charge. It is charged once.
+
+## Next Steps
+
+- [Start and Stop a Charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge): start, watch and stop a session.
+- [Find a Charger](https://www.evtivity.com/docs/mobile-app/guide/find-a-charger): search, look nearby or scan a QR code.
+- [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments): save a credit card and see your invoices.

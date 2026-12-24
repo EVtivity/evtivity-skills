@@ -12,11 +12,11 @@ You need the permissions `stations:write` and `settings.stationConfig:write`. Pr
 
 ### For Basic Auth and TLS + Basic Auth
 
-Set the same password in the CSMS and on the station. The rules are in [Station Passwords](https://www.evtivity.com/docs/csms/stations#station-passwords). The user name must equal the station ID, including upper and lower case.
+Set the same password in the CSMS and on the station. The rules are in [Station Passwords](https://www.evtivity.com/docs/csms/station-passwords). The user name must equal the station ID, including upper and lower case.
 
 ### For TLS + Basic Auth and Mutual TLS
 
-1. Give the OCPP server a certificate for the host name the stations connect to. See [TLS Configuration](https://www.evtivity.com/docs/configuration/ocpp-settings#tls-configuration).
+1. Give the OCPP server a certificate for the host name the stations connect to. See [TLS Configuration](https://www.evtivity.com/docs/configuration/ocpp-tls#tls-configuration).
 2. Set `OCPP_STATION_TLS_URL` to the public `wss://` address, without the station ID. The CSMS sends it to a connected OCPP 2.0.1 or 2.1 station that moves from `ws://` to TLS.
 3. Make sure the station trusts the CA of the server certificate. If it does not, install the CA with the station maker's tool. On an OCPP 2.0.1 or 2.1 station you can also click **Install Certificate** on its **Certificates** tab and choose **CSMS Root Certificate**.
 
@@ -39,6 +39,8 @@ A new station starts with No Auth, Basic Auth or TLS + Basic Auth, which you cho
 4. On a connected OCPP 2.0.1 station, select the **Network Interface** the station uses.
 5. Save, and confirm the change for a connected station.
 
+![Security tab with the Change profile field and the Security Event Log](https://www.evtivity.com/screenshots/csms/station-security-tab.png)
+
 For OCPP 1.6 stations, the tab offers the profiles up to TLS + Basic Auth. Set Mutual TLS with `PATCH /v1/stations/{id}` and `"securityProfile": 3`.
 
 ### What Happens on a Connected Station
@@ -54,7 +56,7 @@ Until step 3, the station can still connect with its current profile, so a faile
 ### Differences Between OCPP Versions
 
 - **OCPP 2.1:** the CSMS writes a new network connection profile with the higher profile (`SetNetworkProfile`), puts it first in `NetworkConfigurationPriority`, and resets the station when idle. A station that does not trust the CSMS server certificate, or that holds no client certificate for Mutual TLS, rejects the change.
-- **OCPP 2.0.1:** the same steps, with the **Network Interface** you select: **Wired 0** (the default) to **Wired 3**, or **Wireless 0** to **Wireless 3**. The new network profile holds the address the station connects on now, or `OCPP_STATION_TLS_URL` when moving from `ws://` to TLS, and the station's message timeout (30 seconds when the station does not report one). From No Auth, the CSMS first sets the station password.
+- **OCPP 2.0.1:** the same steps, with the **Network Interface** you select: **Wired 0** (the default) to **Wired 3**, or **Wireless 0** to **Wireless 3**. The new network profile holds the address the station connects on now, or `OCPP_STATION_TLS_URL` when moving from `ws://` to TLS. It also holds the station's message timeout (30 seconds when the station does not report one). From No Auth, the CSMS first sets the station password.
 - **OCPP 1.6:** the CSMS sets `SecurityProfile` with `ChangeConfiguration` and resets the station. OCPP 1.6 has no command for the address. When the station moves from `ws://` to `wss://`, also check the address on the station.
 
 Through the API, an upgrade of a connected OCPP 2.0.1 station needs `ocppInterface` (`Wired0` to `Wired3`, `Wireless0` to `Wireless3`) in `PATCH /v1/stations/{id}` or `PATCH /v1/css/stations/{stationId}`. Without it the API answers `400 VALIDATION_ERROR`. The CSMS records the address a station connects on at each connection. Until it has one, the upgrade answers `400 STATION_ENDPOINT_URL_UNKNOWN` (see [Error Codes](https://www.evtivity.com/api-reference/error-codes#sites-stations)).
@@ -91,5 +93,5 @@ No entry at all means that the connection did not reach the sign-in check. Check
 ## Next Steps
 
 - [Security Profiles](https://www.evtivity.com/docs/csms/security-profiles)
-- [Station Passwords](https://www.evtivity.com/docs/csms/stations#station-passwords)
+- [Station Passwords](https://www.evtivity.com/docs/csms/station-passwords)
 - [Certificates](https://www.evtivity.com/docs/csms/certificates)

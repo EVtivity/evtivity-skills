@@ -13,13 +13,17 @@ This page shows you how to give your coding agent the EVtivity Agent Skills. The
 
 ## Install the Skills
 
-Run this command in your project folder:
+1. Open a terminal in your project folder.
+2. Run this command:
 
-```bash
-npx skills add EVtivity/evtivity-skills
-```
+   ```bash
+   npx skills add EVtivity/evtivity-skills
+   ```
 
-The command asks which agents to install for. These options change it:
+3. Answer the questions. The command asks which agents to install for.
+4. Start your agent again, so it loads the skills.
+
+These options change the command:
 
 | Option | What it does |
 |---|---|
@@ -38,7 +42,7 @@ To update the skills later, run `npx skills update`.
 
 ### What You'll See
 
-The command ends with **Installation complete** and the list of 13 skills. Start your agent again and ask it, for example: "Stand up EVtivity locally with Docker."
+The command ends with **Installation complete** and the list of 13 skills. Ask your agent, for example: "Stand up EVtivity locally with Docker."
 
 > **Warning:**
 >

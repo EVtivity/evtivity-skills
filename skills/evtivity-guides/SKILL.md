@@ -13,7 +13,7 @@ metadata:
 
 Not for: field-by-field detail of one dashboard page (use evtivity-csms), payment providers (use evtivity-integrations), a stack that fails or a station that cannot connect at all (use evtivity-troubleshoot), OCTT and raw OCPP command testing (use evtivity-conformance).
 
-This skill routes an operator procedure to the right EV Charging Basics, Set Up Your Network or dashboard page and gives the workflow around it: steps, decision points, API calls, checks and safety stops. The website docs are the source of truth: read the reference before you act on details this file does not state.
+Each section gives the workflow and names its pages. The website docs are the source of truth: read the page before you act on details this file does not state.
 
 ## Conventions for API calls
 
@@ -34,7 +34,7 @@ Ask the user before any of these, and say what drivers will notice:
 - Changing a user's role, permissions or site access, creating or revoking API keys.
 - Changing branding, domains, SMTP, Twilio, currency or tax settings on a live network.
 
-## 1. Onboard a station (`references/station-onboarding.md`)
+## 1. Onboard a station (`references/station-onboarding.md`, by API or CSV `references/station-bulk-onboarding.md`)
 
 1. Collect: OCPP identity, OCPP version (1.6, 2.0.1 or 2.1), security profile (No Auth, Basic Auth, TLS + Basic Auth, Mutual TLS), password or client certificate, target site.
 2. Create the record. Dashboard: Stations > Create Station. API (`stations:write`):
@@ -47,7 +47,7 @@ Ask the user before any of these, and say what drivers will notice:
    409 `STATION_ID_EXISTS` means the identity is taken. Pre-populate EVSEs with `POST /v1/stations/{id}/evses` (`evseId`, `connectors` with `connectorId`, `connectorType`, `maxPowerKw`). Bulk: Sites page CSV import (`GET /v1/sites/export/template`, `POST /v1/sites/import`).
 3. Password length: 2.1 allows 16 to 40 characters, 1.6 allows 16 to 20. Rotate Credentials creates 20 characters, valid for both.
 4. Station URL: `ws://<host>:7103/<stationId>` for No Auth and Basic Auth, `wss://<host>:8443/<stationId>` for TLS profiles. The path is case-sensitive.
-5. Registration policy (`ocpp.registrationPolicy`): the default `approval-required` leaves the station `pending`. Approve it with `POST /v1/stations/{id}/approve`. `open` accepts on creation (lab only).
+5. Registration policy (`ocpp.registrationPolicy`): the default `approval-required` leaves the station `pending`. Approve it with `POST /v1/stations/{id}/approve`. `open` accepts on creation (lab only). Details: `references/station-approval.md`.
 6. Confirm: the station shows Online, the OCPP log has `BootNotification`, `Heartbeat` and `StatusNotification`, and a round trip works:
 
    ```bash
@@ -57,9 +57,9 @@ Ask the user before any of these, and say what drivers will notice:
 
 7. Set max power on 1.6 connectors (Connectors tab, Edit EVSE). Without it, load management caps the connector at an equal share.
 
-When it does not connect, use the Common issues table of the page: **Authentication Failed** in the Security Event Log, HTTP 403 (blocked), BootNotification stuck `Pending` (not approved), drops after connecting (heartbeat interval), missing connectors. Stack-level failures: evtivity-troubleshoot.
+When it does not connect, use `references/station-does-not-connect.md`: **Authentication Failed** in the Security Event Log, HTTP 403 (blocked), BootNotification stuck `Pending` (not approved), drops after connecting (heartbeat interval), missing connectors. Stack-level failures: evtivity-troubleshoot.
 
-## 2. Run stations day to day (`references/stations.md`, `references/station-lifecycle.md`)
+## 2. Run stations day to day (`references/station-status.md`, `references/station-disable.md`, `references/station-lifecycle.md`)
 
 - Read status: `GET /v1/stations/{id}` returns `statusReason` and `reportedStatus`. `GET /v1/stations/{id}/connectors` lists EVSEs and connectors.
 - Availability, first match wins: operator or security disable (unavailable), failed firmware or any fault (faulted), firmware installing or station-reported unavailable (unavailable), else available. A reboot does not clear a disable or a failed install.
@@ -67,10 +67,10 @@ When it does not connect, use the Common issues table of the page: **Authenticat
 - Read configuration: `POST /v1/stations/{id}/configurations/refresh` (GetBaseReport on 2.1, GetConfiguration on 1.6).
 - Interpret a state: 2.1 `occupied` alone does not mean energy flows. Read the chargingState-derived value (`charging`, `ev_connected`, `suspended_ev`, `idle`). After a stop, 2.1 stays `occupied`/`ev_connected` and 1.6 stays `finishing` until unplug.
 
-## 3. Monitor sessions (`references/sessions.md`)
+## 3. Monitor sessions (`references/sessions.md`, cost and tabs `references/session-page.md`)
 
 - List: `GET /v1/sessions?status=active&stationId=...&siteId=...` (`sessions:read`). Detail: `GET /v1/sessions/{id}`, events: `/transaction-events`, meter values: `/meter-values`.
-- Idle detection order: 2.1 chargingState (`Idle` or `EVConnected`), zero `Power.Active.Import`, 1.6 `SuspendedEV` or `Finishing`, flat energy. Idle fees start after the grace period in settings.
+- Idle detection order: 2.1 chargingState `SuspendedEV`, zero `Power.Active.Import`, 1.6 `SuspendedEV`, flat energy. A pause by the station or a fault is never idle. Idle fees start after the grace period in settings (`references/session-idle-time.md`).
 - Cost: `sessionFee`, `pricePerKwh`, `pricePerMinute`, `idleFeePricePerMinute`, `taxRate` (decimal fraction). With split billing, a segment closes each time the tariff changes, and each segment is taxed at its tariff rate.
 - Live updates reach the dashboard by Server-Sent Events.
 
@@ -96,9 +96,9 @@ When it does not connect, use the Common issues table of the page: **Authenticat
 
 Free-vend sites accept any card and attribute no driver. 1.6 sends `idTag`, 2.1 sends `idToken` with a type. Registration is the same.
 
-## 5. Reservations (`references/reservations.md`)
+## 5. Reservations (`references/reservations-in-evtivity.md`, `references/how-reservations-end.md`)
 
-1. Reservations must be on at all three levels: `reservation.enabled`, the site toggle, the station toggle (`PATCH /v1/stations/{id}` with `reservationsEnabled`). Any level off answers 403 `RESERVATION_DISABLED`.
+1. Reservations must be on at all three levels: `reservation.enabled`, the site toggle, the station toggle (`PATCH /v1/stations/{id}` with `reservationsEnabled`). Any level off answers 403 `RESERVATION_DISABLED` (`references/reservation-settings.md`).
 2. Create (`reservations:write`):
 
    ```bash
@@ -107,12 +107,12 @@ Free-vend sites accept any card and attribute no driver. 1.6 sends `idTag`, 2.1 
    ```
 
    A future `startsAt` creates a `scheduled` row and a worker job sends ReserveNow at the start. A driver-attached reservation needs a default card (400 `PAYMENT_METHOD_REQUIRED`).
-3. Window errors: `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG`, `RESERVATION_CONFLICT`, `RESERVATION_DURING_MAINTENANCE`.
+3. Window errors (`references/reservation-page.md`): `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG`, `RESERVATION_CONFLICT`, `RESERVATION_DURING_MAINTENANCE`.
 4. Confirm: `GET /v1/reservations/{id}` shows `active` after the station accepts. `GET /v1/reservations/{id}/commands` shows the ReserveNow result.
 5. Cancel: `DELETE /v1/reservations/{id}` with optional `{"chargeCancellationFee":true,"reason":"..."}`. Confirm before charging a fee. A failed charge returns `feeChargeFailed: true` and the cancel still succeeds.
 6. Move: `POST /v1/reservations/{id}/reassign` with `newStationOcppId` and optional `newEvseId`.
 
-## 6. Smart charging (`references/smart-charging-schedules.md`)
+## 6. Smart charging (`references/smart-charging-schedules.md`, `references/smart-charging-templates.md`)
 
 | Situation | Path |
 |---|---|
@@ -136,18 +136,18 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 
 - Show the matching stations and confirm before the push. Each matching online station gets ClearChargingProfile (same purpose, stack level, EVSE) then SetChargingProfile.
 - Confirm: `GET /v1/smart-charging/templates/{id}/pushes` (Accepted, Rejected, Failed per station). 1.6 shows only the CSMS row, so check the composite schedule: `POST /v1/stations/{id}/charging-profiles/composite`.
-- One station: `POST /v1/stations/{id}/charging-profiles/push` with `templateId`. Clear all: `POST /v1/stations/{id}/charging-profiles/clear` (removes factory and local profiles too, confirm first).
+- One station: `POST /v1/stations/{id}/charging-profiles/push` with `templateId`. Clear all: `POST /v1/stations/{id}/charging-profiles/clear` (also factory and locally set ones, confirm first). Page: `references/smart-charging-stations.md`.
 - With operator windows the session stays open while `SuspendedEVSE`, so time and idle fees can accrue. Some EVs sleep and never resume.
 
 ## 7. Notifications (`references/notifications.md`)
 
 1. Channels first: SMTP and Twilio (Settings > Notification). The mail server saves only through `PUT /v1/settings/smtp`; a new host or port needs a signed-in user who confirms the sign-in and enters the password again (an API key gets 403 `SESSION_REQUIRED`). Test with `POST /v1/notifications/test` (`channel` `email` or `sms`, `recipient`); a failed email test answers 500 `EMAIL_SEND_FAILED`, and the API log holds the mail server's error.
-2. OCPP events (email or webhook, every event off until configured, `ocpp.MessageLog` only for short investigations): `PUT /v1/ocpp-event-settings` with `eventType`, `channel`, `recipient`. Private-network webhook hosts must be allowed in Settings.
+2. OCPP events (email or webhook, every event off until configured, `ocpp.MessageLog` only for short investigations): `PUT /v1/ocpp-event-settings` with `eventType`, `channel`, `recipient`. Private-network webhook hosts must be allowed in Settings. Page: `references/notifications-ocpp-events.md`.
 3. Driver events: turn a type on or off with `PUT /v1/driver-event-settings` (`eventType`, `isEnabled`). The four access-critical types refuse `false` with 400 `NOTIFICATION_EVENT_REQUIRED`. System events are always on and have no setting.
 4. Templates for driver and system events (email and SMS): `PUT /v1/notification-templates` (`eventType`, `channel`, `language`, `subject`, `bodyHtml`). Languages: `en`, `de`, `es`, `zh`, `zh-TW`, with English fallback.
 5. Confirm: `GET /v1/notifications` (history) shows each attempt with its status and failure reason.
 
-## 8. Station display messages (`references/station-display-messages.md`)
+## 8. Station display messages (`references/station-message-templates.md`, `references/evtivity-station-screens.md`)
 
 1. Turn on `stationMessage.enabled` (Settings > Integrations & Features > Messages). Set language, brand line, pricing format and refresh interval. A site can override the language.
 2. Edit the eight state templates per language (`available`, `occupied`, `reserved`, `charging`, `suspended`, `discharging`, `faulted`, `unavailable`): `GET /v1/station-message-templates`, `PUT /v1/station-message-templates/{state}?language=en` with `{"body":"..."}`, preview with `POST /v1/station-message-templates/preview`, reset with `DELETE`.
@@ -155,7 +155,7 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 
 2.1 uses slots 9000 to 9005. 1.6 gets only the Idle text as `DataTransfer` (`vendorId com.evtivity`, `messageId PricingDisplay`). A 1.6 station without that extension answers `UnknownVendorId`.
 
-## 9. Users, roles and audit (`references/users.md`, `references/user-permissions.md`, `references/audit-logs.md`)
+## 9. Users, roles and audit (`references/user-create.md`, `references/user-permissions.md`, `references/audit-logs.md`)
 
 - Create a user (`users:write`): `POST /v1/users` with `email`, `roleId` (`GET /v1/roles`), optional `hasAllSiteAccess` or `siteIds`. The API sends an invitation email with a setup link. Resend: `POST /v1/users/{id}/resend-invite`.
 - Live permission catalog: `GET /v1/permissions` returns `{ resource, kind, labelKey, permissions }` per group. Customize: `PUT /v1/users/{id}/permissions` with the full list. Users cannot edit their own permissions. Confirm changes with the user.
@@ -164,11 +164,11 @@ curl -s -X POST "$EVTIVITY_API/v1/smart-charging/templates/$TPL/push" -H "Author
 
 ## 10. Brand your network and the driver portal (`references/white-labeling.md`, `references/portal-setup.md`)
 
-Follow the order on the Brand Your Network page: domains and TLS (station QR codes and email links use the deployment's portal host, so fix domains before printing signage), Company Info branding, SMTP and From address (SPF, DKIM, DMARC), Twilio, legal content per language, email layout, station display messages, marketing IDs, then an end-to-end test (register a driver, guest session, password reset).
+Follow the order on the Brand Your Network page: domains and TLS (`references/branding-domain.md`; station QR codes and email links use the deployment's portal host, so fix domains before printing signage), Company Info branding (`references/branding-company.md`), SMTP and From address (SPF, DKIM, DMARC, `references/branding-messages.md`), Twilio, legal content per language, email layout, station display messages, marketing IDs, then an end-to-end test (register a driver, guest session, password reset).
 
 Each EVSE has a QR code to `/charge/:stationId/:evseId`. Guest charging is free at free-vend sites and otherwise takes a card through the active payment provider (evtivity-integrations). Driver-side detail: evtivity-portal and evtivity-mobile-app.
 
-## 11. Field troubleshooting (`references/sessions-and-connectors.md`, `references/ev-charging-behaviors.md`)
+## 11. Field troubleshooting (`references/session-does-not-end.md`, `references/session-not-billed.md`, `references/connector-status-stuck.md`, `references/session-without-power.md`)
 
 If the platform itself is down, use evtivity-troubleshoot.
 
@@ -179,7 +179,7 @@ If the platform itself is down, use evtivity-troubleshoot.
 | Connector badge stale | Connectors tab > Refresh connector status | `POST /v1/stations/{id}/evses/{evseId}/refresh-status` |
 | Session starts, no power, `SuspendedEV` | Refresh profiles, view composite schedule, clear the low profile, ask the driver to replug | `POST /v1/stations/{id}/charging-profiles/refresh`, `.../composite`, `.../clear` |
 
-For `SuspendedEV`: first look for a charging profile or load allocation below about 6 A. With none, check the vehicle with the checklist in `references/ev-charging-behaviors.md` (car-side schedule, SoC limit, cold battery, 12 V battery, cable not latched).
+For `SuspendedEV`: first look for a charging profile or load allocation below about 6 A. With none, check the vehicle with the checklist in `references/ev-charging-behaviors.md` (car-side schedule, SoC limit, cold battery, 12 V battery, cable not latched) and the brand notes in `references/ev-behaviors-by-brand.md`.
 
 ## 12. OCPP testing (`references/ocpp-commands.md`)
 
@@ -189,7 +189,7 @@ For `SuspendedEV`: first look for a charging profile or load allocation below ab
 
 ## 13. How drivers start and pay (`references/how-drivers-start-and-pay.md`)
 
-- Five ways: the portal or the app, an RFID card with a prepaid balance, an RFID card linked to a driver, guest QR checkout, a payment terminal. The reference compares who picks the connector, what pays and when the credit card is checked.
+- Five ways: the portal or the app, an RFID card with a prepaid balance, an RFID card linked to a driver, guest QR checkout, a payment terminal. Per way: `references/start-in-app-or-browser.md`, `references/start-with-rfid-card.md`, `references/start-at-payment-terminal.md`.
 - At Start, the portal and the app check for a plugged-in cable. With no car detected they show a message with only an OK button, start nothing and place no hold. The driver plugs in and taps Start again.
 - Setup of each way: evtivity-portal and evtivity-integrations.
 
@@ -203,8 +203,8 @@ For `SuspendedEV`: first look for a charging profile or load allocation below ab
 
 - A fleet manager is a CSMS user with the Fleet Manager role and Fleets access, limited to its fleets: their dashboard, the sessions billed to the fleet, fleet invoices and the fleet's RFID cards. Fleets must be on, and only an all-site user creates one.
 - Fleet RFID cards charge the fleet account, also when a member holds one, and only while the fleet bills on account; otherwise the station refuses them. A card can carry a monthly spending limit.
-- The guide goes from the first fleet RFID card to the first fleet invoice. Fleet details: evtivity-csms (Fleets, Users).
+- Fleet details: evtivity-csms (Fleets, Users).
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer. Every page is named in the section headings above.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).

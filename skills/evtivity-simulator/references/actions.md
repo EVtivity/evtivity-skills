@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/simulator/actions. Do not edit.
 
 # Simulator Actions
 
-Trigger physical actions on simulated stations including plug in, authorize, start and stop charging, inject faults, and power cycle.
+Every simulator action with its OCPP messages, API body and connector status.
 
 ## Overview
 
@@ -115,7 +115,7 @@ Simulates a hardware fault on the connector.
 
 No-op if the connector is already in `faulted`.
 
-The 1.6 and 2.1 rows apply to OCPP 2.0.1 too, unless noted. In the Simulate tab, **Fault Type** picks the error: **Internal Error** or **High Temperature**. A High Temperature fault on an OCPP 1.6 station sends StatusNotification(Faulted, errorCode=HighTemperature). An OCPP 2.0.1 or 2.1 station sends StatusNotification(Faulted) and a NotifyEvent of the EVSE's `TemperatureSensor` component (variable `Temperature`, 95 C); Clear Fault sends the same event with 40 C and `cleared`. A high temperature is a fault, not a security event.
+The 1.6 and 2.1 rows apply to OCPP 2.0.1 too, unless noted. In the Simulate tab, **Fault Type** picks the error: **Internal Error** or **High Temperature**. A High Temperature fault on an OCPP 1.6 station sends StatusNotification(Faulted, errorCode=HighTemperature). An OCPP 2.0.1 or 2.1 station sends StatusNotification(Faulted) and a NotifyEvent of the EVSE's `TemperatureSensor` component (variable `Temperature`, 95 C). Clear Fault sends the same event with 40 C and `cleared`. A high temperature is a fault, not a security event.
 
 #### Clear Fault
 
@@ -143,7 +143,7 @@ Sends a security event from the station, as a real charger reports one.
 | 1.6 | SecurityEventNotification (Security Whitepaper) | unchanged |
 | 2.0.1, 2.1 | SecurityEventNotification | unchanged |
 
-In the Simulate tab, click **Send Security Event** in the **Security Event** group. The dialog lists every OCPP security event of the station's version, grouped by severity, with plain titles (for example **Station Opened (Tamper Sensor)** for `TamperDetectionActivated`), plus the vendor tamper events `TiltDetected` and `CableCutDetected`. **Tech Info (Optional)** adds up to 255 characters. Click **Send**: the dialog closes once the event is sent, and an error shows inside the dialog. A type outside the station's version answers `400 VALIDATION_ERROR`. The CSMS stores the event with its severity, so a critical event can disable the station when that setting is on.
+In the Simulate tab, click **Send Security Event** in the **Security Event** group. The dialog lists every OCPP security event of the station's version, grouped by severity. It also lists the vendor tamper events `TiltDetected` and `CableCutDetected`. The titles are plain, for example **Station Opened (Tamper Sensor)** for `TamperDetectionActivated`. **Tech Info (Optional)** adds up to 255 characters. Click **Send**: the dialog closes once the event is sent, and an error shows inside the dialog. A type outside the station's version answers `400 VALIDATION_ERROR`. The CSMS stores the event with its severity, so a critical event can disable the station when that setting is on.
 
 #### Go Offline
 
@@ -197,27 +197,6 @@ Re-issues BootNotification and re-reports connector status. Lighter than `Reset`
 - `StatusNotification` reports 9 granular statuses directly: Available, Preparing, Charging, SuspendedEV, SuspendedEVSE, Finishing, Reserved, Unavailable, Faulted.
 - `ChangeConfiguration` and `GetConfiguration` use key/value pairs instead of the 2.1 variable model.
 
-## Meter Value Generation
-
-During an active transaction, the simulator generates realistic meter values at the configured interval. Supported measurands:
-
-| Measurand | Unit | Description |
-|-----------|------|-------------|
-| Energy.Active.Import.Register | Wh | Cumulative energy consumed |
-| Energy.Active.Export.Register | Wh | Cumulative energy exported (V2G) |
-| Power.Active.Import | W | Current power draw |
-| Power.Active.Export | W | Current power export |
-| Power.Reactive.Import | var | Reactive power import |
-| Current.Import | A | Current draw |
-| Current.Export | A | Current export |
-| Voltage | V | Line voltage |
-| SoC | % | State of charge |
-| Temperature | Celsius | Connector temperature |
-| Frequency | Hz | Grid frequency |
-| Power.Offered | W | Maximum available power |
-
-Measurands and reporting intervals are configurable via OCPP SetVariables (2.1) or ChangeConfiguration (1.6).
-
 ## CSMS Command Responses
 
 The simulator responds to the CSMS-initiated commands. When the CSMS sends a command (via the command dispatcher), the simulator processes it and returns the appropriate response. Examples:
@@ -234,7 +213,7 @@ The simulator responds to the CSMS-initiated commands. When the CSMS sends a com
 
 ## File Transfers
 
-Log uploads and firmware downloads use the URL the CSMS sends, with the user name and password from the URL. Stations reach loopback and private addresses only when `NODE_ENV` is `development` or `test`, or for a host listed in `CSS_FILE_TRANSFER_ALLOWED_HOSTS`. Cloud metadata and unroutable addresses are always refused. An SFTP server must present the host key set in `CSS_SFTP_HOST_KEY_SHA256` while stations verify server certificates (`TLS_REJECT_UNAUTHORIZED` is not `false`). See [Environment Variables](https://www.evtivity.com/docs/simulator/overview#environment-variables).
+Log uploads and firmware downloads use the URL the CSMS sends, with the user name and password from the URL. Stations reach loopback and private addresses only when `NODE_ENV` is `development` or `test`, or for a host listed in `CSS_FILE_TRANSFER_ALLOWED_HOSTS`. Cloud metadata and unroutable addresses are always refused. An SFTP server must present the host key set in `CSS_SFTP_HOST_KEY_SHA256` while stations verify server certificates (`TLS_REJECT_UNAUTHORIZED` is not `false`). See [Environment Variables](https://www.evtivity.com/docs/simulator/configuration#environment-variables).
 
 ## Notes
 
@@ -242,3 +221,8 @@ Log uploads and firmware downloads use the URL the CSMS sends, with the user nam
 - The SimulatorManager routes each command to the correct StationSimulator by station ID.
 - In chaos mode, the ChaosOrchestrator triggers actions randomly without manual API calls.
 - Clock-aligned meter values use a global scheduler with jitter to prevent all stations from reporting at the same millisecond.
+
+## Next Steps
+
+- [Simulated Meter Values](https://www.evtivity.com/docs/simulator/meter-values) for the readings of a running session
+- [Certificates](https://www.evtivity.com/docs/csms/certificates) to test Plug and Charge

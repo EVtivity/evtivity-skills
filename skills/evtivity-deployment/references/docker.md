@@ -40,7 +40,7 @@ Run builds from the monorepo root so the build context includes shared packages.
 
 ## Production Mode
 
-The API, OCPP, OCPI and worker images set `NODE_ENV=production`. In production mode the simulated payment provider is off unless `PAYMENTS_ALLOW_SIMULATED=true` is set, and the API refuses a short or published `JWT_SECRET` and a `CORS_ORIGIN` that is not set or is `*`. The API, OCPP, OCPI and worker containers also need `SETTINGS_ENCRYPTION_KEY`. For a test install outside Docker Compose, Helm or CDK, set `NODE_ENV=development` and `PAYMENTS_ALLOW_SIMULATED=true` on the containers, or configure a real payment provider. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
+The API, OCPP, OCPI and worker images set `NODE_ENV=production`. In production mode the simulated payment provider is off unless `PAYMENTS_ALLOW_SIMULATED=true` is set. The API also refuses a short or published `JWT_SECRET` and a `CORS_ORIGIN` that is not set or is `*`. The API, OCPP, OCPI and worker containers also need `SETTINGS_ENCRYPTION_KEY`. For a test install outside Docker Compose, Helm or CDK, set `NODE_ENV=development` and `PAYMENTS_ALLOW_SIMULATED=true` on the containers, or configure a real payment provider. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables).
 
 ## Frontend Images (CSMS and Portal)
 

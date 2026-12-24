@@ -2,9 +2,7 @@ Generated from https://www.evtivity.com/docs/deployment/helm-chart. Do not edit.
 
 # Helm Chart
 
-Deploy EVtivity CSMS on Kubernetes using the evtivity-csms Helm chart with Gateway API routing, OCPP TLS, and optional monitoring.
-
-## Overview
+Install the EVtivity CSMS on Kubernetes with the Helm chart and its install script.
 
 The `evtivity-csms` Helm chart deploys the full EVtivity CSMS platform on Kubernetes. The chart lives in a separate repository (`evtivity-csms-helm`) and packages all microservices, gateway routing, secrets, migrations, and optional monitoring.
 
@@ -14,14 +12,7 @@ Source: [github.com/EVtivity/evtivity-csms-helm](https://github.com/EVtivity/evt
 
 PostgreSQL and Redis are not bundled as subcharts. They are installed separately by the install script or by you.
 
-## In This Section
-
-- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking): Set up the gateway, DNS, your own domain and OCPP TLS.
-- [Helm Secrets](https://www.evtivity.com/docs/deployment/helm-secrets): Store the secrets of the chart and rotate the database and Redis credentials.
-- [Helm Operations](https://www.evtivity.com/docs/deployment/helm-operations): Size the database storage, run migrations, scale the services and monitor them.
-- [Helm Values](https://www.evtivity.com/docs/deployment/helm-values): The values of the chart and the environment variables they set.
-
-## Prerequisites
+## Before You Start
 
 - Kubernetes cluster (1.27+)
 - Helm 3.14 or later
@@ -54,7 +45,7 @@ The script asks these questions. Press Enter to accept a default:
 
 1. **Gateway implementation** - Istio (default) or Envoy Gateway (lightweight ingress-only routing). The script uses an implementation that is already in the cluster and installs it otherwise.
 2. **Bundled PostgreSQL** - yes (default, installs Bitnami PostgreSQL via Helm) or no (the script asks for the host, port, database, user and password)
-3. **Bundled Redis** - yes (default, installs Bitnami Redis via Helm with one ACL user per service) or no (the script asks for the host, port, and the password of each service user)
+3. **Bundled Redis** - yes (default) or no. Yes installs Bitnami Redis via Helm with one ACL user per service. After a no, the script asks for the host, port, and the password of each service user.
 4. **Redis over TLS** - no (default) or yes, for the bundled Redis only (see [Redis TLS](https://www.evtivity.com/docs/deployment/helm-secrets#redis-tls))
 5. **Monitoring** - no (default) or yes (Prometheus and Grafana). After a yes, the script also asks about log aggregation with Loki and Alloy.
 
@@ -85,13 +76,13 @@ If the script stops with an error, correct the cause and run it again. A second 
 
 > **Warning:**
 >
-> Use the script for the first installation only. A run on an existing installation resets settings you added outside the script, for example your own host names. To move to a new version, see [Upgrade](#upgrade).
+> Use the script for the first installation only. A run on an existing installation resets settings you added outside the script, for example your own host names. To move to a new version, see [Upgrade](https://www.evtivity.com/docs/deployment/helm-upgrade#upgrade).
 
 When the script stops with `no cached repo found`, run `helm repo update` once and start it again. Helm shows this error when it knows another chart repository but has not downloaded its index.
 
 ## Services
 
-The chart can deploy seven microservices, each with its own `enabled` value. OCPI and the simulator (CSS) are off by default, and the install script turns them on:
+The chart can deploy these services, each with its own `enabled` value. OCPI and the simulator (CSS) are off by default, and the install script turns them on:
 
 | Service | Port | Image | Health Probe | Description |
 |---------|------|-------|-------------|-------------|
@@ -127,74 +118,6 @@ initialAdmin:
 
 The job uses `ON CONFLICT DO NOTHING` for idempotency. If the admin already exists, the job exits cleanly.
 
-## Upgrade
-
-Upgrade with `helm upgrade`, not with the install script. This needs Helm 3.14 or later. Use the version you want:
-
-```bash
-helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
-  -n evtivity --reset-then-reuse-values
-```
-
-Each release has one chart version with the same number. `--reset-then-reuse-values` keeps the values you set and takes the defaults of the new chart for all others.
-
-From a checkout, run `git checkout main` and `git pull`, then use `.` in place of the package address and its version.
-
-With Argo CD or Flux, point the application at the same package address, or at the Git repository and a release tag.
-
-## Roll Back
-
-If an upgrade introduces a regression, revert the Helm release to a previous revision.
-
-### View History
-
-```bash
-helm history evtivity -n evtivity
-```
-
-Lists every revision with its chart version, app version, deployment status, and timestamp. Use this to pick a rollback target.
-
-### Roll Back to the Previous Revision
-
-```bash
-helm rollback evtivity -n evtivity
-```
-
-With no revision number, Helm reverts to the immediately previous revision.
-
-### Roll Back to a Specific Revision
-
-```bash
-helm rollback evtivity 5 -n evtivity
-```
-
-Replace `5` with the revision number from `helm history`. Use this when you need to skip past several recent revisions to a known-good one.
-
-### What Rollback Does and Doesn't Change
-
-Helm rollback re-applies the manifests from the target revision. This affects:
-
-- Image tags (pods restart with the older images)
-- Helm-managed resources (Deployments, Services, ConfigMaps, HTTPRoutes, AuthorizationPolicies)
-- Values stored in the release at the target revision
-
-Helm rollback does NOT touch:
-
-- **Database schema.** Migrations that ran during the upgrade are not reversed. If the upgrade included a breaking schema change, the older application code may be incompatible with the newer schema. Plan a forward fix or restore from a `pg_dump` snapshot instead.
-- **PersistentVolumeClaims.** Data on persistent volumes is preserved across rollback.
-- **Secrets managed outside the chart** (Vault, ExternalSecrets, Sealed Secrets).
-- **Connected charging stations.** They reconnect to the rolled-back OCPP pod automatically as it cycles.
-
-### Verify
-
-```bash
-kubectl rollout status deployment -n evtivity
-helm list -n evtivity
-helm history evtivity -n evtivity | tail -1
-```
-
-`helm list` should show `deployed` in the `STATUS` column. The last line of `helm history` is the new revision (rollbacks create a new revision rather than deleting the bad one). Pod images should match the rolled-back chart's `appVersion`.
-
 ## Uninstall
 
 The uninstall script removes all Helm releases and orphaned resources:
@@ -209,3 +132,16 @@ The script asks you to confirm, then asks whether to delete the PVCs. The uninst
 ```bash
 kubectl delete namespace evtivity
 ```
+
+## In This Section
+
+- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking): Set up the gateway, DNS, your own domain and OCPP TLS.
+- [Helm Secrets](https://www.evtivity.com/docs/deployment/helm-secrets): Store the secrets of the chart and rotate the database and Redis credentials.
+- [Helm Operations](https://www.evtivity.com/docs/deployment/helm-operations): Size the database storage, run migrations, scale the services and monitor them.
+- [Helm Values](https://www.evtivity.com/docs/deployment/helm-values): The values of the chart and the environment variables they set.
+- [Upgrade and Roll Back with Helm](https://www.evtivity.com/docs/deployment/helm-upgrade): Move an installation to another chart version, or return to an earlier revision.
+
+## Next Steps
+
+- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking) to use your own domain and connect stations over TLS
+- [Helm Operations](https://www.evtivity.com/docs/deployment/helm-operations) to size the database disk before stations connect

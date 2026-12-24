@@ -10,11 +10,11 @@ This guide is for drivers. It walks through every part of the EVtivity mobile ap
 
 ## What the App Does
 
-The app is your charging account in your pocket. With it you can:
+The app is your charging account on your phone. With it you can:
 
 - Find a charger by search, by nearby location, or by scanning a QR code on the station.
 - Start and stop a charging session and watch it live.
-- Pay with a saved card.
+- Pay with a saved credit card.
 - Reserve a connector for later.
 - Review past sessions, monthly statements, and the CO₂ you avoided.
 - Manage vehicles, RFID cards, favorite stations, and notifications.
@@ -45,7 +45,7 @@ The bottom of every screen has five tabs:
 - [Getting started](https://www.evtivity.com/docs/mobile-app/guide/getting-started) - create an account, sign in, and secure the app.
 - [Find a charger](https://www.evtivity.com/docs/mobile-app/guide/find-a-charger) - search, nearby, and QR scan.
 - [Start and stop a charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge) - connectors, starting, the live screen, and stopping.
-- [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments) - add and manage saved cards.
+- [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments) - add and manage saved credit cards.
 - [Reservations](https://www.evtivity.com/docs/mobile-app/guide/reservations) - book and cancel a station.
 - [Activity and statements](https://www.evtivity.com/docs/mobile-app/guide/activity-and-statements) - history, trends, and invoices.
 - [Vehicles](https://www.evtivity.com/docs/mobile-app/guide/vehicles) - add a car and estimate range.
@@ -54,3 +54,9 @@ The bottom of every screen has five tabs:
 - [Station Watch](https://www.evtivity.com/docs/mobile-app/guide/station-watch) - get a notification when a busy station has a free connector.
 - [Support](https://www.evtivity.com/docs/mobile-app/guide/support) - notifications and support chat.
 - [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings) - profile, security, and preferences.
+
+## Next Steps
+
+- [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started): create an account and sign in.
+- [Find a Charger](https://www.evtivity.com/docs/mobile-app/guide/find-a-charger): search, look nearby or scan a QR code.
+- [Start and Stop a Charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge): start, watch and stop a session.

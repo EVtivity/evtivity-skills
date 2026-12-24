@@ -19,7 +19,7 @@ Each mode has its own section. You need only one of them. To test both, start wi
 ## Before You Start
 
 1. Start the CSMS with the [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start). You need no demo data.
-2. Give its OCPP server a certificate. Follow [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate) and keep the name `ocpp` in it.
+2. Give its OCPP server a certificate. Follow [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/ocpp-tls-certificate) and keep the name `ocpp` in it.
 3. Create the files of the controller on the same machine with steps 1 to 4 of [Prepare the Gateway](https://www.evtivity.com/docs/csms/local-controller-gateway). Copy the CA certificate of the CSMS with this command. It expects the `evtivity-csms` folder in your home folder:
 
 ```bash
@@ -68,6 +68,8 @@ When you skip the certificates, step 4 fails with **Security change failed**.
 
 The station restarts and shows **Online**. Its page says **This station connects through local controller LC-DEPOT-01**.
 
+![The Members tab with the stations that connect through the controller.](https://www.evtivity.com/screenshots/csms/local-controller-members.png)
+
 ### Simulate an Outage
 
 1. Create an RFID card under **Tokens** with **Create Token**. Enter the token `CAFE0001` and select the **Demo Driver**.
@@ -86,7 +88,7 @@ docker compose stop ocpp
 ### Start the Controller
 
 1. Use the DNS name `lc01.depot.example.com` in [Prepare the Gateway](https://www.evtivity.com/docs/csms/local-controller-gateway). When you already have a controller from the EVtivity mode test, write `local-controller-2` in place of `local-controller` in step 1 of that page. The new controller then has its own folder.
-2. Write the bootstrap file of [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode#start-the-controller). Nothing in it changes.
+2. Write the bootstrap file of [Start the Controller in Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-start#start-the-controller). Nothing in it changes.
 3. Start the controller in its folder:
 
 ```bash
@@ -101,19 +103,19 @@ docker run -d --name local-controller-2 --restart unless-stopped \
 
 With Docker Desktop on macOS or Windows, leave out the `chown` line. Docker Desktop reads the folders as your own user.
 
-4. Read the first-run code. Then open `https://localhost:9443/` and follow [Set Up the Admin Page](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-up-the-admin-page):
+4. Read the first-run code. Then open `https://localhost:9443/` and follow [Set Up the Admin Page](https://www.evtivity.com/docs/csms/local-controller-universal-start#set-up-the-admin-page):
 
 ```bash
 sudo cat data/admin-first-run-code
 ```
 
-5. Follow [Set the CSMS](https://www.evtivity.com/docs/csms/local-controller-universal-mode#set-the-csms). Enter `wss://ocpp:8443` as the **CSMS URL** and paste the text of `csms-ca.crt`. Restart the controller afterwards and sign in again:
+5. Follow [Set the CSMS](https://www.evtivity.com/docs/csms/local-controller-universal-start#set-the-csms). Enter `wss://ocpp:8443` as the **CSMS URL** and paste the text of `csms-ca.crt`. Restart the controller afterwards and sign in again:
 
 ```bash
 docker restart local-controller-2
 ```
 
-6. Click **Members**, enter `CS-0003` under **Station identities** and click **Save**. You create this station next. To test power sharing too, enter a [panel layout](https://www.evtivity.com/docs/csms/local-controller-universal-mode#enter-the-panel-layout) with this station instead.
+6. Click **Members**, enter `CS-0003` under **Station identities** and click **Save**. You create this station next. To test power sharing too, enter a [panel layout](https://www.evtivity.com/docs/csms/local-controller-universal-layout#enter-the-panel-layout) with this station instead.
 
 ### Connect a Simulated Station
 

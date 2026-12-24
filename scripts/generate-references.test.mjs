@@ -8,8 +8,10 @@ import { fileURLToPath } from 'node:url';
 import {
   absolutizeLinks,
   convertMdx,
+  menuOrder,
   parseAttrs,
   referenceName,
+  renderIndex,
   renderOctt,
   renderPage,
   splitFrontmatter,
@@ -281,4 +283,43 @@ test('converts a diagram to its boxes and connections', () => {
   );
   assert.throws(() => convertMdx(diagram.slice(0, -1).join('\n'), { page: 'x/y' }), /not closed/);
   assert.throws(() => convertMdx(diagram.join('\n').replace('to: "db"', 'to: "x"'), { page: 'x/y' }), /no box/);
+});
+
+test('writes one index line per page in menu order', () => {
+  const menu = menuOrder(
+    [
+      '{ titleKey: "a", href: "/docs/csms/stations", children: [',
+      '  { titleKey: "b", href: "/docs/csms/station-status" },',
+      '] },',
+      '{ titleKey: "c", href: "/docs/mobile-app/guide/payments" },',
+      '{ titleKey: "d", href: "https://example.com/docs/x" },',
+    ].join('\n'),
+  );
+  assert.deepEqual(menu, ['csms/stations', 'csms/station-status', 'mobile-app/guide/payments']);
+  const page = (pageId, title, description) => ({
+    pageId,
+    source: `---\ntitle: "${title}"\n${description ? `description: "${description}"\n` : ''}---\nbody\n`,
+  });
+  const index = renderIndex(
+    [
+      page('mobile-app/guide/payments', 'Payments', 'Your site&#39;s cards.'),
+      page('csms/zones', 'Zones'),
+      page('csms/areas', 'Areas'),
+      page('csms/station-status', 'Station Status', 'What each status means.'),
+      page('csms/stations', 'Stations', 'Manage stations.'),
+    ],
+    menu,
+  );
+  assert.match(index, /^Generated from .*https:\/\/www\.evtivity\.com\/docs\. Do not edit\.\n/);
+  assert.deepEqual(
+    index.split('\n').filter((l) => l.startsWith('- ')),
+    [
+      '- `stations.md`: Stations. Manage stations.',
+      '- `station-status.md`: Station Status. What each status means.',
+      '- `guide-payments.md`: Payments. Your site\'s cards.',
+      '- `areas.md`: Areas',
+      '- `zones.md`: Zones',
+    ],
+  );
+  assert.throws(() => renderIndex([{ pageId: 'x/y', source: 'body\n' }], menu), /x\/y: no title/);
 });

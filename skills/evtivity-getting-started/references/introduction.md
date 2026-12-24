@@ -8,6 +8,8 @@ What EVtivity CSMS is, the AI-powered EV charging platform, what it does, and ho
 
 EVtivity is an AI-powered, open-source charging station management system (CSMS) for EV charging network operators, charge point operators, and developers. It handles the full lifecycle of EV charging: station management, driver authentication, session monitoring, billing, and roaming. A built-in AI assistant answers operator questions, reads attachments such as a photo of a charger screen, a PDF, or a log, and drafts support replies.
 
+![CSMS Dashboard with station counts, revenue and active AI insights](https://www.evtivity.com/screenshots/csms/dashboard.png)
+
 ## Key Features
 
 ### Charging Network
@@ -50,7 +52,7 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 
 ### AI
 
-- **[AI assistant](https://www.evtivity.com/docs/csms/ai-assistant)** with Anthropic, OpenAI, Gemini or DeepSeek: answers questions in plain language, proposes changes that run only after you confirm, drafts support replies in the language of the driver, and redacts secrets and personal data before they reach the model.
+- **[AI assistant](https://www.evtivity.com/docs/csms/ai-assistant)** with Anthropic, OpenAI, Gemini or DeepSeek. It answers questions in plain language and drafts support replies in the language of the driver. The changes it proposes run only after you confirm. It redacts secrets and personal data before they reach the model.
 - **[AI insights](https://www.evtivity.com/docs/csms/ai-insights)** with likely causes and suggested fixes for offline or faulted stations, failed sessions and refused authorizations.
 - **[MCP server](https://www.evtivity.com/docs/integrations/mcp-server)** for AI agents, limited to the permissions and sites of their API key.
 

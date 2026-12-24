@@ -10,6 +10,11 @@ This page shows you how to protect a Local Controller and its network at the sit
 
 The Local Controller sits between your stations and the CSMS. Whoever controls it can see and change what passes between them. Protect it in three places: the network, the way you manage it and the cabinet it hangs in.
 
+## Before You Start
+
+- You have access to the gateway and to the network settings of the site.
+- To lock a stolen gateway out of the CSMS, you need `stations:write`. To end the delegation, you also need `loadManagement:write`. To connect the members directly, you also need `settings.stationConfig:write`.
+
 ## Separate the Station Network
 
 Put the stations and the controller in a network of their own, apart from guest Wi-Fi, office computers and cameras. A gateway with two Ethernet ports makes this simple: one port for the stations, one toward the internet.
@@ -46,14 +51,16 @@ The store of the controller is encrypted, but its passphrase is on the same gate
 
 1. In EVtivity mode, lock the controller out of the CSMS. Open the controller page and look at its status. A controller with security profile 3 is locked out by step 2.
    - **Offline**: click **Open its connection, logs and commands**, open the **Security** tab and set a new password with **Change Password**. The CSMS then refuses the old one.
-   - **Online**: do not change the password, because the CSMS would send the new one to the stolen gateway. End the delegation, connect each member directly, and click **Delete Local Controller**. See [Delete a Controller](https://www.evtivity.com/docs/csms/local-controller-register#delete-a-controller).
+   - **Online**: do not change the password, because the CSMS would send the new one to the stolen gateway. End the delegation, connect each member directly, and click **Delete Local Controller**. See [Delete a Controller](https://www.evtivity.com/docs/csms/local-controller-manage#delete-a-controller).
 2. Have the CSMS stop accepting the controller's client certificate when you use certificate sign-in. That certificate can sign in for every station with security profile 3.
 3. Replace the controller's server certificate.
 4. Change the passwords of its stations. They passed through the gateway.
 5. Set up a new gateway.
 
+![An offline controller whose member stations show Offline (via local controller).](https://www.evtivity.com/screenshots/csms/local-controller-offline.png)
+
 ## Next Steps
 
-- [Controller Hardware](https://www.evtivity.com/docs/csms/local-controller-hardware): pick the gateway and its place.
-- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode): set the controller up on its admin page.
-- [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates): replace a certificate.
+- [Controller Hardware](https://www.evtivity.com/docs/csms/local-controller-hardware)
+- [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates)
+- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode)

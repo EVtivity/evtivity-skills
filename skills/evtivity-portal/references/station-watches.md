@@ -4,11 +4,15 @@ Generated from https://www.evtivity.com/docs/portal/station-watches. Do not edit
 
 Get notified when a busy station has a free connector.
 
-## Overview
-
 Station Watch notifies you when a station frees up. When none of a station's connectors is available, you can watch it. As soon as a connector becomes available, EVtivity sends you a notification through your configured channels (email, SMS, or push). The Watching page is reached from the eye icon in the portal header, between the favorites star and the notification bell.
 
-![Watching page](https://www.evtivity.com/screenshots/portal/station-watches.png)
+![Watching page before any station is watched](https://www.evtivity.com/screenshots/portal/station-watches.png)
+
+## Before You Start
+
+- You are signed in to the Portal. See [Sign In](https://www.evtivity.com/docs/portal/sign-in).
+- No connector of the station is free. While one is free, the portal does not show the button.
+- You get **Station Watch** notifications by email, SMS or push. See [Notification Preferences](https://www.evtivity.com/docs/portal/notification-preferences).
 
 ## Watching a Station
 
@@ -45,4 +49,10 @@ Tap the trash icon on a card and confirm to stop watching that station.
 - Starting a charging session at a station you are watching clears that watch automatically, and so does starting at a unit you are watching.
 - If the operator deletes a unit you are watching, the watch is removed.
 - Watches are tied to your driver account and are independent of favorites.
-- Station Watch is always available to authenticated drivers; the operator can still disable the notification globally from the Notifications settings.
+- Station Watch is always available to signed-in drivers. The operator can still turn the notification off for everyone in the Notifications settings.
+
+## Next Steps
+
+- [Favorites](https://www.evtivity.com/docs/portal/favorites): save the stations you use most.
+- [Notification Preferences](https://www.evtivity.com/docs/portal/notification-preferences): choose which messages you get.
+- [Reserve a Connector](https://www.evtivity.com/docs/portal/reservations): hold a connector before you arrive.

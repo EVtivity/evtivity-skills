@@ -4,13 +4,11 @@ Generated from https://www.evtivity.com/docs/getting-started/project-structure. 
 
 How the EVtivity monorepo is organized.
 
-## Overview
-
-EVtivity is a monorepo managed with npm workspaces. All packages use the `@evtivity/*` namespace and ESM modules.
+This page lists the packages, services and key folders of the EVtivity repository. EVtivity is a monorepo managed with npm workspaces. All packages use the `@evtivity/*` namespace and ESM modules.
 
 ## Packages
 
-The repository holds 20 packages in `packages/`.
+The packages of the repository are in `packages/`.
 
 | Package      | Path                    | Purpose                                              |
 |--------------|-------------------------|------------------------------------------------------|
@@ -37,7 +35,7 @@ The repository holds 20 packages in `packages/`.
 
 ## Worker Responsibilities
 
-The `worker` package runs 20 BullMQ workers. Their jobs come from the worker's own cron schedules, from the API and the OCPP server, or from Redis pub/sub channels that the worker bridges into queues.
+The `worker` package runs the BullMQ workers. Their jobs come from the worker's own cron schedules, from the API and the OCPP server, or from Redis pub/sub channels that the worker bridges into queues.
 
 | Area                    | Purpose                                                                                                                                                                                                                                                              |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

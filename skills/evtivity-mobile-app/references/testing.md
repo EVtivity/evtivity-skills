@@ -6,14 +6,25 @@ Typecheck, lint, and on-device verification for the EVtivity mobile app.
 
 The app relies on static checks, Jest unit tests (`npm test`), Maestro UI flows (`.maestro/run.sh`) and on-device verification.
 
+## Before You Start
+
+- The app runs on a simulator or a device from your computer. See [Mobile App Setup](https://www.evtivity.com/docs/mobile-app/setup).
+
 ## Typecheck and Lint
 
 Run both after a change. They catch the majority of issues before the app even loads.
 
-```bash
-npx tsc --noEmit
-npx eslint <changed-files>
-```
+1. Check the types:
+
+   ```bash
+   npx tsc --noEmit
+   ```
+
+2. Lint the files you changed:
+
+   ```bash
+   npx eslint <changed-files>
+   ```
 
 The TypeScript config is strict (`strict`, `noUncheckedIndexedAccess`, `noImplicitReturns`). Index access returns `T | undefined`, so read array and record values into a local with a fallback before using them.
 

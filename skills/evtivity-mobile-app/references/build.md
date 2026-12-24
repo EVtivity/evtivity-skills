@@ -6,6 +6,11 @@ Development, preview, and production builds of the EVtivity mobile app with EAS 
 
 There are two ways to build: EAS (Expo's cloud build service) and local builds on your machine. EAS is the path to shareable artifacts and store submission; local builds are fast for testing on a connected device.
 
+## Before You Start
+
+- The app runs on a simulator or a device from your computer. See [Mobile App Setup](https://www.evtivity.com/docs/mobile-app/setup).
+- For EAS builds, you have an Expo account.
+
 ## Build Profiles
 
 `eas.json` defines the profiles:
@@ -16,13 +21,18 @@ There are two ways to build: EAS (Expo's cloud build service) and local builds o
 
 ## EAS Builds
 
-Sign in once, then build per platform and profile:
+1. Sign in once:
 
-```bash
-npx eas-cli login
-npx eas-cli build --platform android --profile preview
-npx eas-cli build --platform ios --profile production
-```
+   ```bash
+   npx eas-cli login
+   ```
+
+2. Build per platform and profile:
+
+   ```bash
+   npx eas-cli build --platform android --profile preview
+   npx eas-cli build --platform ios --profile production
+   ```
 
 EAS resolves credentials (signing keys, push keys) and returns a downloadable artifact, or submits it directly when chained with EAS Submit.
 

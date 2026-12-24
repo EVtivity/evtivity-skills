@@ -2,13 +2,11 @@ Generated from https://www.evtivity.com/docs/deployment/minikube. Do not edit.
 
 # Minikube
 
-Run EVtivity CSMS on a local Kubernetes cluster using minikube for development and testing.
-
-## Purpose
+Run the EVtivity CSMS on a local Kubernetes cluster with minikube, for development and testing.
 
 Run the full EVtivity CSMS stack on a local Kubernetes cluster. Useful for testing Helm chart changes, validating gateway routing, and verifying Kubernetes-specific behavior before deploying to a production cluster.
 
-## Prerequisites
+## Before You Start
 
 - [minikube](https://minikube.sigs.k8s.io/docs/start/)
 - [kubectl](https://kubernetes.io/docs/tasks/tools/)
@@ -16,7 +14,7 @@ Run the full EVtivity CSMS stack on a local Kubernetes cluster. Useful for testi
 - [istioctl](https://istio.io/latest/docs/setup/getting-started/#download) (only if you install Istio yourself)
 - OpenSSL, and Git when you install from the repository
 
-## Start minikube
+## Start Minikube
 
 Start a cluster with enough resources for all services:
 
@@ -195,7 +193,7 @@ All deployments use rolling updates, so the dashboard, portal, OCPP, and API sta
 
 ## Roll Back
 
-If an upgrade causes a problem, return to an earlier revision. See [Roll Back](https://www.evtivity.com/docs/deployment/helm-chart#roll-back).
+If an upgrade causes a problem, return to an earlier revision. See [Roll Back](https://www.evtivity.com/docs/deployment/helm-upgrade#roll-back).
 
 ## Teardown
 
@@ -213,3 +211,8 @@ Delete the minikube cluster:
 ```bash
 minikube delete
 ```
+
+## Next Steps
+
+- [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart) for every question and option of the install script
+- [Helm Values](https://www.evtivity.com/docs/deployment/helm-values) to change the values of the chart

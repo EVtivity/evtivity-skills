@@ -2,7 +2,9 @@ Generated from https://www.evtivity.com/docs/csms/station-status. Do not edit.
 
 # Station Status
 
-What the onboarding status and the station status mean, and how to approve, block and disable a station.
+What the onboarding status and the station status mean, and how to approve or block a station.
+
+A station has two statuses. The onboarding status says whether you let it join your network. The station status says whether drivers can charge there now.
 
 ## Station Lifecycle
 
@@ -35,12 +37,6 @@ New stations start with a **pending** onboarding status. Operators can approve o
 - To block a pending station, click **Reject** and confirm. The station's OCPP connection is terminated immediately.
 - To unblock a blocked station, click **Unblock**. This sets the status back to pending. The station can reconnect but still requires approval before it can start charging sessions.
 
-### Deleting a Station
-
-Stations cannot be permanently deleted. The **Delete** button blocks the station instead of deleting it from the database and closes its OCPP connection. This preserves all historical data (sessions, meter values, logs). You can unblock it later to restore it to pending status. While a charging session is active at the station, **Delete** is refused with `409 STATION_HAS_ACTIVE_SESSION`: stop the session first (**EVSE & Connectors** tab, **Stop Active Session**).
-
-Approve, Reject, Unblock and Delete need the `stations:write` permission. Without it, the station page shows the onboarding notice without the buttons.
-
 ## Station Status
 
 The station list, the station detail page, the site **Stations** and **Layout** tabs, and the fleet **Stations** tab show one status per station. Station-level conditions come first. Otherwise the status summarizes the connectors in this order: charging, reserved, faulted, unknown, available, unavailable.
@@ -70,24 +66,6 @@ The station reports its own status on OCPP 1.6 connector 0, on OCPP 2.x EVSE 0, 
 
 A reboot (`BootNotification`) does not reset availability. A disable or a failed firmware install stays in place until it is cleared.
 
-### Enable and Disable a Station
-
-Operators with the `stations:write` permission see an **Enable Station** or **Disable Station** button in the station detail header. **Disable Station** is a red button, because it stops new charging at the station.
-
-1. Open the station detail page.
-2. Click **Disable Station**. A confirmation dialog explains the effect.
-3. Confirm. The CSMS marks the station unavailable and sends OCPP `ChangeAvailability` (Inoperative) to the station.
-
-Drivers cannot start charging at a disabled station until you enable it. Sessions in progress are not stopped.
-
-The header shows **Enable Station** when the station is disabled or its last firmware install failed. Enabling sends `ChangeAvailability` (Operative) and clears a failed firmware install.
-
-To take a whole site out of service for a planned window, use a [maintenance window](https://www.evtivity.com/docs/csms/maintenance) instead.
-
-### Security Auto-Disable
-
-When a station reports a critical security event, the CSMS disables the station and sends OCPP `ChangeAvailability` (Inoperative), as it does for an operator disable. The `security.autoDisableOnCritical` setting controls this and is on by default. The **History** tab records the change with the triggering event. Click **Enable Station** to put the station back in service.
-
 ### Effect on Drivers
 
 When the whole station is unavailable (disabled, installing firmware, failed firmware install, or a station-reported fault), the driver portal shows "This station is unavailable right now. Try another station." and no connector can be selected. Portal and guest start requests return `409 STATION_UNAVAILABLE`. OCPI `START_SESSION` commands from roaming partners return `REJECTED`. A single faulted connector blocks only that connector.
@@ -96,42 +74,8 @@ When the whole station is unavailable (disabled, installing firmware, failed fir
 
 `PATCH /v1/stations/:id` accepts `availability` set to `available` or `unavailable`. The CSMS computes `faulted`, so the API rejects it with `400`. Station list and detail responses include `statusReason` and `reportedStatus`. Portal station and EVSE endpoints include `stationUnavailable`.
 
-## Connector Status Model
+## Next Steps
 
-Each connector reports one of 13 distinct status values across the two protocols. OCPP 1.6 sends fine-grained statuses directly via `StatusNotification`. OCPP 2.1 sends only five coarse `StatusNotification` values (Available, Occupied, Reserved, Unavailable, Faulted) and conveys finer-grained activity through `chargingState` on `TransactionEvent` (Charging, EVConnected, SuspendedEV, SuspendedEVSE, Idle), which the CSMS writes back into the same connector status field.
-
-### OCPP 1.6 Statuses
-
-All 9 values come directly from `StatusNotification`.
-
-| Status | Description |
-|---|---|
-| available | No vehicle connected, ready for a session |
-| preparing | Cable connected, vehicle identified, energy not yet flowing |
-| charging | Actively delivering energy to the vehicle |
-| suspended_ev | Charging paused by the vehicle (e.g., battery full) |
-| suspended_evse | Charging paused by the station (e.g., load management) |
-| finishing | Charging session ended, cable still connected. Cleared when the driver unplugs. |
-| reserved | Held for a specific driver via ReserveNow |
-| unavailable | Taken out of service |
-| faulted | Hardware or software error |
-
-### OCPP 2.1 Statuses
-
-Five coarse values come from `StatusNotification`. Six fine-grained values come from `chargingState` enrichment on `TransactionEvent`.
-
-| Status | Source | Description |
-|---|---|---|
-| available | StatusNotification | No vehicle connected, ready for a session |
-| occupied | StatusNotification | Cable connected; the connector is in use. `chargingState` carries the actual activity (charging, idle, etc.). On its own, `occupied` does not mean energy is flowing. |
-| reserved | StatusNotification | Held for a specific driver via ReserveNow |
-| unavailable | StatusNotification | Taken out of service |
-| faulted | StatusNotification | Hardware or software error |
-| charging | chargingState=Charging | Actively delivering energy to the vehicle |
-| ev_connected | chargingState=EVConnected | Vehicle connected, no energy flowing: before charging starts, or after it ends until the driver unplugs. |
-| suspended_ev | chargingState=SuspendedEV | Charging paused by the vehicle (e.g., battery full) |
-| suspended_evse | chargingState=SuspendedEVSE | Charging paused by the station (e.g., load management) |
-| idle | chargingState=Idle | Transaction active, vehicle not drawing power |
-| discharging | chargingState=Discharging | Vehicle-to-grid (V2G) discharge in progress. Not a standard OCPP 2.1 value: it shows only for a station that sends it. |
-
-After a session stops, OCPP 2.1 connectors stay at `occupied` (with `chargingState=EVConnected`) until the driver unplugs. The OCPP 1.6 equivalent of that post-stop state is `finishing`.
+- [Disable or Delete a Station](https://www.evtivity.com/docs/csms/station-disable) to take it out of service or put it back
+- [Approve or Reject a Station](https://www.evtivity.com/docs/setup/station-approval) to set the policy for new stations
+- [Connector Status](https://www.evtivity.com/docs/csms/connector-status) for every connector status

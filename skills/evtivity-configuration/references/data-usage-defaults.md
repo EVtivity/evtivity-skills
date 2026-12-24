@@ -17,12 +17,12 @@ A station uses the first plan that applies:
 
 1. The plan set on the station, on its **Data Plan** tab.
 2. **Cellular** when a SIM attachment is confirmed on the station.
-3. The plan set on the station's site, on the site's **Data Plan** tab.
+3. The plan set on the station's site, on the site's [**Data Plan** tab](https://www.evtivity.com/docs/csms/site-page#data-plan).
 4. **Wi-Fi or Wired**.
 
-You change the values of each plan in **Settings > Integrations & Features > OCPP**, on the **Wi-Fi or Wired** and **Cellular** tabs.
+You change the values of each plan in [**Settings > Integrations & Features > OCPP**](https://www.evtivity.com/docs/csms/settings-integrations#ocpp), on the **Wi-Fi or Wired** and **Cellular** tabs.
 
-## Data Use per Month
+## Data Use Per Month
 
 Estimated data use of one station in a 30-day month, uplink (station to CSMS) and downlink (CSMS to station), with the plan's configuration template pushed.
 
@@ -41,7 +41,7 @@ Estimated data use of one station in a 30-day month, uplink (station to CSMS) an
 | Cellular | 2.1 | AC | 1.6 MB | 0.9 MB | 1.7 MB | 4.2 MB | 3.3 MB |
 | Cellular | 2.1 | DC | 1.6 MB | 0.9 MB | 3.8 MB | 6.3 MB | 4.1 MB |
 
-**Idle** covers heartbeats, idle readings and WebSocket pings, all day. **Charging adds** covers the status changes, authorization, transaction messages and meter readings of the sessions. **Total with compression** assumes the station uses WebSocket compression (see [Compression](https://www.evtivity.com/docs/configuration/cellular-stations#compression)).
+**Idle** covers heartbeats, idle readings and WebSocket pings, all day. **Charging adds** covers the status changes, authorization, transaction messages and meter readings of the sessions. **Total with compression** assumes the station uses WebSocket compression (see [Compression](https://www.evtivity.com/docs/configuration/cellular-values#compression)).
 
 These numbers are estimates from a byte model, not measurements of a real station. Assumptions:
 
@@ -101,7 +101,7 @@ The templates are complete: push the one that matches the station and change not
 
 Push a template from its page in **Configuration Templates**: set the **Target Filter** (site, data plan, vendor or model) and push it to every matching station. A filter on one site reaches all of that site's stations at once. To update a single station, push the template from the station's **Configurations** tab.
 
-Push the template again for a station you add later and for a station whose data plan changes. The out-of-sync check on the station's **Configurations** tab shows a station that still misses the template's values.
+Push the template again for a station you add later and for a station whose data plan changes. `GET /v1/stations/{id}/config-drift` lists the template values a station still misses.
 
 ## What the CSMS Sends and What the Templates Set
 
@@ -194,11 +194,8 @@ The LAN numbers come from the CSMS message log of simulated stations on the loca
 
 One dropped connection every 5 minutes adds 45 to 60 MB a month, more than the whole Cellular plan. A firmware update usually costs more than a year of OCPP messages.
 
-## Related Pages
+## Next Steps
 
-- [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations)
-- [OCPP Settings](https://www.evtivity.com/docs/configuration/ocpp-settings)
-- [Data Retention](https://www.evtivity.com/docs/configuration/data-retention)
-- [Settings](https://www.evtivity.com/docs/csms/settings-integrations#ocpp)
-- [Sites](https://www.evtivity.com/docs/csms/sites#data-plan)
-- [Station Configurations](https://www.evtivity.com/docs/csms/station-configurations)
+- [Cellular Stations](https://www.evtivity.com/docs/configuration/cellular-stations) for the values of stations on a cellular data plan
+- [Station Configurations](https://www.evtivity.com/docs/csms/station-configurations) to push a template to your stations
+- [Integration and Feature Settings](https://www.evtivity.com/docs/csms/settings-integrations) to change the values of a plan

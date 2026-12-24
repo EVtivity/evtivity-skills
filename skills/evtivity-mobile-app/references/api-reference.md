@@ -78,7 +78,7 @@ What it powers: the Payment Methods screen and the card forms of each payment pr
 - Payment provider descriptor (`GET /v1/portal/payment-provider`): which provider is active and the public values its card form needs. The app picks its Stripe, Adyen, or test provider module from it, or shows that the provider is not supported.
 - Card setup session (setup intent, and the Stripe ephemeral key for the payment sheet).
 - Card setup steps: `POST /v1/portal/payment-methods/setup/submit` and `setup/details`. A step answers `saved`, `action_required` (3D Secure), or `refused`. For Adyen the app sends its return URL, which must match `mobile.app.urlSchemes` or `mobile.app.androidPackageNames`.
-- List, set-default, and remove cards.
+- List, set-default, and remove credit cards.
 
 Reference: [Portal Payments](https://www.evtivity.com/api-reference/portal-payments).
 
@@ -102,9 +102,9 @@ Reference: [Portal Vehicles](https://www.evtivity.com/api-reference/portal-vehic
 
 ## RFID Cards
 
-What it powers: the RFID screen where a driver adds and activates a charging card.
+What it powers: the RFID screen where a driver adds and activates an RFID card.
 
-- List tokens, add a card, and toggle a card active or inactive.
+- List tokens, add an RFID card, and toggle an RFID card active or inactive.
 
 Reference: [Portal Tokens](https://www.evtivity.com/api-reference/portal-tokens).
 

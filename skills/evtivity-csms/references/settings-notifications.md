@@ -6,7 +6,7 @@ Set up email, SMS, webhooks and the email layout.
 
 **Permission:** opening the tab needs `settings.notification:read`, `settings.system:read` and access to all sites. Changes need `settings.system:write`. **Send Test** needs `notifications:write`.
 
-Email, SMS and webhook delivery configuration with four sub-tabs.
+Email, SMS and webhook delivery configuration. Each part has its own sub-tab.
 
 ## SMTP Email
 

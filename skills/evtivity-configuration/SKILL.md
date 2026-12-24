@@ -42,10 +42,10 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Script against the API | API key from the dashboard, sent as Bearer | `references/authentication.md` |
 | Restrict what a user can do | Custom role from `resource:action` permissions | `references/authentication.md` |
 | Turn on MFA or reCAPTCHA | Settings > Security in the dashboard | `references/multi-factor-authentication.md`, `references/authentication.md` |
-| Change the password rules or how long sessions last | Settings > Security > Passwords and Sessions | `references/authentication.md` |
-| Stations on TLS (profiles 2 and 3) | `OCPP_TLS_PORT`, `OCPP_TLS_CERT`, `OCPP_TLS_KEY`, `OCPP_TLS_CA` (or the `*_PEM` variants), `OCPP_STATION_TLS_URL` on the API | `references/ocpp-settings.md` |
-| Run several OCPP servers | `OCPP_INSTANCE_ID` per instance | `references/ocpp-settings.md` |
-| Cut station data use, set up stations on cellular data plans | The data plan: set on the station (Configurations tab), else Cellular for a confirmed SIM, else the site's plan (site Details tab), else Wi-Fi or wired. Plan values with AC and DC charging readings in Settings > Integrations & Features > OCPP (AC or DC comes from the connector types); one complete template per plan and OCPP version: push the matching one and change nothing | `references/cellular-stations.md`, `references/data-usage-defaults.md` |
+| Change the password rules or how long sessions last | Settings > Security > Passwords and Sessions | `references/passwords-and-sessions.md` |
+| Stations on TLS (profiles 2 and 3) | `OCPP_TLS_PORT`, `OCPP_TLS_CERT`, `OCPP_TLS_KEY`, `OCPP_TLS_CA` (or the `*_PEM` variants), `OCPP_STATION_TLS_URL` on the API | `references/ocpp-tls.md`, `references/environment-variables.md` |
+| Run several OCPP servers | `OCPP_INSTANCE_ID` per instance | `references/ocpp-server.md` |
+| Cut station data use, set up stations on cellular data plans | The data plan: set on the station (Configurations tab), else Cellular for a confirmed SIM, else the site's plan (site Details tab), else Wi-Fi or wired. Plan values with AC and DC charging readings in Settings > Integrations & Features > OCPP (AC or DC comes from the connector types); one complete template per plan and OCPP version: push the matching one and change nothing | `references/cellular-setup.md`, `references/data-usage-defaults.md`, why each value: `references/cellular-values.md` |
 | Turn WebSocket compression off for debugging | `OCPP_WS_COMPRESSION=false` on the OCPP server | `references/ocpp-settings.md` |
 | Open or approval-based station onboarding | `REGISTRATION_POLICY` at first install, later in the dashboard | `references/environment-variables.md` |
 | Turn on automatic insights, AI workers or the MCP server | Settings > AI in the dashboard: `opsAi.enabled`, `aiInsights.*`, `aiWorkers.*`, `ai.mcp.*` (all AI features off by default) | evtivity-csms skill, Settings page |
@@ -75,11 +75,11 @@ Before you change `SETTINGS_ENCRYPTION_KEY` on an existing install, stop and con
 - Two realms. Operators get the `csms_token` and `csms_refresh` cookies. Drivers get `portal_token`, `portal_refresh` and `portal_csrf` (path `/v1/portal/`). A token from one realm is rejected on the other realm's routes.
 - API keys: created per user in the dashboard, sent as `Authorization: Bearer <key>`. A key inherits its creator's role and can be scoped down. Endpoint details: evtivity-api.
 - RBAC: permissions use `resource:action` (for example `stations:write`). Write implies read. Default roles are Admin, Operator and Viewer. Manage roles in the dashboard (evtivity-csms).
-- MFA: email, TOTP or SMS through Twilio, plus passkeys and FIDO2 security keys (HTTPS or localhost only: elsewhere, or in a browser without passkey support, the apps offer no passkey option and, where an account depends on one, a note says why) and ten single-use recovery codes. An admin switches methods on in Settings > Security > MFA and can require MFA for all operators, selected roles or every driver. Each user sets up their own factors: operators on the Profile, drivers in the portal. SMS needs Twilio, email needs SMTP. A code is single-use. Five failed attempts return `MFA_CHALLENGE_EXHAUSTED`.
-- Security changes need a fresh proof: adding a factor takes a factor the account holds, else the password. Removing a passkey or turning MFA off takes a factor or a recovery code, never the password alone. While required MFA covers an account, it cannot turn MFA off (409 `MFA_REQUIRED_BY_POLICY`). When the MFA settings cannot be read, accounts without MFA cannot sign in (503 `MFA_POLICY_UNAVAILABLE`).
-- Passkey relying party ID: `WEBAUTHN_RP_ID`, else the CSMS and portal hosts. Never a parent domain with subdomains you do not control. Changing it later makes registered passkeys unusable.
+- MFA: email, TOTP or SMS through Twilio, plus passkeys and FIDO2 security keys (HTTPS or localhost only: elsewhere, or in a browser without passkey support, the apps offer no passkey option and, where an account depends on one, a note says why) and ten single-use recovery codes. An admin switches methods on in Settings > Security > MFA and can require MFA for all operators, selected roles or every driver. Each user sets up their own factors: operators on the Profile, drivers in the portal. SMS needs Twilio, email needs SMTP. A code is single-use. Five failed attempts return `MFA_CHALLENGE_EXHAUSTED`. Pages: `references/multi-factor-authentication.md` (required MFA, recovery codes), `references/mfa-sign-in.md` (sign-in, lockout).
+- Security changes need a fresh proof (`references/mfa-security-changes.md`): adding a factor takes a factor the account holds, else the password. Removing a passkey or turning MFA off takes a factor or a recovery code, never the password alone. While required MFA covers an account, it cannot turn MFA off (409 `MFA_REQUIRED_BY_POLICY`). When the MFA settings cannot be read, accounts without MFA cannot sign in (503 `MFA_POLICY_UNAVAILABLE`).
+- Passkey relying party ID (`references/passkeys.md`): `WEBAUTHN_RP_ID`, else the CSMS and portal hosts. Never a parent domain with subdomains you do not control. Changing it later makes registered passkeys unusable.
 - reCAPTCHA v3: invisible and score-based. Turn it on and enter the site key and secret key in Settings > Security. Turning it on for a host that is not on the site key's domain list blocks every sign-in (fix: evtivity-troubleshoot).
-- Password policy: one policy for operators and drivers in Settings > Security > Passwords and Sessions. Minimum length 8 to 64 (default 12), uppercase, lowercase and number required by default, symbol optional, at most 128 characters. It applies the next time someone sets a password. Sign-in never checks it.
+- Password policy (`references/passwords-and-sessions.md`): one policy for operators and drivers in Settings > Security > Passwords and Sessions. Minimum length 8 to 64 (default 12), uppercase, lowercase and number required by default, symbol optional, at most 128 characters. It applies the next time someone sets a password. Sign-in never checks it.
 - Sessions: access tokens last 60 minutes and refresh tokens 30 days by default. An admin sets both, separately for operators and drivers, in the same tab. Refresh tokens rotate on every use, and each rotation starts a new lifetime. A reused refresh token returns `401 INVALID_REFRESH_TOKEN`.
 - Auth endpoints have their own rate limit: `AUTH_RATE_LIMIT_MAX` per `AUTH_RATE_LIMIT_WINDOW`.
 
@@ -107,11 +107,11 @@ Redis carries pub/sub, BullMQ job queues and caches. Each service connects as it
 | 2 | TLS + Basic Auth | 8443 | Server certificate the station trusts, plus the password |
 | 3 | Mutual TLS | 8443 | Server certificate and a client certificate signed by the CA |
 
-4. Profiles 2 and 3: the TLS listener on `OCPP_TLS_PORT` (8443) with `OCPP_TLS_CERT`, `OCPP_TLS_KEY` and `OCPP_TLS_CA` (file paths) or the `*_PEM` variants. One port serves both profiles.
-5. To move a connected OCPP 2.x station from `ws://` to TLS, set `OCPP_STATION_TLS_URL` on the API to the public `wss://` address without the station ID. Unset, the API refuses those upgrades. An OCPP 2.0.1 upgrade also needs the station's network interface (`ocppInterface`, `Wired0` to `Wireless3`; the CSMS dialog defaults to Wired 0).
+4. Profiles 2 and 3: the TLS listener on `OCPP_TLS_PORT` (8443) with `OCPP_TLS_CERT`, `OCPP_TLS_KEY` and `OCPP_TLS_CA` (file paths) or the `*_PEM` variants (`references/ocpp-tls.md`). One port serves both profiles.
+5. To move a connected OCPP 2.x station from `ws://` to TLS, set `OCPP_STATION_TLS_URL` on the API to the public `wss://` address without the station ID. Unset, the API refuses those upgrades. An OCPP 2.0.1 upgrade also needs the station's network interface (`ocppInterface`, `Wired0` to `Wireless3`; the CSMS dialog defaults to Wired 0). Changing a profile step by step: evtivity-csms, Change a Security Profile.
 6. Confirm: the station shows as connected, and `docker compose logs ocpp` shows the connection.
 
-Limits: `OCPP_MAX_CONNECTIONS_PER_IP` and `OCPP_MAX_MESSAGES_PER_IP_PER_SECOND`. Raise them when many stations share one NAT address. Heartbeat interval and offline command queue TTL are dashboard settings. Horizontal scaling: a unique `OCPP_INSTANCE_ID` per instance (the pod name in Kubernetes).
+Limits: `OCPP_MAX_CONNECTIONS_PER_IP` and `OCPP_MAX_MESSAGES_PER_IP_PER_SECOND`. Raise them when many stations share one NAT address. Heartbeat interval and offline command queue TTL are dashboard settings. Horizontal scaling: a unique `OCPP_INSTANCE_ID` per instance (the pod name in Kubernetes, `references/ocpp-server.md`).
 
 ## Safety
 
@@ -119,13 +119,4 @@ Confirm with the user before you change or rotate `SETTINGS_ENCRYPTION_KEY`, run
 
 ## References
 
-Generated from the website docs. Never edit them. The first line of each file is the live page URL: link it when you answer.
-
-- `references/authentication.md`: auth realms, cookies, API keys, RBAC, reCAPTCHA, CSRF, session lifetimes.
-- `references/multi-factor-authentication.md`: MFA methods, required MFA, recovery codes, passkeys.
-- `references/cellular-stations.md`: the recommended configuration for cellular stations and why (carrier NAT timeouts, pings, heartbeat, meter values, compression, TLS, modem power saving), picking the Cellular plan, the plan templates.
-- `references/data-retention.md`: every retention setting with its default and range, Settings > Data Retention, the AWS retention that stays in CDK, the prune jobs, database storage for large networks and chaos mode.
-- `references/data-usage-defaults.md`: the plan order (station, SIM, site, default), the values of both data plans with AC and DC charging readings, their OCPP 1.6 keys and 2.0.1 and 2.1 variables, what the boot push sends and what the templates set, message sizes, monthly data use per plan, OCPP version and AC or DC, reconnect and firmware costs.
-- `references/database-setup.md`: PostgreSQL 17, migration and seed commands, Redis purposes and ACL users.
-- `references/environment-variables.md`: every environment variable per service, with defaults.
-- `references/ocpp-settings.md`: station URLs, security profiles, TLS, limits, message pipeline, horizontal scaling.
+Generated from the website docs. Never edit them. The first line of each page is its live URL: link it when you answer. To find a page this file does not name, open `references/index.md` (one line per page: file, title, description).

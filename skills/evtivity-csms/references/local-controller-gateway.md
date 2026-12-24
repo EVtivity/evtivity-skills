@@ -93,6 +93,8 @@ What happens with this certificate next depends on the mode:
 - **EVtivity mode**: the controller uses it only until the CSMS has signed a new one, right after the first connection. The stations then need the Local Controller CA, not the site CA.
 - **Universal mode**: the stations check this certificate, so install `site-ca.crt` on each station. The certificate is valid for 365 days. The **Status** page of the controller warns you 30 days before it expires. Sign a new one with steps 2 and 3 and upload it on the **Certificate** page.
 
+![The Certificate page with the Station-Facing Server Certificate, Station Client CA, Member Certificate Rules and Controller Client Certificate cards.](https://www.evtivity.com/screenshots/csms/lc-admin-certificate.png)
+
 Move `site-ca.key` off the gateway afterwards, to a place only you can open.
 
 ## Step 4: Add the CA Certificate of the CSMS
@@ -101,7 +103,7 @@ The controller connects only to a CSMS whose certificate it can check. It needs 
 
 | Your CSMS | Where the CA certificate comes from |
 |---|---|
-| EVtivity on Docker Compose | The file `csms-ca.crt` you create in [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/docker-compose#ocpp-tls-certificate). The test certificate of the stack does not work from another machine |
+| EVtivity on Docker Compose | The file `csms-ca.crt` you create in [OCPP TLS Certificate](https://www.evtivity.com/docs/deployment/ocpp-tls-certificate). The test certificate of the stack does not work from another machine |
 | EVtivity on Kubernetes or AWS | The CA of the certificate in the TLS secret of the OCPP server. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart) or [AWS](https://www.evtivity.com/docs/deployment/aws) |
 | Another CSMS | Ask your CSMS provider |
 
@@ -114,7 +116,7 @@ Save the certificate as `config/csms-root-ca.crt`. In Universal mode, you paste 
 Your files are ready. Write the bootstrap file and start the controller on the page of your mode:
 
 - [EVtivity Mode](https://www.evtivity.com/docs/csms/local-controller-evtivity-mode#step-3-start-the-controller)
-- [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode#start-the-controller)
+- [Start the Controller in Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-start#start-the-controller)
 
 ## File Ownership
 

@@ -68,7 +68,7 @@ Another program or another stack holds one of the host ports, for example 7100 o
 ### Fix
 
 1. Find the program, for example with `lsof -i :7100` on macOS or Linux.
-2. Stop it, or move the EVtivity host port with a port variable in `.env`, for example `CSMS_PORT=7200`. See [Host Ports](https://www.evtivity.com/docs/deployment/docker-compose#host-ports).
+2. Stop it, or move the EVtivity host port with a port variable in `.env`, for example `CSMS_PORT=7200`. See [Host Ports](https://www.evtivity.com/docs/deployment/docker-compose-ports#host-ports).
 3. Run `docker compose up -d` again.
 
 ## The Image Build Stops with Cannot Allocate Memory

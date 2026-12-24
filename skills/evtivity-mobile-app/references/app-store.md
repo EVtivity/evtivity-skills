@@ -6,7 +6,7 @@ Ship the EVtivity mobile app to the Apple App Store and Google Play.
 
 Once you have a production build, EAS Submit uploads it to the stores. Each brand is a separate app listing, keyed by its bundle id and package name.
 
-## Prerequisites
+## Before You Start
 
 - A production build (see [Build](https://www.evtivity.com/docs/mobile-app/build)).
 - An Apple Developer account and App Store Connect access (iOS).
@@ -15,12 +15,21 @@ Once you have a production build, EAS Submit uploads it to the stores. Each bran
 
 ## Submit with EAS
 
-```bash
-npx eas-cli submit --platform ios --profile production
-npx eas-cli submit --platform android --profile production
-```
+1. Submit the iOS build:
 
-EAS uploads the latest build (or one you point it at) to App Store Connect and Google Play. From there you manage release tracks and review.
+   ```bash
+   npx eas-cli submit --platform ios --profile production
+   ```
+
+2. Submit the Android build:
+
+   ```bash
+   npx eas-cli submit --platform android --profile production
+   ```
+
+3. Manage the release tracks and the review in App Store Connect and Google Play.
+
+EAS uploads the latest build, or one you point it at, to App Store Connect and Google Play.
 
 ## Apple App Store
 
@@ -41,3 +50,8 @@ Production builds do not auto-increment the build number. `scripts/release.sh <v
 > **Note:**
 >
 > Per-brand submission: because each brand has its own bundle id and package, you submit each brand as its own app. Set identifiers in the brand before the first submission, since changing them later creates a new store listing.
+
+## Next Steps
+
+- [Push Notifications](https://www.evtivity.com/docs/mobile-app/push): set up the push credentials.
+- [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling): publish the app under your own name.

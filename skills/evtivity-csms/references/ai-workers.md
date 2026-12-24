@@ -6,11 +6,15 @@ Optional scheduled jobs that summarize your network, find stuck sessions, and ch
 
 ## Overview
 
-Background AI workers are scheduled jobs that look for problems on your network. They find the facts with database queries, and AI only writes a short summary or rationale. A worker can suggest an action, but it cannot run one. A suggestion is an [automatic insight](https://www.evtivity.com/docs/csms/ai-insights) that carries the action, with **Confirm** and **Reject**. Nothing runs until a user confirms it (see [Insight Actions](https://www.evtivity.com/docs/csms/ai-insight-actions#insight-actions)).
+Background AI workers are scheduled jobs that look for problems on your network. They find the facts with database queries, and AI only writes a short summary or rationale. A worker can suggest an action, but it cannot run one. A suggestion is an [automatic insight](https://www.evtivity.com/docs/csms/ai-insights) that carries the action, with **Confirm** and **Reject**. Nothing runs until a user confirms it (see [Insight Actions](https://www.evtivity.com/docs/csms/ai-insight-confirm)).
 
 Every worker is off by default.
 
 ![Background AI workers settings](https://www.evtivity.com/screenshots/csms/settings-ai-insights-workers.png)
+
+## In This Section
+
+- [Turn On a Background AI Worker](https://www.evtivity.com/docs/csms/ai-workers-turn-on): Choose which background AI workers run and how long a suggested action stays open.
 
 ## Jobs
 
@@ -36,12 +40,9 @@ Times follow the system timezone. Summaries and findings appear as [automatic in
 
 Tariff anomalies never suggest an action: changes to prices, billing, and payments are never available to AI. Review the findings and fix the tariff yourself on the [Pricing](https://www.evtivity.com/docs/csms/pricing) page.
 
-## Turn On a Worker
+## Example
 
-1. Open **Settings > AI > Automatic Insights** and turn on **Turn on system-initiated AI** in the **Automatic Insights and Workers** card. Workers use the same provider and model as automatic insights.
-2. In the **Background AI Workers** card on the same tab, turn on the jobs you want: **Nightly Network Summary**, **Stuck Sessions**, and **Tariff Anomalies**.
-3. Optionally set **Action lifetime (hours)** (24 by default), the time a suggested soft reset stays open.
-4. Click **Save**.
+With an idle time of 90 minutes, a session whose last meter value came at 10:00 counts as stuck from 11:30. The worker runs every 15 minutes, so its suggestion shows by 11:45. The action then stays open for 2 hours.
 
 ## Budgets
 
@@ -61,4 +62,10 @@ A worker sends the facts it found to the selected provider: per-site counts of s
 
 - A worker never runs an action. Only a user who confirms the action on its insight does, with that user's own permissions.
 - Each job runs once per site and period, even with several worker processes.
-- Users can get a [daily digest email](https://www.evtivity.com/docs/csms/ai-insight-actions#daily-digest-email) of pending insight actions.
+- Users can get a [daily digest email](https://www.evtivity.com/docs/csms/ai-insight-confirm#daily-digest-email) of pending insight actions.
+
+## Next Steps
+
+- [Turn On a Background AI Worker](https://www.evtivity.com/docs/csms/ai-workers-turn-on)
+- [Confirm or Reject an Insight Action](https://www.evtivity.com/docs/csms/ai-insight-confirm)
+- [AI Usage and Budgets](https://www.evtivity.com/docs/csms/ai-usage)

@@ -4,11 +4,13 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/favorites. Do not 
 
 Save the stations you use most and reach them in one tap.
 
-## Overview
-
 Favorites are the stations you charge at often. Save one and it is a tap away from the header on any main screen. You manage them under **Account &gt; Favorites**, or with **Add to Favorites** on a station.
 
-![Favorites list](https://www.evtivity.com/screenshots/mobile/favorites.png)
+![Favorites screen with four stations and their available connectors](https://www.evtivity.com/screenshots/mobile/favorites.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
 
 ## Save a Favorite
 
@@ -26,3 +28,9 @@ Tap the star icon in the header, or open the **Account** tab and tap **Favorites
 ## Remove a Favorite
 
 On the Favorites list, tap the trash icon next to a station and confirm. You can also tap **Remove from Favorites** on the station detail.
+
+## Next Steps
+
+- [Station Watch](https://www.evtivity.com/docs/mobile-app/guide/station-watch): get a notice when a busy station has a free connector.
+- [Find a Charger](https://www.evtivity.com/docs/mobile-app/guide/find-a-charger): search, look nearby or scan a QR code.
+- [Start and Stop a Charge](https://www.evtivity.com/docs/mobile-app/guide/start-and-stop-a-charge): start, watch and stop a session.

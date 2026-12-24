@@ -11,9 +11,9 @@ Set the invoice options, the seller details and the bank details that invoices p
 The **Invoices** card holds:
 
 - **Payment Terms (days)** - the days from issue to the due date of a new invoice (0 to 365, default 30). 0 makes it due on issue. Setting `invoice.paymentTermsDays`.
-- **Monthly Fleet Invoice Day** - the day of the month, in the system time zone, from which the monthly run invoices the previous month for every fleet with automatic monthly invoice (1 to 28, default 1). Setting `fleet.invoiceRunDay`. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-invoices#monthly-run).
+- **Monthly Fleet Invoice Day** - the day of the month, in the system time zone, from which the monthly run invoices the previous month (1 to 28, default 1). It covers every fleet with automatic monthly invoice. Setting `fleet.invoiceRunDay`. See [Monthly Run](https://www.evtivity.com/docs/csms/fleet-monthly-run#monthly-run).
 - **Attach the PDF to Driver Invoice Emails** - sends the invoice or credit note PDF with the driver's invoice email. While it is off (the default), the email links to the invoice instead. Setting `invoice.attachPdfToDriverEmail`. Fleet and member invoice emails always carry the PDF.
-- **Default E-Invoice Format** - the e-invoice format every invoice and credit note issued from now on gets: ZUGFeRD / Factur-X, XRechnung (CII or UBL), Peppol BIS, PINT A-NZ, PINT SG, JP PINT, or **None** (the default, no e-invoice). The invoice emails carry it. Invoices issued earlier keep their e-invoice. Setting `invoice.einvoiceDefaultFormat`. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing#choose-the-default-format).
+- **Default E-Invoice Format** - the e-invoice format every invoice and credit note issued from now on gets: ZUGFeRD / Factur-X, XRechnung (CII or UBL), Peppol BIS, PINT A-NZ, PINT SG, JP PINT, or **None** (the default, no e-invoice). The invoice emails carry it. Invoices issued earlier keep their e-invoice. Setting `invoice.einvoiceDefaultFormat`. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing-setup#choose-the-default-format).
 
 Below it come the **Invoice Seller Details** and **Invoice Payment Information** cards. The **Invoice Templates** card at the top of the tab has **Manage Templates**, which opens the invoice templates. See [Invoice Templates](#invoice-templates).
 
@@ -29,7 +29,7 @@ The **Invoice Seller Details** section sets what invoices print as the seller, i
 - **Tax Number Label** - the label printed before the tax number, up to 40 characters, for example `EIN`. It prints exactly as you type it, in every invoice language. When empty, the invoice prints the template label in the invoice language: "Tax ID" on an English invoice, "Steuernummer" on a German one.
 - **Company registration number** - for example your trade register entry.
 - **Invoice contact email** and **Invoice contact phone** - contact details for questions about an invoice.
-- **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** - your Peppol registration: the four-digit EAS code, for example `0088` (GLN), `9930` (German VAT ID), or `0151` (Australian ABN), and your ID in that scheme. Peppol BIS and PINT e-invoices need them. Enter both or neither. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing#peppol-endpoints).
+- **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** - your Peppol registration: the four-digit EAS code, for example `0088` (GLN), `9930` (German VAT ID), or `0151` (Australian ABN), and your ID in that scheme. Peppol BIS and PINT e-invoices need them. Enter both or neither. See [E-Invoicing](https://www.evtivity.com/docs/csms/e-invoicing-setup#peppol-endpoints).
 
 Examples:
 

@@ -4,7 +4,12 @@ Generated from https://www.evtivity.com/docs/csms/invoice-numbering. Do not edit
 
 Set the invoice and credit note number patterns of a template, with date tokens, a counter, counter resets, and a start number.
 
-On this page you set how a template numbers its invoices and credit notes, and you learn how EVtivity keeps every number unique.
+At the end new invoices and credit notes of the template get numbers in your own pattern.
+
+## Before You Start
+
+- You have the `settings.invoiceTemplates:write` permission.
+- You have access to all sites.
 
 ## Overview
 
@@ -46,6 +51,8 @@ Example: the pattern `RE-{YYYY}-{SEQ:5}` with **Every Year** and start number 1 
 4. Choose the **Counter Reset** and the **Start Number**.
 5. Check **Next invoice number** and **Next credit note number** under the patterns.
 6. Save the template.
+
+![Editor tab of an invoice template with its settings on the left and the live preview on the right](https://www.evtivity.com/screenshots/csms/invoice-template-language-picker.png)
 
 Invoices issued after the save use the new patterns. Issued invoices keep their numbers.
 

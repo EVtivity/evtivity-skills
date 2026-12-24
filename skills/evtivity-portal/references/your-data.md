@@ -6,6 +6,11 @@ Download a copy of your data and delete your driver account in the portal.
 
 On this page you download a copy of your data or delete your account.
 
+## Before You Start
+
+- You are signed in to the Portal. See [Sign In](https://www.evtivity.com/docs/portal/sign-in).
+- To delete your account, have your password ready, or your second factor if you use one.
+
 ## Overview
 
 Open **Account** > **Your Data and Account**. The page has two actions: **Download My Data** and **Delete Account**. Both also show on the [Review the Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#review-the-legal-documents) step, so you can use them without accepting the legal documents.
@@ -59,7 +64,7 @@ The dialog shows "Your account cannot be deleted right now:" with the reason:
 - "A charging session is in progress. Stop it first."
 - "A payment is still open. Try again once it is settled."
 - "You have an unpaid invoice. Pay it first."
-- "Some charges are not settled yet. Wait until they are paid." This covers sessions billed to your fleet membership that are not invoiced yet, a payment that failed, and a session whose final payment could not be taken.
+- "Some charges are not settled yet. Wait until they are paid." This covers three cases: sessions billed to your fleet membership that are not invoiced yet, a payment that failed, and a session whose final payment could not be taken.
 
 The reasons are checked before your proof is used, so a one-time code is not used up by a refused deletion.
 

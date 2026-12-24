@@ -4,6 +4,8 @@ Generated from https://www.evtivity.com/docs/configuration/database-setup. Do no
 
 PostgreSQL, Redis, Drizzle ORM configuration, and migration workflow.
 
+This page lists the database and Redis connections, the schema conventions and the migration commands.
+
 ## PostgreSQL
 
 EVtivity requires PostgreSQL 17.
@@ -24,7 +26,7 @@ The included `docker-compose.yml` runs PostgreSQL on port 5433 (external) mapped
 docker compose up postgres
 ```
 
-Compose publishes port 5433 on `127.0.0.1` only. The `evtivity` / `evtivity` login is fixed in `docker-compose.yml`. Set `INFRA_BIND_IP` in `.env` to expose the port only on a trusted network, or use an SSH tunnel. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
+Compose publishes port 5433 on `127.0.0.1` only. The `evtivity` / `evtivity` login is fixed in `docker-compose.yml`. Set `INFRA_BIND_IP` in `.env` to expose the port only on a trusted network, or use an SSH tunnel. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding).
 
 pgAdmin is available on port 7109 when you start with the tools profile:
 
@@ -38,7 +40,7 @@ EVtivity uses Drizzle ORM for schema definition, migrations, and queries.
 
 ### Schema Organization
 
-Schema files live in `packages/database/src/schema/` with 52 files organized by domain (stations, sessions, drivers, billing, notifications, etc.).
+Schema files live in `packages/database/src/schema/` in files organized by domain (stations, sessions, drivers, billing, notifications, etc.).
 
 ### Key Conventions
 

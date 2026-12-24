@@ -36,7 +36,7 @@ Results as of 2026-10-20.
 
 ## PICS
 
-OCPP 2.0.1 Part 5 (Certification Profiles) gives these test cases the same conditions as OCPP 2.1 Part 5, so the simulator declares the same items for both versions, with two differences. QR code payment (`P-2.4`) is not supported on OCPP 2.0.1, because its test case needs messages that exist only in OCPP 2.1. The simulator supports every OCPP 2.0.1 display message state, so the item for a station that lacks one (`UnsupportedDisplayMessageState`) is not supported and TC_O_18_CS does not apply. An unsupported item excludes every test case that needs it. A supported item excludes the test cases that need a station without it.
+OCPP 2.0.1 Part 5 (Certification Profiles) gives these test cases the same conditions as OCPP 2.1 Part 5. The simulator therefore declares the same items for both versions, with two differences. QR code payment (`P-2.4`) is not supported on OCPP 2.0.1, because its test case needs messages that exist only in OCPP 2.1. The simulator supports every OCPP 2.0.1 display message state, so the item for a station that lacks one (`UnsupportedDisplayMessageState`) is not supported and TC_O_18_CS does not apply. An unsupported item excludes every test case that needs it. A supported item excludes the test cases that need a station without it.
 
 | PICS item | Supported | Description |
 |---|---|---|
