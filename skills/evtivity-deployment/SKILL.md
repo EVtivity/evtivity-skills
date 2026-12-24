@@ -14,7 +14,7 @@ metadata:
 
 Not for: a first local trial on one machine (use evtivity-getting-started), individual environment variables (use evtivity-configuration), failed pods or containers (use evtivity-troubleshoot).
 
-This skill picks a deployment target and walks through install, upgrade and production hardening. The website docs are the source of truth: read the reference for each target, then follow the workflow here. `references/helm-values.md` and `references/aws-config.md` are long: grep them for the value or step you need.
+This skill picks a deployment target and walks through install, upgrade and production hardening. The website docs are the source of truth: read the reference for each target, then follow the workflow here. `references/helm-options.md` and `references/aws-options.md` list every option with its default. They and `references/helm-values.md` and `references/aws-config.md` are long: grep them for the value or step you need.
 
 Repositories: CSMS https://github.com/EVtivity/evtivity-csms, Helm chart https://github.com/EVtivity/evtivity-csms-helm, AWS CDK app https://github.com/EVtivity/evtivity-csms-cdk.
 
@@ -24,9 +24,9 @@ Repositories: CSMS https://github.com/EVtivity/evtivity-csms, Helm chart https:/
 | --- | --- | --- |
 | Try EVtivity or develop on one machine | Docker Compose (evtivity-getting-started for the local setup) | `references/docker-compose.md`, `references/docker-compose-ports.md`, `references/docker-compose-profiles.md` |
 | Build or run single images, size containers | Docker images | `references/docker.md` |
-| Production on any Kubernetes cluster | Helm chart | `references/helm-chart.md`, `references/helm-values.md`, `references/helm-secrets.md`, `references/helm-networking.md`, `references/helm-operations.md`, `references/helm-upgrade.md` |
+| Production on any Kubernetes cluster | Helm chart | `references/helm-chart.md`, `references/helm-values.md`, `references/helm-options.md`, `references/helm-secrets.md`, `references/helm-networking.md`, `references/helm-operations.md`, `references/helm-upgrade.md` |
 | Test the chart or gateway routing locally | minikube with the Helm chart | `references/minikube.md` |
-| Production on AWS without managing Kubernetes | AWS CDK (ECS Fargate) | `references/aws.md`, `references/aws-deploy.md`, `references/aws-config.md` |
+| Production on AWS without managing Kubernetes | AWS CDK (ECS Fargate) | `references/aws.md`, `references/aws-deploy.md`, `references/aws-config.md`, `references/aws-options.md` |
 
 The Compose file builds every service from source with development Dockerfiles. Helm and CDK run the published release images.
 

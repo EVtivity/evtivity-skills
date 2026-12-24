@@ -23,6 +23,8 @@ Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it gen
 |---|---|---|
 | `DATABASE_URL` | `postgres://evtivity:evtivity@localhost:5433/evtivity` | PostgreSQL connection string |
 | `DB_POOL_MAX` | `20` | Connections each process pools (api, ocpp, ocpi, worker; the simulator defaults to `10`). Keep the sum over all processes below the PostgreSQL `max_connections` (docker-compose sets `200`). The OCPP server authenticates at most half its pool of station connections at once. |
+| `DB_POOL_IDLE_TIMEOUT` | `30` | Seconds before an unused database connection closes. `0` keeps it open |
+| `DB_POOL_MAX_LIFETIME` | `300` | Seconds a database connection may live before a new one replaces it |
 | `REDIS_URL` | `redis://localhost:6379` | Redis connection string for pub/sub, queues, and caching. In Docker Compose, Helm, and AWS each service connects as its own ACL user (`redis://<user>:<password>@host:6379`). Docker Compose turns the Redis `default` user off, so programs on the host use `redis://admin:<REDIS_ADMIN_PASSWORD>@localhost:6379`. |
 | `REDIS_TLS_CA_PEM` | - | CA certificate (PEM) that signed the Redis server certificate, for a `rediss://` URL with a private CA. The Helm chart sets it when `redisTls.enabled` |
 | `REDIS_TLS_CA_FILE` | - | Path to that CA certificate, as an alternative to `REDIS_TLS_CA_PEM` |
