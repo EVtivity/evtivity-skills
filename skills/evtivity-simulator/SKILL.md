@@ -102,8 +102,8 @@ Offline, the CSMS stores the hash, writes the same password and URL to the simul
 ## 3. Prepare a driver token and pricing
 
 - `authorize` and `startCharging` need an `idToken` that exists in driver tokens. Create a driver and a token (`POST /v1/drivers`, then `POST /v1/tokens` with `idToken`, `tokenType` `ISO14443`, `driverId`), or reuse an active demo token from `GET /v1/tokens`.
-- Cost needs a tariff for the station (evtivity-csms). Without one the session still records energy.
-- With a payment provider active, sessions go through the payment flow. For paid test sessions use the test provider (evtivity-integrations), which needs `PAYMENTS_ALLOW_SIMULATED=true` (Docker Compose sets it).
+- Cost needs a tariff for the station (evtivity-billing). Without one the session still records energy.
+- With a payment provider active, sessions go through the payment flow. For paid test sessions use the test provider (evtivity-billing), which needs `PAYMENTS_ALLOW_SIMULATED=true` (Docker Compose sets it).
 
 ## 4. Run a full test session (`references/actions.md`)
 
@@ -152,7 +152,7 @@ curl -s "$EVTIVITY_API/v1/sessions/$SESSION/meter-values?limit=5" -H "Authorizat
 ```
 
 - While charging: `status` `active`, `energyDeliveredWh` rises every tick, `currentCostCents` follows the tariff.
-- After stop: `status` `completed`, `finalCostCents` and `endedAt` set. `faulted` or `failed` means a fault, the payment flow or a lost stop (evtivity-guides, field troubleshooting).
+- After stop: `status` `completed`, `finalCostCents` and `endedAt` set. `faulted` or `failed` means a fault, the payment flow or a lost stop (evtivity-troubleshoot).
 - Energy check: AC power is about 85 to 95 percent of `maxPowerW`. A 22 kW EVSE adds about 55 Wh per 10 s tick. Formula: `references/meter-values.md`.
 
 ## 5. Faults, offline and station messages (`references/actions.md`)

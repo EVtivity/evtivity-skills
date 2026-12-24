@@ -12,7 +12,7 @@ metadata:
 
 # EVtivity Mobile App
 
-Not for: the web driver portal (use evtivity-portal), payment provider setup on the CSMS (use evtivity-integrations), CSMS branding settings (use evtivity-csms and evtivity-guides).
+Not for: the web driver portal (use evtivity-portal), payment provider setup on the CSMS (use evtivity-billing), CSMS branding settings (use evtivity-csms).
 
 The EVtivity mobile app is the open-source native driver app. It is a thin client: pricing, payments and OCPP all live in the CSMS, and the app calls the driver API under `/v1/portal/`. Source: https://github.com/EVtivity/evtivity-mobile-app (public).
 
@@ -37,7 +37,7 @@ Two audiences: operators and developers who build, brand and ship the app (Part 
 1. Add or edit a brand under `brands/` (name, slug, scheme, `iosBundleId`, `androidPackage`, `apiUrl`, `easProjectId`, legal URLs, colors, icons, languages). You rarely edit `app.config.ts` itself.
 2. Select it with `ACTIVE_BRAND`.
 3. Configure branding in the CSMS settings too (company name, logo, colors, legal pages).
-4. With Adyen as the payment provider (evtivity-integrations, Adyen in the Mobile App), add each published brand's `scheme` to `mobile.app.urlSchemes` and its `androidPackage` to `mobile.app.androidPackageNames` on the CSMS. These JSON list settings have no dashboard field: set them through Helm, CDK or `PUT /v1/settings/:key`. A missing brand gets 400 `VALIDATION_ERROR` when saving an Adyen card that needs 3D Secure.
+4. With Adyen as the payment provider (evtivity-billing, Adyen in the Mobile App), add each published brand's `scheme` to `mobile.app.urlSchemes` and its `androidPackage` to `mobile.app.androidPackageNames` on the CSMS. These JSON list settings have no dashboard field: set them through Helm, CDK or `PUT /v1/settings/:key`. A missing brand gets 400 `VALIDATION_ERROR` when saving an Adyen card that needs 3D Secure.
 5. To let station QR codes and charger links open the app (iOS Universal Links, Android App Links): set `linkDomains` (the host of the CSMS Driver Portal URL), `appleTeamId` and `androidSha256CertFingerprints` on the brand, turn on Associated Domains for the iOS App ID, run `npm run app-links` and put the two printed values on the CSMS (Helm `appSettings.mobile.app.iosAppIds` and `androidAppLinks`, CDK `mobileAppLinks`, or `PUT /v1/settings/:key`). Steps, requirements and tests: `references/portal-links.md`. An http LAN portal never opens the app from the camera; the in-app scanner still works.
 
 - Brand and `app.config.ts` changes take effect only after restarting Metro or rebuilding.
@@ -115,7 +115,7 @@ Common answers:
 
 - Start fails: the driver needs a saved card unless the network is free, an **Available** connector, and the cable plugged in. Only one session runs at a time.
 - "Update the app..." instead of a card form: the app version does not support the operator's payment provider. Install the latest version. Saved cards keep working.
-- "Payments are not set up for this operator.": operator-side setup (evtivity-integrations).
+- "Payments are not set up for this operator.": operator-side setup (evtivity-billing).
 - Lost RFID card: deactivate it at once. Accurate distance: assign the right vehicle to each session.
 - Push not arriving: check Account > Notifications, then the operator's push setup (A4).
 

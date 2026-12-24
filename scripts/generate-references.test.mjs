@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   absolutizeLinks,
+  assignPages,
   convertMdx,
   menuOrder,
   parseAttrs,
@@ -322,4 +323,20 @@ test('writes one index line per page in menu order', () => {
     ],
   );
   assert.throws(() => renderIndex([{ pageId: 'x/y', source: 'body\n' }], menu), /x\/y: no title/);
+});
+
+test('assigns a page to the skill of its pattern, else of its section', () => {
+  const sections = { csms: 'evtivity-csms' };
+  const pages = ['csms/sites', 'csms/load-management', 'csms/load-management-setup'];
+  const assigned = assignPages(pages, { sections, pages: { 'evtivity-energy': ['csms/load-management*'] } });
+  assert.deepEqual(assigned, [
+    ['csms/sites', 'evtivity-csms'],
+    ['csms/load-management', 'evtivity-energy'],
+    ['csms/load-management-setup', 'evtivity-energy'],
+  ]);
+  assert.throws(() => assignPages(pages, { sections, pages: { a: ['csms/gone'] } }), /no page matches csms\/gone/);
+  assert.throws(
+    () => assignPages(pages, { sections, pages: { a: ['csms/sites'], b: ['csms/s*'] } }),
+    /csms\/sites belongs to a and b/,
+  );
 });

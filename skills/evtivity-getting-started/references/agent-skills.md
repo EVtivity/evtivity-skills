@@ -42,7 +42,7 @@ To update the skills later, run `npx skills update`.
 
 ### What You'll See
 
-The command ends with **Installation complete** and the list of 13 skills. Ask your agent, for example: "Stand up EVtivity locally with Docker."
+The command ends with **Installation complete** and the list of installed skills. Ask your agent, for example: "Stand up EVtivity locally with Docker."
 
 > **Warning:**
 >

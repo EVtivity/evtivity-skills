@@ -1,0 +1,71 @@
+Generated from the page titles and descriptions of https://www.evtivity.com/docs. Do not edit.
+
+# Page index
+
+Every documentation page of this skill, in website menu order. The files are in this directory.
+
+- `dashboard-fleet-finance.md`: Fleet and Finance Dashboards. What a fleet user and a Finance Manager see on the Live dashboard.
+- `session-page.md`: Session Page. Every tab of the session page, the parts of the cost, and the actions you can take.
+- `session-manual-billing.md`: Bill a Session the CSMS Could Not End. Bill a faulted session by hand, and know when to collect the money outside the platform.
+- `reservation-fees.md`: Reservation Fees. Charge drivers for late cancellations, no-shows and holding a connector.
+- `reservation-no-show-fee.md`: No-Show Fee. How a driver pays for the time a reservation held a connector, with or without charging.
+- `report-finance-exports.md`: Finance Exports. The invoice, tax, payment and refund exports for your accounting software, with their permissions and filters.
+- `driver-invoices.md`: Driver Invoices. How EVtivity bills the sessions of a driver, corrects an invoice and states amounts and tax.
+- `driver-invoice-setup.md`: Set the Billing Address and Invoice Template. Set the address and the template a driver's invoices use.
+- `fleet-billing.md`: Charge on Account. Bill the charging of a fleet to the fleet instead of to each driver.
+- `fleet-billing-setup.md`: Turn On Charge on Account. Turn on charge on account for a fleet, exclude members, and fill in the billing profile.
+- `fleet-limits.md`: Fleet Credit Limit. Limit how much a fleet can owe on account, and see what happens when it reaches the limit.
+- `fleet-usage-limits.md`: Fleet Usage Limits. Limit how many sessions, how much energy and how much money a fleet uses.
+- `fleet-invoices.md`: Fleet Invoices. Create fleet and member invoices, by hand or in the monthly run.
+- `fleet-member-invoices.md`: Member Invoices. Invoice each fleet member for their own sessions instead of the fleet.
+- `fleet-monthly-run.md`: Monthly Invoice Run. How the CSMS issues fleet and member invoices every month, retries failures and sends reminders.
+- `fleet-invoice-template.md`: Fleet Invoice Template and Discount. Choose the look of a fleet's invoices and give the fleet a discount.
+- `token-prepaid.md`: Prepaid RFID Cards. Give an RFID card a balance that pays for its sessions.
+- `pricing.md`: Pricing. Configure tariffs with time-of-day restrictions, split billing, holidays, and multi-level assignment.
+- `pricing-create.md`: Create Pricing Groups and Tariffs. Create a pricing group, its default tariff, more tariffs, and the holiday dates.
+- `pricing-assignment.md`: Which Pricing Group Prices a Session. How the CSMS picks the pricing group of a session from the driver, fleet, station, site and default.
+- `pricing-availability.md`: Charging Type and Site Availability. Set a tariff for AC or DC charging, for chosen sites, or with a current limit and a load priority.
+- `tariff-restrictions.md`: Tariff Restrictions. Apply a tariff only at certain times, dates or energy amounts.
+- `pricing-split-billing.md`: Split Billing. How a session is billed when its tariff changes while the car charges.
+- `pricing-tax.md`: Prices, Tax and Currency. How tariff prices relate to tax, how the tax is rounded, and what drivers see.
+- `station-tariff.md`: Station Tariff (OCPP 2.1). Send the tariff to OCPP 2.1 stations, so the station shows prices and costs.
+- `pricing-page.md`: Pricing Group Page. The tabs of a pricing group, its audit log, and why a tariff cannot be deleted.
+- `finance.md`: Finance. Track invoices and payments in the CSMS, see the financial position on the Dashboard, and give accounting staff the Finance Manager role.
+- `finance-cards.md`: Finance Cards on the Dashboard. What each finance card and revenue card on the Dashboard counts, and who sees it.
+- `invoices.md`: Invoices. Find every invoice and credit note, see what each still owes, record payments, and correct invoices with credit notes.
+- `invoice-payment.md`: Record the Payment of an Invoice. Record a full or partial payment on an invoice, or mark the invoice paid.
+- `invoice-credit-note.md`: Issue a Credit Note. Cancel an issued invoice with a credit note, and see what happens to its payments.
+- `payments.md`: Payments. See every payment in one list, record money that arrived outside EVtivity, assign it to invoices, and handle partial payments, overpayments, refunds and reversals.
+- `payment-list.md`: Payments List and Payment Page. The columns, filters, statuses, methods and error codes of payments.
+- `payment-record.md`: Record a Payment. Record money that arrived outside EVtivity and assign it to invoices.
+- `payment-assign.md`: Assign or Release Money. Assign the money of a payment to an invoice, or take it back from one.
+- `payment-refund.md`: Refund or Reverse a Payment. Record money you paid back, or cancel a payment recorded by mistake.
+- `invoice-templates.md`: Invoice Templates. Shape the invoice and credit note PDFs with templates, assign them to fleets and drivers, and check each change in a live preview.
+- `invoice-template-edit.md`: Create and Edit an Invoice Template. Create a template, write its texts in each language, check it in the preview, and save it.
+- `invoice-template-settings.md`: Invoice Template Settings. Every style, block, seller, recipient and page number setting of an invoice template.
+- `invoice-template-letterhead.md`: Add a Letterhead. Print your own PDF letterhead under the invoices of a template.
+- `invoice-line-table.md`: Invoice Line Table. Choose the columns of the invoice line table, their order, widths, alignment, text style and number formats, what the Description column prints, and up to five custom text columns.
+- `invoice-column-format.md`: Line Table Column Format. Every format setting of a line table column, and how the column widths are worked out.
+- `invoice-numbering.md`: Invoice Numbering. Set the invoice and credit note number patterns of a template, with date tokens, a counter, counter resets, and a start number.
+- `invoice-rules.md`: Invoice Rules. The per-country invoice rules profiles that check every invoice template and every issued invoice for the content the law requires.
+- `invoice-rules-profiles.md`: Invoice Rules Profiles. The legal basis and the required and recommended items of each invoice rules profile.
+- `e-invoicing.md`: E-Invoicing. Structured EN 16931 e-invoices (ZUGFeRD, Factur-X, XRechnung, Peppol BIS, PINT) in one default format, made from issued invoices, sent by email and offered for download.
+- `e-invoicing-setup.md`: Set Up E-Invoicing. Choose the default e-invoice format and enter the data of the seller and the fleets.
+- `e-invoicing-reverse-charge.md`: Reverse Charge for a Fleet. What changes on the invoices of a fleet that owes the VAT itself.
+- `e-invoicing-countries.md`: E-Invoice Obligations by Country. The countries that require e-invoices for domestic business invoices, the format and the date.
+- `e-invoicing-troubleshooting.md`: E-Invoice Data and Troubleshooting. The data each format needs, and how to fix an e-invoice that could not be made.
+- `settings-payments.md`: Payment Settings. Set up the payment provider, holds, prepaid RFID cards, dynamic QR codes and site payouts.
+- `settings-invoices.md`: Invoice Settings. Set the invoice options, the seller details and the bank details that invoices print.
+- `finance-manager.md`: Finance Manager. Give a user access to invoices, payments and finance reports.
+- `payment-providers.md`: Payment Providers. How EVtivity takes card payments, how you choose the provider, and what every payment status means.
+- `stripe.md`: Stripe. Set up Stripe as the payment provider, from the API keys to live mode.
+- `stripe-webhooks.md`: Stripe Webhooks. Create the two Stripe webhook endpoints from EVtivity or by hand, and test them on your machine.
+- `stripe-payments.md`: How Payments Work with Stripe. How EVtivity places holds, charges a cost above the hold, handles 3D Secure and refunds with Stripe.
+- `stripe-connect.md`: Stripe Connect. Pay out each site to the Stripe account of its site host and keep a platform fee.
+- `stripe-wallets.md`: Apple Pay and Google Pay. Register your portal domain in Stripe so guests can pay with Apple Pay and Google Pay.
+- `adyen.md`: Adyen. Set up Adyen as the payment provider, from the merchant account to the first live payment.
+- `adyen-webhooks.md`: Adyen Webhook. Create the Adyen webhook from EVtivity or by hand, and test it on your machine.
+- `adyen-payments.md`: How Payments Work with Adyen. How EVtivity saves cards, handles 3D Secure, and captures and refunds payments that Adyen confirms by webhook.
+- `adyen-mobile-app.md`: Adyen in the Mobile App. What your app builds need so drivers can add a card with Adyen and return from 3D Secure.
+- `test-payment-provider.md`: Test Payment Provider. The simulated payment provider for development, demos, and automated tests. How to enable it with PAYMENTS_ALLOW_SIMULATED, its test cards, sync and async modes, and how its events reach the webhook pipeline.
+- `payment-terminals.md`: Payment Terminals. Card readers at a charger that the CSMS drives through the terminal provider cloud. Providers, settings, pairing, how a driver pays, receipts, refunds, offline alerts and permissions.

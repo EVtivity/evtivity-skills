@@ -628,6 +628,28 @@ export function renderPage(pageId, source, { octt, lc = null, readContent = null
 
 export const INDEX_NAME = 'index.md';
 
+/**
+ * The skill of every page: the skill whose "pages" patterns in scripts/sections.json match it
+ * (a trailing * matches the rest), else the skill of its section. A page that two skills claim and
+ * a pattern that matches no page are errors, so a renamed page cannot change skills unnoticed.
+ */
+export function assignPages(pages, config) {
+  const patterns = Object.entries(config.pages ?? {}).flatMap(([skill, list]) =>
+    list.map((pattern) => ({ skill, pattern })),
+  );
+  const matches = (pattern, pageId) =>
+    pattern.endsWith('*') ? pageId.startsWith(pattern.slice(0, -1)) : pageId === pattern;
+  const unused = patterns.filter(({ pattern }) => !pages.some((p) => matches(pattern, p)));
+  if (unused.length > 0) {
+    throw new Error(`scripts/sections.json: no page matches ${unused.map((u) => u.pattern).join(', ')}`);
+  }
+  return pages.map((pageId) => {
+    const skills = [...new Set(patterns.filter((p) => matches(p.pattern, pageId)).map((p) => p.skill))];
+    if (skills.length > 1) throw new Error(`scripts/sections.json: ${pageId} belongs to ${skills.join(' and ')}`);
+    return [pageId, skills[0] ?? config.sections[pageId.split('/')[0]]];
+  });
+}
+
 /** Page ids in website menu order, read from the hrefs of app/lib/sidebar.ts. */
 export function menuOrder(sidebarSource) {
   return [...sidebarSource.matchAll(/\bhref:\s*["']\/docs\/([^"'#?]+)["']/g)].map((m) => m[1]);
@@ -741,7 +763,7 @@ function main() {
     coverage[skill] ??= [];
     if (!coverage[skill].includes(pageId)) coverage[skill].push(pageId);
   };
-  for (const pageId of pages) add(config.sections[pageId.split('/')[0]], pageId);
+  for (const [pageId, skill] of assignPages(pages, config)) add(skill, pageId);
   for (const [skill, extra] of Object.entries(config.extraPages ?? {})) {
     for (const pageId of extra) {
       if (!pages.includes(pageId)) throw new Error(`scripts/sections.json: ${skill} lists missing page ${pageId}`);

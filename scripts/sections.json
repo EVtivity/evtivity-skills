@@ -9,13 +9,70 @@
     "integrations": "evtivity-integrations",
     "simulator": "evtivity-simulator",
     "conformance": "evtivity-conformance",
-    "basics": "evtivity-guides",
-    "setup": "evtivity-guides",
+    "basics": "evtivity-csms",
+    "setup": "evtivity-csms",
     "troubleshooting": "evtivity-troubleshoot"
   },
+  "pages": {
+    "evtivity-energy": [
+      "csms/load-management*",
+      "csms/smart-charging*",
+      "csms/route-aware*",
+      "basics/ev-*",
+      "basics/charging-site-connection-setups",
+      "integrations/bus-depot-*"
+    ],
+    "evtivity-billing": [
+      "csms/pricing*",
+      "csms/tariff-*",
+      "csms/station-tariff",
+      "csms/invoice*",
+      "csms/e-invoicing*",
+      "csms/payment*",
+      "csms/finance*",
+      "csms/fleet-billing*",
+      "csms/fleet-invoice*",
+      "csms/fleet-member-invoices",
+      "csms/fleet-monthly-run",
+      "csms/driver-invoice*",
+      "csms/settings-invoices",
+      "csms/settings-payments",
+      "csms/report-finance-exports",
+      "csms/session-manual-billing",
+      "csms/dashboard-fleet-finance",
+      "csms/token-prepaid",
+      "csms/reservation-fees",
+      "csms/reservation-no-show-fee",
+      "integrations/stripe*",
+      "integrations/adyen*",
+      "integrations/payment-*",
+      "integrations/test-payment-provider"
+    ],
+    "evtivity-local-controller": [
+      "csms/local-controller*"
+    ],
+    "evtivity-conformance": [
+      "csms/conformance-*",
+      "basics/reservations"
+    ]
+  },
   "extraPages": {
-    "evtivity-conformance": ["csms/conformance-testing", "csms/ocpp-commands", "csms/ocpp-command-list"],
-    "evtivity-integrations": ["csms/load-management", "csms/load-management-setup", "csms/load-management-stations", "csms/smart-charging", "csms/smart-charging-templates", "csms/session-page"],
-    "evtivity-guides": ["csms/stations", "csms/station-status", "csms/station-disable", "csms/sessions", "csms/session-page", "csms/session-idle-time", "csms/reservation-settings", "csms/reservation-page", "csms/smart-charging-schedules", "csms/smart-charging-templates", "csms/smart-charging-stations", "csms/notifications", "csms/notifications-ocpp-events", "csms/station-message-templates", "csms/users", "csms/user-create", "csms/user-permissions", "csms/audit-logs", "csms/ocpp-commands", "troubleshooting/station-does-not-connect", "troubleshooting/sessions-and-connectors", "troubleshooting/session-does-not-end", "troubleshooting/connector-status-stuck", "troubleshooting/session-without-power", "troubleshooting/session-not-billed"]
+    "evtivity-conformance": [
+      "csms/ocpp-commands"
+    ],
+    "evtivity-billing": [
+      "csms/session-page",
+      "csms/fleet-limits",
+      "csms/fleet-usage-limits"
+    ],
+    "evtivity-troubleshoot": [
+      "basics/ev-charging-behaviors",
+      "basics/ev-behaviors-by-brand",
+      "csms/local-controller-troubleshooting"
+    ],
+    "evtivity-csms": [
+      "basics/charging-site-connection-setups",
+      "csms/smart-charging-stations"
+    ]
   }
 }

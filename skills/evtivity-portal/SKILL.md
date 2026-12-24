@@ -75,7 +75,7 @@ If the station does not begin the transaction within 15 minutes the guest sessio
 
 ## Workflow 5: payment methods (`references/payment-methods.md`)
 
-Account > Payment Methods > **Create Payment Method**, enter the card, **Add Card**. The first card becomes the default. 3D Secure: an overlay (Stripe) or the bank page then `/payments/return` (Adyen). "Payment processing is not available at this time." means the operator has not selected a provider (evtivity-integrations). After removing the default card, set a new default before a paid session.
+Account > Payment Methods > **Create Payment Method**, enter the card, **Add Card**. The first card becomes the default. 3D Secure: an overlay (Stripe) or the bank page then `/payments/return` (Adyen). "Payment processing is not available at this time." means the operator has not selected a provider (evtivity-billing). After removing the default card, set a new default before a paid session.
 
 ## Workflow 6: RFID cards (`references/rfid-cards.md`)
 

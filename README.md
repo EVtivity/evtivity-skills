@@ -9,7 +9,7 @@
   <a href="https://github.com/EVtivity/evtivity-skills/actions/workflows/validate.yml"><img src="https://github.com/EVtivity/evtivity-skills/actions/workflows/validate.yml/badge.svg" alt="Validate" /></a>
   <a href="https://github.com/EVtivity/evtivity-skills/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skills-open%20standard-4ade80.svg" alt="Agent Skills" /></a>
-  <img src="https://img.shields.io/badge/Skills-13-4ade80.svg" alt="Skills: 13" />
+  <img src="https://img.shields.io/badge/Skills-15-4ade80.svg" alt="Skills: 15" />
   <img src="https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Copilot%20%7C%20Gemini%20%7C%20Cursor-lightgrey.svg" alt="Agents" />
 </p>
 
@@ -124,19 +124,23 @@ The section skills follow the sections of the [EVtivity docs](https://www.evtivi
 | Skill | Description |
 |---|---|
 | `evtivity-api` | Call the EVtivity REST API: API keys, sign-in and driver tokens, permissions, pagination, error codes, OCPP command routes, curl examples and a route catalog per API tag. Use to script, automate or integrate, list sessions or stations via the API, or decode an error code. Not for dashboard clicks (evtivity-csms). |
+| `evtivity-billing` | EVtivity money: tariffs, pricing groups, tax, Stripe, Stripe Connect, Adyen, test provider, holds, refunds, guest payments, payment terminals, invoices, credit notes, e-invoices, fleet billing, finance. Use to set a price, accept cards, refund, invoice or debug a failed payment. Not for the card form in the portal (evtivity-portal). |
 | `evtivity-configuration` | Configure EVtivity: environment variables, secrets such as JWT_SECRET, operator and driver auth, roles, MFA, reCAPTCHA, database, migrations, seed, data retention, Redis users, OCPP ports, TLS, security profiles and data plans for cellular stations. Use to change a setting or harden an install. Not for a blocked sign-in (evtivity-troubleshoot). |
 | `evtivity-conformance` | Test OCPP on EVtivity: send OCPP 1.6, 2.0.1 or 2.1 commands such as TriggerMessage, Reset or RequestStartTransaction and read the result, message and security logs, OCTT conformance tests and published results, 1.6 vs 2.1 differences. Not for simulated stations (evtivity-simulator) or a station that cannot connect (evtivity-troubleshoot). |
-| `evtivity-csms` | Operate the EVtivity dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing and tariffs, reservations, smart charging, load management, local controllers, roaming, invoices, finance, reports, users, roles, settings. Use for dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api). |
+| `evtivity-csms` | Operate the EVtivity dashboard: onboard stations, sites, sessions, drivers, RFID cards, fleets, reservations, notifications, station messages, maintenance, firmware, roaming, certificates, SIMs, reports, AI, users, roles, settings, branding. Not for prices and payments (evtivity-billing) or power limits (evtivity-energy). |
 | `evtivity-deployment` | Deploy and upgrade EVtivity in production: Docker images and tags, Compose on a server, the Helm chart on Kubernetes, minikube, AWS CDK on ECS Fargate, upgrades, rollbacks and a production checklist. Use to deploy on Kubernetes or AWS, pick image tags, upgrade or roll back. Not for a first local trial (evtivity-getting-started). |
+| `evtivity-energy` | EVtivity power control: load management with panels, circuits, transformers, battery and solar, sharing and pausing, Charging Limit Check, smart charging profiles and schedules, fleet departures, bus depot systems, how EVs behave. Use to limit or share site power, schedule charging or explain a low or zero limit. Not for tariffs (evtivity-billing). |
 | `evtivity-getting-started` | Install and run EVtivity CSMS locally with Docker: one setup script stands up the stack, checks health and prints the URLs, ports and demo sign-in. Use to install, stand up, start, try or demo EVtivity on a laptop or one machine, or to learn the code layout. Not for production deploys (evtivity-deployment) or failures (evtivity-troubleshoot). |
-| `evtivity-guides` | EVtivity how-to guides: onboard a station, station lifecycle, session monitoring, RFID cards, reservations, charging profiles, notifications, display messages, users and audit, white-labeling, fix stuck sessions and SuspendedEV, EVSEs and site setups. Use for an end-to-end procedure. Not for one dashboard page in detail (evtivity-csms). |
-| `evtivity-integrations` | Set up EVtivity payments and integrations: Stripe, Stripe Connect, Adyen, test provider, holds, refunds, guest payments, currency, payment webhooks, energy management, SIM providers, the MCP server for AI agents. Use to accept cards, refund, test payments, connect an AI agent, or debug a failed payment. Not for tariffs and prices (evtivity-csms). |
+| `evtivity-integrations` | Link EVtivity to other systems: webhooks and event streams, the MCP server for AI agents, SIM providers (1NCE, Hologram), station signal. Use to link an AI agent, receive events in another system or set up a SIM provider. Not for Stripe, Adyen and payments (evtivity-billing), bus depot systems (evtivity-energy) or the REST API (evtivity-api). |
+| `evtivity-local-controller` | Run the EVtivity Local Controller, a site gateway for OCPP 1.6, 2.0.1 and 2.1 stations: install, register, members, certificates, outages, held messages, updates, power sharing, Universal mode with any CSMS, and other vendors' controllers. Use for a site gateway or offline charging. Not for a station without a gateway (evtivity-troubleshoot). |
 | `evtivity-mobile-app` | Build, white-label and ship the EVtivity driver mobile app (Expo, React Native, iOS, Android): brands, device runs, EAS builds, push notifications, App Store and Google Play release, plus the driver guide for the app. Use to build or brand the mobile app or help a driver with it. Not for the web portal (evtivity-portal). |
 | `evtivity-portal` | Use the EVtivity driver portal web app and its API: driver registration, sign-in, find a station, start and stop charging, guest charging by QR code, saved cards, RFID cards, sessions and receipts, vehicles, favorites, station watches, support cases. Use when a driver works in the portal. Not for the native app (evtivity-mobile-app). |
 | `evtivity-report-issue` | Report an EVtivity bug to the maintainers: gather the version, deployment, steps and redacted diagnostics, search existing GitHub issues, draft the issue and open it on EVtivity/evtivity-csms only after the user confirms. Use to report a bug or file an issue. Not for fixing the failure yourself (evtivity-troubleshoot). |
 | `evtivity-simulator` | Run the EVtivity charging station simulator: create simulated OCPP 1.6, 2.0.1 and 2.1 stations, standby and chaos modes, plug in, authorize, start and stop charging, faults, offline, and full test sessions without hardware. Use for a test or demo charging session or load testing. Not for OCTT conformance runs (evtivity-conformance). |
-| `evtivity-troubleshoot` | Fix EVtivity failures: a station cannot connect or stays offline, a service or container is down or restarting, migrate failed, sign-in blocked by reCAPTCHA, Redis errors, ports in use, a broken upgrade. Runs a redacted diagnostics script. Use whenever something fails or shows errors. Not for stuck sessions or SuspendedEV (evtivity-guides). |
+| `evtivity-troubleshoot` | Fix EVtivity failures: a station cannot connect or stays offline, a stuck session, SuspendedEV or no power, an unbilled session, a container is down or restarting, migrate failed, sign-in blocked by reCAPTCHA, Redis errors, ports in use, a broken upgrade. Use whenever something fails. Not for filing a bug (evtivity-report-issue). |
 <!-- skills:end -->
+
+`evtivity-guides` no longer exists. Its content moved to `evtivity-csms`, `evtivity-energy` and `evtivity-troubleshoot`. Prices, payments and invoices are in `evtivity-billing`, the site gateway is in `evtivity-local-controller`. If you installed single skills, install the new ones by name.
 
 The descriptions above are copied from each `SKILL.md` by `scripts/sync-descriptions.py`. Edit the `SKILL.md`, not this table.
 
@@ -149,13 +153,15 @@ Skills load when a task matches. Example prompts:
 | `evtivity-getting-started` | Stand up EVtivity locally with Docker. |
 | `evtivity-configuration` | Which settings do I change before others can reach my install? |
 | `evtivity-deployment` | Deploy EVtivity to my Kubernetes cluster with Helm. |
-| `evtivity-csms` | Create a site, add a station and set a tariff. |
+| `evtivity-billing` | Set up Stripe and test a paid session. |
+| `evtivity-csms` | Create a site and onboard an OCPP 1.6 station with Basic Auth. |
+| `evtivity-local-controller` | Set up a Local Controller in Universal mode at a site. |
 | `evtivity-portal` | How does a driver pay by QR code without an account? |
 | `evtivity-mobile-app` | Build the driver app with my brand and point it at my CSMS. |
-| `evtivity-integrations` | Set up Stripe and test a paid session. |
+| `evtivity-integrations` | Connect an AI agent to the MCP server. |
 | `evtivity-simulator` | Run a full simulated charging session on an OCPP 2.1 station. |
 | `evtivity-conformance` | Send a TriggerMessage to CS-001 and explain the result. |
-| `evtivity-guides` | Onboard a new OCPP 1.6 station with Basic Auth. |
+| `evtivity-energy` | Set up load management for a site with two panels. |
 | `evtivity-api` | Create an API key that can only read sessions and reports. |
 | `evtivity-troubleshoot` | Why can't my station connect? |
 | `evtivity-report-issue` | Report this bug to the EVtivity maintainers. |
