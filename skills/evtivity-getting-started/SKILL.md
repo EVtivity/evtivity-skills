@@ -83,7 +83,7 @@ The `migrate` container creates both accounts on the first start. Change these p
 
 - Demo data (`references/demo-data.md`): set `SEED_DEMO=true` in `.env` and run `./scripts/docker-seed.sh` in the checkout (a release without it: `npm run db:seed`), or pass `--demo` on a fresh install.
 - Simulated stations that charge: `CSS_MODE=chaos docker compose up -d` in the checkout (evtivity-simulator). `.env` holds `CSS_MODE=standby`, so the next `docker compose up` returns to standby; set `CSS_MODE=chaos` in `.env` to keep it.
-- Connect a real station: evtivity-guides. Operate the dashboard: evtivity-csms. Payments: evtivity-integrations. Script it: evtivity-api. OCPP tests: evtivity-conformance.
+- Connect a real station and operate the dashboard: evtivity-csms. Prices and payments: evtivity-billing. Load management: evtivity-energy. Script it: evtivity-api. OCPP tests: evtivity-conformance.
 
 ## Manual Docker path (without setup.sh)
 

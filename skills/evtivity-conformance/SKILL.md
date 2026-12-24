@@ -50,7 +50,7 @@ Use `v21` routes for `ocppProtocol: "ocpp2.1"` or `"ocpp2.0.1"` and `v16` routes
 
 ## 1. Send an OCPP command and read the result (`references/ocpp-commands.md`)
 
-Dashboard: station detail, **OCPP Commands** tab. Quick actions cover the common commands. What each command does: `references/ocpp-command-list.md`. The advanced section lists every command with a form built from the JSON schema, or a raw JSON payload. A yellow **Queued** badge means the station was offline.
+Dashboard: station detail, **OCPP Commands** tab. Quick actions cover the common commands. What each command does: `../evtivity-csms/references/ocpp-command-list.md`. The advanced section lists every command with a form built from the JSON schema, or a raw JSON payload. A yellow **Queued** badge means the station was offline.
 
 API: `POST /v1/ocpp/commands/{v21|v16}/{Action}` with the OCPP request payload plus `stationId`. Payload schema: `GET /v1/ocpp/commands/v21/{action}/schema` (or `v16`).
 
@@ -112,6 +112,8 @@ curl -s "${H[@]}" "$EVTIVITY_API/v1/stations/$STA/security-logs?limit=50" \
 | Differences between OCPP 1.6 and 2.1 | `references/ocpp-versions.md` |
 
 ## 4. When a result looks wrong
+
+After a configuration change, refresh the station configuration first, or read `GET /v1/stations/{id}/config-drift`.
 
 1. Re-read the raw exchange in the message log. Compare it with the schema (`GET /v1/ocpp/schemas/{action}`).
 2. Check the station state: online, onboarding status, availability, protocol.

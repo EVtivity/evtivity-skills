@@ -15,6 +15,6 @@ Prerequisites: Kubernetes 1.27+, Helm 3, kubectl and a Gateway API implementatio
 7. Sign in with the admin credentials the script prints. The admin must change the password at first sign-in.
 8. Confirm: `kubectl get pods -n evtivity`, `helm status evtivity -n evtivity` shows `deployed`, and the dashboard loads.
 
-`appSettings` (`references/helm-values.md`) seeds selected dashboard settings. Leave a key empty to keep the dashboard value. Payment credentials go under `appSettings.sensitive` with `--set`. The chart refuses `appSettings.payments.provider: adyen`: select Adyen in the dashboard after the upgrade (evtivity-integrations). Monitoring (`monitoring.enabled`, `references/helm-operations.md`) is off by default. Grafana starts with `admin/admin`: change it before you expose it.
+`appSettings` (`references/helm-values.md`) seeds selected dashboard settings. Leave a key empty to keep the dashboard value. Payment credentials go under `appSettings.sensitive` with `--set`. The chart refuses `appSettings.payments.provider: adyen`: select Adyen in the dashboard after the upgrade (evtivity-billing). Monitoring (`monitoring.enabled`, `references/helm-operations.md`) is off by default. Grafana starts with `admin/admin`: change it before you expose it.
 
 The chart's uninstall script removes the releases and offers to delete PVCs and the namespace. Deleting PVCs deletes the bundled database. Ask the user first, and before any `helm uninstall`.

@@ -1,6 +1,6 @@
 ---
 name: evtivity-csms
-description: "Operate the EVtivity dashboard: sites, stations, sessions, drivers, RFID tokens, fleets, pricing and tariffs, reservations, smart charging, load management, local controllers, roaming, invoices, finance, reports, users, roles, settings. Use for dashboard tasks. Not for payment provider setup (evtivity-integrations) or scripts (evtivity-api)."
+description: "Operate the EVtivity dashboard: onboard stations, sites, sessions, drivers, RFID cards, fleets, reservations, notifications, station messages, maintenance, firmware, roaming, certificates, SIMs, reports, AI, users, roles, settings, branding. Not for prices and payments (evtivity-billing) or power limits (evtivity-energy)."
 license: MIT
 metadata:
   evtivity-version: "0.1.56"
@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity CSMS operator dashboard
 
-Not for: Stripe, Adyen or payment webhooks (use evtivity-integrations), scripts and the route catalog (use evtivity-api), end-to-end procedures such as onboarding a station (use evtivity-guides), a broken stack (use evtivity-troubleshoot).
+Not for: prices, payments, invoices and finance (use evtivity-billing), load management and charging profiles (use evtivity-energy), a site gateway (use evtivity-local-controller), webhooks, MCP and SIM provider setup (use evtivity-integrations), scripts and the route catalog (use evtivity-api), a broken stack or a stuck session (use evtivity-troubleshoot).
 
 Every dashboard action calls the REST API, so each workflow also works with curl. The references are the source of truth.
 
@@ -28,7 +28,8 @@ Ask the user before any destructive or customer-visible action, with what it aff
 - Publishing a site or tariff to OCPI partners, registering a partner, issuing a credit CDR.
 - Role, permission and site access changes. Revoking an API key (permanent).
 - Refunds, cancellation fees, and changes to currency, tax basis or price display.
-- Bill session (charges the saved card or prepaid balance).
+- Bill session (charges the saved card or prepaid balance). Stopping an active session.
+- Deleting an EVSE or connector. Changing branding, domains, SMTP, Twilio, currency or tax settings on a live network.
 - Notification template, SMTP, Twilio or webhook changes that reach drivers.
 - Confirming AI insight actions. Turning on system AI, AI workers, the MCP server or MCP Allow Writes.
 
@@ -44,11 +45,11 @@ export EVTIVITY_TOKEN=<api key or JWT>
 auth=(-H "Authorization: Bearer $EVTIVITY_TOKEN" -H 'Content-Type: application/json')
 ```
 
-Path `{id}` values are internal ids from list responses (for a station, `id`, not the OCPP `stationId`). Lists return `{ data, total }` with `page` and `limit`. A `write` permission includes `read`. Errors return `{ error, code }`.
+Path `{id}` values are internal ids from list responses (for a station, `id`, not the OCPP `stationId`). Lists return `{ data, total }` with `page` and `limit`. A `write` permission includes `read`. Errors return `{ error, code }`: branch on `code`. OCPP command routes (`/v1/ocpp/commands/v16/`, `/v1/ocpp/commands/v21/`) take the OCPP identity and need `stations:write`. A command to an offline station is queued (202 `COMMAND_QUEUED`) and delivered on reconnect.
 
 ## Router
 
-1. Grep the task in `references/router.md`: each row names the pages, the place in the dashboard and the permission. Example: `grep -iE 'refund|credit note' references/router.md`. Use the words of the task and a synonym, both files are large.
+1. Grep the task in `references/router.md`: each row names the pages, the place in the dashboard and the permission. Example: `grep -iE 'user|permission' references/router.md`. Use the words of the task and a synonym, both files are large.
 2. No row fits: grep `references/index.md` (one line per page: file, title, description), for example `grep -i carbon references/index.md`.
 3. For steps, API calls and the rules that trip agents, open the workflow file below.
 
@@ -59,19 +60,19 @@ Default roles: admin has all permissions, operator has operational read and writ
 
 | Task | File |
 |---|---|
-| Create a site and a station | `references/workflow-site-and-station.md` |
-| Approve, block, enable and disable stations | `references/workflow-approve-stations.md` |
-| Drivers, RFID cards, fleets, local auth list | `references/workflow-drivers-and-fleets.md` |
-| Pricing groups, tariffs, tax | `references/workflow-pricing.md` |
-| Smart charging, load management | `references/workflow-energy.md` |
-| Users, roles, settings | `references/workflow-users-and-settings.md` |
-| Invoices, credit notes, recorded payments | `references/workflow-invoices-and-payments.md` |
-| Notifications, station display messages | `references/workflow-messages.md` |
-| Roaming (OCPI), certificates, Plug and Charge, reports, NEVI | `references/workflow-roaming-certificates-reports.md` |
-| Maintenance windows | `references/workflow-maintenance.md` |
+| Create a site, onboard one or many stations | `references/workflow-onboard-station.md` |
+| Approve, block, disable stations, read their state | `references/workflow-run-stations.md` |
+| Monitor sessions, session cost, idle | `references/workflow-monitor-sessions.md` |
+| Drivers, RFID cards, fleets, fleet managers, local auth list | `references/workflow-drivers-and-fleets.md` |
+| How drivers start and pay | `references/workflow-drivers-start-and-pay.md` |
 | Reservations | `references/workflow-reservations.md` |
-| Local Controllers | `references/workflow-local-controllers.md` |
+| Notifications, station display messages | `references/workflow-messages.md` |
+| White-label: logo, colors, domains, driver portal | `references/workflow-branding.md` |
+| Users, roles, settings, audit log | `references/workflow-users-and-settings.md` |
+| Maintenance windows | `references/workflow-maintenance.md` |
 | Firmware campaigns, configuration templates | `references/workflow-firmware.md` |
+| Roaming (OCPI), certificates, Plug and Charge, reports, NEVI | `references/workflow-roaming-certificates-reports.md` |
+| EVSEs, connectors, electrical site setups | `references/workflow-evses-and-site-setups.md` |
 | Free vend, refunds and Bill session, access logs, support cases, AI, conformance runs, SIMs | `references/workflow-other-pages.md` |
 
 ## References

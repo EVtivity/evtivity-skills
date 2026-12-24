@@ -9,7 +9,7 @@ Part of the evtivity-conformance skill, hand-written. The safety rules and API b
 5. Verify: Online, inbound `BootNotification`, `Heartbeat` and `StatusNotification` in the log, and a TriggerMessage round trip (section 1 of `SKILL.md`).
 6. Read its configuration: `POST /v1/stations/{id}/configurations/refresh` (400 when the station is offline).
 
-Onboarding in full: evtivity-guides. If it does not connect: evtivity-troubleshoot.
+Onboarding in full: evtivity-csms. If it does not connect: evtivity-troubleshoot.
 
 Test the session flow next (confirm with the user on a real station):
 

@@ -4,9 +4,10 @@ Generated from the page titles and descriptions of https://www.evtivity.com/docs
 
 Every documentation page of this skill, in website menu order. The files are in this directory.
 
+- `reservations.md`: How Reservations Work. How EV charger reservations work across the industry, what OCPP standardizes, and how EVtivity implements scheduled and immediate reservations.
 - `ocpp-commands.md`: OCPP Commands. Send OCPP commands to a station by hand or through the API, and read the result.
-- `ocpp-command-list.md`: OCPP Command List. The OCPP commands you can send to a station, and what each one does.
 - `conformance-testing.md`: Conformance Testing. Run OCPP conformance tests against your CSMS to validate protocol compliance.
+- `conformance-modules.md`: Conformance Test Modules. The OCPP functional modules of the conformance tests and the messages each one covers.
 - `overview.md`: OCPP Conformance Testing. How EVtivity tests the CSMS and the Charging Station Simulator against the OCTT test cases for OCPP 1.6, 2.0.1 and 2.1.
 - `run-tests.md`: Run the Conformance Tests. Run the OCTT test cases against your own CSMS or the simulator, from the dashboard or the command line.
 - `csms-ocpp21.md`: OCPP 2.1 CSMS Results. OCTT test case results for the EVtivity CSMS on OCPP 2.1, by module.

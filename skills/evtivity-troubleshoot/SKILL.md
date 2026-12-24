@@ -1,6 +1,6 @@
 ---
 name: evtivity-troubleshoot
-description: "Fix EVtivity failures: a station cannot connect or stays offline, a service or container is down or restarting, migrate failed, sign-in blocked by reCAPTCHA, Redis errors, ports in use, a broken upgrade. Runs a redacted diagnostics script. Use whenever something fails or shows errors. Not for stuck sessions or SuspendedEV (evtivity-guides)."
+description: "Fix EVtivity failures: a station cannot connect or stays offline, a stuck session, SuspendedEV or no power, an unbilled session, a container is down or restarting, migrate failed, sign-in blocked by reCAPTCHA, Redis errors, ports in use, a broken upgrade. Use whenever something fails. Not for filing a bug (evtivity-report-issue)."
 license: MIT
 compatibility: Requires bash, Docker with Docker Compose v2 and curl. Written for Docker Compose installs; the symptoms and fixes also apply to Helm and AWS deployments.
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity troubleshooting
 
-Not for: field problems on a running network such as a stuck session, a stale connector status or `SuspendedEV` (use evtivity-guides, here `references/session-does-not-end.md`, `references/connector-status-stuck.md`, `references/session-without-power.md`), a session the CSMS could not end (`references/session-not-billed.md`, then evtivity-csms, Bill session), payment setup from scratch (use evtivity-integrations), filing a bug (use evtivity-report-issue).
+Not for: setting up payment providers from scratch (use evtivity-billing), onboarding a station step by step (use evtivity-csms), filing a bug (use evtivity-report-issue).
 
 Work from evidence. Run the diagnostics first, find the matching symptom below, confirm it with the listed check, then apply the fix. Ask the user before anything that deletes data.
 
@@ -49,7 +49,7 @@ Start at the first symptom that matches and open the fix file it names.
 - The problem started after `git pull`, a checkout of a new tag, or an image upgrade: `references/fix-stale-images.md`.
 - A cellular station shows no SIM data on its Connectivity tab, or the SIM routes answer `SIM_FEATURE_DISABLED`, `SIM_INACTIVE` or `SIM_ATTACHED_ELSEWHERE`: `references/fix-sim-data.md`.
 - The database disk fills up, or Postgres stops with `No space left on device`: `references/fix-database-disk.md`.
-- A session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert): this is a field problem, not a stack failure. See `references/session-not-billed.md` and bill it with the evtivity-csms skill (Bill session).
+- A session stays active after unplug or new starts get 409 `EVSE_IN_USE`, a session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert), a connector status is stale, or a car gets no power (`SuspendedEV`): `references/fix-sessions.md`.
 - Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: `references/fix-redis.md`.
 - A driver does not get a notification (v0.1.51 and later): `references/fix-driver-notification.md`.
 - A firmware campaign stays Active, or a station shows Pending for a long time: `references/fix-firmware-campaign.md`.
@@ -57,7 +57,7 @@ Start at the first symptom that matches and open the fix file it names.
 - A Local Controller from another vendor (**Extension**: **OCA Standard**): connected OCPP 2.0.1 or 2.1 members join through SetNetworkProfile without the member list, so the controller must admit them in its own setup. Refused messages on its connection and **Unsupported Version** are expected. Handing it a panel fails with `409 LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED`: only the EVtivity Local Controller in EVtivity mode takes a delegated panel. `409 STATION_OFFLINE` on a join: the controller refused the member list or the CSMS could not read it. A lost Universal mode admin password: restart the controller with a new `LC_ADMIN_RESET` value. See evtivity-csms.
 - A station behind an EVtivity Local Controller in Universal mode is refused with its client certificate (HTTP 401 from the controller, **Refused certificates** on the controller Status page), a profile 3 station gets 503, or stations no longer connect after a server certificate upload or a **Station Certificate Organization** change: `references/fix-controller-certificate.md`.
 - A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: `references/fix-controller-held-commands.md`.
-- Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-csms.
+- Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-local-controller.
 - Drivers do not see the AI option on a support case, or a case went straight to the team: `references/driver-ai-support.md`.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 

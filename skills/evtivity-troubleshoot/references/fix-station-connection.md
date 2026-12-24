@@ -18,4 +18,4 @@ Check in this order:
 6. HTTP 403 at connect: the station was rejected (blocked). Unblock it on the station page.
 7. Connects but stays Pending: `approval-required` registration policy. Approve the station under Stations, filter Pending.
 
-Onboarding steps: evtivity-guides. Security profiles and TLS: evtivity-configuration.
+Onboarding steps: evtivity-csms. Security profiles and TLS: evtivity-configuration.

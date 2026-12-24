@@ -10,7 +10,7 @@ Complements the skills-ref validator (run in CI) with checks that need no instal
 - metadata.evtivity-version: present, X.Y.Z, the same in every skill
 - metadata.evtivity-release and evtivity-commit: the CSMS release tag of that version
   and its 40-hex commit, the same in every skill
-- body under 500 lines, files referenced from SKILL.md exist
+- body under 500 lines, files referenced from SKILL.md exist, in other skills too (`../evtivity-...`)
 - every skill is listed in .claude-plugin/marketplace.json and README.md
 - scripts/coverage.json matches the generated references
 - a skill with generated references has references/index.md, which lists no other
@@ -40,6 +40,7 @@ SKILL_MAX = 14000  # characters, about 3500 tokens: the whole body loads when th
 # page is fixed on the website, and the references are regenerated.
 CORRECTION_RE = re.compile(r"page says|code does|the docs say|docs and the code differ", re.I)
 REF_RE = re.compile(r"`((?:scripts|references|assets)/[A-Za-z0-9._/-]+)`")
+SIBLING_RE = re.compile(r"`(\.\./evtivity-[a-z-]+/[A-Za-z0-9._/-]+)`")
 
 # In the first lines of every reference that is edited here, not generated.
 HAND_WRITTEN = " skill, hand-written."
@@ -125,7 +126,7 @@ def main() -> int:
         lines = body.count("\n")
         if lines >= 500:
             errors.append(f"{path}: body has {lines} lines (under 500)")
-        for ref in sorted(set(REF_RE.findall(body))):
+        for ref in sorted(set(REF_RE.findall(body) + SIBLING_RE.findall(body))):
             if not (skill / ref).exists():
                 errors.append(f"{path}: references missing file {ref}")
         for sub in skill.iterdir():
@@ -171,7 +172,7 @@ def main() -> int:
                 continue
             if f"references/{f.name}" not in body:
                 errors.append(f"{skill}/SKILL.md: does not link the hand-written references/{f.name}")
-            for ref in sorted(set(REF_RE.findall(text))):
+            for ref in sorted(set(REF_RE.findall(text) + SIBLING_RE.findall(text))):
                 if not (skill / ref).exists():
                     errors.append(f"{f}: references missing file {ref}")
             for match in CORRECTION_RE.finditer(text):

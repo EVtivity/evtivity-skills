@@ -9,4 +9,4 @@ This applies to the EVtivity Local Controller in Universal mode (EVtivity mode h
 - **Repeated CSMS lifts** names a station whose CSMS sent 3 or more lifting commands in the last hour, often a CSMS that clears charging profiles it did not set. The controller re-sends its limit at most 6 times an hour, so the station stays at its full rating in between. Fix the CSMS setting so it clears only its own profiles.
 - An unknown action name gets `NotImplemented`, and a CSMS command still queued when the CSMS has timed out is dropped without a reply: both are expected.
 
-Detail: evtivity-csms (`../evtivity-csms/references/local-controller-troubleshooting.md`, `../evtivity-csms/references/local-controller-limit.md`, `../evtivity-csms/references/local-controller-universal-limits.md`).
+Detail: evtivity-local-controller (`references/local-controller-troubleshooting.md`, `../evtivity-local-controller/references/local-controller-limit.md`, `../evtivity-local-controller/references/local-controller-universal-limits.md`).

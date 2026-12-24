@@ -4,6 +4,9 @@ Generated from the page titles and descriptions of https://www.evtivity.com/docs
 
 Every documentation page of this skill, in website menu order. The files are in this directory.
 
+- `ev-charging-behaviors.md`: EV Charging Behaviors. Vehicle-specific quirks that surface in OCPP states. When a station reports SuspendedEV, prolonged EVConnected, or unusual stop reasons, the cause is usually on the vehicle side.
+- `ev-behaviors-by-brand.md`: Charging Behaviors by Car Brand. How Tesla, Hyundai, Kia, Nissan, Ford, VW, Audi and Porsche cars behave while they charge, and what the station reports.
+- `local-controller-troubleshooting.md`: Local Controller Troubleshooting. Find the cause and the fix when a station, a session or a command behind a Local Controller does not work.
 - `overview.md`: Troubleshooting. Symptoms, causes and fixes for common problems when you run the CSMS.
 - `installation-and-startup.md`: Installation and Startup. A service does not start, or the image build stops.
 - `station-does-not-connect.md`: A Station Does Not Connect. The station stays offline, stays pending, is refused or shows no connectors.
