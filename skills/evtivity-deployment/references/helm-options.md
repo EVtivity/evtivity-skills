@@ -84,7 +84,7 @@ Replace `<component>` with `prometheus`, `grafana`, `loki` or `alloy`. Alloy kee
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `api.env.logLevel` | `info` | Log level of every service except the OCPI server |
+| `api.env.logLevel` | `info` | Log level of every service. The OCPP and OCPI servers can have their own |
 | `api.env.nodeEnv` | `production` | Must stay `production`. The chart refuses any other value |
 | `api.env.corsOrigin` | Empty | Allowed browser origins, comma-separated. Used only when no gateway route serves the CSMS or the portal |
 | `api.env.rateLimitMax` | `3000` | API requests one client may send per window |
@@ -110,7 +110,7 @@ Replace `<component>` with `prometheus`, `grafana`, `loki` or `alloy`. Alloy kee
 | `ocpp.tls.port` | `8443` | Port of that listener |
 | `ocpp.tls.certSecret` | Empty | TLS Secret with `tls.crt`, `tls.key` and `ca.crt`. Required while TLS is on |
 | `ocpp.tls.serviceAnnotations` | `{}` | Annotations of the TLS load balancer, for example for an AWS network load balancer |
-| `ocpp.env.logLevel` | `info` | Has no effect. The OCPP server uses `api.env.logLevel` |
+| `ocpp.env.logLevel` | Empty | Log level of the OCPP server. When not set, it uses `api.env.logLevel` |
 | `ocpp.env.maxConnectionsPerIp` | `2500` | Station connections allowed from one IP address |
 | `ocpp.env.maxMessagesPerIpPerSecond` | `5000` | OCPP messages allowed per second from one IP address |
 | `ocpp.env.maxPendingAuthPerIp` | `50` | Connections from one IP address that may wait for sign-in at the same time |
@@ -125,7 +125,7 @@ Replace `<component>` with `prometheus`, `grafana`, `loki` or `alloy`. Alloy kee
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `ocpi.env.logLevel` | `info` | Log level of the OCPI server |
+| `ocpi.env.logLevel` | Empty | Log level of the OCPI server. When not set, it uses `api.env.logLevel` |
 | `ocpi.env.baseUrl` | Empty | Public address of the OCPI server that partners call |
 | `ocpi.env.countryCode` | `US` | Your OCPI country code, two letters |
 | `ocpi.env.partyId` | `EVT` | Your OCPI party ID |
