@@ -63,6 +63,8 @@ On an OCPP 2.1 station, you can also start from the Portal when your cable is al
 2. To use a different card, select it in the list of your saved cards.
 3. If you have no payment method on file and the tariff is not free, you must add one before starting. See [Payment Methods](https://www.evtivity.com/docs/portal/payment-methods). You also need one when the current tariff is free but a paid tariff can apply later in the session.
 
+![Station page with the price, the selected port, a saved credit card as the payment method and Start Charging](https://www.evtivity.com/screenshots/portal/charger-detail-payment.png)
+
 ### Charge on Account
 
 If your fleet bills your sessions on account, the station page shows **Billed to** and your fleet in place of the payment methods. You start without a credit card, no amount is held, and your fleet pays the session on its invoice. At a free vend site nothing is billed. See [Fleets](https://www.evtivity.com/docs/csms/fleets). When your fleet invoices each member, the page shows "Billed to you via" and your fleet, and the session goes on your monthly invoice. See [Invoices](https://www.evtivity.com/docs/portal/invoices).

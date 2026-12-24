@@ -33,6 +33,8 @@ The page lists all saved credit cards with:
 2. Enter your credit card number, expiration date, and CVC in the card form. The form comes from the payment provider, so the card data goes straight to the provider.
 3. Tap **Add Card**.
 
+![Payment Methods page with the empty card form above a saved credit card](https://www.evtivity.com/screenshots/portal/payment-methods-add-card.png)
+
 If this is your first credit card, it is automatically set as your default payment method.
 
 ### Credit Card Verification (3D Secure)
