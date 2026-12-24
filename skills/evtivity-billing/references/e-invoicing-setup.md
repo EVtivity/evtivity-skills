@@ -34,6 +34,8 @@ At the end new invoices and credit notes get an e-invoice in your default format
 5. For Peppol BIS and PINT, enter the **E-Invoice Endpoint Scheme** and **E-Invoice Endpoint ID** of your Peppol registration.
 6. Save.
 
+![Invoice Seller Details card with the VAT ID, tax number, contact and e-invoice endpoint fields](https://www.evtivity.com/screenshots/csms/settings-invoice-seller.png)
+
 Every e-invoice uses the seller details the invoice was issued with. See [Invoice seller details](https://www.evtivity.com/docs/csms/settings-invoices#invoice-seller-details).
 
 ## Set Up a Fleet

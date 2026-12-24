@@ -64,6 +64,8 @@ Log in with the admin account:
 - **Email**: `admin@evtivity.local`
 - **Password**: `admin123`
 
+![CSMS Dashboard with station counts, revenue and active AI insights](https://www.evtivity.com/screenshots/csms/dashboard.png)
+
 With demo data, a fleet manager of the demo fleet Northwind Logistics signs in with `fleet@evtivity.local` and `fleet123`, and a Finance Manager signs in with `finance@evtivity.local` and `finance123`.
 
 With the default answers, two simulated stations, `CS-0001` and `CS-0002`, wait for approval after the start. The Dashboard counts them once you click **Approve** on each station page. See [Stations](https://www.evtivity.com/docs/csms/stations).

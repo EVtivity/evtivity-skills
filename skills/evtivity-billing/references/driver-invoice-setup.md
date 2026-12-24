@@ -19,7 +19,7 @@ The **Billing Address** card on the Details view holds the bill-to block of the 
 2. Enter **Name on Invoice**, **Street**, **City**, **State or Region**, **Postal Code** and **Country**. Leave **Name on Invoice** empty to use the driver's first and last name. An empty field clears the stored value.
 3. Click **Save**.
 
-![Details tab of a driver with the Edit button, the Billing card and the Billing Address card](https://www.evtivity.com/screenshots/csms/driver-detail.png)
+![Billing Address and Invoice Template cards of a driver](https://www.evtivity.com/screenshots/csms/driver-invoice-setup.png)
 
 Drivers edit the same address in the portal and the mobile app. Editing it needs the `drivers:write` permission, and each change is recorded in the driver history with the fields that changed.
 

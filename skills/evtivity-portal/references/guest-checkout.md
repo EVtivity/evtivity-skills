@@ -8,13 +8,11 @@ On this page you pay at a charger with a credit card or a wallet, without an acc
 
 ## Before You Start
 
-- The charger takes guest payment. Its page then shows **Pay with card**. Otherwise it shows **Sign In** and **Register**, as in the picture below, and you charge with an account.
+- The charger takes guest payment. Its page then shows **Pay with card**. Otherwise it shows **Sign In** and **Register**, and you charge with an account. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
 - Have your credit or debit card ready.
 - You have an email address for the receipt.
 
 ## Card Checkout
-
-![Guest page of a charger with its connector, its price, Sign In and Register](https://www.evtivity.com/screenshots/portal/guest-charging.png)
 
 When the tariff requires payment:
 
@@ -24,6 +22,10 @@ When the tariff requires payment:
 4. Enter your email address in **Email (for receipt)**. It is required.
 5. The pre-authorization amount is displayed above the button: "A hold of ... will be placed on your card. You will only be charged for the energy used."
 6. Tap **Start Charging** to authorize the hold and begin the session.
+
+![Guest Checkout page with the email field, the payment form in test mode, the hold amount and Start Charging](https://www.evtivity.com/screenshots/portal/guest-checkout.png)
+
+The picture shows test mode. On a real charger, the card form of the operator's payment provider takes the place of the test card.
 
 The system places a pre-authorization hold on your credit card. The final charge is captured when the session ends based on actual energy consumed and time elapsed. If the final amount is less than the hold, the difference is released. A guest has no saved credit card, so a cost above the hold is not charged. When the station's QR code sets a maximum cost below the hold, that maximum is the limit instead: the session stops there and you are charged no more than it.
 

@@ -22,7 +22,7 @@ The controller then serves both certificates. Each station gets the one it suppo
 
 The certificate applies at once. The stations must trust the CA that signed it.
 
-![The Certificate page with the Station-Facing Server Certificate, Station Client CA, Member Certificate Rules and Controller Client Certificate cards.](https://www.evtivity.com/screenshots/csms/lc-admin-certificate.png)
+![The Station-Facing RSA Server Certificate card on the Certificate page](https://www.evtivity.com/screenshots/csms/lc-admin-rsa.png)
 
 ## What the Controller Serves
 

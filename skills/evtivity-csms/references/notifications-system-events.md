@@ -49,4 +49,4 @@ Three more events in the **AI** group go to active users with the `settings.ai:w
 
 Channels: email and SMS.
 
-![The System Events tab with the list of events by group.](https://www.evtivity.com/screenshots/csms/notifications-system-events-tab.png)
+![The System Events tab with an event selected and its message template.](https://www.evtivity.com/screenshots/csms/notifications-system-events-tab.png)

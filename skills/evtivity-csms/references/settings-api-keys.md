@@ -15,6 +15,8 @@ Manage API keys for programmatic access to the REST API.
 3. Enter a name and optionally restrict to a subset of the creating user's permissions.
 4. Copy the generated key. It is shown only once.
 
+![Create API Key dialog with the key name, the expiry, the permissions and the password](https://www.evtivity.com/screenshots/csms/settings-api-key-create.png)
+
 Creating a key, or widening the permissions of a key, asks you to confirm first with a code of your current second factor or a passkey, else your current password. An SSO account without a second factor signs in again with SSO. A request made with an API key needs no confirmation. See [API Keys](https://www.evtivity.com/docs/configuration/authentication#api-keys).
 
 ## Fields of the Tab

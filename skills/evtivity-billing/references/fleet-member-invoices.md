@@ -20,7 +20,7 @@ A fleet that charges on account can invoice each member instead of the fleet. Ea
 2. In **Invoice To**, select **Each Driver**, or **Fleet** to go back to one fleet invoice.
 3. Click **Change** to confirm.
 
-![Billing tab of a fleet with its sub-tabs, Charge on Account and Invoice To](https://www.evtivity.com/screenshots/csms/fleet-billing-tab.png)
+![Billing tab of a fleet with Invoice To set to Each Driver](https://www.evtivity.com/screenshots/csms/fleet-member-invoices.png)
 
 Sessions that start after the change are invoiced to each driver. Sessions that started before it stay on the fleet invoice. Switching back to **Fleet** works the same way: sessions already started stay on each driver's invoice. Each affected driver receives `fleet.AccountBillingChanged`. The change needs the `fleets:write` permission and is recorded in the fleet history.
 

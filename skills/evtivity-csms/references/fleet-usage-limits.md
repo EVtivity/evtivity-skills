@@ -20,7 +20,7 @@ Usage limits cap how much the fleet account is used. They count the fleet's acco
 3. Enter the limits you want. Leave a field empty for no limit.
 4. Click **Save**.
 
-![Billing tab of a fleet with its sub-tabs, Charge on Account and Invoice To](https://www.evtivity.com/screenshots/csms/fleet-billing-tab.png)
+![Edit Usage Limits dialog of a fleet with the session, energy and spending limits](https://www.evtivity.com/screenshots/csms/fleet-usage-limits.png)
 
 | Field | Values | What it limits |
 |---|---|---|

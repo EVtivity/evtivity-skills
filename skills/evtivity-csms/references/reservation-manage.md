@@ -15,10 +15,13 @@ At the end the reservation is cancelled, or it holds the new time, EVSE or stati
 
 1. Open the reservation detail page.
 2. Click **Cancel Reservation**.
-3. In the confirmation dialog, optionally tick **Charge cancellation fee** (operator opt-in, defaults to off) and add a free-text note describing why you are cancelling.
+3. In the confirmation dialog, optionally add a free-text note describing why you are cancelling.
+
+   When a cancellation fee and a cancellation window are set, the dialog also shows **Charge cancellation fee**. It is off by default. Tick it to charge the driver.
+
 4. Confirm the cancellation.
 
-![Details tab of a used reservation with its station, connector, times and driver](https://www.evtivity.com/screenshots/csms/reservation-detail.png)
+![Cancel Reservation dialog with the field for the reason](https://www.evtivity.com/screenshots/csms/reservation-cancel.png)
 
 The CSMS saves the cancellation first. For an active reservation it then sends an OCPP CancelReservation command to the station and waits for the answer. A scheduled reservation never reached the station, so its cancellation is database-only. Either way, the cancel writes the actor and reason metadata described below.
 
