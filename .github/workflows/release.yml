@@ -81,13 +81,16 @@ jobs:
               echo "Full diff: https://github.com/${GITHUB_REPOSITORY}/compare/$PREVIOUS...$TAG"
             fi
           } > notes.md
-      - name: Create the GitHub release
+      - name: Create or refresh the GitHub release
+        # The tag of the latest release moves when main gets a fix between releases.
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
           PRERELEASE: ${{ steps.tag.outputs.prerelease }}
         run: |
-          if [ "$PRERELEASE" = true ]; then
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file notes.md
+          elif [ "$PRERELEASE" = true ]; then
             gh release create "$TAG" --title "$TAG" --notes-file notes.md --prerelease --latest=false
           else
             gh release create "$TAG" --title "$TAG" --notes-file notes.md --latest
@@ -100,4 +103,8 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
           python3 scripts/build-discovery.py --tag "$TAG" --out dist --repo "$GITHUB_REPOSITORY"
-          gh release upload "$TAG" dist/index.json dist/*.tar.gz
+          # Archives of skills that no longer exist go, the others are replaced.
+          for asset in $(gh release view "$TAG" --json assets --jq '.assets[].name'); do
+            [ -e "dist/$asset" ] || gh release delete-asset "$TAG" "$asset" --yes
+          done
+          gh release upload "$TAG" dist/index.json dist/*.tar.gz --clobber
