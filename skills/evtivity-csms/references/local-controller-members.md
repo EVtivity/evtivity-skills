@@ -79,4 +79,4 @@ The CSMS refuses to let a station leave, with `409`, while:
 
 - [Local Power Sharing](https://www.evtivity.com/docs/csms/local-controller-power-sharing)
 - [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline)
-- [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates#install-the-ca-on-members)
+- [Set Up the Local Controller CA](https://www.evtivity.com/docs/csms/local-controller-ca#install-the-ca-on-members)

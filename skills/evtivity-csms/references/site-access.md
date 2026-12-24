@@ -6,6 +6,12 @@ Limit a user to chosen sites, and what that user then sees.
 
 Site access decides which sites a user can view and manage, along with everything at those sites.
 
+## Before You Start
+
+- You have the `users:write` permission.
+- The sites exist in the CSMS.
+- You have access to every site, or you give access to your own sites only.
+
 ## Access Modes
 
 | Mode | Behavior |
@@ -23,6 +29,8 @@ Site access uses a default-deny model. Users see nothing until granted access.
 1. On the user create or detail page, find the **Access** field.
 2. Choose **All sites** for unrestricted access, or **Sites** and add the sites the user may see: search for a site to add it, and remove a site with the remove button next to its name.
 3. Save.
+
+![Create User form that asks for at least one site](https://www.evtivity.com/screenshots/csms/users-create-site-required.png)
 
 The **Access** column of the Users list shows **All sites**, the number of sites, or the number of fleets of each user.
 
@@ -92,3 +100,8 @@ A site-restricted user also has these limits:
 - It cannot see, create, or manage fleet users.
 - It can assign only its own sites. The site picker lists only those sites.
 - It cannot leave a user without a site. A new or edited user needs at least one site, and the form shows **At least one site must be selected**.
+
+## Next Steps
+
+- [Users](https://www.evtivity.com/docs/csms/users) to create a user and set the role
+- [Fleet Users](https://www.evtivity.com/docs/csms/fleet-users) to limit a user to fleets

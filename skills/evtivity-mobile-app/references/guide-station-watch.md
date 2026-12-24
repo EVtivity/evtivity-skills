@@ -4,11 +4,14 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/station-watch. Do 
 
 Get notified when a busy station has a free connector.
 
-## Overview
-
 Station Watch tells you when a station frees up. When no connector is available, tap **Notify Me When Free** on its detail screen. The moment a connector becomes available, you get a notification through your usual channels (push, email, or SMS). It is one tap, and it clears itself once it fires.
 
-![Watching list](https://www.evtivity.com/screenshots/mobile/watching.png)
+![Watching screen with three stations and their available connectors](https://www.evtivity.com/screenshots/mobile/watching.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
+- No connector of the station is free. While one is free, the app does not show the button.
 
 ## Watch a Station
 
@@ -35,3 +38,9 @@ Tap the eye icon in the header, to the right of the favorites star. The icon sho
 - Starting a charge at a station you are watching clears that watch automatically.
 - On the detail of a unit (a separate charger box of a station), the watch covers that unit: you are notified only when a connector of that unit becomes free, and the notification names the station and the unit. If the operator deletes the unit, the watch is removed.
 - Watches are tied to your driver account and are separate from favorites.
+
+## Next Steps
+
+- [Favorites](https://www.evtivity.com/docs/mobile-app/guide/favorites): save the stations you use most.
+- [Reservations](https://www.evtivity.com/docs/mobile-app/guide/reservations): hold a connector for later.
+- [Account and Settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings): change your profile, security and notifications.

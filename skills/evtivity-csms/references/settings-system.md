@@ -11,10 +11,15 @@ See what the CSMS runs with, and set data retention, the list page size and the 
 The **System Information** button at the top of the Settings page opens a read-only dialog with the settings the CSMS processes run with. Type in **Search settings** to find a setting by name or value, or pick a section in **Section** to show one section. **All Sections** shows every section again.
 
 - **Runtime** - version, `NODE_ENV`, `LOG_LEVEL`, and `SEED_DEMO`.
-- **Network** - `BIND_IP`, the API host and port, the metrics port, the CSMS and portal URLs, `OCPP_STATION_TLS_URL` (the public `wss://` address stations use for security profiles 2 and 3), the cookie domain, and the CORS origin. `BIND_IP` is the address the Docker Compose ports bind to, such as `192.168.1.234`. The row appears on Docker Compose installs only and is hidden on Helm and AWS installs, which have no bind address.
+- **Network** - `BIND_IP`, the API host and port, the metrics port, the CSMS and portal URLs, `OCPP_STATION_TLS_URL`, the cookie domain, and the CORS origin. `OCPP_STATION_TLS_URL` is the public `wss://` address stations use for security profiles 2 and 3. `BIND_IP` is the address the Docker Compose ports bind to, such as `192.168.1.234`. The row appears on Docker Compose installs only and is hidden on Helm and AWS installs, which have no bind address.
 - **Rate Limits** - the API and sign-in rate limits.
-- **Security** - whether `TRUST_PROXY` lists the proxies in front of the API, the passkey relying party ID (`WEBAUTHN_RP_ID`), and whether the API counts its rate limits in Redis, shared by every API replica (**Shared Rate Limits**).
-- **OCPP Processes** - the station registration policy, then one group per OCPP process that reported in the last 90 seconds: its connected stations, its start time, and the settings it runs with (version, WebSocket compression, the TLS listener and port, whether a client certificate CA is set, the per-IP connection, message and pending sign-in limits, and whether trusted proxies are set). Each OCPP process reports its own values, so a Helm or AWS install with several OCPP processes lists each of them.
+- **Security** - whether `TRUST_PROXY` lists the proxies in front of the API, and the passkey relying party ID (`WEBAUTHN_RP_ID`). **Shared Rate Limits** says whether the API counts its rate limits in Redis, shared by every API replica.
+- **OCPP Processes** - the station registration policy, then one group per OCPP process that reported in the last 90 seconds. Each OCPP process reports its own values, so a Helm or AWS install with several OCPP processes lists each of them. A group shows its connected stations, its start time, and the settings it runs with:
+  - version and WebSocket compression
+  - the TLS listener and port
+  - whether a client certificate CA is set
+  - the per-IP connection, message and pending sign-in limits
+  - whether trusted proxies are set
 - **OCPI** - base URL, country code, party ID, and business name.
 - **Simulator** - `CSS_MODE`, the action interval, the station limit, and the number of simulator stations.
 - **Payments** - the selected payment provider and whether it is ready.
@@ -79,12 +84,12 @@ The **List Page Size** card sets how many rows each paged list shows per page, i
 
 Each value is a whole number from 5 to 100. Click **Save** to store the changed values. Every user and every driver gets the new size within a minute, without signing in again. When a window crosses a width boundary, the list keeps its first row on screen and shows the page that holds it.
 
-Example: with **Desktop** 25 and **Mobile** 10, a list of 60 sessions has 3 pages on a laptop 1440 pixels wide (60 / 25, rounded up) and 6 pages on a phone (60 / 10).
+Example: with **Desktop** 25 and **Mobile** 10, a list of 60 sessions has 3 pages on a laptop 1440 pixels wide (60 / 25, rounded up). On a phone it has 6 pages (60 / 10).
 
 Changing these settings needs `settings.system:write` and access to all sites.
 
 ### Update Check
 
-The **Update Check** card tells admins when a newer EVtivity CSMS release is out. While **Check for New Releases** is on (the default), the worker reads `https://evtivity.com/csms-version.txt` once a day and when it starts, at most once in 23 hours, and users with `users:write` see a notice on the dashboard when a newer stable release exists. The request comes from the server and sends only its IP address: the browsers of your staff never contact evtivity.com, and no details of your installation are sent. Turn the switch off to stop the request; the dashboard then shows no notice. Deployments can set it with the `system.updateCheckEnabled` deployment setting (Helm `appSettings.system.updateCheckEnabled`, AWS CDK `appSettings['system.updateCheckEnabled']`).
+The **Update Check** card tells admins when a newer EVtivity CSMS release is out. While **Check for New Releases** is on (the default), the worker reads `https://evtivity.com/csms-version.txt` once a day and when it starts, at most once in 23 hours. Users with `users:write` see a notice on the dashboard when a newer stable release exists. The request comes from the server and sends only its IP address: the browsers of your staff never contact evtivity.com, and no details of your installation are sent. Turn the switch off to stop the request; the dashboard then shows no notice. Deployments can set it with the `system.updateCheckEnabled` deployment setting (Helm `appSettings.system.updateCheckEnabled`, AWS CDK `appSettings['system.updateCheckEnabled']`).
 
 Changing this setting needs `settings.system:write` and access to all sites.

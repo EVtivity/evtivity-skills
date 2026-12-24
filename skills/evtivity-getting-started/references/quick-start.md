@@ -6,7 +6,7 @@ Run the latest stable EVtivity CSMS release on one machine with Docker Compose.
 
 This page starts the CSMS dashboard, the driver portal and the charging station simulator on your machine with Docker Compose.
 
-## Prerequisites
+## Before You Start
 
 - [Docker Desktop](https://docs.docker.com/get-docker/) 4.29 or later, or Docker Engine 26 or later with Docker Compose
 - Git and OpenSSL. macOS and most Linux distributions include both.
@@ -75,7 +75,7 @@ Open [http://localhost:7101](http://localhost:7101), the Portal URL the script p
 - **Email**: `driver@evtivity.local`
 - **Password**: `driver123`
 
-A new account needs a confirmation email, and with the default answers no mail server runs. Use the seeded driver, or set up the test mail server first. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose#mail-server).
+A new account needs a confirmation email, and with the default answers no mail server runs. Use the seeded driver, or set up the test mail server first. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose-mail).
 
 ## Services
 
@@ -139,7 +139,7 @@ docker compose --profile monitoring up -d
 docker compose --profile tools --profile ocpi --profile monitoring up -d
 ```
 
-Without `scripts/docker-build.sh`, `notify-sink` and the worker metrics in Grafana need extra settings in `.env`. See [Profiles](https://www.evtivity.com/docs/deployment/docker-compose#profiles).
+Without `scripts/docker-build.sh`, `notify-sink` and the worker metrics in Grafana need extra settings in `.env`. See [Profiles](https://www.evtivity.com/docs/deployment/docker-compose-profiles#profiles).
 
 | Service | URL | Profile |
 |---|---|---|
@@ -154,11 +154,11 @@ With the default answer, `scripts/docker-build.sh` binds the user-facing service
 
 The script saves the answer as `BIND_IP` in `.env`, so later `docker compose` commands, like the commands above, bind the same way. To change it, edit `BIND_IP` in `.env`: `0.0.0.0` allows access from other machines, `127.0.0.1` allows access from this machine only, and a LAN IP such as `192.168.1.20` binds to that address only. Then run `docker compose up -d` again. Change the default admin password before you allow access from other machines.
 
-Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. Redis always binds to `127.0.0.1`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
+Infrastructure and tool ports (PostgreSQL, pgAdmin, Mailpit, FTP, Prometheus, Grafana, Loki) bind to `127.0.0.1` unless you set `INFRA_BIND_IP` in `.env`. Redis always binds to `127.0.0.1`. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding).
 
 ## Port Conflicts
 
-The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229. The optional profiles use more ports: see [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose#port-binding). If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
+The stack uses the host ports 7100 to 7104, 8443, 5433, 6379 and 9229. The optional profiles use more ports: see [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding). If another program holds the OCPP TLS port, the script waits up to 30 seconds for it, then stops.
 
 - To move the dashboard, portal, API, OCPP or OCPI port, set `CSMS_PORT`, `PORTAL_PORT`, `API_PORT`, `OCPP_PORT` or `OCPI_PORT` in `.env`. When you move the dashboard or portal port, also set `CSMS_URL` and `PORTAL_URL` to the new ports.
 - To move PostgreSQL, Redis, OCPP TLS or the OCPP Node inspector, set `POSTGRES_PORT` (default 5433), `REDIS_PORT` (default 6379), `OCPP_TLS_PORT` (default 8443) or `OCPP_INSPECT_PORT` (default 9229) in `.env`. Programs on your machine then need the same port, for example in `DATABASE_URL` and `REDIS_URL`.

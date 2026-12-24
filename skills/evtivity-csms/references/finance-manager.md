@@ -4,7 +4,14 @@ Generated from https://www.evtivity.com/docs/csms/finance-manager. Do not edit.
 
 Give a user access to invoices, payments and finance reports.
 
+At the end the user can work with invoices and payments, and with nothing else in the CSMS.
+
 A Finance Manager is a CSMS user who works with invoices and payments, for example your accounting staff. It sees the finance pages and the records an invoice refers to, and nothing that controls charging. See [Finance](https://www.evtivity.com/docs/csms/finance) for what it does there.
+
+## Before You Start
+
+- You have the `users:write` permission.
+- You have access to all sites.
 
 ## Create a Finance Manager
 
@@ -14,6 +21,8 @@ Only a user with access to all sites can give a user the **Finance Manager** rol
 2. Choose the **Finance Manager** role. **Access** is set to **All sites** and cannot be changed. The form says "The Finance Manager role always has access to every site."
 3. Click **Create** or **Save**.
 4. Confirm it's you with a code of your second factor or a passkey, else your password.
+
+![Create User form with the name, role, permissions and access of the new user](https://www.evtivity.com/screenshots/csms/users-create.png)
 
 The new user gets the role's default permissions and the invitation email. You get a security notice by email that you created a privileged user. When you give the role to an existing user, that user and you each get a security notice by email.
 
@@ -26,7 +35,7 @@ The **Finance Manager** role starts with these permissions, and a Finance Manage
 | `invoices:read`, `invoices:write` | View every invoice and credit note, the finance cards on the Dashboard (without `dashboard:read`), generate, resend, and void invoices |
 | `creditNotes:read`, `creditNotes:write` | Issue credit notes |
 | `payments:read`, `payments:write` | View every payment, record, assign, refund, and reverse payments, and mark invoices paid |
-| `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/reports#finance-exports) |
+| `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/report-finance-exports) |
 | `sites:search`, `stations:search` | Search sites and stations in filters and pickers, with basic information only. No **Sites** or **Stations** page. |
 | `sessions:read` | View the sessions an invoice bills |
 | `drivers:read` | View the driver an invoice belongs to |
@@ -46,3 +55,9 @@ You can remove permissions on the user's **Permissions** tab. The tab offers onl
 - Generate station or session reports or NEVI Compliance reports. The **Reports** page offers only the finance exports.
 
 SSO never creates a Finance Manager: the **Finance Manager** role is not offered as the default role of users SSO creates, and the CSMS refuses it there.
+
+## Next Steps
+
+- [Finance](https://www.evtivity.com/docs/csms/finance)
+- [Invoices](https://www.evtivity.com/docs/csms/invoices)
+- [Payments](https://www.evtivity.com/docs/csms/payments)

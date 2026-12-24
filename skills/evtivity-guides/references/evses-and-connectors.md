@@ -4,8 +4,6 @@ Generated from https://www.evtivity.com/docs/basics/evses-and-connectors. Do not
 
 How OCPP 1.6, 2.0.1 and 2.1 describe EVSEs and connectors, how EVtivity stores them, and what operators and drivers see.
 
-## Overview
-
 A charging station has one or more outlets that can each charge a car. OCPP 2.0.1 and 2.1 describe a station in three levels: charging station, EVSE and connector. OCPP 1.6 has two levels: charge point and connector. This page explains both models, compares them, and shows how EVtivity stores and displays each.
 
 ## OCPP 2.0.1 and 2.1
@@ -24,7 +22,7 @@ Numbering is set in chapter 7 of the same part. EVSEs are numbered from 1 on eve
 
 OCPP 1.6 edition 2 has no EVSE level. It defines a **Connector** as "an independently operated and managed electrical outlet on a Charge Point", which usually corresponds to one physical connector but may have several socket types. Each connector charges on its own.
 
-Section 3.8 ("Connector numbering") sets the numbers: the first connector is 1, further connectors are numbered in sequence with no gaps, and connectorId 0 addresses the entire charge point (or, in reports from the charge point, its main controller).
+Section 3.8 ("Connector numbering") sets the numbers. The first connector is 1, and further connectors are numbered in sequence with no gaps. The connectorId 0 addresses the entire charge point (or, in reports from the charge point, its main controller).
 
 ## Comparison
 
@@ -100,8 +98,13 @@ Connections:
 
 ## What Operators and Drivers See
 
-- **EVSE & Connectors tab:** one card per EVSE, with its connectors inside. See [EVSE & Connectors](https://www.evtivity.com/docs/csms/stations#evse--connectors) and [OCPP 1.6 stations](https://www.evtivity.com/docs/csms/stations#ocpp-16-stations).
-- **Driver portal:** the station page shows one tile per EVSE with the connector types of that EVSE. The driver picks an EVSE, and the charge starts on that station and EVSE number. See [EVSE Grid](https://www.evtivity.com/docs/portal/charging#evse-grid).
+- **EVSE & Connectors tab:** one card per EVSE, with its connectors inside. See [EVSE & Connectors](https://www.evtivity.com/docs/csms/station-evses) and [OCPP 1.6 stations](https://www.evtivity.com/docs/csms/station-evses#ocpp-16-stations).
+- **Driver portal:** the station page shows one tile per EVSE with the connector types of that EVSE. The driver picks an EVSE, and the charge starts on that station and EVSE number. See [EVSE Grid](https://www.evtivity.com/docs/portal/station-page#evse-grid).
 - **2D site layout:** each station card shows the connector pictograms grouped by EVSE.
 - **3D site layout:** a charger with two or more EVSEs shows a number plate per EVSE, and a charger with a light per port shows each port in its own EVSE's state. A car stands at each EVSE with a connector plugged in. A charger model draws at most two EVSEs: one connector each for AC, up to two each for DC. See [Layout](https://www.evtivity.com/docs/csms/site-layout).
 - **Station units:** for a master and extender station, units group the EVSEs by physical charger, so each charger shows on its own in the portal, the app and the site layout. See [Units](https://www.evtivity.com/docs/csms/station-units).
+
+## Next Steps
+
+- [Charging Site Connection Setups](https://www.evtivity.com/docs/basics/charging-site-connection-setups) for the ways a site connects to the CSMS
+- [Charging Session Lifecycle](https://www.evtivity.com/docs/basics/station-lifecycle) for the states a connector moves through

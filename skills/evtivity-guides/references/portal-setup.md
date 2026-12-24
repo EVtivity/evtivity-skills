@@ -4,9 +4,9 @@ Generated from https://www.evtivity.com/docs/setup/portal-setup. Do not edit.
 
 What drivers see in the portal: charging, QR codes, guest checkout and their account.
 
-## Overview
-
 The EVtivity Portal is a mobile-friendly web application for EV drivers. Drivers use it to find stations, start charging sessions, manage payments, and view their charging history.
+
+![Portal home page with shortcut cards, the active session and recent sessions](https://www.evtivity.com/screenshots/portal/home.png)
 
 ## Navigation
 
@@ -101,3 +101,8 @@ Operators brand the portal from the CSMS Settings page:
 - **Logo** - Shown in the portal header and login page.
 
 The portal inherits the organization's branding automatically.
+
+## Next Steps
+
+- [Brand Your Network](https://www.evtivity.com/docs/setup/white-labeling) to put your logo, name and domain on the portal.
+- [How Drivers Start and Pay](https://www.evtivity.com/docs/basics/how-drivers-start-and-pay) for each way a driver starts and pays for a session.

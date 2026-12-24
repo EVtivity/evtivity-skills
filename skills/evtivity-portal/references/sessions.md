@@ -12,7 +12,7 @@ The Activity tab is the central hub for your charging history. It shows a monthl
 
 Open the Portal and tap the **Activity** tab in the bottom navigation.
 
-![Activity page](https://www.evtivity.com/screenshots/portal/activity.png)
+![Activity page with the monthly bar chart, the CO₂ card and the sessions](https://www.evtivity.com/screenshots/portal/activity.png)
 
 ### Monthly Dashboard
 
@@ -51,7 +51,7 @@ Tap a session to open the session detail page.
 
 Tap **View All** on the home page to open **Charging Sessions**, the list of all your sessions. A session billed to your fleet also shows the fleet and the billing state there. When your fleet invoices you, the line reads "Billed to you via" and the fleet name, then the state.
 
-![Session list](https://www.evtivity.com/screenshots/portal/sessions.png)
+![Charging Sessions page with the list of all sessions](https://www.evtivity.com/screenshots/portal/sessions.png)
 
 ## Monthly Statement
 
@@ -77,13 +77,13 @@ The session detail page shows:
 - **Start and end timestamps**
 - **Report Issue button** - Opens a new support case pre-filled with the session details (see [Support Cases](https://www.evtivity.com/docs/portal/support-cases)), shown while the operator has Support turned on
 - **Fleet Billing** - For a session billed to your fleet: the fleet and the state (Not invoiced yet, Invoiced to the fleet, or Paid by the fleet). The fleet invoice goes to the fleet, not to you.
-- **Fleet Billing** for a session your fleet invoices to you - "Billed to you via" and the fleet name, the state (Not invoiced yet, Invoiced to you, or Paid), and once the session is on an invoice, the **Invoice** row with a link to it. See [Invoices](https://www.evtivity.com/docs/portal/invoices).
+- **Fleet Billing** for a session your fleet invoices to you - "Billed to you via", the fleet name and the state (Not invoiced yet, Invoiced to you, or Paid). Once the session is on an invoice, the **Invoice** row links to it. See [Invoices](https://www.evtivity.com/docs/portal/invoices).
 
 ![Session detail with fleet billing](https://www.evtivity.com/screenshots/portal/session-detail-account-billing.png)
 
 ### Cost and Tax
 
-Session costs always include tax. When the tariff has tax, the cost row reads **Total cost (incl. tax)** (or **Estimated cost (incl. tax)** while charging) and the page also shows the tax, as your **Show prices** choice in [Account settings](https://www.evtivity.com/docs/portal/account) sets:
+Session costs always include tax. When the tariff has tax, the cost row reads **Total cost (incl. tax)** (or **Estimated cost (incl. tax)** while charging) and the page also shows the tax, as your **Show prices** choice in [Personal Info](https://www.evtivity.com/docs/portal/personal-info#show-prices) sets:
 
 | Show prices | Rows |
 |-------------|------|

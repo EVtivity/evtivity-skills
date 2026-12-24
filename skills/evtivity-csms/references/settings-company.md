@@ -25,19 +25,23 @@ Uploading a new image replaces the current one.
 **Colors:**
 
 - **Brand Color** - hex color picker that sets the portal's primary brand color. Default `#2563eb`.
-- **AC Station Plate Color** and **DC Station Plate Color** - hex colors of the front plate of AC and DC chargers in the 3D site layout and in the station pictures of the 2D layout. Empty uses the brand color.
+- **AC Station Plate Color** and **DC Station Plate Color** - hex colors of the front plate of AC and DC chargers. They show in the 3D site layout and in the station pictures of the 2D layout. Empty uses the brand color.
 
 ![Brand color and charger plate colors](https://www.evtivity.com/screenshots/csms/settings-company-theme.png)
 
 **Company Details:**
 
 - **Company Name** - used in emails, portal header, and receipts.
-- **Currency** - the one currency for all tariffs, card payments, and invoices. Changing it does not relabel past sessions, payments, or invoices. Supports 31 currencies (USD, EUR, GBP, CAD, AUD, CHF, CNY, INR, BRL, MXN, SEK, NOK, DKK, NZD, SGD, HKD, ZAR, ILS, AED, SAR, TWD, THB, PLN, CZK, HUF, TRY, COP, ARS, PHP, MYR, IDR).
+- **Currency** - the one currency for all tariffs, credit card payments, and invoices. Changing it does not relabel past sessions, payments, or invoices. It supports these currencies:
+  - Americas: USD, CAD, BRL, MXN, COP, ARS
+  - Europe: EUR, GBP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, TRY
+  - Asia and Pacific: AUD, NZD, CNY, INR, SGD, HKD, TWD, THB, PHP, MYR, IDR
+  - Middle East and Africa: ZAR, ILS, AED, SAR
 - **Prices in the driver portal** - **Including tax (gross)** or **Excluding tax (net)** (`company.priceDisplay`, default net). See Price display below.
 - **Tariff prices are entered** - **Excluding tax (net)** or **Including tax (gross)** (`company.taxBasis`, default net). See Tax calculation method below.
 - **Timezone** - the company timezone (`system.timezone`, default America/New_York). Dashboard days, invoices and reports use it, and new drivers start with it unless one is set when they are created. Existing drivers keep theirs.
-- **Week Start** - the first day of a week in report periods, **Monday** (the default) or **Sunday** (`company.weekStart`). It applies to the Previous Week and Week to Date periods of reports only. See [Reports](https://www.evtivity.com/docs/csms/reports#report-period).
-- **Driver Language** and **Driver Distance Unit** - the language (`system.driverLanguage`, default English) and distance unit (`system.distanceUnit`, miles or kilometers, default miles) a new driver starts with when none is set at creation, together with the system timezone (`system.timezone`). They apply to drivers created in the CSMS, through the API and by portal or app registration. Existing drivers keep their own.
+- **Week Start** - the first day of a week in report periods, **Monday** (the default) or **Sunday** (`company.weekStart`). It applies to the Previous Week and Week to Date periods of reports only. See [Reports](https://www.evtivity.com/docs/csms/report-periods#report-period).
+- **Driver Language** and **Driver Distance Unit** - the language (`system.driverLanguage`, default English) and distance unit (`system.distanceUnit`, miles or kilometers, default miles) of a new driver. A new driver starts with them, and with the system timezone (`system.timezone`), when none is set at creation. They apply to drivers created in the CSMS, through the API and by portal or app registration. Existing drivers keep their own.
 - **Contact Email** - general contact email for the company.
 - **Support Email** - displayed in support communications.
 - **Support Phone** - displayed in support communications and email footers.
@@ -54,11 +58,11 @@ Uploading a new image replaces the current one.
   Enter the base address of the portal (`https://portal.example.com`), not a page such as `/login`. The same address is the Universal Link (iOS) and App Link (Android) domain of your mobile app: a phone that scans a station QR code opens the app when it is installed and verified for this domain, else the web portal. That needs:
   - `https` on a public domain that Apple and Google can reach
   - the two files `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` on that domain, which the CSMS serves from the deployment settings `mobile.app.iosAppIds` and `mobile.app.androidAppLinks`
-  - the domain listed in each branded app build (see [Mobile App White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app))
+  - the domain listed in each branded app build (see [Open Portal Links in the App](https://www.evtivity.com/docs/mobile-app/portal-links))
 
   An `http` address on your local network always opens the browser. The app's own scanner still works there.
 
-  Driver links and station QR codes point to this address, so changing it to another host asks you to confirm with a code of your current second factor or a passkey, else your current password. Another host means another scheme, host name or port, and clearing the field counts too. A change of the path on the same host needs no confirmation. An API key cannot change the address to another host (`403 SESSION_REQUIRED`).
+  Driver links and station QR codes point to this address. Changing it to another host therefore asks you to confirm with a code of your current second factor or a passkey, else your current password. Another host means another scheme, host name or port, and clearing the field counts too. A change of the path on the same host needs no confirmation. An API key cannot change the address to another host (`403 SESSION_REQUIRED`).
 
 ## Tax Calculation Method
 
@@ -83,7 +87,7 @@ The setting applies to:
 - Charger prices, session details, and idle fee emails in the driver portal and the mobile app.
 - Guests, who have no choice of their own.
 - Drivers who have not chosen **Show prices** in their account. A driver's own choice overrides the setting. See [Account management](https://www.evtivity.com/docs/portal/account).
-- Station screens, which always follow this setting because the screen is public. See [Station display messages](https://www.evtivity.com/docs/basics/station-display-messages).
+- Station screens, which always follow this setting because the screen is public. See [Station Message Templates](https://www.evtivity.com/docs/csms/station-message-templates).
 
 Session costs always include tax, whatever the setting. Session details split the total into net amount and tax.
 
@@ -98,4 +102,4 @@ The **PDF branding** section sets the logo and the footer of every PDF the platf
 
 Changing these settings needs `settings.system:write` and access to all sites. **Preview Invoice** shows the unsaved logo and footer on a sample invoice. An invoice keeps the logo and footer it was issued with. An [invoice template](https://www.evtivity.com/docs/csms/settings-invoices#invoice-templates) can set its own footer text per language, which replaces the PDF footer on its invoices.
 
-![PDF branding](https://www.evtivity.com/screenshots/csms/settings-pdf-branding.png)
+![PDF branding section with logo and footer](https://www.evtivity.com/screenshots/csms/settings-pdf-branding.png)

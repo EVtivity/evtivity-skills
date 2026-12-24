@@ -6,6 +6,11 @@ Load the EVtivity mobile app on a physical Android phone, an iPhone, and the iOS
 
 A development build loads JavaScript from Metro on your computer. The device needs a path to Metro, and the app must be a development build, not Expo Go.
 
+## Before You Start
+
+- Metro runs on your computer. See [Mobile App Setup](https://www.evtivity.com/docs/mobile-app/setup).
+- For Android over USB, you have a USB cable. For Wi-Fi, the phone and the computer are on the same network.
+
 ## Android Over USB
 
 1. Enable Developer options and USB debugging on the phone, then connect it over USB and accept the authorization prompt.
@@ -56,3 +61,9 @@ A physical iPhone needs a development build signed with your Apple team and the 
 ## Standalone (No Computer)
 
 To run the app untethered, build a release variant. A release build bundles the JavaScript into the app, so it launches without Metro. See [Build](https://www.evtivity.com/docs/mobile-app/build).
+
+## Next Steps
+
+- [Build](https://www.evtivity.com/docs/mobile-app/build): make a build for testers or the stores.
+- [Push Notifications](https://www.evtivity.com/docs/mobile-app/push): set up the push credentials.
+- [Testing](https://www.evtivity.com/docs/mobile-app/testing): check a change before you build.

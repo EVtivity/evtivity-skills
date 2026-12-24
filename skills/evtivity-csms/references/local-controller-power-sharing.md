@@ -2,9 +2,9 @@ Generated from https://www.evtivity.com/docs/csms/local-controller-power-sharing
 
 # Local Power Sharing
 
-Hand a panel to a Local Controller so it shares one power budget among its member stations, also while the CSMS is unreachable.
+How a Local Controller shares one power budget among the stations of a panel, also while the CSMS is unreachable.
 
-This page shows you how to hand a panel of a site's load management tree to a Local Controller, and what changes for that panel.
+This page explains what changes when you hand a panel of a site's load management tree to a Local Controller.
 
 ## Overview
 
@@ -13,6 +13,10 @@ A **delegated panel** is a panel whose stations a Local Controller manages. The 
 Because the controller holds the budget, power sharing goes on while the CSMS is unreachable. The controller keeps the last budget the CSMS sent until a new one arrives.
 
 Each controller manages at most one panel. Inside it, the controller uses the site's strategy, **Equal Share** or **Priority Based**, with the same rules as the CSMS. See [How Load Management Works](https://www.evtivity.com/docs/csms/load-management-how-it-works).
+
+## In This Section
+
+- [Delegate a Panel](https://www.evtivity.com/docs/csms/local-controller-delegate-panel): Hand a panel of a site to a Local Controller, and take it back.
 
 ## Which Part the Controller Takes Over
 
@@ -85,36 +89,6 @@ Connections:
 - Local Controller -> Station 2 (limit)
 - Local Controller -> Station 3 (limit)
 
-## Before You Start
-
-- Load management is set up for the site, with the panel and its circuits. See [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup).
-- The site uses **Equal Share** or **Priority Based**. **Departure Aware** is not supported with a delegated panel.
-- Every station on the panel and the circuits below it is a member of the controller, and every member of the controller is on that panel. See [Local Controller Members](https://www.evtivity.com/docs/csms/local-controller-members).
-- No panel above or below it is delegated to another controller.
-- The controller runs a supported version. A controller marked **Unsupported Version** cannot take a panel.
-- You need `loadManagement:write` and `stations:write`.
-
-## Delegate a Panel
-
-1. Open the controller page and click the **Load Management** tab.
-2. Select the **Delegated Panel**.
-3. Click **Save**.
-
-The CSMS refuses the change with `409` when a requirement above is not met:
-
-| Code | Cause |
-|---|---|
-| `LOCAL_CONTROLLER_DELEGATION_INVALID` | The panel is at another site, a panel above or below it is delegated, or a station on it is not a member (or a member is not on it) |
-| `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | The site uses **Departure Aware** |
-| `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | The controller runs a version this CSMS does not support |
-| `LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` | The controller does not run the EVtivity extension: only the EVtivity Local Controller in EVtivity mode takes a panel |
-
-![The Load Management tab of a Local Controller with a delegated panel.](https://www.evtivity.com/screenshots/csms/local-controller-load-management.png)
-
-### What You'll See
-
-On the site's **Load Management** tab, the panel shows **Managed by local controller** with the controller's name. The CSMS adds **Local Load Balancing** to the controller's functions.
-
 ## How the Budget Works
 
 The CSMS counts the delegated panel as one station, the controller, with the panel's capacity as its maximum. The controller's sessions get the highest load priority of its members. The CSMS sends the budget as a station limit in amperes per phase at the panel voltage.
@@ -125,7 +99,7 @@ The CSMS stays on the safe side while it waits for the controller:
 
 - Until the controller reports a recent status for the current configuration that keeps its members within the budget, the CSMS counts the panel at its full capacity.
 - After the CSMS lowers the budget, it raises no limit at the site until the controller confirms the lower budget.
-- When the controller of a delegated panel no longer reports the EVtivity extension, its **Load Management** tab shows a warning, and the CSMS keeps counting the panel at its full capacity until a current zone status arrives.
+- When the controller of a delegated panel no longer reports the EVtivity extension, its **Load Management** tab shows a warning. The CSMS then keeps counting the panel at its full capacity until a current zone status arrives.
 
 ## What Changes for the Panel
 
@@ -137,17 +111,8 @@ The CSMS stays on the safe side while it waits for the controller:
 
 When a delegation starts or ends, the CSMS forgets the limits it stored for the members. Until the new manager's first limit is in force, each member counts at its full rating.
 
-## End a Delegation
-
-1. Open the controller page and click the **Load Management** tab.
-2. Select **No delegated panel**.
-3. Click **Save**.
-
-The CSMS manages the panel's stations directly again from its next cycle, and removes **Local Load Balancing** from the controller's functions.
-
 ## Next Steps
 
-- [How a Local Controller Works](https://www.evtivity.com/docs/csms/local-controller-how-it-works#the-rules-it-follows)
+- [Delegate a Panel](https://www.evtivity.com/docs/csms/local-controller-delegate-panel)
+- [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing)
 - [Local Controller Offline Operation](https://www.evtivity.com/docs/csms/local-controller-offline)
-- [Load Management Sharing](https://www.evtivity.com/docs/csms/load-management-sharing)
-- [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods)

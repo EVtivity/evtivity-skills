@@ -4,11 +4,14 @@ Generated from https://www.evtivity.com/docs/portal/vehicles. Do not edit.
 
 Add vehicles to your account for estimated miles driven, and charge by plugging in with Autocharge.
 
-## Overview
-
 Adding a vehicle to your account enables the Portal to estimate miles driven from energy consumed during charging sessions. Open the Vehicles page from **Account** > **Vehicles**, or tap the **Vehicles** card on the Home page. Vehicles is one of the default Home cards; drivers choose their cards under **Account** > **Home Screen**.
 
-![Vehicles page](https://www.evtivity.com/screenshots/portal/vehicles.png)
+![Vehicles page with a Tesla Model 3 and the form to add a vehicle](https://www.evtivity.com/screenshots/portal/vehicles.png)
+
+## Before You Start
+
+- You are signed in to the Portal. See [Sign In](https://www.evtivity.com/docs/portal/sign-in).
+- Know the make and model of your vehicle.
 
 ## Why Add a Vehicle
 
@@ -26,7 +29,7 @@ These estimates help you track how far your EV travels on the energy you consume
 2. Enter the make, model, and optional year.
 3. Optionally choose the color and the body type.
 4. Tap **Add Vehicle**.
-5. The system looks up the vehicle's efficiency from a built-in table of 24 common EVs, including Tesla Model 3, Chevy Bolt, Nissan Leaf, BMW i4, Ford Mustang Mach-E, Hyundai Ioniq 5, and others. A year-specific entry is preferred when one exists; otherwise the lookup falls back to the year-agnostic row for the make and model.
+5. The system looks up the vehicle's efficiency in a built-in list of 24 common EVs. It includes Tesla Model 3, Chevy Bolt, Nissan Leaf, BMW i4, Ford Mustang Mach-E, Hyundai Ioniq 5, and others. An entry for the year of your vehicle comes first. Without one, the entry for the make and model of any year applies.
 6. If no match is found, a default efficiency of 3.5 mi/kWh is used.
 
 ## Color and Body Type
@@ -51,9 +54,9 @@ If you have more than one vehicle on your account, the Portal uses the most-rece
 
 ## Autocharge
 
-Autocharge (charge by plugging in) starts charging on your account when you plug the vehicle in, without a card or the app. It is available where the operator turned it on.
+Autocharge (charge by plugging in) starts charging on your account when you plug the vehicle in, without an RFID card or the app. It is available where the operator turned it on.
 
-1. Charge once with your card or the app at a charger that reads the vehicle id. The session detail then shows the **Vehicle ID** card with the id and "Captured from the charger".
+1. Charge once with your RFID card or the app at a charger that reads the vehicle id. The session detail then shows the **Vehicle ID** card with the id and "Captured from the charger".
 2. Tap **Use This Vehicle for Plug-In Charging**, choose one of your vehicles or a new one, and keep **Autocharge** on.
 3. The next time you plug in, charging starts on its own. You get a notice each time, with a link to the Vehicles page.
 
@@ -62,3 +65,9 @@ The Vehicles page shows each vehicle's VIN and EVCCID, where a charger last read
 ## Deleting a Vehicle
 
 To remove a vehicle, open the Vehicles page, tap the delete button next to the vehicle, and confirm. If you delete your only vehicle, the Portal reverts to the default 3.5 mi/kWh for distance estimates.
+
+## Next Steps
+
+- [Activity](https://www.evtivity.com/docs/portal/activity): see your charging month by month.
+- [RFID Cards](https://www.evtivity.com/docs/portal/rfid-cards): tap an RFID card to charge.
+- [Start a Charging Session](https://www.evtivity.com/docs/portal/charging): start a charging session.

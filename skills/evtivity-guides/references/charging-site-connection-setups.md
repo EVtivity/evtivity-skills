@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/basics/charging-site-connection-set
 
 The five ways a charging site connects to EVtivity over OCPP, what the CSMS sees in each, and when station units apply.
 
-## Overview
+This page shows the five ways a charging site connects to EVtivity, and what the CSMS sees in each.
 
 OCPP 2.1 Part 1, chapter 8, describes the topologies OCPP supports. OCPP was originally used for a setup where each charging station communicates directly with the CSMS, and OCPP has no knowledge of the topology of the charging station network. How a station reaches the internet (its own LTE modem, site Wi-Fi or Ethernet) is separate from the OCPP topology.
 
@@ -15,7 +15,7 @@ EVtivity accepts OCPP 1.6, 2.0.1 and 2.1 stations in every setup below. What cha
 | 1. A station with its own internet connection | 8.1 | Each station | Each station |
 | 2. Several stations sharing one internet gateway or router | 8.1 | Each station, over the shared link | Each station |
 | 3. A Local Proxy | 8.2 | The proxy, on behalf of each station | Each station. The proxy is invisible |
-| 4. A Local Controller with OCPP chargers | 8.3 | The controller, for each station and for itself | Each station, plus the controller as a station without EVSEs |
+| 4. A Local Controller with OCPP chargers | 8.3 | The controller, for each station and for itself | Each station. The controller is listed separately on the **Local Controllers** page |
 | 5. A Local Controller with non-OCPP chargers (master and extender) | 8.4 | Only the master | One station with many EVSEs, or several stations |
 
 ## 1. A Station with Its Own Internet Connection
@@ -52,7 +52,7 @@ Connections:
 
 ## 3. A Local Proxy
 
-An on-site gateway relays the stations' OCPP messages to the CSMS and makes no decisions (section 8.2). The specification's example is a group of stations in an underground parking garage with little or no mobile network access, linked over a LAN to a central data communications unit that connects to the mobile network and acts as a proxy. For the CSMS the proxy is the charging station, so each station appears in EVtivity as one station.
+An on-site gateway relays the stations' OCPP messages to the CSMS and makes no decisions (section 8.2). The specification's example is a group of stations in an underground parking garage with little or no mobile network access. They are linked over a LAN to a central data communications unit. That unit connects to the mobile network and acts as a proxy. For the CSMS the proxy is the charging station, so each station appears in EVtivity as one station.
 
 **The CSMS Sees 3 Stations**
 
@@ -73,7 +73,7 @@ Connections:
 
 A Local Controller relays OCPP messages and can also act on its own, for example to impose charge limits on its stations (section 8.3). The controller has its own station identity without EVSEs or connectors, and it opens a connection to the CSMS for each station behind it. Each charger appears in EVtivity as one station. In EVtivity, you register the controller on the **Local Controllers** page. It is not counted as a station. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers). The EVtivity Local Controller can also run in Universal mode with any OCPP CSMS. It then has no connection of its own, and the CSMS sees only the stations. See [Universal Mode](https://www.evtivity.com/docs/csms/local-controller-universal-mode).
 
-**The CSMS Sees 3 Stations, plus the Controller as a Station without EVSEs**
+**The CSMS Sees 3 Stations and 1 Local Controller**
 
 - CSMS
 - Local Controller: relays OCPP and sends its own limits
@@ -114,10 +114,17 @@ Connections:
 
 ## Station Units
 
-Station units apply only to setup 5 in its one-station form. A unit groups the EVSEs of one station by physical charger, so drivers see each charger with its own name in the portal and the app, the site layout draws each charger, and roaming partners receive the unit name as the EVSE `physical_reference`. Sessions, OCPP commands and billing stay with the station. In every other setup each charger is already its own station, so units are not needed.
+Station units apply only to setup 5 in its one-station form. A unit groups the EVSEs of one station by physical charger:
+
+- Drivers see each charger with its own name in the portal and the app.
+- The site layout draws each charger.
+- Roaming partners receive the unit name as the EVSE `physical_reference`.
+
+Sessions, OCPP commands and billing stay with the station. In every other setup each charger is already its own station, so units are not needed.
 
 A unit is a grouping in the CSMS only. It is not an OCPP or OCPI object: the OCPP model stays station, EVSE and connector.
 
-To set up units, see [Units](https://www.evtivity.com/docs/csms/station-units) on the Stations page.
+## Next Steps
 
-For how OCPP numbers EVSEs and connectors in each version, see [EVSEs and Connectors](https://www.evtivity.com/docs/basics/evses-and-connectors).
+- [Units](https://www.evtivity.com/docs/csms/station-units) to set up station units on the Stations page
+- [EVSEs and Connectors](https://www.evtivity.com/docs/basics/evses-and-connectors) for how OCPP numbers EVSEs and connectors in each version

@@ -4,8 +4,6 @@ Generated from https://www.evtivity.com/docs/integrations/payment-terminals. Do 
 
 Card readers at a charger that the CSMS drives through the terminal provider cloud. Providers, settings, pairing, how a driver pays, receipts, refunds, offline alerts and permissions.
 
-## Overview
-
 A payment terminal is a card reader mounted at or near a charger. The driver pays a charging session by card at the reader, without an account or an app. The CSMS drives the terminal through the cloud of its terminal provider: it asks for a hold, starts charging when the card is authorized, and captures the final cost when the session ends. The charger needs no firmware change. In OCPP terms it sees an ad hoc payment through a stand-alone payment terminal.
 
 Each operator uses its own merchant account with the terminal provider. EVtivity never holds the funds. The CSMS stores no card numbers: of each card it keeps only the last 4 digits, the first 6 digits (BIN) and the brand.
@@ -13,6 +11,12 @@ Each operator uses its own merchant account with the terminal provider. EVtivity
 ![Payment Terminals list](https://www.evtivity.com/screenshots/csms/payment-terminals-list.png)
 
 **Export CSV** on the list exports the terminals with the search and the filters on screen: label, provider, device ID, model, serial number, mode, status, device status, site, station, connector and the time the terminal was last seen. The file holds no credentials and no card data. The API is `GET /v1/payment-terminals/export`.
+
+## Before You Start
+
+- You need the permissions in [Permissions](#permissions).
+- The station is in the CSMS.
+- For ID TECH, you have a merchant account at the gateway.
 
 ## Providers
 
@@ -96,7 +100,7 @@ Charging never runs without a hold: when a hold is released during a session, th
 
 After the capture, the driver gets a receipt link. It shows as a QR code on the terminal screen or on the station display, and goes by email when the driver gave an email address. The link opens the session receipt in the driver portal. It always uses the `PORTAL_URL` of the deployment, never the **Driver Portal URL** of Settings > Company Info. There is no paper receipt.
 
-The texts on the station display (card prompt, payment result, receipt link) come from station message templates in the six display languages. See [Messages](https://www.evtivity.com/docs/csms/settings-integrations#messages).
+The texts on the station display (card prompt, payment result, receipt link) come from station message templates in the six display languages. See [Messages](https://www.evtivity.com/docs/csms/settings-station-messages).
 
 ### Refunds
 
@@ -121,3 +125,8 @@ The CSMS reads the status of every active cloud terminal every 5 minutes. When a
 | Payment terminal settings | `settings.payment:read` or `settings.payment:write` |
 
 Operators get read and write by default, viewers read. A site-restricted user sees only the terminals and payments of their sites.
+
+## Next Steps
+
+- [Sessions](https://www.evtivity.com/docs/csms/sessions) to refund a terminal payment
+- [Payment Settings](https://www.evtivity.com/docs/csms/settings-payments) to set the hold of a site

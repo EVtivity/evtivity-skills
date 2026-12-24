@@ -10,7 +10,7 @@ Three different things are called phases. This page keeps them apart:
 - **Charging phases**: what the car's onboard charger uses in one AC session, one or three. The CSMS learns them for each session from the station's meter values (the current on each phase, or the number of phases it reports). You never enter them on a circuit.
 - **Phase rotation**: which panel phase each EVSE's L1, L2 and L3 is wired to.
 
-Charging phases exist for AC charging only. A DC charger converts the power in the station and draws it evenly on all its circuit phases, so a DC session counts a third on each phase of a three-phase circuit.
+Charging phases exist for AC charging only. A DC charger converts the power in the station and draws it evenly on all its circuit phases. So a DC session counts a third on each phase of a three-phase circuit.
 
 ## How a Car Draws Its Limit
 
@@ -31,7 +31,7 @@ Load management learns a session's charging phases from the station only:
 
 The driver's vehicle profile is not used. Until the station reports the phases, load management counts the session on every circuit phase for a limit in amps. For a limit in watts it counts the session as single-phase, in full on any one phase, because the whole limit could land on one phase. A station that never reports phases keeps its sessions counted this way.
 
-Without the phase rotation it knows how many phases a car uses but not which panel phases, so for the 6 A minimums it counts cars of unknown wiring as sharing the same phases. This keeps each limit high enough that every session reaches its 6 A.
+Without the phase rotation it knows how many phases a car uses but not which panel phases. So for the 6 A minimums it counts cars of unknown wiring as sharing the same phases. This keeps each limit high enough that every session reaches its 6 A.
 
 Charging phases matter on AC only. On DC the station's rectifier draws evenly from its own supply, so the car's phases do not change the load. A DC station on a single-phase supply puts all its load on that phase.
 
@@ -41,6 +41,12 @@ A circuit's **Phase Rotation** tells load management how its stations are wired 
 
 ## Phase Selection
 
-An OCPP 2.x station limited per EVSE that reports phase switching for an EVSE (`ACPhaseSwitchingSupported`), on a three-phase circuit with a known phase rotation, is told the phase for each single-phase car (`phaseToUse` in the EVSE limit). Load management picks the panel phase with the most free capacity. It moves a car only when another phase has at least 1.5 kW or 10 percent more free capacity, whichever is larger, and counts the car on both phases until the station reports it moved. The EVSE row shows the chosen phase.
+Load management can tell a station which phase to use for each single-phase car (`phaseToUse` in the EVSE limit). The station must be an OCPP 2.x station limited per EVSE that reports phase switching for an EVSE (`ACPhaseSwitchingSupported`). It must be on a three-phase circuit with a known phase rotation. Load management picks the panel phase with the most free capacity. It moves a car only when another phase has at least 1.5 kW or 10 percent more free capacity, whichever is larger. It counts the car on both phases until the station reports it moved. The EVSE row shows the chosen phase.
 
 The **AC Phases** of a vehicle (CSMS vehicle page, operators only) record which charger the vehicle has. Load management uses what the station measures.
+
+## Next Steps
+
+- [Electrical Hierarchy](https://www.evtivity.com/docs/csms/load-management-electrical): How transformers, panels and circuits limit the power of a site.
+- [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-sharing): How load management splits the power between the charging cars, and the floor no charging car goes below.
+- [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods): Which OCPP charging profile carries the load management limit of a station, and what each method supports.

@@ -6,7 +6,7 @@ Every requirement of the Open Charge Alliance document Local Controllers in OCPP
 
 ## Overview
 
-This table lists every numbered requirement and every variable of the Open Charge Alliance (OCA) application note **Local Controllers in OCPP 2.x**, version 1.0, and the test cases that cover it. The note has more than one kind of item. Some bind the controller, and some are duties of the charging station or the CSMS. **Type** gives the wording of the note, such as SHALL or MAY.
+This table lists every numbered requirement and every variable of the Open Charge Alliance (OCA) application note **Local Controllers in OCPP 2.x**, version 1.0. It also names the test cases that cover each one. The note has more than one kind of item. Some bind the controller, and some are duties of the charging station or the CSMS. **Type** gives the wording of the note, such as SHALL or MAY.
 
 Click a test case to read its steps. See [Local Controller Conformance](https://www.evtivity.com/docs/conformance/local-controller-overview) for how the tests run.
 

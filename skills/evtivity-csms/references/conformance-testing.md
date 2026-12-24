@@ -4,8 +4,6 @@ Generated from https://www.evtivity.com/docs/csms/conformance-testing. Do not ed
 
 Run OCPP conformance tests against your CSMS to validate protocol compliance.
 
-## Overview
-
 EVtivity includes a built-in OCPP conformance test runner based on the Open Charge Alliance OCTT (OCPP Compliance Testing Tool) specifications. The runner validates that the CSMS correctly handles OCPP protocol messages for versions 1.6, 2.0.1 and 2.1. It also tests the Charging Station Simulator against the OCTT charging station test cases for the same versions.
 
 Tests run from the CSMS dashboard or the command line. Results are stored in the database and displayed with per-module pass/fail/skip/error counts.
@@ -14,48 +12,17 @@ Tests run from the CSMS dashboard or the command line. Results are stored in the
 >
 > Run conformance tests in a test environment, not production: a run creates temporary stations, a test driver and tokens, and changes PnC and payment settings while it runs.
 
-![Conformance Testing](https://www.evtivity.com/screenshots/csms/conformance.png)
+![Conformance tab with the run button and the results of earlier runs](https://www.evtivity.com/screenshots/csms/conformance.png)
 
-## How It Works
+## In This Section
 
-In a CSMS run, the test runner acts as a simulated charging station. It connects to the CSMS via WebSocket, sends OCPP messages, and validates the responses against the OCTT specification. In a Charging Station Simulator run, the runner acts as the CSMS. It starts a test OCPP server for each test case, connects a simulator station to it, and checks the station's messages.
+- [Conformance Test Modules](https://www.evtivity.com/docs/csms/conformance-modules): The OCPP functional modules of the conformance tests and the messages each one covers.
 
-1. The operator triggers a test run from the Settings page (Conformance tab) or via CLI.
-2. A background worker picks up the job and runs the tests.
-3. Each test connects as a provisioned station, executes its scenario, and records the result.
-4. Results stream back to the UI via server-sent events in real time.
+## Before You Start
 
-## Test Coverage
-
-The conformance section lists every OCTT test case EVtivity runs, by OCPP version and module, with its current status. See [OCPP Conformance Testing](https://www.evtivity.com/docs/conformance/overview).
-
-### Test Modules
-
-OCPP 2.0.1 and 2.1 tests are organized by OCPP functional module:
-
-| Module | Coverage |
-|---|---|
-| A - Security | SecurityEventNotification, SignCertificate, CertificateSigned |
-| B - Provisioning | BootNotification, GetVariables, SetVariables, GetBaseReport, Reset |
-| C - Authorization | Authorize, ClearCache |
-| D - Local Authorization List | SendLocalList, GetLocalListVersion |
-| E - Transactions | TransactionEvent, GetTransactionStatus |
-| F - Remote Control | RequestStartTransaction, RequestStopTransaction, UnlockConnector, TriggerMessage |
-| G - Availability | ChangeAvailability, StatusNotification, Heartbeat |
-| H - Reservation | ReserveNow, CancelReservation |
-| I - Tariff and Cost | CostUpdated, SetDefaultTariff |
-| J - Meter Values | MeterValues |
-| K - Smart Charging | SetChargingProfile, GetCompositeSchedule, ClearChargingProfile |
-| L - Firmware Management | UpdateFirmware, FirmwareStatusNotification |
-| M - Certificate Management | InstallCertificate, GetInstalledCertificateIds, DeleteCertificate |
-| N - Diagnostics | GetLog, LogStatusNotification, SetVariableMonitoring |
-| O - Display Message | SetDisplayMessage, GetDisplayMessages |
-| P - Data Transfer | DataTransfer |
-| Q - Bidirectional Power Transfer | NotifyAllowedEnergyTransfer |
-| R - DER Control | SetDERControl, GetDERControl |
-| S - Battery Swapping | BatterySwap |
-
-OCPP 1.6 tests have their own modules, such as cold boot, core, firmware, reservation and security.
+- You have the `conformance:write` permission and access to all sites. With `conformance:read` you can look at the results.
+- You use a test environment, not production.
+- No other run is active.
 
 ## Running Tests
 
@@ -80,7 +47,7 @@ The results page shows:
 
 ### From the Command Line
 
-The command-line runner tests both the CSMS and the Charging Station Simulator, with options for TLS and OCSP tests. See [Run CSMS tests from the command line](https://www.evtivity.com/docs/conformance/overview#run-csms-tests-from-the-command-line).
+The command-line runner tests both the CSMS and the Charging Station Simulator, with options for TLS and OCSP tests. See [Run CSMS tests from the command line](https://www.evtivity.com/docs/conformance/run-tests#run-csms-tests-from-the-command-line).
 
 ## Test Results
 
@@ -99,11 +66,24 @@ Test statuses:
 | Error | Test could not complete due to a connection or runtime error |
 | Not Applicable | The test does not apply, was not run, and does not count in the pass rate |
 
-## Quick Failures vs. Timeouts
+## Quick Failures Versus Timeouts
 
 - **Quick failure** (under 1 second): Usually a validation issue. The CSMS returned a wrong field value or status.
 - **10-second error**: The test waited for a message that never arrived. The CSMS did not send the message, sent it in another order, or the test read it too early.
 - **30+ second error**: Timeout on a feature that requires timer behavior, power cycle simulation, or offline queue processing.
+
+## How It Works
+
+In a CSMS run, the test runner acts as a simulated charging station. It connects to the CSMS via WebSocket, sends OCPP messages, and validates the responses against the OCTT specification. In a Charging Station Simulator run, the runner acts as the CSMS. It starts a test OCPP server for each test case, connects a simulator station to it, and checks the station's messages.
+
+1. The operator triggers a test run from the Settings page (Conformance tab) or via CLI.
+2. A background worker picks up the job and runs the tests.
+3. Each test connects as a provisioned station, executes its scenario, and records the result.
+4. Results stream back to the UI via server-sent events in real time.
+
+## Test Coverage
+
+The conformance section lists every OCTT test case EVtivity runs, by OCPP version and module, with its current status. See [OCPP Conformance Testing](https://www.evtivity.com/docs/conformance/overview).
 
 ## Testing Workflow
 
@@ -114,3 +94,9 @@ A recommended workflow after a change to the CSMS:
 3. **Send individual commands** from the OCPP Commands tab to test specific behaviors.
 4. **Check configurations** to verify the station accepted configuration changes.
 5. **Run the tests again** after fixing issues to confirm the fix.
+
+## Next Steps
+
+- [Conformance Test Modules](https://www.evtivity.com/docs/csms/conformance-modules) to see which messages a failed module covers
+- [OCPP Conformance Testing](https://www.evtivity.com/docs/conformance/overview) for every test case and its status
+- [Run the Conformance Tests](https://www.evtivity.com/docs/conformance/run-tests) to run the tests from the command line

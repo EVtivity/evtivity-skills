@@ -6,6 +6,11 @@ Accept or acknowledge the legal documents of your charging provider after sign-i
 
 On this page you answer the legal documents of your charging provider and find them again later.
 
+## Before You Start
+
+- You have a driver account, or you are creating one. See [Create an Account](https://www.evtivity.com/docs/portal/registration#create-an-account).
+- Your charging provider published at least one legal document.
+
 ## Overview
 
 Your charging provider publishes legal documents: the **Terms of Service**, the **Privacy Policy**, and any other documents the provider adds, for example charging rules. For each one, the provider decides whether you must accept it, acknowledge that you have read it, or only see it. The portal lists the documents in the provider's order. When the provider publishes a new version that needs your answer, the portal asks you again.
@@ -74,6 +79,6 @@ The **Terms of Service** and **Privacy Policy** links on the sign-in page show t
 
 ## Next Steps
 
-- [Your Data and Account](https://www.evtivity.com/docs/portal/your-data)
-- [Registration and Authentication](https://www.evtivity.com/docs/portal/registration)
-- [Account Settings](https://www.evtivity.com/docs/portal/account)
+- [Your Data and Account](https://www.evtivity.com/docs/portal/your-data): download your data or delete your account.
+- [Registration and Authentication](https://www.evtivity.com/docs/portal/registration): create your driver account.
+- [Account Settings](https://www.evtivity.com/docs/portal/account): find every setting of your account.

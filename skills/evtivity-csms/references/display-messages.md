@@ -4,19 +4,30 @@ Generated from https://www.evtivity.com/docs/csms/display-messages. Do not edit.
 
 Push pricing info and custom text to station screens via OCPP 2.x.
 
-## Overview
-
 Display messages push pricing information and custom text to station screens using the OCPP 2.x `SetDisplayMessage` command. Manage messages per station from the Station Detail page.
-
-![Display messages tab](https://www.evtivity.com/screenshots/csms/station-messages-tab.png)
 
 > **Note:**
 >
-> Display messages require OCPP 2.x. Stations running OCPP 1.6 do not support this feature.
+> You can send your own messages to OCPP 2.x stations only. The **Messages** tab does not show for OCPP 1.6 stations, and the API answers `400 NOT_SUPPORTED`. An OCPP 1.6 station can still show some automatic messages. See [Automated Pricing Messages](#automated-pricing-messages).
+
+## Before You Start
+
+- You have the `stations:write` permission.
+- The station runs OCPP 2.x and has a display.
+- The station is online.
+
+## Send a Message
+
+1. Open the station and select the **Messages** tab.
+2. Click **Send Message**.
+3. Enter the content, and pick the priority, the format and the display state. The other fields are optional.
+4. Send the message. Its status changes from pending to accepted when the station confirms it.
+
+![Messages tab of a station with the message list and its actions](https://www.evtivity.com/screenshots/csms/station-messages-tab.png)
 
 ## Managing Messages
 
-Open the station and select the **Messages** tab. Operators can perform three actions:
+The **Messages** tab has these actions:
 
 | Action | Description |
 |--------|-------------|
@@ -58,6 +69,17 @@ Each display message has a status that tracks its lifecycle:
 
 ## Automated Pricing Messages
 
-The CSMS can push pricing and status messages to all connected OCPP 2.x stations automatically (OCPP 2.0.1 stations show the Suspended and Discharging screens in the Charging state, and OCPP 1.6 stations get the Idle screen as a vendor `DataTransfer`). Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station display messages](https://www.evtivity.com/docs/basics/station-display-messages).
+The CSMS can push pricing and status messages to all connected stations automatically. Turn on **Enable Station Messages** (`stationMessage.enabled`) under Settings > Integrations & Features > Messages. Prices follow the company price display and the display language. See [Station Message Templates](https://www.evtivity.com/docs/csms/station-message-templates).
 
-When enabled, stations display current pricing information without manual operator intervention.
+What a station gets depends on its OCPP version:
+
+| OCPP version | Automatic messages |
+|---|---|
+| 2.1 | Every screen, with `SetDisplayMessage` |
+| 2.0.1 | Every screen, with `SetDisplayMessage`. The Suspended and Discharging screens show in the Charging state |
+| 1.6 | The Idle screen, and the short texts for a payment terminal and a refused start. They go out as a vendor `DataTransfer` with the vendor ID `com.evtivity`, so the station firmware must support it |
+
+## Next Steps
+
+- [Station Message Templates](https://www.evtivity.com/docs/csms/station-message-templates) to change the automatic texts
+- [Maintenance Mode](https://www.evtivity.com/docs/csms/maintenance) to show a message during a maintenance window

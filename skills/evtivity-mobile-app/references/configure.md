@@ -38,15 +38,15 @@ A brand looks like this:
 - `ACTIVE_BRAND` - which brand to build.
 - `EXPO_PUBLIC_APPATTEST_ENV` - `development` or `production` for Apple App Attest.
 
-## What App.config.ts Assembles
+## What the Expo Config Assembles
 
 - App name, scheme, icons, and splash from the brand.
 - iOS `bundleIdentifier` and Android `package` from the brand.
 - iOS App Transport Security: when the API URL is a plain HTTP remote, it adds an exception for that host so the app can reach a non-HTTPS backend.
 - Android cleartext: the `withAndroidCleartext` plugin sets `usesCleartextTraffic` when the API host is a non-local HTTP remote, mirroring the iOS exception. Without it, release builds block an HTTP backend and every request fails with "Network request failed".
 - `extra.eas.projectId` from the brand, required for push tokens.
-- Portal links: with `linkDomains` set, `applinks:<host>` in the iOS associated domains and a verified (`autoVerify`) Android intent filter for `/qr/` and `/charge/` on each host, so a camera scan of a station QR code opens the app. See [White-labeling](https://www.evtivity.com/docs/mobile-app/white-labeling#portal-links-open-the-app). A build without `linkDomains` keeps every portal link in the browser. A host must be a bare host name (no `https://`, port or path): any other value fails the build.
-- Config plugins: `expo-router`, `expo-secure-store`, `expo-local-authentication`, `expo-notifications`, `expo-camera`, Stripe, Adyen (`@adyen/react-native`, which patches the iOS app delegate and the Android main activity for the 3D Secure return), the App Attest plugin, the Android security plugin, and the cleartext plugin (only for a plain HTTP remote). The Adyen module needs a native build: it does not run in Expo Go.
+- Portal links: `linkDomains` adds `applinks:<host>` to the iOS associated domains for each host. It also adds a verified (`autoVerify`) Android intent filter for `/qr/` and `/charge/` on each host. A camera scan of a station QR code then opens the app. See [Open Portal Links in the App](https://www.evtivity.com/docs/mobile-app/portal-links). A build without `linkDomains` keeps every portal link in the browser. A host must be a bare host name (no `https://`, port or path): any other value fails the build.
+- Config plugins: `expo-router`, `expo-secure-store`, `expo-local-authentication`, `expo-notifications`, `expo-camera`, Stripe, and Adyen. The Adyen plugin (`@adyen/react-native`) patches the iOS app delegate and the Android main activity for the 3D Secure return. The Adyen module needs a native build: it does not run in Expo Go. The list also holds the App Attest plugin, the Android security plugin, and the cleartext plugin (only for a plain HTTP remote).
 
 > **Warning:**
 >

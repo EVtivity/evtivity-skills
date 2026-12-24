@@ -10,7 +10,7 @@ The Settings page contains all system-wide configuration organized into tabs. Ea
 
 No settings tab and no settings API read returns a stored secret, such as an API key, password, token or certificate. This holds for every user, whatever their permissions. Most secret fields that hold a value stay empty and show **Configured**. Leave it empty to keep the stored value, or type a new value to replace it when you save. Where a secret can be cleared, **Remove stored value** removes it when you save. The API returns each secret as `null` with a flag that says whether it is stored, for example `smtp.passwordConfigured` or `secretKeyConfigured`.
 
-![Settings page](https://www.evtivity.com/screenshots/csms/settings.png)
+![Settings page with its tabs](https://www.evtivity.com/screenshots/csms/settings.png)
 
 ## Settings by Tab
 
@@ -21,9 +21,13 @@ No settings tab and no settings API read returns a stored secret, such as an API
 | **Payment** | Set up the payment provider, holds, prepaid RFID cards, dynamic QR codes and site payouts. | [Payment Settings](https://www.evtivity.com/docs/csms/settings-payments) |
 | **Payment** | Set the invoice options, the seller details and the bank details that invoices print. | [Invoice Settings](https://www.evtivity.com/docs/csms/settings-invoices) |
 | **Integrations & Features** | Set up OCPP, stations, reservations, RFID cards, fleets, guest charging, station messages and outside services. | [Integration and Feature Settings](https://www.evtivity.com/docs/csms/settings-integrations) |
+| **Integrations & Features** | Set the PKI provider, the certificate renewal and the OCSP hosts of Plug & Charge. | [Plug & Charge Settings](https://www.evtivity.com/docs/csms/settings-plug-and-charge) |
+| **Integrations & Features** | Set the messages on the station screens, their language, their templates and the maintenance message. | [Station Message Settings](https://www.evtivity.com/docs/csms/settings-station-messages) |
 | **Integrations & Features** | Connect Amazon S3, Cloudflare R2, Wasabi or MinIO for images, documents and reports. | [Storage Settings](https://www.evtivity.com/docs/csms/settings-storage) |
-| **Security**, **API Keys** | Set up reCAPTCHA, MFA, single sign-on, password rules, sessions and API keys. | [Security and API Key Settings](https://www.evtivity.com/docs/csms/settings-security) |
+| **Security** | Set up reCAPTCHA, MFA, single sign-on, password rules, and sessions. | [Security Settings](https://www.evtivity.com/docs/csms/settings-security) |
+| **API Keys** | Create, limit and revoke the API keys for programmatic access to the REST API. | [API Key Settings](https://www.evtivity.com/docs/csms/settings-api-keys) |
 | **AI** | Choose the AI providers and set up the assistant, support, automatic insights, MCP, budgets and alerts. | [AI Settings](https://www.evtivity.com/docs/csms/settings-ai) |
+| **AI** | Set the model, the limits and the scope of automatic insights, and the background AI workers. | [Automatic Insight Settings](https://www.evtivity.com/docs/csms/settings-ai-insights) |
 | **Data Retention**, **System** | See what the CSMS runs with, and set data retention, the list page size and the update check. | [System Settings and Information](https://www.evtivity.com/docs/csms/settings-system) |
 
 These tabs show only to users with access to all sites: Company Info, Marketing, Legal Documents, Notification, Sustainability, Integrations & Features, Security, AI, Data Retention, System and **History**. The **History** tab lists the changes to the settings and needs `audit:read`.
@@ -75,7 +79,7 @@ The tab starts with the **ISO 15118 Charging Profiles** card, the charging profi
 - **Send Profiles from Charging Needs** - sends a charging profile built from the charging needs the EV reports, such as its energy request and departure time (default on). While it is off, the CSMS sends no such profile. Turning it off asks you to confirm. Setting `smartCharging.iso15118Enabled`.
 - **Default EV Maximum Power (W)** - the EV power limit a profile assumes when the EV reports none, a whole number of watts from 1 to 10000000 (default 22000). The maximum power of the connector still applies. Setting `smartCharging.defaultMaxPowerW`.
 
-See [EV Charging Needs](https://www.evtivity.com/docs/csms/smart-charging#ev-charging-needs).
+See [EV Charging Needs](https://www.evtivity.com/docs/csms/smart-charging-needs#ev-charging-needs).
 
 ![ISO 15118 Charging Profiles card](https://www.evtivity.com/screenshots/csms/settings-smart-charging-iso15118.png)
 

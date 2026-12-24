@@ -8,7 +8,7 @@ This guide sets up native development with hot reload. Services run directly on 
 
 For a quick Docker-only setup, see [Quick Start](https://www.evtivity.com/docs/getting-started/quick-start).
 
-## Prerequisites
+## Before You Start
 
 - Node.js 26 or later. The repository's `.nvmrc` names version 26 for nvm. On a minimal Linux system, Node.js 26 can also need the package `libatomic1`.
 - Docker Desktop 4.29 or later, or Docker Engine 26 or later (for PostgreSQL, Redis and the dev tools)
@@ -26,9 +26,17 @@ The default branch `main` holds the newest stable release, the version these doc
 
 ## 2. Start Infrastructure
 
-```bash
-npm run dev:infra
-```
+1. Start PostgreSQL, Redis and the dev tools:
+
+   ```bash
+   npm run dev:infra
+   ```
+
+2. Wait until the migrate container has finished before you start the services. This command shows `Exited (0)` when it is done:
+
+   ```bash
+   docker compose ps -a migrate
+   ```
 
 `dev:infra` first prepares `.env`, the file the local dev scripts and Docker Compose read:
 
@@ -41,12 +49,6 @@ npm run dev:infra
 All other defaults in `.env.example` work as they are.
 
 It then starts PostgreSQL, Redis, the migrate container, Mailpit, Prometheus, Grafana, Loki and Alloy. The first run builds the migrate image. The migrate container applies the database migrations and creates the admin and driver accounts. Migrations are idempotent and never wipe data.
-
-Wait until the migrate container has finished before you start the services. This command shows `Exited (0)` when it is done:
-
-```bash
-docker compose ps -a migrate
-```
 
 ## 3. Seed the Database
 
@@ -74,7 +76,15 @@ npm run dev:csms         # Operator dashboard (Vite dev server)
 npm run dev:portal       # Driver portal (Vite dev server)
 ```
 
-`dev:worker` is **required** alongside `dev:api`. It owns guest charging session linking and payment finalization, scheduled cron jobs (payment reconciliation, dashboard snapshots, stale-session cleanup, guest-session expiry, tariff boundary checks), site-level load management, future-dated reservation activation, reports, AI jobs and OCTT conformance test runs. The API runs in multiple replicas in production, so this work is centralized in the worker for idempotency. Without `dev:worker`, guest charging hangs in "Starting Charger…" forever and several other features silently misbehave. See [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for the full breakdown.
+`dev:worker` is **required** alongside `dev:api`. It owns this work:
+
+- Guest charging session linking and payment finalization.
+- Scheduled cron jobs: payment reconciliation, dashboard snapshots, stale-session cleanup, guest-session expiry and tariff boundary checks.
+- Site-level load management.
+- Activation of reservations with a future date.
+- Reports, AI jobs and OCTT conformance test runs.
+
+The API runs in multiple replicas in production, so this work is centralized in the worker for idempotency. Without `dev:worker`, guest charging hangs in "Starting Charger…" forever and several other features silently misbehave. See [Project Structure](https://www.evtivity.com/docs/getting-started/project-structure) for the full breakdown.
 
 Additional services are optional:
 

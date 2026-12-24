@@ -4,11 +4,13 @@ Generated from https://www.evtivity.com/docs/portal/favorites. Do not edit.
 
 Save and manage favorite charging stations for quick access.
 
-## Overview
+Save the stations you use often to find them quickly. To open the Favorites page, tap the star icon in the portal header, to the left of the eye icon.
 
-Drivers can save favorite stations for quick access. The Favorites page is accessible from the star icon in the portal header, located to the left of the eye icon.
+![Favorites page with the saved stations and their available connectors](https://www.evtivity.com/screenshots/portal/favorites.png)
 
-![Favorites page](https://www.evtivity.com/screenshots/portal/favorites.png)
+## Before You Start
+
+- You are signed in to the Portal. See [Sign In](https://www.evtivity.com/docs/portal/sign-in).
 
 ## Adding a Favorite
 
@@ -57,3 +59,9 @@ You can also tap **Remove from Favorites** on the Station Detail page.
 - The Favorites page is only available to authenticated drivers.
 - If a station is taken offline or removed by the operator, it still appears in your favorites with an offline indicator.
 - If the operator deletes a unit you saved, it is removed from your favorites.
+
+## Next Steps
+
+- [Station Watch](https://www.evtivity.com/docs/portal/station-watches): get a notice when a busy station has a free connector.
+- [Location Detail](https://www.evtivity.com/docs/portal/location-detail): see the hours, the map and the popular times of a site.
+- [Start a Charging Session](https://www.evtivity.com/docs/portal/charging): start a charging session.

@@ -6,7 +6,7 @@ The page and settings permissions, and how to change them for one user.
 
 ## Permissions
 
-EVtivity uses 98 granular permissions in `resource:action` format. Actions are `read` or `write`. The `sites` and `stations` resources also have `search`. Write permission implies read for the same resource, and read or write implies search.
+EVtivity uses granular permissions in `resource:action` format. Actions are `read` or `write`. The `sites` and `stations` resources also have `search`. Write permission implies read for the same resource, and read or write implies search.
 
 ```bash
 stations:read     - View station list and details
@@ -15,9 +15,9 @@ sessions:read     - View session data
 sessions:write    - Stop sessions, export data
 ```
 
-### Page Permissions (74)
+### Page Permissions
 
-36 resources with read and write. Two of them, `sites` and `stations`, also have search:
+These resources have read and write. Two of them, `sites` and `stations`, also have search:
 
 | Resource | Controls Access To |
 |----------|--------------------|
@@ -27,8 +27,8 @@ sessions:write    - Stop sessions, export data
 | paymentTerminals | Payment terminals and their payments |
 | sites | Site list and detail |
 | sessions | Session list and detail |
-| drivers | Driver list and detail. Driver names on RFID cards and linking a card to a driver also need it. |
-| tokens | Tokens: the RFID card list and detail, the driver **Tokens** and **Authorize Log** tabs (read), adding, editing, importing, and deactivating cards (write) |
+| drivers | Driver list and detail. Driver names on RFID cards and linking an RFID card to a driver also need it. |
+| tokens | Tokens: the RFID card list and detail, the driver **Tokens** and **Authorize Log** tabs (read), adding, editing, importing, and deactivating RFID cards (write) |
 | fleets | Fleet management |
 | fleetCards | RFID cards a fleet owns |
 | fleetBilling | Manage Fleet Billing Profile: a fleet user edits its fleet billing profile and usage limits |
@@ -71,9 +71,9 @@ A search returns basic information only:
 
 A search permission opens no **Sites** or **Stations** page, tab, or link, and the sidebar does not show them. The search covers only the sites the user can access. Fleet users cannot hold it. Only the **Finance Manager** role starts with the search permissions. Other roles search through their `sites:read` and `stations:read`.
 
-### Settings Permissions (24)
+### Settings Permissions
 
-12 settings tabs with read and write, controlling access to individual Settings page tabs (e.g., `settings.system:read`, `settings.notification:write`). Every AI setting, a site's monthly AI token budget included, also needs `settings.ai:write` to change, and the bus depot interface switch needs `settings.integrations:write`, in the CSMS and through the API.
+Settings tabs have read and write permissions, which control access to the individual tabs of the Settings page (e.g., `settings.system:read`, `settings.notification:write`). Every AI setting, a site's monthly AI token budget included, also needs `settings.ai:write` to change, and the bus depot interface switch needs `settings.integrations:write`, in the CSMS and through the API.
 
 ### What You See Without a Permission
 
@@ -88,15 +88,6 @@ The CSMS shows each user only what its permissions allow:
 
 The API checks the same permissions.
 
-## Customize Permissions
+## In This Section
 
-1. Open the user detail page.
-2. Open the **Permissions** tab and click **Edit**.
-3. Check or uncheck individual permissions.
-4. Click **Save**.
-
-![Permissions tab of a user, with the page permissions of the role](https://www.evtivity.com/screenshots/csms/user-permissions.png)
-
-Users cannot edit their own permissions. Another user with the `users:write` permission can change them, but only within the permissions it holds itself (see [Manage Other Users](https://www.evtivity.com/docs/csms/site-access#manage-other-users)).
-
-Operators can manage their SMS notification preferences from the **Notifications** tab of their [Profile](https://www.evtivity.com/docs/csms/profile).
+- [Change the Permissions of a User](https://www.evtivity.com/docs/csms/user-permissions-edit): Add or remove single permissions of one user.

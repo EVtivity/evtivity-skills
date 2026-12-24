@@ -1,0 +1,286 @@
+Generated from the page titles and descriptions of https://www.evtivity.com/docs. Do not edit.
+
+# Page index
+
+Every documentation page of this skill, in website menu order. The files are in this directory.
+
+- `dashboard.md`: Dashboard. Monitor your charging network with real-time stats, historical snapshots, and trend analysis.
+- `dashboard-customize.md`: Customize the Live Dashboard. Move and hide the panels of your Live dashboard, and go back to the default layout.
+- `dashboard-figures.md`: Dashboard Figures and Charts. What each stat card and chart on the Dashboard shows and how it is worked out.
+- `dashboard-cards.md`: Dashboard Cards. What the insight, security event, load management and site layout cards show, and who sees them.
+- `dashboard-optional-charts.md`: Local Controller, SIM and Worker Charts. The Dashboard charts for Local Controllers, SIMs and worker jobs, which are hidden by default.
+- `dashboard-fleet-finance.md`: Fleet and Finance Dashboards. What a fleet user and a Finance Manager see on the Live dashboard.
+- `sites.md`: Sites. Create and manage physical locations where charging stations are deployed.
+- `site-create.md`: Create or Import Sites. Add a charging site by hand, or many sites with their stations from a CSV file.
+- `site-page.md`: Site Page. Every tab of the site page, what it shows and which permission it needs.
+- `site-electricity-rates.md`: Electricity Rates. Record what you pay for electricity at a site, so EVtivity can work out cost and profit.
+- `site-layout.md`: Site Layout. See where the stations of a site stand, in 3D and 2D, for each site type.
+- `site-layout-types.md`: Site Types in the Layout. What the 3D layout draws for a Parking Lot, an Office or Retail site, a Curbside site, a Depot and a Custom site.
+- `site-layout-2d.md`: 2D Layout View. The board of station cards, what each card shows, and how to move around and arrange it.
+- `site-layout-live.md`: Use the Live Layout. Move around the layout, open its windows and replay a past day.
+- `site-layout-states.md`: Station States in the Layout. The markers, legend, driver avatars, details popup and screen messages of the live layout.
+- `site-layout-equipment.md`: Equipment in the Layout. What the chargers, cables, readers, signs and vehicles in the 3D layout show.
+- `site-layout-power-equipment.md`: Power Equipment in the Layout. What the transformers, batteries, solar canopies, switchboards and power links in the 3D layout show.
+- `site-layout-edit.md`: Edit the Layout. Move stations and set the spots, rows and bays of a site.
+- `site-layout-edit-custom.md`: Edit a Custom Site or a Depot. Place and turn the stations of a Custom site, and move stations between the bays of a Depot.
+- `stations.md`: Stations. Register charging stations, manage connectors, and configure OCPP settings.
+- `station-create.md`: Create a Station. Add a charging station to the CSMS, so it can connect over OCPP.
+- `station-page.md`: Station Page. Every tab of the station page, what it shows and which permission it needs.
+- `station-status.md`: Station Status. What the onboarding status and the station status mean, and how to approve or block a station.
+- `connector-status.md`: Connector Status. Every status a connector can have, for OCPP 1.6 and OCPP 2.1.
+- `station-disable.md`: Disable or Delete a Station. Take a station out of service, put it back, or block it for good.
+- `station-evses.md`: EVSEs and Connectors. Add, edit, retire and delete the EVSEs and connectors of a station.
+- `station-units.md`: Station Units. Split one OCPP station into the charger boxes that drivers see.
+- `station-qr-codes.md`: Station QR Codes. Print static QR codes and set up dynamic QR codes for a station.
+- `security-profiles.md`: Security Profiles. What the OCPP security profiles 0 to 3 are, what each one protects, and which one to use.
+- `station-passwords.md`: Station Passwords. Change or rotate the Basic Auth password of a station, and what happens after wrong passwords.
+- `security-profile-change.md`: Change a Security Profile. Prepare and change the OCPP security profile of a charging station, and fix a station that does not come back.
+- `ocpp-commands.md`: OCPP Commands. Send OCPP commands to a station by hand or through the API, and read the result.
+- `ocpp-command-list.md`: OCPP Command List. The OCPP commands you can send to a station, and what each one does.
+- `station-configurations.md`: Station Configurations. What a station's configuration is, where you see it, and how to push it to many stations.
+- `station-configuration-models.md`: Configuration in OCPP 1.6 and 2.1. How OCPP 1.6 keys and OCPP 2.1 components and variables describe the settings of a station.
+- `station-configuration-templates.md`: Configuration Templates. Create a template, push it to many stations and check the result of each one.
+- `station-configurations-ocpp16.md`: OCPP 1.6 Configuration Keys. Standard configuration keys defined by OCPP 1.6, organized by purpose, with type and reboot semantics.
+- `station-configurations-ocpp21.md`: OCPP 2.1 Components & Variables. Standardized components and variables defined by OCPP 2.1, organized by functional block, with read/write semantics and per-EVSE scope.
+- `firmware-updates.md`: Firmware Updates. Create firmware update campaigns to roll out new firmware versions to groups of charging stations, and send signed firmware updates.
+- `signed-firmware-updates.md`: Signed Firmware Updates. Send a firmware update with the manufacturer's certificate and signature, so the station can check it.
+- `certificates.md`: Certificates. Manage ISO 15118 Plug and Charge certificates, Mutual TLS station certificates, and PKI provider integration.
+- `plug-and-charge.md`: Set Up Plug and Charge. Turn on ISO 15118 Plug and Charge, choose a PKI provider and issue contracts from your own CA.
+- `certificate-messages.md`: OCPP Certificate Messages. The OCPP messages that request, install, check and delete certificates, for each OCPP version.
+- `station-connectivity.md`: Station Connectivity. See a cellular station's SIM status, data sessions, SIM alerts and modem signal, and reset its cellular connection.
+- `station-connectivity-timeline.md`: Connectivity Timeline. Read the connects, disconnects and SIM events of a station, with the likely cause of each disconnect.
+- `station-sim.md`: Attach a SIM to a Station. How the CSMS finds the SIM of a station, and how to confirm or detach it.
+- `sims.md`: SIMs. Keep one record per SIM card, import and export SIMs as CSV, attach them to stations, and see each SIM's status, data sessions and attachment history.
+- `sims-import.md`: Import and Export SIMs. Add many SIMs from a CSV file, or download the SIM list.
+- `sims-attach.md`: Attach, Move or Retire a SIM. Attach a SIM to a station, move it, deactivate it or delete it.
+- `sim-page.md`: SIM Page. The details, provider data, attachments and history of one SIM.
+- `station-images.md`: Station Images. Upload, tag, and manage photos for each charging station.
+- `display-messages.md`: Display Messages. Push pricing info and custom text to station screens via OCPP 2.x.
+- `station-message-templates.md`: Station Message Templates. The template editor, variables, settings and tax note of the messages on station screens.
+- `local-auth-list.md`: Local Auth List. Manage offline authorization tokens stored on each charging station.
+- `maintenance.md`: Maintenance Mode. Schedule per-site maintenance windows that mark stations unavailable, stop sessions gracefully, and cancel overlapping reservations.
+- `maintenance-rollout.md`: Follow a Maintenance Window. Check that every station went out of service and came back, and read the result of each command.
+- `conformance-testing.md`: Conformance Testing. Run OCPP conformance tests against your CSMS to validate protocol compliance.
+- `conformance-modules.md`: Conformance Test Modules. The OCPP functional modules of the conformance tests and the messages each one covers.
+- `nevi-compliance.md`: NEVI Compliance. Track station uptime against federal NEVI requirements for compliance reporting.
+- `sessions.md`: Sessions. Monitor charging sessions, review transaction details, and track energy delivery and costs.
+- `session-page.md`: Session Page. Every tab of the session page, the parts of the cost, and the actions you can take.
+- `session-idle-time.md`: How Idle Time Is Detected. When a connected car counts as idle, and which signals the CSMS uses to detect it.
+- `session-station-reboot.md`: Sessions Lost When a Station Reboots. How the CSMS ends and bills a session that a station lost in a reboot.
+- `session-manual-billing.md`: Bill a Session the CSMS Could Not End. Bill a faulted session by hand, and know when to collect the money outside the platform.
+- `reservations.md`: Reservations. Reserve connectors for drivers and manage reservation lifecycle.
+- `reservation-create.md`: Create a Reservation. Reserve an EVSE for a driver, now or for a later time.
+- `reservation-manage.md`: Cancel, Edit or Reassign a Reservation. Cancel a reservation, change its time or EVSE, or move it to another station.
+- `reservation-settings.md`: Reservation Settings. Turn reservations on or off for the network, a site or a station, and set their limits.
+- `reservation-fees.md`: Reservation Fees. Charge drivers for late cancellations, no-shows and holding a connector.
+- `reservation-no-show-fee.md`: No-Show Fee. How a driver pays for the time a reservation held a connector, with or without charging.
+- `reservation-page.md`: Reservation Page, Statuses and Errors. The tabs of the reservation page, every status, cancel reason, audit action and error code.
+- `autocharge.md`: Autocharge. Start charging when a driver plugs in, identified by the vehicle id the charger reads from the EV.
+- `free-vend.md`: Free Vend. Enable free charging at a site without driver identification or payment.
+- `support-cases.md`: Support Cases. Handle driver support requests with threaded messages, attachments, linked sessions, and refunds.
+- `support-case-create.md`: Create a Support Case. Open a support case for a driver and link the charging sessions it is about.
+- `support-case-page.md`: Support Case Page and Statuses. Messages, attachments, linked sessions and controls of a support case, with every status, category and priority.
+- `support-case-refund.md`: Refund a Session from a Support Case. Refund all or part of a charging session that is linked to a support case.
+- `support-case-driver-ai.md`: Driver AI Support. How the AI gives a driver a first answer, and when a case reaches your team.
+- `roaming.md`: Roaming. Connect your charging network to roaming partners using OCPI 2.2.1 and 2.3.0 for cross-network EV charging.
+- `roaming-partners.md`: Connect a Roaming Partner. Register a roaming partner, approve its roles, and set how requests reach it.
+- `roaming-locations.md`: Publish Sites to Partners. Choose which sites roaming partners see, and what they receive about each EVSE.
+- `roaming-tariffs.md`: Publish Tariffs to Partners. Publish your tariffs and pricing groups to roaming partners as OCPI tariffs.
+- `roaming-cdrs.md`: Roaming Sessions and CDRs. How a roaming session is authorized and billed to the partner, and how to credit a CDR.
+- `reports.md`: Reports. Generate financial, energy, and sustainability reports and finance exports of invoices and payments, with carbon footprint tracking and revenue split by tax.
+- `report-periods.md`: Report Periods and Filters. Every report period and the site, station and driver filters of a report.
+- `report-columns.md`: Report Columns. The columns of the revenue, sessions, driver activity and tariff usage reports, and how each amount is counted.
+- `report-finance-exports.md`: Finance Exports. The invoice, tax, payment and refund exports for your accounting software, with their permissions and filters.
+- `sustainability-report.md`: View the Sustainability Report. See how much CO₂ your charging network avoided, filter the figures and export them.
+- `carbon-footprint.md`: How CO₂ Avoided Is Calculated. The formula behind the CO₂ avoided figures, and where they appear in the CSMS.
+- `site-carbon-region.md`: Assign a Carbon Region to a Site. Pick the grid region of a site so that its sessions count the CO₂ they avoid.
+- `load-management.md`: Load Management. Distribute available power across charging stations within the limits of the site's transformers, panels and circuits, with battery and solar supply and an automatic 10-second control loop.
+- `load-management-how-it-works.md`: How Load Management Works. A plain overview of load management, the tree of limits it protects, the 10-second loop it runs and the rules it follows.
+- `load-management-control-loop.md`: Load Management Control Loop. How load management works out the limit of each station every 10 seconds, and when it sends it.
+- `load-management-sharing.md`: How Load Management Shares Power. How load management splits the power between the charging cars, and the floor no charging car goes below.
+- `load-management-pausing.md`: Pausing and Resuming Cars. Which car load management pauses when the power does not reach every car, and when it resumes.
+- `load-management-unconfirmed.md`: When a Station Does Not Confirm Its Limit. How load management counts a station whose limit is late, refused or not followed, and when it alerts you.
+- `load-management-capacity.md`: Capacity and Continuous Load. Which share of a breaker or fuse rating load management uses, by country, and when to change it.
+- `load-management-phases.md`: Single-Phase and Three-Phase Charging. How load management counts the phases a car charges on.
+- `load-management-tariffs.md`: Tariffs and Load Management. How the max current and the priority of a tariff change the power a car gets.
+- `load-management-setup.md`: Set Up Load Management. Create the electrical hierarchy of a site and turn load management on.
+- `load-management-electrical.md`: Electrical Hierarchy. How transformers, panels and circuits limit the power of a site.
+- `load-management-transformers.md`: Transformers. Add the transformers of a site and link them to the panels they feed.
+- `load-management-stations.md`: Station Priority, Minimum Power and Balancing. Set which stations keep their power longest, the least power of a DC session, and how a station shares its limit.
+- `load-management-unit-budgets.md`: Station Unit Budgets. The fuse rating of each box of a station, its range, and how load management holds it.
+- `load-management-battery-solar.md`: Battery and Solar. How a battery or solar array raises the power a site can share, and when its credit counts.
+- `load-management-battery-setup.md`: Add a Battery or Solar Array. Add a battery or solar array to a site and send its readings through the API.
+- `load-management-limit-methods.md`: Limit Methods. Which OCPP charging profile carries the load management limit of a station, and what each method supports.
+- `load-management-limit-check.md`: Test a Station with the Charging Limit Check. Find out which limit method a station follows and apply it, or pick a method yourself.
+- `load-management-profiles.md`: Load Management Charging Profiles. Which OCPP charging profiles carry the load management limit, and which other profiles the CSMS refuses.
+- `load-management-monitor.md`: Monitor Load Management. What each tab of the Load Management tab shows, from the tree and the live view to the allocation chart and the log.
+- `load-management-station-status.md`: Station Limit Status. Every limit status of a load-managed station, what it means and what ends it.
+- `smart-charging.md`: Smart Charging. Create charging profile templates with time-of-day power schedules and push them to multiple stations.
+- `smart-charging-schedules.md`: How Charging Schedules Take Effect. Choose between scheduling in the car and a charging profile, and know what each does to a session.
+- `smart-charging-profiles.md`: Charging Profile Concepts. What the purposes, schedule kinds and stack levels of a charging profile mean, and how profiles combine on a station.
+- `smart-charging-templates.md`: Charging Profile Templates. Create a charging profile template, push it to the matching stations and check the result.
+- `smart-charging-stations.md`: Charging Profiles of a Station. See, push, clear and refresh the charging profiles of one station.
+- `smart-charging-needs.md`: Charging Needs and Monitors. What EVs ask for over ISO 15118, how the CSMS answers, and the variable monitors of a station.
+- `smart-charging-grid-control.md`: Grid Control Commands. The API routes that let an energy management system or grid operator steer OCPP 2.1 stations.
+- `route-aware-charging.md`: Route Aware Charging. Charge every fleet vehicle at a Depot by its departure time with the energy its next route needs, within the site power limits and in the cheapest hours.
+- `route-aware-plan.md`: How Departure Planning Works. How the CSMS plans power for the vehicles of a Depot by departure, priority and price, and what the plan cannot do.
+- `route-aware-setup.md`: Set Up Route Aware Charging. Turn on Fleet Charging, enter the vehicle data and choose the Departure Aware strategy.
+- `route-aware-departures.md`: Enter Departures. Enter weekly schedules and one-off departures, and see the departures a bus depot system sends.
+- `route-aware-import.md`: Departures CSV File. The columns, limits and rules of the CSV file that imports departures.
+- `route-aware-readiness.md`: Fleet Readiness. The Fleet Readiness tab, the readiness states and reasons, and the alerts of a Depot.
+- `drivers.md`: Drivers. Manage driver accounts, tokens, vehicles, and notification preferences.
+- `driver-create.md`: Create a Driver. Add a driver account in the CSMS, and see how email addresses and timezones are checked.
+- `driver-page.md`: Driver Page. Every tab and card of the driver page, what it shows and which permission it needs.
+- `driver-portal-access.md`: Give a Driver Portal Access. Invite a driver you created in the CSMS to sign in to the driver portal.
+- `driver-invoices.md`: Driver Invoices. How EVtivity bills the sessions of a driver, corrects an invoice and states amounts and tax.
+- `driver-invoice-setup.md`: Set the Billing Address and Invoice Template. Set the address and the template a driver's invoices use.
+- `driver-remove.md`: Deactivate or Erase a Driver. Block a driver from charging, or erase the driver's personal data for good.
+- `fleets.md`: Fleets. Organize drivers and stations into fleets for group management and pricing.
+- `fleet-create.md`: Create a Fleet and Add Drivers. Create a fleet, add its drivers, and invite drivers who join with their own consent.
+- `fleet-page.md`: Fleet Page. Every tab of the fleet page, what it shows and which permission it needs.
+- `fleet-rfid-cards.md`: Fleet RFID Cards. Add, assign, limit and block the RFID cards of a fleet.
+- `fleet-rfid-card-limits.md`: Fleet RFID Card Limits. The spending, session, energy and location limits of a fleet RFID card.
+- `fleet-bulk-reservations.md`: Bulk Reservations. Reserve connectors at several stations for a fleet in one step.
+- `fleet-billing.md`: Charge on Account. Bill the charging of a fleet to the fleet instead of to each driver.
+- `fleet-billing-setup.md`: Turn On Charge on Account. Turn on charge on account for a fleet, exclude members, and fill in the billing profile.
+- `fleet-limits.md`: Fleet Credit Limit. Limit how much a fleet can owe on account, and see what happens when it reaches the limit.
+- `fleet-usage-limits.md`: Fleet Usage Limits. Limit how many sessions, how much energy and how much money a fleet uses.
+- `fleet-invoices.md`: Fleet Invoices. Create fleet and member invoices, by hand or in the monthly run.
+- `fleet-member-invoices.md`: Member Invoices. Invoice each fleet member for their own sessions instead of the fleet.
+- `fleet-monthly-run.md`: Monthly Invoice Run. How the CSMS issues fleet and member invoices every month, retries failures and sends reminders.
+- `fleet-invoice-template.md`: Fleet Invoice Template and Discount. Choose the look of a fleet's invoices and give the fleet a discount.
+- `tokens.md`: Tokens. Manage driver authentication tokens including RFID cards and app-based tokens.
+- `token-create.md`: Create, Import and Delete Tokens. Add an RFID card or another token, import many from a CSV file, and delete a token.
+- `token-page.md`: Token Page and Statuses. The tabs of the token page, the token statuses, and the notices drivers get.
+- `token-sessions-at-once.md`: Sessions at Once. How many vehicles one RFID card can charge at the same time, and where to change it.
+- `token-prepaid.md`: Prepaid RFID Cards. Give an RFID card a balance that pays for its sessions.
+- `token-authorization.md`: How a Token Is Authorized. What the CSMS checks when a driver taps an RFID card, and where every attempt is logged.
+- `pricing.md`: Pricing. Configure tariffs with time-of-day restrictions, split billing, holidays, and multi-level assignment.
+- `pricing-create.md`: Create Pricing Groups and Tariffs. Create a pricing group, its default tariff, more tariffs, and the holiday dates.
+- `pricing-assignment.md`: Which Pricing Group Prices a Session. How the CSMS picks the pricing group of a session from the driver, fleet, station, site and default.
+- `pricing-availability.md`: Charging Type and Site Availability. Set a tariff for AC or DC charging, for chosen sites, or with a current limit and a load priority.
+- `tariff-restrictions.md`: Tariff Restrictions. Apply a tariff only at certain times, dates or energy amounts.
+- `pricing-split-billing.md`: Split Billing. How a session is billed when its tariff changes while the car charges.
+- `pricing-tax.md`: Prices, Tax and Currency. How tariff prices relate to tax, how the tax is rounded, and what drivers see.
+- `station-tariff.md`: Station Tariff (OCPP 2.1). Send the tariff to OCPP 2.1 stations, so the station shows prices and costs.
+- `pricing-page.md`: Pricing Group Page. The tabs of a pricing group, its audit log, and why a tariff cannot be deleted.
+- `finance.md`: Finance. Track invoices and payments in the CSMS, see the financial position on the Dashboard, and give accounting staff the Finance Manager role.
+- `finance-cards.md`: Finance Cards on the Dashboard. What each finance card and revenue card on the Dashboard counts, and who sees it.
+- `invoices.md`: Invoices. Find every invoice and credit note, see what each still owes, record payments, and correct invoices with credit notes.
+- `invoice-payment.md`: Record the Payment of an Invoice. Record a full or partial payment on an invoice, or mark the invoice paid.
+- `invoice-credit-note.md`: Issue a Credit Note. Cancel an issued invoice with a credit note, and see what happens to its payments.
+- `payments.md`: Payments. See every payment in one list, record money that arrived outside EVtivity, assign it to invoices, and handle partial payments, overpayments, refunds and reversals.
+- `payment-list.md`: Payments List and Payment Page. The columns, filters, statuses, methods and error codes of payments.
+- `payment-record.md`: Record a Payment. Record money that arrived outside EVtivity and assign it to invoices.
+- `payment-assign.md`: Assign or Release Money. Assign the money of a payment to an invoice, or take it back from one.
+- `payment-refund.md`: Refund or Reverse a Payment. Record money you paid back, or cancel a payment recorded by mistake.
+- `invoice-templates.md`: Invoice Templates. Shape the invoice and credit note PDFs with templates, assign them to fleets and drivers, and check each change in a live preview.
+- `invoice-template-edit.md`: Create and Edit an Invoice Template. Create a template, write its texts in each language, check it in the preview, and save it.
+- `invoice-template-settings.md`: Invoice Template Settings. Every style, block, seller, recipient and page number setting of an invoice template.
+- `invoice-template-letterhead.md`: Add a Letterhead. Print your own PDF letterhead under the invoices of a template.
+- `invoice-line-table.md`: Invoice Line Table. Choose the columns of the invoice line table, their order, widths, alignment, text style and number formats, what the Description column prints, and up to five custom text columns.
+- `invoice-column-format.md`: Line Table Column Format. Every format setting of a line table column, and how the column widths are worked out.
+- `invoice-numbering.md`: Invoice Numbering. Set the invoice and credit note number patterns of a template, with date tokens, a counter, counter resets, and a start number.
+- `invoice-rules.md`: Invoice Rules. The per-country invoice rules profiles that check every invoice template and every issued invoice for the content the law requires.
+- `invoice-rules-profiles.md`: Invoice Rules Profiles. The legal basis and the required and recommended items of each invoice rules profile.
+- `e-invoicing.md`: E-Invoicing. Structured EN 16931 e-invoices (ZUGFeRD, Factur-X, XRechnung, Peppol BIS, PINT) in one default format, made from issued invoices, sent by email and offered for download.
+- `e-invoicing-setup.md`: Set Up E-Invoicing. Choose the default e-invoice format and enter the data of the seller and the fleets.
+- `e-invoicing-reverse-charge.md`: Reverse Charge for a Fleet. What changes on the invoices of a fleet that owes the VAT itself.
+- `e-invoicing-countries.md`: E-Invoice Obligations by Country. The countries that require e-invoices for domestic business invoices, the format and the date.
+- `e-invoicing-troubleshooting.md`: E-Invoice Data and Troubleshooting. The data each format needs, and how to fix an e-invoice that could not be made.
+- `local-controllers.md`: Local Controllers. Learn what an OCPP Local Controller does, and when a site needs one.
+- `local-controller-turn-on.md`: Turn On Local Controllers. Turn the Local Controllers feature on in the settings, and see what the CSMS does while it is off.
+- `local-controller-how-it-works.md`: How a Local Controller Works. A plain overview of what a Local Controller does online and offline, its two modes, and the safety rules it follows, station certificates included.
+- `local-controller-session-limits.md`: Session Limits From the CSMS. How a Local Controller keeps the session limits the CSMS sets and applies them to each EVSE.
+- `local-controller-limit.md`: How the Controller Keeps Its Limit. Which charging profiles a Local Controller sends to a station, and what it does with CSMS commands that could lift its limit.
+- `local-controller-certificate-checks.md`: How the Controller Checks Station Certificates. The rules a Local Controller follows for stations that sign in with a client certificate.
+- `local-controller-rules.md`: The Rules a Local Controller Follows. The safety, offline, power sharing and update rules behind every decision of a Local Controller.
+- `local-controller-try.md`: Try It Without a Charger. Test the EVtivity Local Controller in both modes on one machine, with the CSMS from the Quick Start and simulated stations.
+- `local-controller-gateway.md`: Prepare the Gateway. Create the folders, the passphrase, the key files and the first server certificate the EVtivity Local Controller needs on its gateway.
+- `local-controller-hardware.md`: Controller Hardware. Pick the gateway the EVtivity Local Controller runs on, and place it so it keeps working at the site.
+- `local-controller-site-security.md`: Local Controller Site Security. Protect a Local Controller at the site: the network, the open ports, remote access, the cabinet and what to do when a gateway is stolen.
+- `local-controller-evtivity-mode.md`: EVtivity Mode. Run the EVtivity Local Controller with the EVtivity CSMS, from the CSMS setup and the bootstrap file to the member stations and power sharing.
+- `local-controller-universal-mode.md`: Universal Mode. Run the EVtivity Local Controller with any OCPP CSMS. You set the CSMS address, the stations, the panel layout and certificate sign-in for stations on its own admin page.
+- `local-controller-universal-start.md`: Start the Controller in Universal Mode. Start the EVtivity Local Controller in Universal mode, set up its admin page and connect it to your CSMS.
+- `local-controller-universal-layout.md`: Panel Layout in Universal Mode. Enter the panel, its circuits and its stations on the admin page, so the controller shares the power among them.
+- `local-controller-universal-stations.md`: Connect Stations in Universal Mode. Choose which stations the controller admits, set how RFID cards work offline, and point the stations at the controller.
+- `local-controller-universal-limits.md`: Charging Limits From Your CSMS. What your CSMS notices when it sets charging limits on a station behind a controller in Universal mode.
+- `local-controller-universal-certificates.md`: Certificates in Universal Mode. Sign stations in with client certificates on a controller in Universal mode.
+- `local-controller-universal-rsa.md`: Add an RSA Server Certificate. Add an RSA server certificate to a controller in Universal mode, for stations that support nothing else.
+- `local-controller-universal-manage.md`: Move or Recover a Universal Controller. Move a controller in Universal mode to another CSMS, or reset the lost password of its admin page.
+- `local-controller-certificates.md`: Local Controller Certificates. How the server certificates of Local Controllers get signed, automatically or by hand, and when they expire.
+- `local-controller-ca.md`: Set Up the Local Controller CA. Set up the CA that signs controller server certificates, install it on the member stations, and change it later.
+- `local-controller-sign-certificate.md`: Sign or Replace a Controller Certificate. Sign the certificate request of a Local Controller by hand, or have the controller request a new certificate now.
+- `local-controller-station-organization.md`: Station Certificate Organization. Have a Local Controller check which company the client certificate of a station names.
+- `local-controller-register.md`: Register a Local Controller. Register a Local Controller before it connects, and handle a station that reports itself as an unregistered controller.
+- `local-controller-page.md`: The Local Controller Page. Every tab and field of a Local Controller page, with the permission each tab needs.
+- `local-controller-manage.md`: Manage a Local Controller. Set what a Local Controller does for its members, fill its Local Auth List, change its CSMS password, or delete it.
+- `local-controller-members.md`: Local Controller Members. Connect stations through a Local Controller and back to the CSMS directly, and see what the member list and the station page show.
+- `local-controller-power-sharing.md`: Local Power Sharing. How a Local Controller shares one power budget among the stations of a panel, also while the CSMS is unreachable.
+- `local-controller-delegate-panel.md`: Delegate a Panel. Hand a panel of a site to a Local Controller, and take it back.
+- `local-controller-offline.md`: Local Controller Offline Operation. See what a site with a Local Controller does while the CSMS is unreachable, which alerts you get, and what happens when the site is back.
+- `local-controller-storage.md`: When the Controller's Storage Fills Up. How long a Local Controller can store messages during an outage, and what it drops when its storage is full.
+- `local-controller-held-messages.md`: Held Transaction Messages. Find out why the CSMS refused a transaction message a Local Controller holds, and have the controller send it again.
+- `local-controller-troubleshooting.md`: Local Controller Troubleshooting. Find the cause and the fix when a station, a session or a command behind a Local Controller does not work.
+- `local-controller-firmware.md`: Local Controller Firmware. Serve station firmware from a Local Controller in a firmware campaign.
+- `local-controller-update.md`: Update or Restart a Local Controller. Update the software of a Local Controller from the CSMS or by hand, and restart the controller.
+- `local-controller-other-vendors.md`: Controllers From Other Vendors. Connect an OCA Local Controller from another vendor to the EVtivity CSMS, and see what works with it today.
+- `ai-assistant.md`: AI Assistant. Ask questions about your charging network, review proposed changes, and draft support replies with the built-in AI assistant.
+- `ai-assistant-ask.md`: Ask the AI Assistant. Ask a question, attach files, read the answer, and confirm or reject a change the assistant proposes.
+- `ai-assistant-explain.md`: Explain a Record with AI. Open the assistant about one station, session, refused authorization or reservation.
+- `ai-support-draft.md`: Draft a Support Reply with AI. Let the AI draft a reply or an internal note for a support case, then review and send it yourself.
+- `ai-assistant-personal.md`: Use Your Own AI Provider Key. Set your own provider, API key and model for the assistant on your profile.
+- `ai-insights.md`: Automatic Insights. Short root-cause notes with suggested fixes for offline or faulted stations, failed sessions, refused authorizations, and reservation problems, and background worker suggestions with an action you confirm.
+- `ai-insights-how-it-works.md`: How Automatic Insights Work. What starts an insight, when EVtivity waits or skips one, and what it sends to the AI provider.
+- `ai-insights-turn-on.md`: Turn On Automatic Insights. Turn on automatic insights and choose the sites and stations they cover.
+- `ai-insights-list.md`: Where to Find Insights. The pages that show insights, the AI Insights list with its filters, and the insight page.
+- `ai-insights-read.md`: Insight Card and Statuses. Every part of an insight card and what each insight status means.
+- `ai-insight-actions.md`: Act on an Insight. Resolve or dismiss an insight, give feedback, and confirm or reject its actions.
+- `ai-insight-confirm.md`: Confirm or Reject an Insight Action. Decide on an action that a background AI worker suggests, such as stopping a stuck session.
+- `ai-insights-reservations.md`: Reservation Insights. The insights about reservations that went wrong, and which of them need the AI.
+- `ai-workers.md`: Background AI Workers. Optional scheduled jobs that summarize your network, find stuck sessions, and check tariffs. Their suggestions are insights with an action that runs only when you confirm it.
+- `ai-workers-turn-on.md`: Turn On a Background AI Worker. Choose which background AI workers run and how long a suggested action stays open.
+- `ai-usage.md`: AI Usage and Budgets. See how many AI tokens your company, sites, and users use, and set daily and monthly token budgets.
+- `settings.md`: Settings. Configure company info, marketing, legal documents, notifications, sustainability, payments, integrations, security, API keys, firmware, station configurations, smart charging, AI, data retention, and system.
+- `settings-company.md`: Company Settings. Set the company name, address, currency, tax calculation, price display and PDF branding.
+- `settings-notifications.md`: Notification Settings. Set up email, SMS, webhooks and the email layout.
+- `settings-payments.md`: Payment Settings. Set up the payment provider, holds, prepaid RFID cards, dynamic QR codes and site payouts.
+- `settings-invoices.md`: Invoice Settings. Set the invoice options, the seller details and the bank details that invoices print.
+- `settings-integrations.md`: Integration and Feature Settings. Set up OCPP, stations, reservations, RFID cards, fleets, guest charging, station messages and outside services.
+- `settings-plug-and-charge.md`: Plug & Charge Settings. Set the PKI provider, the certificate renewal and the OCSP hosts of Plug & Charge.
+- `settings-station-messages.md`: Station Message Settings. Set the messages on the station screens, their language, their templates and the maintenance message.
+- `settings-storage.md`: Storage Settings. Connect Amazon S3, Cloudflare R2, Wasabi or MinIO for images, documents and reports.
+- `storage-cloudflare-r2.md`: Set Up Cloudflare R2 Storage. Create a Cloudflare R2 bucket with its token and CORS rule, and connect it to the CSMS.
+- `storage-minio-wasabi.md`: Set Up MinIO or Wasabi Storage. Create the access key, its policy and the CORS rule in MinIO or Wasabi, and connect the bucket to the CSMS.
+- `settings-security.md`: Security Settings. Set up reCAPTCHA, MFA, single sign-on, password rules, and sessions.
+- `settings-api-keys.md`: API Key Settings. Create, limit and revoke the API keys for programmatic access to the REST API.
+- `settings-ai.md`: AI Settings. Choose the AI providers and set up the assistant, support, automatic insights, MCP, budgets and alerts.
+- `settings-ai-insights.md`: Automatic Insight Settings. Set the model, the limits and the scope of automatic insights, and the background AI workers.
+- `settings-system.md`: System Settings and Information. See what the CSMS runs with, and set data retention, the list page size and the update check.
+- `users.md`: Users. Manage operator users with role-based access control, granular permissions, and site-level access restrictions.
+- `user-create.md`: Create a User. Create an operator user with a role and an access, and send the invitation.
+- `user-permissions.md`: User Permissions. The page and settings permissions, and how to change them for one user.
+- `user-permissions-edit.md`: Change the Permissions of a User. Add or remove single permissions of one user.
+- `user-security.md`: User Security and Sign-In. The Security tab of a user, and what ends a session or locks a sign-in.
+- `site-access.md`: Site Access Control. Limit a user to chosen sites, and what that user then sees.
+- `fleet-users.md`: Fleet Users. Give a fleet customer access to its own fleet only.
+- `fleet-user-create.md`: Create a Fleet User. Create a CSMS user who sees only the fleets you assign.
+- `finance-manager.md`: Finance Manager. Give a user access to invoices, payments and finance reports.
+- `legal-documents.md`: Legal Documents. Publish versions of the Terms of Service, the Privacy Policy and the legal documents you add, choose what drivers must do with each, and see who accepted which version.
+- `legal-document-add.md`: Add and Organize Legal Documents. Add your own legal documents, rename, reorder and archive them.
+- `legal-document-requirement.md`: Set the Driver Requirement. Choose whether drivers only see a legal document, acknowledge it, or accept it.
+- `legal-document-publish.md`: Write and Publish a Version. Edit the draft of a legal document, publish it, and choose whether drivers answer again.
+- `profile.md`: Profile. Manage your own operator account, password, two-factor authentication, passkeys, and recovery codes.
+- `profile-personal-info.md`: Change Your Personal Info and Password. Change your avatar, name, mobile number, language, timezone and password.
+- `profile-mfa.md`: Set Up Two-Factor Authentication. Add a code method, a passkey or a security key to your account, and keep your recovery codes.
+- `profile-appearance.md`: Theme and Mode. The themes and the light and dark mode of the CSMS, and where to pick them.
+- `notifications.md`: Notifications. Configure notification templates, channels, and delivery settings for OCPP, driver, and system events.
+- `notifications-driver-events.md`: Driver Events. Every notification the CSMS sends to drivers, by group, and which ones are always on.
+- `notifications-system-events.md`: System Events. Every notification the CSMS sends to operators, billing contacts and site hosts, and who gets it.
+- `notifications-ocpp-events.md`: OCPP Events. Get an email or a webhook call when a station sends a certain OCPP message.
+- `notifications-edit-template.md`: Edit a Notification Template. Change the text of a notification and the layout around every email, and see which template the CSMS uses.
+- `notification-templates.md`: Notification Template Variables. The languages, money and receipt variables you can use in notification templates.
+- `notifications-driver-choice.md`: Driver Choice of Notifications. Set per channel whether drivers choose a notification or always get it, and see how the CSMS decides.
+- `notifications-sent.md`: Sent Notifications. The log of every notification the CSMS sent or could not send, with the reason of each failure.
+- `access-logs.md`: Access Logs. View the audit trail of CSMS user, driver portal, API client, and background worker activity.
+- `audit-logs.md`: Audit Logs. Per-entity history of every operator-initiated change across sites, stations, drivers, fleets, users, support cases, certificates, settings, and more.

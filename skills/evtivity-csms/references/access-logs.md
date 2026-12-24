@@ -8,7 +8,7 @@ View the audit trail of CSMS user, driver portal, API client, and background wor
 
 The Access Logs page captures every authenticated request and background job run across the platform. Four tabs split the data by source so you can investigate one surface at a time without sifting through unrelated traffic.
 
-![Access logs](https://www.evtivity.com/screenshots/csms/access-logs.png)
+![The CSMS Log tab with the time, user, action and IP address of each request.](https://www.evtivity.com/screenshots/csms/access-logs.png)
 
 ## Tabs
 

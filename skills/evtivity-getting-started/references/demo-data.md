@@ -4,8 +4,6 @@ Generated from https://www.evtivity.com/docs/getting-started/demo-data. Do not e
 
 What the optional demo data set creates, how to turn it on, and how a rerun treats it.
 
-## Overview
-
 The demo data set fills an empty install with test data: sites, simulated charging stations, drivers, fleets, charging history and examples of the optional features. Use it to explore the dashboard, the driver portal and the simulator. It is test data only. Never load it into a production install.
 
 > **Warning:**
@@ -117,7 +115,13 @@ US demo AC connectors are rated at the current of their 208 V circuit: 16 A is 3
 
 ### Power Equipment of US Sites
 
-Every base and free vend site gets a load management tree sized to its connected load: one service transformer and one 480Y/277 V switchboard per group of nearby stations, DC chargers on switchboard breakers, and AC chargers on 225 A or 400 A panelboards with 42 spaces. Each panelboard has its own step-down transformer. The site layout demo sites have their own equipment plans.
+Every base and free vend site gets a load management tree sized to its connected load:
+
+- One service transformer and one 480Y/277 V switchboard per group of nearby stations.
+- DC chargers on switchboard breakers.
+- AC chargers on 225 A or 400 A panelboards with 42 spaces. Each panelboard has its own step-down transformer.
+
+The site layout demo sites have their own equipment plans.
 
 ### Laadplein Papendorp
 
@@ -186,7 +190,16 @@ Plug and Charge, the Hologram SIM provider, route-aware charging, station units,
 
 ## Running the Seed Again
 
-The seed (`npm run db:seed` or `./scripts/docker-seed.sh`) never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are. On an install that already has the demo, the seed skips the demo block and adds only the fleet manager account, the fleet cards, the missing days of the Northwind history, and the Finance Manager account with the Fabrikam Logistics invoices and payments, and the demo legal documents. It also sets a missing company tax ID, and accepts `CS-0001` and `CS-0002` when they are pending.
+The seed (`npm run db:seed` or `./scripts/docker-seed.sh`) never truncates or deletes. It adds only what is missing and never overwrites an operator change: settings keep their values, existing users keep their passwords, and edited or deleted electricity rates stay as they are.
+
+On an install that already has the demo, the seed skips the demo block and adds only these items when they are missing:
+
+- The fleet manager account and the fleet cards.
+- The missing days of the Northwind history.
+- The Finance Manager account with the Fabrikam Logistics invoices and payments.
+- The demo legal documents.
+
+It also sets a missing company tax ID, and accepts `CS-0001` and `CS-0002` when they are pending.
 
 To add the feature examples to an existing demo install, run:
 

@@ -6,10 +6,15 @@ Wire APNs and FCM so the EVtivity mobile app delivers native push notifications.
 
 The app code for push is already in place. Live delivery needs three things tied to your accounts: an EAS project id, an Apple APNs key, and a Firebase (FCM) project. Until all three exist, the Push switches in Account > Notifications save a preference but no native push is delivered.
 
+## Before You Start
+
+- You have an Expo account, an Apple Developer account for iOS, and a Google account for Firebase.
+- You have a physical device for the test. A simulator gets no device token.
+
 ## How Push Works
 
 1. On launch the app requests permission, gets an Expo push token, and registers it with the CSMS at `/v1/portal/notifications/push-token`.
-2. When a driver event fires (session, payment, reservation, support reply, automatic support answer), the CSMS sends a native push through Expo Push, which relays to APNs on iOS and FCM on Android.
+2. When a driver event fires, the CSMS sends a native push through Expo Push, which relays to APNs on iOS and FCM on Android. The events are session, payment, reservation, support reply, and automatic support answer.
 3. Delivery only happens when the driver's `push_enabled` preference is true. The app sets that flag to true when at least one Push switch is on.
 4. The in-app notification drawer is separate and always works, regardless of this setup.
 
@@ -55,3 +60,8 @@ curl -s -X POST https://exp.host/--/api/v2/push/send \
 ```
 
 A delivered banner confirms credentials and the project id are correct. Then trigger a real event to confirm the backend path with `push_enabled` true.
+
+## Next Steps
+
+- [Submit to the App Stores](https://www.evtivity.com/docs/mobile-app/app-store): send the app to Apple and Google.
+- [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling): publish the app under your own name.

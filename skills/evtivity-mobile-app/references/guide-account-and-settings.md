@@ -6,9 +6,9 @@ Manage your profile, security, notification channels, language, units, legal inf
 
 ## Overview
 
-The Account tab is the hub for everything about you: your profile, security, payment methods, RFID cards, vehicles, favorites, support, legal documents, your data, and app information. It shows your avatar, name, email, and the date you joined.
+The Account tab holds your profile, security, payment methods, RFID cards, vehicles, favorites, support, legal documents, your data, and app information. It shows your avatar, name, email, and the date you joined.
 
-![Account hub](https://www.evtivity.com/screenshots/mobile/account.png)
+![Account tab with a row for each setting and Sign Out](https://www.evtivity.com/screenshots/mobile/account.png)
 
 ## Avatar
 
@@ -24,13 +24,15 @@ An operator with the permission can also set or remove your avatar in the CSMS.
 
 ![Personal info screen](https://www.evtivity.com/screenshots/mobile/personal.png)
 
-Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. When your account uses two-factor authentication, the app tells you to change the phone number in the driver portal, where you confirm the change. A phone number without a country code takes the code of the operator's country. Below that, set your preferences:
+Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. With two-factor authentication on, the app tells you to change the phone number in the driver portal, where you confirm the change. A phone number without a country code takes the code of the operator's country. Set your preferences below:
 
-- **Language** - the app changes its language when you save.
-- **Theme** - **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile#themes). The app follows the light or dark setting of your phone.
-- **Distance unit** - miles or kilometers. The driver portal uses this setting. The app shows miles.
-- **Timezone** - used for session and statement times.
-- **Show prices** - **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It sets whether charger prices and session costs are shown with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too.
+| Setting | What it does |
+|---|---|
+| **Language** | The app changes its language when you save. |
+| **Theme** | **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile-appearance#themes). The app follows the light or dark setting of your phone. |
+| **Distance unit** | Miles or kilometers. The driver portal uses this setting. The app shows miles. |
+| **Timezone** | Used for session and statement times. |
+| **Show prices** | **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It shows charger prices and session costs with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too. |
 
 Save to apply your changes.
 
@@ -46,23 +48,23 @@ While your operator has fleet management turned off, the Billing Address row is 
 
 ## Security
 
-![Security screen](https://www.evtivity.com/screenshots/mobile/security.png)
+![Security screen with the password change and two-factor authentication](https://www.evtivity.com/screenshots/mobile/security.png)
 
 Tap **Security** to protect your account. Here you can:
 
 - Change your password.
-- Set up two-factor authentication, using an authenticator app, email or SMS. Turning it off needs a code of your second factor or a recovery code, which the app cannot send, so the app tells you to turn it off in the driver portal.
+- Set up two-factor authentication with an authenticator app, email or SMS. To turn it off, use the driver portal: this needs a code of your second factor or a recovery code, which the app cannot send.
 - Turn on **Require Face ID / fingerprint** so the app opens only with biometrics.
 
 ## Notifications
 
-![Notification settings](https://www.evtivity.com/screenshots/mobile/notification-preferences.png)
+![Notifications screen with an Email and a Push switch per notification](https://www.evtivity.com/screenshots/mobile/notification-preferences.png)
 
-Tap **Notifications** to choose which notifications you get on each channel: **Email**, **SMS** and **Push**. The screen lists the notifications in groups, with one switch per notification and channel. The top row, **All Notifications**, turns every notification of a channel on or off.
+Tap **Notifications** to choose which notifications you get on each channel: **Email**, **SMS** and **Push**. They are listed in groups, with one switch per notification and channel. The top row, **All Notifications**, turns every notification of a channel on or off.
 
-The app shows email and SMS only when the operator has set them up. A row with a lock is **Required by your operator** and is always sent on that channel. Account and security messages, such as password resets and sign-in codes, are always sent. See [How It Decides](https://www.evtivity.com/docs/csms/notifications#how-it-decides).
+The app shows email and SMS only when the operator has set them up. A row with a lock is **Required by your operator** and is always sent on that channel. Account and security messages, such as password resets and sign-in codes, are always sent. See [How It Decides](https://www.evtivity.com/docs/csms/notifications-driver-choice#how-it-decides).
 
-These choices control delivery. The bell in the header always keeps an in-app copy. See [Support](https://www.evtivity.com/docs/mobile-app/guide/support) for the notification inbox.
+These choices control delivery. The bell in the header always keeps a copy in the app. See [Support](https://www.evtivity.com/docs/mobile-app/guide/support) for the notification inbox.
 
 While your operator has fleet management turned off, the notifications about fleet RFID cards, member invoices, fleet billing and the fleet credit limit are not listed and are not sent.
 
@@ -70,7 +72,7 @@ While your operator has fleet management turned off, the notifications about fle
 
 ![Legal Information screen](https://www.evtivity.com/screenshots/mobile/legal-information.png)
 
-Tap **Legal Information** to read the legal documents of your operator at any time, in the operator's order. For each document the screen shows the current version and its date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
+Tap **Legal Information** to read the legal documents of your operator at any time, in the operator's order. Each document shows its current version and date, your answer (for example "You accepted version 2 on 2026-12-05", or **Not answered**), and **Read the full text**. Tap **Hide the full text** to close it again. A document without text in your language shows the English text.
 
 ## Your Data and Account
 
@@ -79,16 +81,22 @@ Tap **Legal Information** to read the legal documents of your operator at any ti
 Tap **Your Data and Account** to download your data or delete your account. Both also show on the **Review the Legal Documents** screen, so you can use them without accepting.
 
 - **Download My Data** - saves a copy of your data as a JSON file and opens the share sheet, so you can save or send it. The app deletes the file from your phone when the share sheet closes. It holds the same data as the portal download, with RFID card values masked to their last 4 characters. You can download it 3 times in 10 minutes. Every download sends you a security notice by email. See [Download My Data](https://www.evtivity.com/docs/portal/your-data#download-my-data).
-- **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. An account that the app cannot confirm because it uses only a passkey shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out after the deletion.
+- **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. The app cannot confirm an account that uses only a passkey. It then shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out after the deletion.
 
 A charging session in progress, an open payment, an unpaid invoice or charges that are not settled yet stop the deletion, and the app says which one. When your RFID cards hold prepaid credit, the dialog warns that it is lost and not refunded. Open reservations are cancelled without a fee. See [Delete Account](https://www.evtivity.com/docs/portal/your-data#delete-account) for what is removed and what is kept.
 
 ## About
 
-![About screen](https://www.evtivity.com/screenshots/mobile/about.png)
+![About screen with the app and CSMS versions and the operator contact](https://www.evtivity.com/screenshots/mobile/about.png)
 
 Tap **About** for the app and CSMS version numbers, the Terms of Service and Privacy Policy links, and your operator contact details: address, email, and phone.
 
 ## Sign Out
 
-Tap **Sign Out** at the bottom of the Account hub to sign out of the app. You will need your email and password, plus any MFA code, to sign back in.
+Tap **Sign Out** at the bottom of the Account tab to sign out of the app. You need your email and password, plus any MFA code, to sign back in.
+
+## Next Steps
+
+- [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started): create an account and sign in.
+- [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments): save a credit card and see your invoices.
+- [Support](https://www.evtivity.com/docs/mobile-app/guide/support): chat with the operator.

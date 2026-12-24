@@ -25,6 +25,8 @@ An invitation expires after 7 days. Only the fleet manager or your charging prov
 2. Read the invitation: the fleet, its company, who invited you, when it expires and who pays after you join.
 3. Click **Accept**, then confirm in **Join the Fleet**.
 
+![Account page with the Fleet Invitations row](https://www.evtivity.com/screenshots/portal/account.png)
+
 You see "You joined the fleet." The fleet now bills your charging as the invitation said.
 
 To say no, click **Decline** and confirm in **Decline Invitation**. The sender is told. You need a new invitation to join later.
@@ -33,9 +35,9 @@ Who pays after you join:
 
 | The invitation says | What it means |
 |---|---|
-| After joining, your charging is billed to the fleet | The fleet pays. You do not need a payment card. |
+| After joining, your charging is billed to the fleet | The fleet pays. You do not need a credit card. |
 | After joining, your charging is charged on account of the fleet and invoiced to you each month | You get a monthly invoice from the fleet. See [Invoices](https://www.evtivity.com/docs/portal/invoices). |
-| After joining, you pay for your charging with your own payment method | You pay by card as before. |
+| After joining, you pay for your charging with your own payment method | You pay by credit card as before. |
 
 The mobile app shows your open invitations on its **Fleet Invitations** screen too.
 

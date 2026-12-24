@@ -4,22 +4,19 @@ Generated from https://www.evtivity.com/docs/csms/firmware-updates. Do not edit.
 
 Create firmware update campaigns to roll out new firmware versions to groups of charging stations, and send signed firmware updates.
 
-## Overview
-
 Firmware campaigns let you update charging station firmware across your network. Create a campaign targeting specific stations by site, vendor, model, or station, then track per-station progress as the update rolls out.
 
-![Firmware campaigns list](https://www.evtivity.com/screenshots/csms/firmware-campaigns.png)
+![Firmware campaigns with their status and version](https://www.evtivity.com/screenshots/csms/firmware-campaigns.png)
 
-## Campaign Lifecycle
+## In This Section
 
-Firmware campaigns follow a draft-to-completion lifecycle:
+- [Signed Firmware Updates](https://www.evtivity.com/docs/csms/signed-firmware-updates): Send a firmware update with the manufacturer's certificate and signature, so the station can check it.
 
-| Status | Description |
-|--------|-------------|
-| Draft | Campaign created but not started. You can edit the target filter, the firmware URL, the download and install settings, and the signing fields. |
-| Active | Campaign started. OCPP `UpdateFirmware` commands sent to the matching online stations. Matching stations that are offline get the update when they connect. |
-| Completed | All target stations have finished (installed or failed). |
-| Cancelled | Campaign stopped before completion. |
+## Before You Start
+
+- You have the `settings.firmware:write` permission. With `settings.firmware:read` you can look at campaigns.
+- The firmware file is at a URL the stations can reach.
+- For a signed update, you have the manufacturer's signing certificate and signature.
 
 ## Create a Firmware Campaign
 
@@ -35,14 +32,14 @@ Firmware campaigns follow a draft-to-completion lifecycle:
 | Download Retries | How often a station retries a failed download, from 0 to 100. 0 means no retries. Empty lets the station decide. |
 | Retry Interval (Seconds) | Seconds between download retries, from 1 to 86400. Empty lets the station decide. |
 | Install Time | When the station installs the firmware. It downloads first and installs at this time. Must be in the future. Empty installs right after the download. |
-| Signing Certificate (PEM) | Firmware Signing certificate for a signed update. See [Signed Firmware Updates](#signed-firmware-updates). |
+| Signing Certificate (PEM) | Firmware Signing certificate for a signed update. See [Signed Firmware Updates](https://www.evtivity.com/docs/csms/signed-firmware-updates). |
 | Firmware Signature (base64) | Signature of the firmware file. Set together with the signing certificate. |
 | Serve From Local Controller | Shown while **Enable Local Controllers** is on. Each Local Controller downloads the file once and serves it to its member stations. See [Serve Firmware From the Controller](https://www.evtivity.com/docs/csms/local-controller-firmware#serve-firmware-from-the-controller). |
 | Firmware MD5 Checksum | The MD5 of the whole firmware file, 32 hexadecimal characters. Required with **Serve From Local Controller**. |
 
 Leave both signing fields empty for an unsigned update. See [Download Retries and Install Time](#download-retries-and-install-time) for how each OCPP version receives these settings.
 
-![Create firmware campaign](https://www.evtivity.com/screenshots/csms/firmware-campaigns-create.png)
+![Create Firmware Campaign form with the URL, the download settings and the signing fields](https://www.evtivity.com/screenshots/csms/firmware-campaigns-create.png)
 
 ### Set Target Filter
 
@@ -67,7 +64,18 @@ A user without access to all sites must choose a site or a station.
 
 The campaign status changes from **Draft** to **Active**.
 
-The campaign does not start when no station matches (`409 NO_TARGETS`). Only a draft can be deleted. Viewing campaigns needs `settings.firmware:read`, changes need `settings.firmware:write`.
+The campaign does not start when no station matches (`409 NO_TARGETS`). Only a draft can be deleted.
+
+## Campaign Lifecycle
+
+Firmware campaigns follow a draft-to-completion lifecycle:
+
+| Status | Description |
+|--------|-------------|
+| Draft | Campaign created but not started. You can edit the target filter, the firmware URL, the download and install settings, and the signing fields. |
+| Active | Campaign started. OCPP `UpdateFirmware` commands sent to the matching online stations. Matching stations that are offline get the update when they connect. |
+| Completed | All target stations have finished (installed or failed). |
+| Cancelled | Campaign stopped before completion. |
 
 ## Track Progress
 
@@ -84,7 +92,7 @@ Each station in the campaign progresses through these statuses:
 
 The campaign detail page shows a summary of station statuses and a per-station breakdown. Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
 
-When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that never connects keeps the campaign **Active**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station.
+When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station.
 
 Cancelling cannot stop an update a station already received, because OCPP has no firmware cancel. Updates still queued for an offline station are dropped: they are never sent, and their stations show Failed.
 
@@ -95,7 +103,7 @@ Some updates end before the station downloads anything. The station row shows **
 | Reason | Meaning |
 |--------|---------|
 | `Rejected` | The station refused the update. |
-| `InvalidCertificate` | The signing certificate is not valid for the station. See [Signature Failures](#signature-failures). |
+| `InvalidCertificate` | The signing certificate is not valid for the station. See [Signature Failures](https://www.evtivity.com/docs/csms/signed-firmware-updates#signature-failures). |
 | `RevokedCertificate` | The signing certificate was revoked. |
 | `CommandFailed` | The station answered the command with an error, or the CSMS could not send it. |
 | `QueueExpired` | The station went offline before the command reached it and stayed offline until the queued command expired. |
@@ -127,54 +135,6 @@ The campaign sends the same settings to every station:
 
 A station with an install time reports `InstallScheduled` after the download and installs at that time. The campaign shows the station as **Downloaded** until it installs.
 
-## Signed Firmware Updates
-
-A signed (secure) firmware update lets the station confirm that the firmware comes from its manufacturer before it installs it. You send the manufacturer's Firmware Signing certificate and the firmware signature with the download URL. The station checks the certificate, downloads the file, verifies the signature, and installs the firmware only when both checks pass.
-
-OCPP 2.1 requires the CSMS to include the signing certificate in every `UpdateFirmware` request (L01.FR.11). Many OCPP 2.1 stations reject an update without it, and the EVtivity simulator does. Get the signing certificate and the signature from your station manufacturer with each firmware release.
-
-### Send a Signed Update
-
-- **Campaign**: fill in **Signing Certificate (PEM)** and **Firmware Signature (base64)** when you create the campaign, or edit them while the campaign is a draft. The campaign detail page shows **Signature** as **Signed** or **Unsigned**. Every station in the campaign gets the same certificate and signature.
-- **Single station**: open the station detail page, go to the **OCPP Commands** tab, and choose **Update Firmware**. Enter the **Firmware Location URL**, the **Retrieve Date/Time**, and the two signing fields.
-
-### OCPP Messages
-
-| OCPP Version | Signed Update | Unsigned Update | Status Reports |
-|--------------|---------------|-----------------|----------------|
-| 2.1 | `UpdateFirmware` with `firmware.signingCertificate` and `firmware.signature` | `UpdateFirmware` without the signing fields | `FirmwareStatusNotification` |
-| 1.6 | `SignedUpdateFirmware` (OCPP 1.6 Security Whitepaper) | `UpdateFirmware` (`location`, `retrieveDate`) | `SignedFirmwareStatusNotification` for a signed update, `FirmwareStatusNotification` for an unsigned one |
-
-You do not pick the message. The CSMS sends `SignedUpdateFirmware` to an OCPP 1.6 station when both signing fields are set, and the plain `UpdateFirmware` when they are empty. The CSMS records the status reports in the station's **Firmware Updates** tab and in the campaign.
-
-### Certificate and Signature Requirements
-
-The CSMS checks the fields before it sends the update and returns `400 VALIDATION_ERROR` when one fails:
-
-| Field | Requirement |
-|-------|-------------|
-| Signing certificate | One PEM encoded X.509 certificate (`-----BEGIN CERTIFICATE-----` to `-----END CERTIFICATE-----`) that parses as X.509. At most 5500 characters. |
-| Firmware signature | Base64 encoded, at most 800 characters. |
-| Both | Set together or both empty. |
-
-The station checks the rest:
-
-- A manufacturer root certificate installed on the station (certificate type `ManufacturerRootCertificate`) must issue the signing certificate. The OCPP specification does not allow intermediate certificates for firmware signing, so the manufacturer root issues the signing certificate directly.
-- The signing certificate must be valid (not expired).
-- The signature must match the downloaded file and the signing certificate's key.
-
-Stations usually ship with the manufacturer root certificate. To install one on an OCPP 2.1 station, use **Install Certificate** on the station **Certificates** tab or the `InstallCertificate` command on the **OCPP Commands** tab. For an OCPP 1.6 station, use the API endpoint `POST /v1/ocpp/commands/v16/InstallCertificate`. Without a manufacturer root certificate, a station cannot install signed firmware.
-
-### Signature Failures
-
-| Station Result | Meaning |
-|----------------|---------|
-| `InvalidCertificate` response | The signing certificate does not chain to an installed manufacturer root, or it expired. The station does not download the firmware and reports the security event `InvalidFirmwareSigningCertificate`. The campaign marks the station **Failed**. |
-| `InvalidSignature` status | The downloaded file does not match the signature. The station does not install it and reports the security event `InvalidFirmwareSignature`. |
-| `SignatureVerified` status | The signature is valid. Installation follows. |
-
-An `InvalidSignature` status marks the station faulted, the same as any failed install (see [Considerations](#considerations)).
-
 ## Considerations
 
 - Online stations get the update when the campaign starts. Offline stations stay **Pending** until they connect.
@@ -184,3 +144,8 @@ An `InvalidSignature` status marks the station faulted, the same as any failed i
 - The firmware URL must be accessible from the station's network. The station downloads the file. The CSMS never fetches it.
 - A password in a firmware, log upload or diagnostics URL goes to the station unchanged, but every stored copy shows it as `[redacted]`: the OCPP message log, the firmware update rows, the audit history and the access log. The campaign shows the full URL only to users with the `settings.system:read` permission. A URL whose password holds a space, a control character, or a raw `/`, `?` or `#` is refused: percent-encode those characters. File transfer URLs longer than 2,000 characters are refused.
 - OCPP 1.6, 2.0.1 and 2.1 stations are supported. Command translation handles version differences.
+
+## Next Steps
+
+- [Signed Firmware Updates](https://www.evtivity.com/docs/csms/signed-firmware-updates) when your stations refuse an unsigned update
+- [Maintenance Mode](https://www.evtivity.com/docs/csms/maintenance) to tell drivers about the time the stations are not available

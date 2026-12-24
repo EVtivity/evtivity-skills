@@ -14,8 +14,8 @@
     "troubleshooting": "evtivity-troubleshoot"
   },
   "extraPages": {
-    "evtivity-conformance": ["csms/conformance-testing", "csms/ocpp-commands"],
-    "evtivity-integrations": ["csms/load-management", "csms/smart-charging"],
-    "evtivity-guides": ["csms/stations", "csms/sessions", "csms/smart-charging-schedules", "csms/notifications", "csms/users", "csms/user-permissions", "csms/audit-logs", "csms/ocpp-commands", "troubleshooting/sessions-and-connectors"]
+    "evtivity-conformance": ["csms/conformance-testing", "csms/ocpp-commands", "csms/ocpp-command-list"],
+    "evtivity-integrations": ["csms/load-management", "csms/load-management-setup", "csms/load-management-stations", "csms/smart-charging", "csms/smart-charging-templates", "csms/session-page"],
+    "evtivity-guides": ["csms/stations", "csms/station-status", "csms/station-disable", "csms/sessions", "csms/session-page", "csms/session-idle-time", "csms/reservation-settings", "csms/reservation-page", "csms/smart-charging-schedules", "csms/smart-charging-templates", "csms/smart-charging-stations", "csms/notifications", "csms/notifications-ocpp-events", "csms/station-message-templates", "csms/users", "csms/user-create", "csms/user-permissions", "csms/audit-logs", "csms/ocpp-commands", "troubleshooting/station-does-not-connect", "troubleshooting/sessions-and-connectors", "troubleshooting/session-does-not-end", "troubleshooting/connector-status-stuck", "troubleshooting/session-without-power", "troubleshooting/session-not-billed"]
   }
 }

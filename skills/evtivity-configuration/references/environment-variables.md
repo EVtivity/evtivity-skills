@@ -12,7 +12,7 @@ Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it gen
 |---|---|---|
 | `BIND_IP` | `127.0.0.1` | IP address to bind the user-facing Docker Compose ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Unset, only this machine reaches them. Set `0.0.0.0` to reach the stack from other machines. Change the default admin password first. `scripts/docker-build.sh` asks once (default yes, `0.0.0.0`) and saves the answer here. The MinIO S3 API of the tools profile also binds to it. |
 | `INFRA_BIND_IP` | `127.0.0.1` | IP address to bind the Docker Compose infrastructure and tool ports to (postgres, pgadmin, mailpit, ftp, prometheus, grafana, loki). The MinIO console of the tools profile also binds to it. They use default logins, so they stay on localhost unless you set `0.0.0.0` or a LAN IP on a trusted network. Redis and the Node inspector (9229) always stay on `127.0.0.1`. |
-| `COMPOSE_PROJECT_NAME` | `evtivity` | Docker Compose project name. Containers and volumes carry it. A second stack on the same machine needs its own name and free host ports. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose#project-name). |
+| `COMPOSE_PROJECT_NAME` | `evtivity` | Docker Compose project name. Containers and volumes carry it. A second stack on the same machine needs its own name and free host ports. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#project-name). |
 | `POSTGRES_PORT` | `5433` | Docker Compose host port of PostgreSQL. Programs on the host then need the same port in `DATABASE_URL`. |
 | `REDIS_PORT` | `6379` | Docker Compose host port of Redis. Programs on the host then need the same port in `REDIS_URL`. |
 | `OCPP_INSPECT_PORT` | `9229` | Docker Compose host port of the OCPP server's Node inspector |
@@ -68,7 +68,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal. Links that carry a one-time code (password reset, account activation, email verification, fleet invitations, payout onboarding), payment terminal receipt links, driver passkeys and System Information always use it. QR codes, payment return pages and the other portal links use **Driver Portal URL** of Settings > Company Info when it is set, else this value. See [Company Info](https://www.evtivity.com/docs/csms/settings-company). |
 | `COOKIE_DOMAIN` | - | Domain for auth cookies. Set for cross-subdomain cookies. |
 | `TRUST_PROXY` | - | API and OCPI. Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the service. The service then takes the client address from their `X-Forwarded-For` (and the scheme from `X-Forwarded-Proto`), so rate limits, the guest charging limits per IP address, and audit and access logs see the real client behind a load balancer or ingress. Empty trusts no proxy, and behind a proxy the guest charging limits per IP address are then off. A hop count or `true` is refused at startup. Leave it empty when the ports are published directly, as in Docker Compose. |
-| `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/multi-factor-authentication#passkeys-and-security-keys). |
+| `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/passkeys). |
 | `OCPP_STATION_TLS_URL` | - | Public `wss://` address of the OCPP TLS endpoint, without the station ID. Used when upgrading a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS (TLS + Basic Auth or Mutual TLS). Unset: those upgrades are refused. |
 
 ## Worker
@@ -77,7 +77,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 |---|---|---|
 | `API_BASE_URL` | `http://localhost:7102` | Base URL the worker uses to call the API (conformance test runs) |
 | `OCPP_SERVER_URL` | `ws://localhost:7103` | OCPP server URL the worker connects to (conformance test runs) |
-| `WORKER_METRICS_PORT` | - | Port of the worker's Prometheus endpoint (`GET /metrics`), 1 to 65535. It reports the jobs in each worker queue by state. Unset, the endpoint does not listen. `scripts/docker-build.sh` writes `9092` into `.env` when you start the monitoring profile. Docker Compose publishes no host port for it. The Helm chart sets it only while `monitoring.enabled` is true, and the AWS stacks only while observability is on. See [Monitoring](https://www.evtivity.com/docs/deployment/docker-compose#monitoring). |
+| `WORKER_METRICS_PORT` | - | Port of the worker's Prometheus endpoint (`GET /metrics`), 1 to 65535. It reports the jobs in each worker queue by state. Unset, the endpoint does not listen. `scripts/docker-build.sh` writes `9092` into `.env` when you start the monitoring profile. Docker Compose publishes no host port for it. The Helm chart sets it only while `monitoring.enabled` is true, and the AWS stacks only while observability is on. See [Monitoring](https://www.evtivity.com/docs/deployment/docker-compose-profiles#monitoring). |
 | `OCTT_OCSP_RESPONDER_URL` | - | URL at which the OCPP server reaches the test OCSP responder the worker starts for a conformance run. Unset: the OCSP tests are skipped. |
 
 ## OCPP Server
@@ -99,7 +99,7 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `OCPP_MAX_PENDING_AUTH_PER_IP` | `50` | Max connection requests from one client address (an IPv4 address, or an IPv6 /64) whose password check is still running. More answer 429. A station whose password succeeded recently is not counted. |
 | `OCPP_TRUSTED_PROXY_CIDRS` | - | Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the OCPP server. From these peers the server takes the station address from `X-Forwarded-For` and TLS from `X-Forwarded-Proto`. Empty trusts no proxy: the socket peer counts as the client for the per-IP limits, so behind a proxy every station shares one address. A `/0` entry or a range that holds every IPv4 address is refused at startup. |
 | `OCPP_INSTANCE_ID` | - | Unique pod identifier for horizontal scaling. Typically set from pod name. |
-| `OCPP_WS_COMPRESSION` | `true` | WebSocket compression (permessage-deflate) on station connections. `false` turns it off. See [Compression](https://www.evtivity.com/docs/configuration/cellular-stations#compression). |
+| `OCPP_WS_COMPRESSION` | `true` | WebSocket compression (permessage-deflate) on station connections. `false` turns it off. See [Compression](https://www.evtivity.com/docs/configuration/cellular-values#compression). |
 | `OCPP_AUTH_MAX_CONCURRENT` | half of `DB_POOL_MAX` | Station password checks that run at once |
 | `OCPP_AUTH_MAX_QUEUED` | `1000` | Station connections that may wait for a password check. More get 503 with `Retry-After`. |
 | `OCPP_AUTH_MAX_WAIT_MS` | `10000` | Longest wait for a password check, in milliseconds. After it the station gets 503 with `Retry-After`. |
@@ -153,13 +153,13 @@ Read by the API and worker.
 
 | Variable | Default | Description |
 |---|---|---|
-| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar#battery-and-solar). |
+| `ENERGY_ASSETS_ALLOW_SIMULATED` | `true` when `NODE_ENV` is `development` or `test`, otherwise `false` | Allows simulated battery and solar readings (**Simulated (Development and Demos)**), which credit supply that no real equipment gives. Docker Compose sets `true`. In Helm set it with `loadManagement.allowSimulatedEnergyAssets` (default `false`). The CDK sets it with `loadManagement.allowSimulatedEnergyAssets` and refuses it in the `prod` environment. Never enable it in production. See [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar). |
 
 ## Integrations
 
 Integrations (Stripe, S3, SMTP, Twilio, reCAPTCHA, Google Maps, Plug and Charge) are configured in the dashboard Settings page, including the Stripe webhook signing secret. There is no `STRIPE_WEBHOOK_SECRET` environment variable. Credentials are stored AES-256-GCM encrypted in the database.
 
-The mail server has no environment variable. Set it under **Settings > Notification > SMTP Email**. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose#mail-server).
+The mail server has no environment variable. Set it under **Settings > Notification > SMTP Email**. See [Mail Server](https://www.evtivity.com/docs/deployment/docker-compose-mail).
 
 ## Charging Station Simulator
 

@@ -18,7 +18,7 @@ OCPP 1.6 and 2.1 expose connector state through different fields. This is the mo
 
 The same physical state (cable plugged in, energy flowing) shows up in 2.1 as `connectorStatus=Occupied` **plus** `chargingState=Charging`, sent on two separate messages. There is no `Charging` or `EVConnected` connector status in 2.1.
 
-The CSMS normalizes both protocols into a single `connectors.status` column for the dashboard. For 2.1, the more specific `chargingState` overwrites the coarse `connectorStatus` while a transaction is active - that's why the dashboard can show `charging` or `ev_connected` for a 2.1 station even though those aren't legal `StatusNotification` values.
+The CSMS normalizes both protocols into a single `connectors.status` column for the dashboard. For 2.1, the more specific `chargingState` overwrites the coarse `connectorStatus` while a transaction is active. That's why the dashboard can show `charging` or `ev_connected` for a 2.1 station even though those aren't legal `StatusNotification` values.
 
 ## OCPP 1.6
 
@@ -81,7 +81,7 @@ Because 2.0.1 and 2.1 split state across two fields, the table below shows both.
 
 After a stop, the last chargingState the station reports is usually `EVConnected`. The dashboard shows it until the cable is unplugged.
 
-## Related
+## Next Steps
 
 - [Stations](https://www.evtivity.com/docs/csms/stations) - full status enum reference and connector state model.
 - [Station Onboarding](https://www.evtivity.com/docs/setup/station-onboarding) - registering a new station so it can join the network.

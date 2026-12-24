@@ -4,11 +4,13 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/activity-and-state
 
 Review past sessions, see your charging trends, and open monthly statements.
 
-## Overview
-
 The Activity tab is your charging history. It shows every session by month, a trend chart of your cost, energy, or distance, and the CO₂ you avoided. From here you also open a monthly statement you can keep for your records.
 
 ![Activity tab with the trend chart](https://www.evtivity.com/screenshots/mobile/activity.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
 
 ## Browse Your Sessions
 
@@ -37,7 +39,7 @@ The selected month is highlighted. Tap any bar to jump to that month. Below the 
 
 ## Open a Monthly Statement
 
-![Monthly statement](https://www.evtivity.com/screenshots/mobile/statement.png)
+![Statement screen with the sessions of June 2026](https://www.evtivity.com/screenshots/mobile/statement.png)
 
 1. On the Activity tab, tap **Monthly statement**.
 2. Review the itemized list: each session with its date, location, energy, cost, and CO₂. The cost reads **Cost (incl. tax)** when a session cost includes tax.
@@ -48,3 +50,9 @@ Use the statement for expense reports or to reconcile your charging spend.
 > **Tip:**
 >
 > Assign a vehicle to a session so the range estimate on its detail screen is accurate. You manage vehicles under [Vehicles](https://www.evtivity.com/docs/mobile-app/guide/vehicles).
+
+## Next Steps
+
+- [Vehicles](https://www.evtivity.com/docs/mobile-app/guide/vehicles): add a vehicle for better range estimates.
+- [Payments](https://www.evtivity.com/docs/mobile-app/guide/payments): save a credit card and see your invoices.
+- [Support](https://www.evtivity.com/docs/mobile-app/guide/support): chat with the operator.

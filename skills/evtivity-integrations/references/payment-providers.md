@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/integrations/payment-providers. Do 
 
 # Payment Providers
 
-Overview of the payment providers. Stripe, Adyen, and the test provider, how the active provider is chosen, provider pinning, the payment lifecycle, webhooks, statuses, and reconciliation.
+How EVtivity takes card payments, how you choose the provider, and what every payment status means.
 
 EVtivity takes card payments through a payment provider. Every payment flow (card registration, pre-authorization, capture, top-up, refund, reservation fees, guest checkout, reconciliation) runs through one provider interface, so the flows behave the same with each provider.
 
@@ -26,7 +26,7 @@ The `payments.provider` setting selects the provider of new payments:
 |---|---|
 | `none` | Payments are off. Drivers cannot add cards, and paid guest checkout is unavailable. |
 | `stripe` | New cards and new holds use Stripe. |
-| `adyen` | New cards and new holds use Adyen. Select it in Settings > Payment. Helm and CDK refuse it. See [Select Adyen](https://www.evtivity.com/docs/integrations/adyen#9-select-adyen). |
+| `adyen` | New cards and new holds use Adyen. Select it in Settings > Payment. Helm and CDK refuse it. See [Select Adyen](https://www.evtivity.com/docs/integrations/adyen#7-select-adyen). |
 | `simulated` | New cards and new holds use the test provider. Only allowed where the test provider is enabled. Its sync and async modes are both allowed in deployments. |
 
 Select the provider in Settings > Payment > General, in **Provider for New Payments**. Saving a provider's keys does not select it. The list shows which providers are ready, and a provider without credentials cannot be selected. A fresh install starts at `none`, or at `stripe` when a Stripe secret key is already stored. The API is `GET` and `PUT /v1/settings/payments`.
@@ -46,7 +46,9 @@ These settings apply to every provider. Set them in Settings > Payment > General
 
 ### Provider Pinning
 
-Existing payments stay with their provider. A saved card, and every hold, capture, top-up, refund, and fee on a payment, always goes to the provider that created it, never to the active one. Switching the active provider affects only new cards and new holds. Keep the credentials of the previous provider set until its open payments are settled and no more refunds are expected. When a saved credit card belongs to a provider that is no longer set up, while another provider is active, the CSMS stops a session that needs a hold on it as `MissingPaymentMethod`. A portal start with that credit card answers 400 `PAYMENT_METHOD_REQUIRED` and asks the driver to add a new credit card. When the selected provider cannot be used, for example because its credentials are missing, the CSMS stops paid sessions and bills nothing, and a portal start of a paid session answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`. A capture or refund on a payment whose provider is not set up answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`.
+Existing payments stay with their provider. A saved card, and every hold, capture, top-up, refund, and fee on a payment, always goes to the provider that created it, never to the active one. Switching the active provider affects only new cards and new holds. Keep the credentials of the previous provider set until its open payments are settled and no more refunds are expected.
+
+A saved credit card can belong to a provider that is no longer set up, while another provider is active. The CSMS then stops a session that needs a hold on it as `MissingPaymentMethod`. A portal start with that credit card answers 400 `PAYMENT_METHOD_REQUIRED` and asks the driver to add a new credit card. When the selected provider cannot be used, for example because its credentials are missing, the CSMS stops paid sessions and bills nothing. A portal start of a paid session then answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`. A capture or refund on a payment whose provider is not set up answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`.
 
 ## Payment Lifecycle
 
@@ -59,7 +61,9 @@ Existing payments stay with their provider. A saved card, and every hold, captur
 
 ### Guest Payments
 
-Guest drivers pay at checkout without registering a card. EVtivity places a hold on the card before the session starts. When the session ends, it captures the actual amount, at most the hold. A guest has no saved card, so a cost above the hold is not collected and the payment record shows the shortfall. If the station rejects the start, the hold is cancelled. Holds of expired guest sessions are cancelled automatically. When the hold set for the site is below the session fee (tax included) of the tariff a guest pays, the guest is held the session fee plus that hold, so the hold stays available for energy. Without it the station would stop at once: the hold is the cost limit the station enforces.
+Guest drivers pay at checkout without registering a card. EVtivity places a hold on the card before the session starts. When the session ends, it captures the actual amount, at most the hold. A guest has no saved card, so a cost above the hold is not collected and the payment record shows the shortfall. If the station rejects the start, the hold is cancelled. Holds of expired guest sessions are cancelled automatically.
+
+The hold set for the site can be below the session fee (tax included) of the tariff a guest pays. The guest is then held the session fee plus that hold, so the hold stays available for energy. Without it the station would stop at once: the hold is the cost limit the station enforces.
 
 ### Reservation Fees
 
@@ -75,8 +79,8 @@ Providers report asynchronous outcomes (failed payments, refunds, disputes, acco
 
 | Provider | Endpoint | Verification | Setup |
 |---|---|---|---|
-| Stripe | `POST /v1/webhooks/payments/stripe` | `Stripe-Signature` header, checked against the platform and Connect signing secrets | [Stripe webhooks](https://www.evtivity.com/docs/integrations/stripe#2-webhooks) |
-| Adyen | `POST /v1/webhooks/payments/adyen` | Basic auth plus an HMAC signature per event | [Adyen webhook](https://www.evtivity.com/docs/integrations/adyen#5-webhook) |
+| Stripe | `POST /v1/webhooks/payments/stripe` | `Stripe-Signature` header, checked against the platform and Connect signing secrets | [Stripe webhooks](https://www.evtivity.com/docs/integrations/stripe-webhooks) |
+| Adyen | `POST /v1/webhooks/payments/adyen` | Basic auth plus an HMAC signature per event | [Adyen webhook](https://www.evtivity.com/docs/integrations/adyen-webhooks) |
 | Test provider | No HTTP endpoint. The worker delivers its events. | Signature with a key derived from the settings encryption key | [Test provider events](https://www.evtivity.com/docs/integrations/test-payment-provider#events) |
 
 Settings > Payment can create the Stripe and Adyen webhooks for you. All three run through one pipeline: verify the request, record each event ID once, then apply the event. A provider that retries a delivery never applies an event twice.
@@ -97,10 +101,16 @@ Every status change names the statuses it may start from. A delayed or duplicate
 
 ## Reconciliation
 
-A daily job at 4 AM compares the payment records of the last 48 hours with the provider each payment was made with. It catches delayed or missed webhooks. Discrepancies are stored with the run and logged for manual review. Run it on demand with `POST /v1/payments/reconciliation/run`. Payments of the test provider are skipped, because it has no payment status lookup. Adyen has none either. For Adyen payments, the job lists captures, cancellations, and refunds that have waited more than 24 hours for their webhook. See [Adyen reconciliation](https://www.evtivity.com/docs/integrations/adyen#reconciliation). A session billing by an operator whose card charge got no answer from the provider for 23 hours is listed as a discrepancy of kind `rebill_pending`. Check the provider for a payment with the idempotency key `rebill_<sessionId>`. See [Sessions](https://www.evtivity.com/docs/csms/sessions#billing-a-session-the-csms-could-not-end).
+A daily job at 4 AM compares the payment records of the last 48 hours with the provider each payment was made with. It catches delayed or missed webhooks. Discrepancies are stored with the run and logged for manual review. Run it on demand with `POST /v1/payments/reconciliation/run`. Payments of the test provider are skipped, because it has no payment status lookup. Adyen has none either. For Adyen payments, the job lists captures, cancellations, and refunds that have waited more than 24 hours for their webhook. See [Adyen reconciliation](https://www.evtivity.com/docs/integrations/adyen-payments#reconciliation). A session billing by an operator whose card charge got no answer from the provider for 23 hours is listed as a discrepancy of kind `rebill_pending`. Check the provider for a payment with the idempotency key `rebill_<sessionId>`. See [Sessions](https://www.evtivity.com/docs/csms/session-manual-billing).
 
 ## Currencies
 
 Payments are charged in the company currency. Choose it under Settings > Company Info from the supported currencies listed on the [Settings page](https://www.evtivity.com/docs/csms/settings). There is no separate provider currency setting.
 
 All amounts are stored in the smallest currency unit (cents).
+
+## Next Steps
+
+- [Stripe](https://www.evtivity.com/docs/integrations/stripe) to set up Stripe
+- [Adyen](https://www.evtivity.com/docs/integrations/adyen) to set up Adyen
+- [Payment Settings](https://www.evtivity.com/docs/csms/settings-payments) for each field of the payment settings

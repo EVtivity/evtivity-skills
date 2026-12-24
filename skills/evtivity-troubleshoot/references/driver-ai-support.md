@@ -18,7 +18,7 @@ The portal and the app offer the AI analysis only when the CSMS reports it as av
 - A provider is selected for driver support, and that provider has an API key in **Settings > AI > Providers and Keys**.
 - The provider endpoint is accepted. A custom base URL that the CSMS refuses, such as a private address outside development, turns the option off.
 
-The app or portal build must also know the consent notice the CSMS reports. An older build of the mobile app that has no consent step, or no text for the current notice version, shows the form without the choice and creates a normal case.
+The app or portal build must also know the consent notice the CSMS reports. An older build of the mobile app may have no consent step, or no text for the current notice version. It then shows the form without the choice and creates a normal case.
 
 ### Fix
 
@@ -57,7 +57,7 @@ The CSMS sends a case to your team instead of the AI when the AI step cannot run
 
 Handle the case as any other case. The driver already sees **We sent your request to the support team.**
 
-To let more cases through, raise the limits in **Settings > AI > Driver Support**, or the monthly budgets in **Settings > AI > Usage and Limits**. See [Driver AI Support](https://www.evtivity.com/docs/csms/support-cases#driver-ai-support) for the defaults.
+To let more cases through, raise the limits in **Settings > AI > Driver Support**, or the monthly budgets in **Settings > AI > Usage and Limits**. See [Driver AI Support](https://www.evtivity.com/docs/csms/support-case-driver-ai) for the defaults.
 
 ### If It Doesn't Work
 

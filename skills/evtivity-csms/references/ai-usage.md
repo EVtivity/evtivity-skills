@@ -20,7 +20,7 @@ Set the budgets in the **AI Limits** card of **Settings > AI > Usage and Limits*
 | **Tokens per site per month** | `ai.budget.siteMonthlyTokens` | 0 | Requests charged to the site |
 | **Tokens per site per day (insights and workers)** | `ai.budget.siteDailyTokens` | 300,000 | Automatic insights and background workers of the site |
 | **Tokens per user per day** | `ai.budget.userDailyTokens` | 2,000,000 | The user's assistant and support draft requests |
-| **Tokens per driver per day** | `ai.budget.driverDailyTokens` | 40,000 | The [driver AI support](https://www.evtivity.com/docs/csms/support-cases#driver-ai-support) requests of one driver |
+| **Tokens per driver per day** | `ai.budget.driverDailyTokens` | 40,000 | The [driver AI support](https://www.evtivity.com/docs/csms/support-case-driver-ai) requests of one driver |
 | **Warn at (% of a budget)** | `ai.budget.warnPercent` | 80 | When to warn about the company and site monthly budgets |
 
 - Daily budgets run from midnight to midnight UTC.
@@ -33,9 +33,9 @@ EVtivity checks the budgets before each AI request. A request that is already ru
 
 | Request | Charged to |
 |---------|-----------|
-| Assistant and [Explain](https://www.evtivity.com/docs/csms/ai-assistant#explain) | The company and the user, no site |
+| Assistant and [Explain](https://www.evtivity.com/docs/csms/ai-assistant-explain) | The company and the user, no site |
 | Support case AI draft | The company, the user, and the site of the case's station |
-| [Driver AI support](https://www.evtivity.com/docs/csms/support-cases#driver-ai-support) | The company, the site of the case's station, and the driver |
+| [Driver AI support](https://www.evtivity.com/docs/csms/support-case-driver-ai) | The company, the site of the case's station, and the driver |
 | Automatic insights and their translations | The company and the site |
 | Background workers | The company and the site |
 | MCP server | Nothing. MCP clients bring their own AI model |
@@ -47,7 +47,7 @@ EVtivity checks the budgets before each AI request. A request that is already ru
 - Automatic insights are stored with their rule-based fields only, without an AI-written summary.
 - Background workers store their findings and suggested actions without the AI-written text.
 
-Users with the `settings.ai:write` permission and access to every site get an email and SMS when the company or a site reaches the warning percent of its monthly budget (**AI Budget Warning**) and when it uses the budget up (**AI Budget Used Up**), once per budget and month. A company budget at or past the warning percent also shows a banner at the top of every CSMS page. See [AI Alerts](https://www.evtivity.com/docs/csms/settings-ai#ai-alerts).
+Users with the `settings.ai:write` permission and access to every site get an email and SMS about the monthly budgets of the company and each site. **AI Budget Warning** goes out when a budget reaches the warning percent, and **AI Budget Used Up** when it is used up. Each goes out once per budget and month. A company budget at or past the warning percent also shows a banner at the top of every CSMS page. See [AI Alerts](https://www.evtivity.com/docs/csms/settings-ai#ai-alerts).
 
 ## Usage and Limits Tab
 
@@ -80,7 +80,7 @@ Users with access to every site and the `sites:write` and `settings.ai:write` pe
 
 The site budget overrides **Tokens per site per month**, so it counts as an AI setting. Without `settings.ai:write` the field is read-only, and the API refuses a change of `aiMonthlyTokenBudget` in `PATCH /v1/sites/{id}` with `403 INSUFFICIENT_PERMISSIONS`. A user without access to every site gets `404`.
 
-Which sites automatic insights analyze is set in the **AI Insights Scope** card of **Settings > AI > Automatic Insights** (see [Settings](https://www.evtivity.com/docs/csms/settings-ai#automatic-insights)).
+Which sites automatic insights analyze is set in the **AI Insights Scope** card of **Settings > AI > Automatic Insights** (see [Settings](https://www.evtivity.com/docs/csms/settings-ai-insights)).
 
 ## Your Own Usage
 

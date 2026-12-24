@@ -4,11 +4,14 @@ Generated from https://www.evtivity.com/docs/mobile-app/guide/support. Do not ed
 
 Read your notifications and open a support case to chat with the operator.
 
-## Overview
-
 When you need help, the app lets you open a support case and chat with the operator in real time. The bell in the header keeps you up to date on sessions, reservations, and replies to your cases.
 
-![Notifications inbox](https://www.evtivity.com/screenshots/mobile/notifications-inbox.png)
+![Notifications inbox over the home screen with four messages](https://www.evtivity.com/screenshots/mobile/notifications-inbox.png)
+
+## Before You Start
+
+- You are signed in to the app. See [Getting Started](https://www.evtivity.com/docs/mobile-app/guide/getting-started).
+- Your operator has Support turned on. Otherwise the app hides **Support**.
 
 ## Notifications
 
@@ -37,7 +40,12 @@ When the operator offers it, a new case starts with a choice: let an AI analyze 
    - Your request and the data listed below are sent to an external AI provider.
    - You can still reach a person: answer No or write a message, and the support team takes over.
    - You decide for each request. If you send it to the support team, nothing is sent to the AI.
-2. Open **What the AI reads** to see the data the AI uses: this request, your last 10 charging sessions of the past 30 days, your charging cards and tokens (last 4 characters only), your payments and reservations of the past 30 days, and the stations you used.
+2. Open **What the AI reads** to see the data the AI uses:
+   - This request
+   - Your last 10 charging sessions of the past 30 days
+   - Your charging cards and tokens (last 4 characters only)
+   - Your payments and reservations of the past 30 days
+   - The stations you used
 3. Tap **Ask AI first** or **Send to the team**. The two buttons are equal and nothing is selected for you. The form opens only after you choose.
 4. Fill in the case and tap **Submit**.
 
@@ -53,7 +61,7 @@ With **Send to the team**, the case goes to the support team at once and nothing
 
 ### The Automatic Answer
 
-![Automatic answer](https://www.evtivity.com/screenshots/mobile/support-ai-answer.png)
+![Automatic answer with the question whether it solved the issue](https://www.evtivity.com/screenshots/mobile/support-ai-answer.png)
 
 With **Ask AI first**, the case shows **Analyzing your issue** while the AI works. The app checks the case every few seconds while it is open, so the answer appears without a refresh. You also get a notification through the channels you chose.
 
@@ -62,7 +70,13 @@ The answer appears in the chat as **Automatic answer**, sometimes with suggested
 - **Yes**: the case is resolved and shows **Resolved. You can reopen it by writing to us.**
 - **No**: the case goes to the support team and shows **Sent to the support team.**
 
-The support team also takes over when you write a message before you answer, when you do not answer within the time the operator set (24 hours by default), or when the AI cannot answer, for example because of a provider error or a usage limit. The case then shows **We sent your request to the support team.** A case the AI resolved opens again and goes to the support team when you write a message on it.
+The support team also takes over in these cases:
+
+- You write a message before you answer.
+- You do not answer within the time the operator set (24 hours by default).
+- The AI cannot answer, for example because of a provider error or a usage limit.
+
+The case then shows **We sent your request to the support team.** A case the AI resolved opens again and goes to the support team when you write a message on it.
 
 ## Chat on a Case
 
@@ -81,3 +95,8 @@ The case header shows the case number, the category, and a status badge so you a
 When your issue is solved, tap **Close Case** under the case details and confirm. The case shows **Resolved**, the chat shows **Closed by the driver**, and the support team is notified. A resolved or closed case keeps its message box with the note **Sending a message reopens this case.** Send a message and the case opens again for the support team.
 
 Back from a case returns to the Support list, and back from the list returns to the screen you opened it from, home or Account.
+
+## Next Steps
+
+- [Activity and Statements](https://www.evtivity.com/docs/mobile-app/guide/activity-and-statements): see past sessions and monthly statements.
+- [Account and Settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings): change your profile, security and notifications.

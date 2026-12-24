@@ -45,7 +45,7 @@ Dates use the MM-DD format and both dates are included. Ranges can wrap the year
 
 ### Energy Thresholds
 
-An energy-threshold tariff applies once the session has delivered at least its threshold. A group can have several thresholds, one tariff per threshold value. The highest threshold the session reached applies. Energy thresholds are billed only with split billing (see [Split Billing](https://www.evtivity.com/docs/csms/pricing#split-billing)).
+An energy-threshold tariff applies once the session has delivered at least its threshold. A group can have several thresholds, one tariff per threshold value. The highest threshold the session reached applies. Energy thresholds are billed only with split billing (see [Split Billing](https://www.evtivity.com/docs/csms/pricing-split-billing)).
 
 ### Combination Rules
 

@@ -6,7 +6,7 @@ Prerequisites, install, environment, and running the EVtivity mobile app for the
 
 This guide gets the EVtivity mobile app running on your machine against a CSMS instance.
 
-## Prerequisites
+## Before You Start
 
 - The latest LTS release of Node.js, and Git.
 - A running EVtivity CSMS and its API URL.
@@ -20,11 +20,18 @@ This guide gets the EVtivity mobile app running on your machine against a CSMS i
 
 ## Install
 
-```bash
-git clone https://github.com/EVtivity/evtivity-mobile-app.git
-cd evtivity-mobile-app
-npm install
-```
+1. Clone the repository of the app:
+
+   ```bash
+   git clone https://github.com/EVtivity/evtivity-mobile-app.git
+   cd evtivity-mobile-app
+   ```
+
+2. Install the packages:
+
+   ```bash
+   npm install
+   ```
 
 ## Configure the Environment
 
@@ -38,7 +45,7 @@ ACTIVE_BRAND=default
 - `EXPO_PUBLIC_API_URL` is baked into the bundle. Use a host the device can reach (a LAN IP for a physical device, not `localhost`).
 - `ACTIVE_BRAND` selects which entry under `brands/` drives the app name, identifiers, and theme. See [Configure Expo](https://www.evtivity.com/docs/mobile-app/configure).
 
-A CSMS on Docker Compose answers only on its own machine unless you open it to your network. Set `BIND_IP=0.0.0.0` in the `.env` of the CSMS and run `docker compose up -d` there. See [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose#port-binding).
+A CSMS on Docker Compose answers only on its own machine unless you open it to your network. Set `BIND_IP=0.0.0.0` in the `.env` of the CSMS and run `docker compose up -d` there. See [Port Binding](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding).
 
 ## Run the Development Build
 

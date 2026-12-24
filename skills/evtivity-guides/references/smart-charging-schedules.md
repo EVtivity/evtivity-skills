@@ -4,11 +4,7 @@ Generated from https://www.evtivity.com/docs/csms/smart-charging-schedules. Do n
 
 Choose between scheduling in the car and a charging profile, and know what each does to a session.
 
-## Overview
-
 Smart charging in EVtivity uses OCPP `SetChargingProfile` to enforce time-of-day power limits on connected stations. Profiles do not start charging on their own. They constrain the energy a station is allowed to deliver during an active session. To make a session honor a profile, either the EV or the operator has to start the session first.
-
-This page explains how scheduling works. To push a template to many stations or to one station, see [Smart Charging](https://www.evtivity.com/docs/csms/smart-charging).
 
 ## How a Charging Schedule Actually Takes Effect
 
@@ -52,7 +48,7 @@ Caveats for Path B:
 
 ### Path C: CSMS-Driven Scheduled Remote Start (Advanced)
 
-If you want EVtivity itself to start a transaction at a scheduled time without the EV or the driver doing anything, you need a CSMS-side cron job sending `RequestStartTransaction` at the scheduled time. The cable still has to be physically connected when the command fires; the station ends the start attempt otherwise. This is not built into EVtivity today. Open a request if you need it.
+EVtivity itself could start a transaction at a scheduled time without the EV or the driver doing anything. That needs a CSMS-side cron job sending `RequestStartTransaction` at the scheduled time. The cable still has to be physically connected when the command fires; the station ends the start attempt otherwise. This is not built into EVtivity today. Open a request if you need it.
 
 ## Choosing the Right Approach
 
@@ -62,3 +58,9 @@ If you want EVtivity itself to start a transaction at a scheduled time without t
 | Fleet site, operator-enforced window | Path B (Smart Charging profile) |
 | Demand response, hard cap from utility | Path B with `ChargingStationMaxProfile` at high stack level. Not for stations under load management. |
 | Test or emergency block | Push the seeded `Test: Block All Charging (2.1)` / `(1.6)` template (0W constant, stack level 7). Not for stations under load management. |
+
+## Next Steps
+
+- [Charging Profile Templates](https://www.evtivity.com/docs/csms/smart-charging-templates): Create a charging profile template, push it to the matching stations and check the result.
+- [Charging Profiles of a Station](https://www.evtivity.com/docs/csms/smart-charging-stations): See, push, clear and refresh the charging profiles of one station.
+- [Charging Profile Concepts](https://www.evtivity.com/docs/csms/smart-charging-profiles): What the purposes, schedule kinds and stack levels of a charging profile mean, and how profiles combine on a station.
