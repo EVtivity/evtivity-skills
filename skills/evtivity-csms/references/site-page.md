@@ -8,6 +8,8 @@ Click any site in the list to open the detail page. The site detail page has the
 
 ![Details tab of a site with its tabs and address](https://www.evtivity.com/screenshots/csms/site-detail.png)
 
+**Times.** Every tab shows and takes times in the time zone of the site. The same holds for the pages and list rows of its stations, sessions and reservations. When the clock of the site differs from yours at that moment, the time names its zone, for example `6:15:30 AM GMT+1`. Set the **Timezone** of the site on the **Details** tab. A site without one uses the time zone of your user profile.
+
 ## Details
 
 Edit the site's name, address, coordinates, contact information, hours of operation and **Site Type**. Hours of operation is a free-form text field displayed in the driver portal's location detail page.
@@ -16,7 +18,7 @@ Edit the site's name, address, coordinates, contact information, hours of operat
 
 Contact information has a **Make contact info public** toggle. When off (the default) the contact name, email, and phone are visible only to operators and never to drivers. When on, the same three fields appear on the driver portal's charger and location detail pages, and the operator name is published to OCPI roaming partners. The toggle change is captured in the site audit log so a later compliance query can find when each site started or stopped publishing contact details.
 
-The Details tab also shows a read-only summary of the layout. Examples:
+The Details tab also shows a read-only summary of the layout. Examples for a site without a saved layout:
 
 - **Parking Lot, 2 x 10 spots, 2 transformers**
 - **Office or Retail, 12 stations on the wall**
@@ -24,7 +26,7 @@ The Details tab also shows a read-only summary of the layout. Examples:
 - **Depot, 6 bus bays, 3 truck lanes**
 - **Custom, stations placed freely**
 
-A Parking Lot with Lot Edge adds **stations along the lot edge**. The summary links to the **Layout** tab. Changing the site type moves stations outside the new layout to the nearest free position; a station with no free position left stands off the lot. You need `sites:write` to change the site type.
+A Parking Lot with Lot Edge adds **stations along the lot edge**. The summary links to the **Layout** tab. When you change the site type, EVtivity arranges the stations again for the new type. You need `sites:write` to change it. Once a layout is saved, the summary reads **Open the Saved Layout**. The site type is then read-only here, with the link **Change It in the Layout Designer**. See [Change the Site Type](https://www.evtivity.com/docs/csms/site-layout-edit#change-the-site-type).
 
 To remove an address, coordinate, or contact detail, empty the field and save. A removed contact email or phone no longer appears to drivers. Changes to the name, address, coordinates, timezone, hours, or public contact reach roaming partners right away.
 
@@ -46,7 +48,7 @@ Only operators suppress or resume insights. The AI assistant cannot. The API is 
 
 ## Metrics
 
-Site performance metrics including total stations, uptime percentage, utilization, total sessions, and energy delivered, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit** (revenue excluding tax minus electricity cost). Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard): final costs of ended sessions and reservation fees charged at the site, minus refunds.
+Site performance metrics including total stations, uptime percentage, utilization, total sessions, and energy delivered, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit** (revenue excluding tax minus electricity cost). A site whose ports have no recorded status yet shows no uptime figure. Two more figures show only when they apply: **Billed on Account** for account sessions whose fleet invoice is not paid yet, and **Uncollected** for ended sessions nobody can be billed for. Neither is part of revenue or profit. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard): final costs of ended sessions and reservation fees charged at the site, minus refunds.
 
 ![Site metrics tab](https://www.evtivity.com/screenshots/csms/site-metrics-tab.png)
 
@@ -64,7 +66,7 @@ List of all charging stations at this site with their online/offline status, sta
 
 ## Layout
 
-See the site and its stations in 3D and 2D. See [Site Layout](https://www.evtivity.com/docs/csms/site-layout).
+See the live site in 3D and as a plan, and draw how it looks. A site without stations offers **Create Station** and **Draw Layout** here. See [Site Layout](https://www.evtivity.com/docs/csms/site-layout).
 
 ## Load Management
 
@@ -80,7 +82,7 @@ On a Depot, the **Fleet Readiness** tab lists the departures of the fleet vehicl
 
 ## QR Codes
 
-Generate and download QR codes for all stations and EVSEs at this site. QR codes link to the driver portal charging flow. With guest charging on, each code shows its link with a copy button.
+The tab has two parts. **Static** holds the QR codes you print for the stations and EVSEs of the site. **Dynamic** turns QR codes that change over time on or off, for stations with a screen. See [Station QR Codes](https://www.evtivity.com/docs/csms/station-qr-codes) and [Dynamic QR Codes of a Site](https://www.evtivity.com/docs/csms/site-dynamic-qr-codes).
 
 ![Site QR codes tab](https://www.evtivity.com/screenshots/csms/site-qr-codes-tab.png)
 
@@ -89,6 +91,10 @@ Generate and download QR codes for all stations and EVSEs at this site. QR codes
 Assign a pricing group to the site. All stations at this site inherit the assigned pricing unless they have a station-level or driver-level pricing override. See [Pricing](https://www.evtivity.com/docs/csms/pricing) for the priority system.
 
 ![Site pricing tab](https://www.evtivity.com/screenshots/csms/site-pricing-tab.png)
+
+## Electricity Rates
+
+Enter what you pay for electricity at the site, so EVtivity can work out electricity cost and profit. See [Electricity Rates](https://www.evtivity.com/docs/csms/site-electricity-rates).
 
 ## Reservations
 
@@ -123,7 +129,7 @@ Toggle free vend mode to allow charging without driver identification or payment
 
 Stations that support OCPP 2.1 receive `AuthCtrlr.Enabled=false` and `TxCtrlr.TxStartPoint=EVConnected`. OCPP 1.6 stations receive best-effort configuration keys. You can edit the generated config templates to add vendor-specific keys.
 
-Turning free vend off pushes authorization back to the online stations. The **Authorization Restore Templates** card links the templates, which hold the values the stations reported when free vend was turned on. See [Free Vend](https://www.evtivity.com/docs/csms/free-vend).
+Below the switch, the tab shows what the online stations answered to the last change: how many took the setting, and which refused it. Turning free vend off pushes authorization back to the online stations. The **Authorization Restore Templates** card links the templates, which hold the values the stations reported when free vend was turned on. See [Free Vend](https://www.evtivity.com/docs/csms/free-vend).
 
 Turning free vend on or off asks for confirmation first.
 
@@ -145,7 +151,7 @@ Choose a plan and click **Save**. The confirmation names how many stations chang
 
 ## Carbon Region
 
-The **Carbon Region** tab assigns the grid region (EPA eGRID subregion or Ember country-level) used for CO₂ tracking on completed sessions. Regions are grouped by country, and the selected region shows its carbon intensity. **No carbon region assigned** leaves new sessions at the site without a CO₂ value. You need `sites:write`. See [Reports](https://www.evtivity.com/docs/csms/reports).
+The **Carbon Region** tab assigns the grid region (EPA eGRID subregion or Ember country-level) used for CO₂ tracking on completed sessions. Regions are grouped by country, and the selected region shows its carbon intensity. **No carbon region assigned** leaves new sessions at the site without a CO₂ value, also when you select a region later. You need `sites:write`. See [Reports](https://www.evtivity.com/docs/csms/reports).
 
 ![Site Carbon Region tab](https://www.evtivity.com/screenshots/csms/site-carbon-region-tab.png)
 

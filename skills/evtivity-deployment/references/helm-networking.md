@@ -2,16 +2,16 @@ Generated from https://www.evtivity.com/docs/deployment/helm-networking. Do not 
 
 # Helm Networking and TLS
 
-Set up the gateway, DNS, your own domain and OCPP TLS.
+Set up the gateway, DNS, the client address and OCPP TLS.
 
 ## Before You Start
 
 - The chart is installed. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart).
-- For your own domain, you can change its DNS records.
+- You can change the DNS records of your domain.
 
 ## Gateway API
 
-The chart uses `gateway.networking.k8s.io/v1` (GA) for ingress routing. Each service gets its own hostname via HTTPRoute resources. All hostnames share a single LoadBalancer IP.
+The chart uses `gateway.networking.k8s.io/v1` (GA) for ingress routing. Each service gets its own hostname via HTTPRoute resources, made from `gatewayAPI.domain`. The API also answers under `/v1` on the hosts of the dashboard and the portal, so sign-in cookies stay on one host. All hostnames share a single LoadBalancer IP.
 
 Default hostnames:
 
@@ -23,16 +23,13 @@ Default hostnames:
 
 ### Istio (Default)
 
-Istio routes the outside traffic to the services and can also run as a service mesh between them. The install script sets `istio.enabled: true` when you choose Istio. The chart then creates:
+Istio routes the outside traffic to the services. The install script sets `istio.enabled: true` when you choose Istio.
 
-- **PeerAuthentication** - namespace-wide mTLS (default STRICT)
-- **AuthorizationPolicy** - per-service rules allowing traffic only from the Istio gateway service account, and from the simulators to OCPP and OCPI when they are on
-
-These rules apply only to pods that run the Istio sidecar proxy. The install script does not add it. The traffic between the services inside the cluster is therefore neither encrypted nor restricted. From outside the cluster, the services are reachable only through the Gateway and the OCPP TLS LoadBalancer.
+The traffic between the services inside the cluster is neither encrypted nor restricted by default. `istio.mesh: ambient` turns both on. See [Protect the Traffic Between the Services](https://www.evtivity.com/docs/deployment/helm-traffic-protection).
 
 ### Envoy Gateway
 
-Envoy Gateway is a lightweight alternative that handles ingress routing only. No mTLS between services, no authorization policies. Set `gatewayAPI.gateway.gatewayClassName: eg` and `istio.enabled: false`.
+Envoy Gateway is a lightweight alternative that handles ingress routing only. It does not encrypt the traffic between the services. `networkPolicy.enabled: true` restricts it. Set `gatewayAPI.gateway.gatewayClassName: eg` and `istio.enabled: false`.
 
 ### DNS
 
@@ -40,61 +37,20 @@ The Gateway creates a `type: LoadBalancer` Service. DNS records for each hostnam
 
 ### Your Own Domain
 
-The install script always installs the default host names above. To use your own domain, change them after the script has finished.
+`gatewayAPI.domain` holds the domain of all host names. The install script asks for it and for the certificate. See [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain).
 
-1. Save your host names in a file `my-values.yaml`. `cookieDomain` must be the domain that all host names share, with a leading dot. Otherwise the sign-in to the dashboard and the portal fails:
+### The IP Address of the Client
 
-```yaml
-api:
-  env:
-    cookieDomain: ".example.com"
-gatewayAPI:
-  gateway:
-    listeners:
-      - name: http
-        hostname: "*.example.com"
-        port: 80
-        protocol: HTTP
-  routes:
-    - host: csms.example.com
-      rules: [{ path: /, service: csms }]
-    - host: portal.example.com
-      rules: [{ path: /, service: portal }]
-    - host: api.example.com
-      rules: [{ path: /, service: api }]
-    - host: ocpp.example.com
-      rules: [{ path: /, service: ocpp }]
-    - host: ocpi.example.com
-      rules: [{ path: /, service: ocpi }]
-ocpi:
-  env:
-    baseUrl: "http://ocpi.example.com"
-```
+The limits per IP address, the audit log and the access logs need the real IP address of the client. By default Kubernetes replaces it with the IP address of a node (`externalTrafficPolicy: Cluster`). All clients then share the limits of one address, or a client can invent its address.
 
-Set `ocpi.env.baseUrl` to the public OCPI address, `https://` with an HTTPS listener. Without it, roaming partners get `http://localhost:7104`.
+- **Istio**: set `istio.externalTrafficPolicy: Local`. The install script sets it for a new Istio gateway and only warns for an installed one. Istio 1.26 or later applies it.
+- **Envoy Gateway**: uses `Local` by default.
 
-2. Apply the file. Use the chart version you installed:
-
-```bash
-helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
-  --namespace evtivity --reset-then-reuse-values -f my-values.yaml
-```
-
-3. Restart the dashboard and the portal. They read the host names only at the start:
-
-```bash
-kubectl rollout restart deployment evtivity-csms evtivity-portal -n evtivity
-```
-
-4. Point the DNS records of the host names to the address of the Gateway.
-
-This example serves plain HTTP. For HTTPS, add an `HTTPS` listener with your certificate and set `api.env.trustProxy` to the range of the gateway pods. See [OCPP TLS](#ocpp-tls) for the station connections.
-
-Another run of the install script brings the default host names back.
+With `Local`, connections reach only nodes that run a gateway pod. A load balancer finds these nodes by itself. Clients that connect to a fixed node address need a gateway pod on that node. Also set `api.env.trustProxy` to the address range of the gateway pods.
 
 ### Bus Depot Interface
 
-Bus depot systems connect to `wss://<api host>/vdv463`. The API route carries it, WebSocket upgrades included, so it needs no route of its own. The API accepts these connections only over TLS: end TLS at the gateway and set `api.env.trustProxy` to the gateway pod range, so the API trusts the forwarded protocol.
+Bus depot systems connect to `wss://<api host>/vdv463`. The API route carries it, WebSocket upgrades included, so it needs no route of its own. The host of the dashboard serves the same path. The API accepts these connections only over TLS: end TLS at the gateway and set `api.env.trustProxy` to the gateway pod range, so the API trusts the forwarded protocol.
 
 Turn the interface on in the CSMS settings (off on a fresh install). See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
 
@@ -110,10 +66,10 @@ The install script generates self-signed certificates automatically:
 
 The TLS Secret must contain `tls.crt`, `tls.key`, and `ca.crt`.
 
-The certificate names the OCPP host of `values.yaml`, by default `ocpp.evtivity.local`. For other names or addresses, set `OCPP_TLS_HOSTS` and `OCPP_TLS_IPS`:
+The certificate names the OCPP host and `ocpp-tls.<domain>`. Port 8443 has a load balancer of its own with another address, so point `ocpp-tls.<domain>` to it. For other names or addresses, set `OCPP_TLS_HOSTS` and `OCPP_TLS_IPS`:
 
 ```bash
-OCPP_TLS_HOSTS=ocpp.example.com OCPP_TLS_IPS=203.0.113.10 ./scripts/install.sh
+KEEP_SETTINGS=false OCPP_TLS_HOSTS=ocpp.example.com OCPP_TLS_IPS=203.0.113.10 ./scripts/install.sh
 ```
 
 Stations that use TLS and Local Controllers need the CA certificate. Save it with:
@@ -128,11 +84,11 @@ Stations connect through up to three entry points:
 
 | Security profile | Station URL | Values | Default |
 |---|---|---|---|
-| 0 and 1 | `ws://<ocpp route host>/<stationId>` | The OCPP route in `gatewayAPI.routes` and an `HTTP` gateway listener | On |
-| 2 | `wss://<ocpp route host>/<stationId>` | An `HTTPS` gateway listener with `tls.certificateRefs`, and `ocpp.env.trustedProxyCidrs` | Off |
+| 0 and 1 | `ws://<ocpp route host>/<stationId>` | Without HTTPS always. With HTTPS only the hosts in `gatewayAPI.ocppHttpHosts` | On |
+| 2 | `wss://<ocpp route host>/<stationId>` | `gatewayAPI.tls.secretName`, and `ocpp.env.trustedProxyCidrs` | Off |
 | 3 (mutual TLS) | `wss://<tls-lb-ip>:8443/<stationId>` | `ocpp.tls.enabled`, `ocpp.tls.certSecret`, `ocpp.tls.port` | Off (on with the install script) |
 
-The gateway terminates TLS for security profile 2 and forwards `X-Forwarded-Proto`. The OCPP server trusts that header only from the CIDRs in `ocpp.env.trustedProxyCidrs`, so set them to the gateway pod range. Security profile 2 stations can also connect to the LoadBalancer on port 8443 without a client certificate. A server certificate must name the host stations connect to exactly: stations refuse a wildcard certificate by default.
+The gateway terminates TLS for security profile 2 and forwards `X-Forwarded-Proto`. The OCPP server trusts that header only from the CIDRs in `ocpp.env.trustedProxyCidrs`, so set them to the gateway pod range. Security profile 2 stations can also connect to the LoadBalancer on port 8443 without a client certificate. A server certificate must name the host stations connect to exactly: stations refuse a wildcard certificate by default. `gatewayAPI.tls.ocppSecretName` gives the OCPP host a certificate of its own.
 
 The API needs the public TLS address to move a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS. Set `api.env.stationTlsUrl` (for example `wss://<tls-lb-ip>:8443`). When it is empty and the gateway serves HTTPS, the chart uses `wss://<ocpp route host>`. Otherwise those upgrades are refused.
 

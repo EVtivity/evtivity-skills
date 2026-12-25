@@ -25,7 +25,7 @@ OCPP 1.6 stations run Plug and Charge as described in the Open Charge Alliance a
 
 | OCPP Command | Description |
 |-------------|-------------|
-| CertificateSigned | Send a signed certificate back to the station after CSR signing, with the request ID of the station's request. A certificate the station accepts is listed on its Certificates tab. |
+| CertificateSigned | Send a signed certificate back to the station after CSR signing, with the request ID of the station's request. The CSMS stores the certificate before it sends it. The answer of the station shows under **CSR Requests** as **Installed** or **Refused**. |
 | InstallCertificate | Install a CA certificate on a station. |
 | DeleteCertificate | Remove a certificate from a station. |
 | GetInstalledCertificateIds | Query which certificates are installed on a station. |

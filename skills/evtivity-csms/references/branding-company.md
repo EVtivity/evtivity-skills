@@ -19,7 +19,7 @@ Set your logo, name, colors, invoices, currency, tax display, legal documents an
 | Field | Where it shows |
 |---|---|
 | Company Name | Email subjects, portal header, dashboard sidebar, receipts |
-| Logo | Email header, portal login screen, dashboard sidebar |
+| Logo | Portal and dashboard login screens, dashboard sidebar. Emails show the company name only. |
 | QR Code Icon | Center of every station QR code (SVG only) |
 | Favicon | Portal browser tab |
 | Social Share Image | Social media link previews |
@@ -32,7 +32,7 @@ Set your logo, name, colors, invoices, currency, tax display, legal documents an
 
 ![Company Info settings with logo, QR code icon, favicon and brand color](https://www.evtivity.com/screenshots/csms/settings.png)
 
-Image upload limits: 512 KB per file. SVG recommended for the logo and QR icon (scales without artifacts).
+Image upload limits: 512 KB per file, as PNG, JPEG, WebP, GIF or SVG. A file the browser cannot show as a picture is refused. SVG recommended for the logo and QR icon (scales without artifacts).
 
 **Brand Color** takes a hex value (e.g., `#0f7a3e`). It does not change the colors of buttons, links or other parts of the UI.
 
@@ -47,7 +47,7 @@ Set the seller details (VAT ID, tax number, registration number, invoice contact
 
 ## Currency and Tax
 
-Settings &rarr; Company Info &rarr; Currency sets the one currency for the network. Tariffs, card charges, and invoices all use it. Tariffs do not carry their own currency.
+Settings &rarr; Company Info &rarr; Currency sets the one currency for the network. Tariffs, card charges, and invoices all use it. Tariffs do not carry their own currency. Set it before you create tariffs: a later change converts no amounts.
 
 Settings &rarr; Company Info &rarr; **Prices in the driver portal** sets whether drivers see prices excluding tax (net) or including tax (gross). It applies to the portal, the mobile app and station screens. Drivers can override it in their account. Operators in the EU and UK usually need gross prices. The setting changes only the display: the amount charged is the same.
 
@@ -77,7 +77,7 @@ Settings &rarr; Marketing:
 - **Portal GTAG Measurement ID** - GA4 measurement ID for the driver portal (e.g., `G-XXXXXXXXXX`).
 - **CSMS GTAG Measurement ID** - GA4 measurement ID for the operator dashboard.
 
-Both are optional. When set, the corresponding gtag.js loads on page mount. Replace with your own analytics IDs before launch so traffic counts toward your account, not a default.
+Both are optional and empty at first. The portal asks each visitor before it loads Google Analytics. See [Google Analytics](https://www.evtivity.com/docs/csms/settings-google-analytics) for what Google receives.
 
 ## Next Steps
 

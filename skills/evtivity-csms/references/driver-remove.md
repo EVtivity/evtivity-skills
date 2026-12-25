@@ -23,7 +23,16 @@ Deactivating a driver blocks the account from new charging activity but preserve
 
 Both actions deactivate every active RFID card or app token of the driver, because charging stations are authorized by the token's own status, not the driver's. Without this a deactivated driver could still charge by tapping an RFID card issued earlier. Both actions also sign the driver out of the driver portal and the mobile app, and cancel any open invitation, password reset, and email verification link. An inactive driver cannot get a new token.
 
-Reactivating the driver does **not** auto-reactivate the tokens. Tokens may have been deliberately revoked (stolen RFID card, lost fob) before the driver was deactivated, and reactivating them blindly would override that intent. Reactivate individual tokens from the [Tokens](https://www.evtivity.com/docs/csms/tokens) page after reactivating the driver.
+## Reactivate a Driver
+
+1. Open the driver and click **Edit** on the **Details** tab.
+2. Turn on **Active**. **RFID cards and tokens to reactivate** lists the tokens that were revoked with the driver.
+3. Check each token the driver may use again. None is checked at first.
+4. Click **Save**.
+
+The list needs the `tokens:write` permission. It never holds a token that was revoked by itself, such as a stolen RFID card. It also leaves out a token whose reason was changed or that moved to another driver. Tokens you do not check stay revoked, and you can reactivate them later on their own page. See [Tokens](https://www.evtivity.com/docs/csms/tokens).
+
+Example: a driver has three RFID cards. You revoked one because it was lost, then deactivated the driver. When you make the driver active again, the list offers the other two.
 
 ## Erase the Personal Data of a Driver
 
@@ -33,7 +42,7 @@ Erase a driver to honor a request to erase personal data (GDPR right to erasure)
 2. Click **Erase Driver**.
 3. Type the driver ID to confirm.
 
-The erasure removes the driver's name, email, phone, billing address, password, MFA, notification preferences, vehicles and saved payment methods (detached from the payment provider), and deactivates the tokens. The driver can no longer sign in. Sessions, payments, invoices and credit notes stay for accounting with the details they were issued with, and earlier audit entries are kept. The page then shows **Erased Driver**, and the driver can no longer be edited.
+The erasure removes the driver's name, email, phone, billing address, password, two-factor authentication, notification preferences, vehicles and saved payment methods (detached from the payment provider), and deactivates the tokens. The driver can no longer sign in. Sessions, payments, invoices and credit notes stay for accounting with the details they were issued with, and earlier audit entries are kept. The page then shows **Erased Driver**, and the driver can no longer be edited.
 
 A driver with an active charging session cannot be erased until the session ends.
 

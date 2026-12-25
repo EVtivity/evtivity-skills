@@ -15,6 +15,7 @@ The Reports page needs the `reports:read` permission. Generating, scheduling, an
 ## In This Section
 
 - [Report Periods and Filters](https://www.evtivity.com/docs/csms/report-periods): Every report period and the site, station and driver filters of a report.
+- [Schedule a Report](https://www.evtivity.com/docs/csms/report-schedule): Send a report by email every day, week or month, and run a schedule right away.
 - [Report Columns](https://www.evtivity.com/docs/csms/report-columns): The columns of the revenue, sessions, driver activity and tariff usage reports, and how each amount is counted.
 - [Finance Exports](https://www.evtivity.com/docs/csms/report-finance-exports): The invoice, tax, payment and refund exports for your accounting software, with their permissions and filters.
 - [Assign a Carbon Region to a Site](https://www.evtivity.com/docs/csms/site-carbon-region): Pick the grid region of a site so that its sessions count the CO₂ they avoid.
@@ -30,5 +31,6 @@ The **Generate** tab builds a report as CSV, PDF, or Excel (XLSX) for a report p
 ## Next Steps
 
 - [Report Periods and Filters](https://www.evtivity.com/docs/csms/report-periods)
+- [Schedule a Report](https://www.evtivity.com/docs/csms/report-schedule)
 - [Finance Exports](https://www.evtivity.com/docs/csms/report-finance-exports)
 - [View the Sustainability Report](https://www.evtivity.com/docs/csms/sustainability-report)

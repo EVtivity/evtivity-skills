@@ -35,7 +35,7 @@ Click a column header (**Driver**, **Sessions**, **Total** or **Invoice**) to so
 - Click **Generate** on a row to issue the invoice of that driver and send it to the driver.
 - Click **Invoice All Members** to issue the invoices of every driver with unbilled sessions. The CSMS issues them in the background and sends each to its driver. The table updates as the invoices are issued.
 
-Issuing member invoices needs the `invoices:write` permission. A member invoice bills every unbilled session of the driver that ended before the end of the month, including older ones. Each driver gets one invoice per fleet and month: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a driver with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`. A driver who left the fleet still gets their unbilled sessions invoiced.
+The question names the total before an invoice is issued. Issuing member invoices needs the `invoices:write` permission, and the month must have ended. A member invoice bills every unbilled session of the driver that ended before the end of the month, including older ones. Each driver gets one invoice per fleet and month: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a driver with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`. A driver who left the fleet still gets their unbilled sessions invoiced.
 
 ## Member Invoice Content
 

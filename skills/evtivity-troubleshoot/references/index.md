@@ -6,7 +6,11 @@ Every documentation page of this skill, in website menu order. The files are in 
 
 - `ev-charging-behaviors.md`: EV Charging Behaviors. Vehicle-specific quirks that surface in OCPP states. When a station reports SuspendedEV, prolonged EVConnected, or unusual stop reasons, the cause is usually on the vehicle side.
 - `ev-behaviors-by-brand.md`: Charging Behaviors by Car Brand. How Tesla, Hyundai, Kia, Nissan, Ford, VW, Audi and Porsche cars behave while they charge, and what the station reports.
+- `session-check-billing.md`: Check the Billing of a Session. Find the sessions marked Check Billing, understand the reason, and mark them as checked.
+- `payments-need-attention.md`: Payments That Need Attention. Find the credit card payments that wait for your decision, and collect, release or refund each one.
+- `payment-request-answer.md`: Say Whether a Payment Was Taken. Look up a payment the provider can no longer answer for, and tell EVtivity whether the amount was taken.
 - `local-controller-troubleshooting.md`: Local Controller Troubleshooting. Find the cause and the fix when a station, a session or a command behind a Local Controller does not work.
+- `start-problems.md`: When Charging Does Not Start. What each message at the start means, for drivers with an account and for guests, and what happens to the hold on your credit card.
 - `overview.md`: Troubleshooting. Symptoms, causes and fixes for common problems when you run the CSMS.
 - `installation-and-startup.md`: Installation and Startup. A service does not start, or the image build stops.
 - `station-does-not-connect.md`: A Station Does Not Connect. The station stays offline, stays pending, is refused or shows no connectors.

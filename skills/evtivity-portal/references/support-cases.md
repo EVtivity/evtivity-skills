@@ -63,7 +63,7 @@ The case detail page shows a chat-style message thread.
 
 - **Your messages** appear on the right side.
 - **Operator messages** appear on the left side.
-- **System messages** appear centered (e.g., status changes, assignment changes).
+- **System messages** appear centered, in your language (for example a status change, an assignment or a refund).
 
 Internal operator notes are hidden from drivers.
 
@@ -82,11 +82,11 @@ When your issue is solved, close the case yourself.
 2. Tap **Close Case**.
 3. Confirm with **Close Case**.
 
-The case shows **Resolved**, and a system message **Closed by the driver** appears in the thread. The support team is notified. You get no notification for your own close.
+The case shows **Resolved**, and a system message **You closed the request** appears in the thread. The support team is notified. You get no notification for your own close.
 
 ### Reopen a Case
 
-A resolved or closed case keeps its message box, with the note **Sending a message reopens this case.** When you send a message, the case opens again (status **Open**) with the system message **Reopened by the driver**, and the support team gets your message.
+A resolved or closed case keeps its message box, with the note **Sending a message reopens this case.** When you send a message, the case opens again (status **Open**) with the system message **You reopened the request**, and the support team gets your message.
 
 ## Case Statuses
 

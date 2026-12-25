@@ -23,9 +23,15 @@ Use this when you paid money of a payment back outside EVtivity, for example by 
 
 ![Payment page with the amounts and the Assign to Invoice, Record Refund and Reverse Payment buttons](https://www.evtivity.com/screenshots/csms/payment-detail.png)
 
-You can refund at most the money the payment still has to assign. To refund money that is assigned to an invoice, release the allocation first. The refund date cannot be in the future or before the payment date.
+You can refund at most the money the payment still has to assign. To refund money that is assigned to an invoice, release the allocation first. The refund date is a day in the company time zone. It cannot be in the future or before the payment date.
 
-EVtivity does not send the money. It records that you paid it back. Credit card refunds of sessions go back to the credit card from the session page. See [Sessions](https://www.evtivity.com/docs/csms/sessions).
+You can record several refunds of one payment. Each one keeps its own date and reference on the **Refunds** tab. A refund lowers the money received on its own day, never on the day of the payment.
+
+EVtivity does not send the money. It records that you paid it back. Credit card refunds of sessions go back to the credit card from the session page. See [Refund a Session Payment](https://www.evtivity.com/docs/csms/session-refund).
+
+### Worked Example
+
+A customer paid 300.00 EUR in March, and 100.00 EUR are left to assign. You pay back 60.00 EUR on April 5 and 40.00 EUR on May 2. You record two refunds: 60.00 + 40.00 = 100.00 EUR. March keeps 300.00 EUR received, April shows 60.00 EUR less, and May 40.00 EUR less.
 
 ## Reverse a Payment
 

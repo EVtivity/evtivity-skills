@@ -17,7 +17,8 @@ Reservations live in `reservations` with the OCPP-style integer `reservation_id`
 Operators manage reservations from the dashboard, drivers manage their own from the portal. Both flows hit the same routes under different prefixes:
 
 - `GET /v1/reservations` - paginated list, filterable by status, station and site, with a search over station and driver name.
-- `POST /v1/reservations` - create one. Body specifies station, optional EVSE, optional driver, `startsAt`, `expiresAt`. A future `startsAt` skips the OCPP dispatch and inserts the row in `scheduled`.
+- `POST /v1/reservations` - create one. Body specifies station, optional EVSE, optional driver, `startsAt`, `expiresAt`. A future `startsAt` skips the OCPP dispatch and inserts the row in `scheduled`. Without an EVSE, the reservation is for the whole station, which needs one free EVSE.
+- `PATCH /v1/reservations/:id` - edit. A `scheduled` reservation can get another `startsAt`, and the scheduler moves its activation. An `active` one keeps its start (`409 RESERVATION_START_FIXED`), because `ReserveNow` has no start time.
 - `DELETE /v1/reservations/:id` - cancel. Sends `CancelReservation` to the station only when the row is `active` (scheduled rows never reached the station).
 - Driver portal mirrors above under `/v1/portal/reservations`. The driver can only see and cancel their own.
 
@@ -31,7 +32,7 @@ A `scheduled` reservation can't just live in the database hoping the API process
 
 EVtivity uses BullMQ on the existing Redis instance. When the API creates a reservation with a future `startsAt`, it publishes to the `reservation_schedule` channel. A worker subscribes, creates a delayed BullMQ job, and at `startsAt` the job fires `handleReservationActivate()` which:
 
-1. Re-reads the reservation row to make sure it's still `scheduled` (it may have been cancelled in the meantime).
+1. Re-reads the reservation row to make sure it's still `scheduled` (it may have been cancelled in the meantime). When its start was moved to a later time, the job waits for the new start.
 2. Checks the station and the EVSE. An offline station cancels the reservation (`station_offline_at_activation`). A busy or faulted EVSE cancels it (`evse_in_use_at_activation` or `station_faulted_at_activation`), unless the reserved driver is already charging there, which moves it to `in_use`.
 3. Updates the row to `active`, then sends `ReserveNow` to the station via the standard `ocpp_commands` pubsub bridge with version-specific command translation. The worker does not wait for the station's answer. If the send fails, the row goes back to `scheduled` and the job retries.
 

@@ -40,7 +40,7 @@ Partners receive each tariff generated from your pricing:
 - **OCPI 2.3.0** adds `tax_included`: `NO` when any tariff is taxed, `N/A` otherwise.
 - **Company currency.** Tariffs carry the company currency.
 
-Partners pull tariffs from `GET /ocpi/{version}/cpo/tariffs`. A pricing change, and every mapping create, update, or delete, is pushed to partners automatically. Deleting a tariff or pricing group removes its mappings, and partners drop them on their next pull.
+Partners pull tariffs from `GET /ocpi/{version}/cpo/tariffs`. A pricing change, and every mapping create, update, or delete, is pushed to partners automatically. Assigning another pricing group to a site or station pushes its locations with the changed tariff IDs. Deleting a tariff or pricing group removes its mappings, and the CSMS asks the partners to delete those tariffs. A partner that was unreachable gets each change later.
 
 ## Connector Tariffs
 

@@ -18,15 +18,18 @@ The fleet invoice bills the fleet's account sessions of one calendar month in th
 
 1. Open the fleet, select the **Billing** tab and the **Unbilled Sessions** sub-tab.
 2. In the **Unbilled Sessions** card, pick the **Month**. It shows the sessions the invoice bills, per driver, and the sessions left off the invoice. For a fleet with an invoice discount, the amounts are before the discount. The invoice applies the discount when it is issued.
-3. Click **Generate Invoice** and confirm.
+3. Click **Generate Invoice**. The question names the total of the invoice.
+4. Check the total and confirm. When the total changed since you opened the question, no invoice is issued: the question shows the new total and asks again.
 
 On a phone, the **Month** field and **Generate Invoice** share one row, and the button shows only its icon.
+
+You can pick the running month to see its sessions so far. It can be invoiced once it has ended.
 
 The card first says whether the month is invoiced: "November 2026 is invoiced" with a link to the invoice, "November 2026 is not invoiced yet." when sessions wait, or "Nothing to invoice for November 2026." when no session waits. Sessions listed for an invoiced month are not on that invoice and go on the next one. Stat cards show the month's **Sessions**, **Energy**, **Net**, **Tax** and **Total**. Click a column header of the driver table (**Driver**, **Sessions**, **Energy** or **Total**) to sort it.
 
 ![Unbilled sessions of the fleet](https://www.evtivity.com/screenshots/csms/fleet-billing-unbilled.png)
 
-The invoice bills every account session of the fleet that ended before the end of the month and is on no invoice yet, including older ones. A session that ends later goes on the next invoice. Sessions in another currency than the company currency, sessions without a final cost and sessions that cost nothing are left off and listed. Sessions paid by credit card are never on it.
+The invoice bills every account session of the fleet that ended before the end of the month and is on no invoice yet, including older ones. The card names how many of the sessions ended in earlier months, and their total. A session that ends later goes on the next invoice. Sessions in another currency than the company currency, sessions without a final cost and sessions that cost nothing are left off and listed. Sessions paid by credit card are never on it. A session whose credit card payment was refused, or whose hold was released without a charge, is on it.
 
 The invoice is issued at once, with no draft. It lists the sessions grouped by driver with a subtotal for each driver, and the tax of each session as it was charged. A fleet with reverse charge gets every line at 0% on its net instead. A session's idle fee shows as its own line under the session, with the idle minutes billed, for example "Idle fee, 25 min". The session line shows the rest of the amount. It carries the bill-to block and the language of the billing profile, and is due after the profile's payment terms. Each month has one invoice per fleet: a second one is refused with `FLEET_INVOICE_PERIOD_EXISTS`, and a month with nothing to bill with `FLEET_INVOICE_NOTHING_TO_BILL`.
 

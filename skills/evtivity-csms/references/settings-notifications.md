@@ -21,7 +21,15 @@ SMTP email server configuration.
 
 A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again. When a password is stored and you change the **Host** or the **Port** without typing one, saving removes the stored password, and the card warns about it. Enter the **Password** again to keep sending email. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`.
 
-When the test email fails, the card shows "Failed to send test notification." and the API answers `500 EMAIL_SEND_FAILED` without the mail server's reply. The API log holds the error.
+When the test email fails, the card says why:
+
+| Message | What to check |
+|---|---|
+| "No mail server answered." | The host, the port and the certificate of the mail server |
+| "The mail server refused the username or the password." | **Username** and **Password** |
+| "The mail server refused the sender or the recipient address." | **From Address** and **Send to** |
+
+The API answers `500 EMAIL_SEND_FAILED` without the mail server's reply. The API log holds the error.
 
 When SMTP is not configured, emails are not sent. Each attempt is recorded as failed (`smtp_not_configured`).
 
@@ -52,4 +60,4 @@ Customize the HTML wrapper template applied to all outgoing emails.
 - **Preview** - sandboxed iframe showing the rendered template with sample email content.
 - **Reset to Default** button - reverts to the built-in email layout.
 
-All emails (notifications, MFA codes, password resets, reports) are wrapped in this layout.
+All emails (notifications, sign-in codes, password resets, reports) are wrapped in this layout.

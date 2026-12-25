@@ -8,7 +8,24 @@ This page explains how the chart runs migrations, how the services scale and wha
 
 ## Database Storage
 
-The chart itself does not run PostgreSQL. The install script installs the Bitnami PostgreSQL chart with its default volume size (8 Gi), which a large network outgrows. Size the database disk for your station count: set `primary.persistence.size` on that PostgreSQL release, or size your own database. Every OCPP message is a row in `ocpp_message_logs`, heartbeats included, and every meter reading is a row in `meter_values`. On a test network of about 2,000 simulated stations that stayed connected, the database reached 90 GB: 57 GB in `ocpp_message_logs` and 32 GB in `meter_values`. The demo data (`seedDemo`) has 2,000 simulated stations. The chart does not set data retention: lower the retention of these tables in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
+The chart itself does not run PostgreSQL. The install script installs the Bitnami PostgreSQL chart with its default volume size (8 Gi) and a memory limit of 768 MB, which a large network outgrows. Raise `primary.resources` on that PostgreSQL release for more memory. Size the database disk for your station count: set `primary.persistence.size` on that PostgreSQL release, or size your own database. Every OCPP message is a row in `ocpp_message_logs`, heartbeats included, and every meter reading is a row in `meter_values`. On a test network of about 2,000 simulated stations that stayed connected, the database reached 90 GB: 57 GB in `ocpp_message_logs` and 32 GB in `meter_values`. The demo data (`seedDemo`) has 2,000 simulated stations. The chart does not set data retention: lower the retention of these tables in **Settings > Data Retention**. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
+
+### Memory of the Bundled PostgreSQL
+
+The install script sets the memory of the bundled PostgreSQL once, when it installs it. An upgrade of the CSMS does not change it. With too little memory, Kubernetes stops PostgreSQL under load. This command shows the limit:
+
+```bash
+kubectl get statefulset evtivity-postgresql -n evtivity -o jsonpath='{.spec.template.spec.containers[0].resources.limits.memory}'
+```
+
+To raise a limit below 768 MB, for example 192 MB, run this once. PostgreSQL restarts, and the services show errors for about a minute:
+
+```bash
+helm upgrade evtivity-postgresql postgresql --repo https://charts.bitnami.com/bitnami --version 18.12.4 \
+  -n evtivity --reset-then-reuse-values --wait \
+  --set primary.resources.requests.cpu=100m --set primary.resources.requests.memory=256Mi \
+  --set primary.resources.limits.cpu=750m --set primary.resources.limits.memory=768Mi
+```
 
 ## Migration Job
 

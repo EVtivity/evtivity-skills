@@ -27,7 +27,7 @@ The steps below use the dashboard. To create stations through the REST API or fr
 1. Go to **Stations** in the CSMS dashboard.
 2. Click **Create Station**.
 3. Fill in:
-   - **Station Name** (required): must match what the station will report at the WebSocket URL path (e.g. `/CS-001`).
+   - **Station Name** (required): must match what the station will report at the WebSocket URL path (e.g. `/CS-001`). Use 1 to 128 letters, digits and `* - _ = : + | @ .`, without spaces.
    - **Site** (required): the site the station belongs to, for grouping and policy inheritance.
    - **OCPP Version** (required): 1.6, 2.0.1 or 2.1 (defaults to 1.6, as most field hardware is still 1.6).
    - **Security Profile** (required): No Auth, Basic Auth, or TLS + Basic Auth.
@@ -36,7 +36,7 @@ The steps below use the dashboard. To create stations through the REST API or fr
    - **Latitude** and **Longitude** (optional).
 
    EVSEs and connectors are auto-created from the first StatusNotification. To pre-define them (type, max power), open the station's **EVSE & Connectors** tab and click **Create EVSE**. Do this when you want the dashboard populated immediately or when the firmware doesn't emit a StatusNotification per connector at boot.
-4. Click **Create**.
+4. Click **Create**, or **Save and Create Another** to add the next station of the same kind.
 
 ![Create Station form with name, site, OCPP version and security profile](https://www.evtivity.com/screenshots/csms/stations-create.png)
 

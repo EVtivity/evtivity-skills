@@ -15,7 +15,7 @@ NEVI requires **97% uptime** for funded stations. The report shows the uptime of
 
 ## How Uptime Is Calculated
 
-![NEVI compliance report with the uptime of each EVSE per month](https://www.evtivity.com/screenshots/csms/nevi-compliance.png)
+![NEVI Compliance tab with the EV-ChART export and the date outages are known from](https://www.evtivity.com/screenshots/csms/nevi-compliance.png)
 
 Uptime is calculated from the connector status history of each EVSE and month. The formula:
 
@@ -23,7 +23,21 @@ Uptime is calculated from the connector status history of each EVSE and month. T
 uptime = (total_minutes - (outage_minutes - excluded_minutes)) / total_minutes * 100
 ```
 
-Outage minutes are the time the EVSE was faulted or unavailable. Excluded minutes are taken off the outage minutes, so approved downtime does not count against the uptime. They never exceed the outage minutes.
+Outage minutes are the time the EVSE was down: at least one of its connectors was faulted or unavailable, and none of its connectors worked. A fault that the station reports for itself as a whole counts for every EVSE. Excluded minutes are taken off the outage minutes, so approved downtime does not count against the uptime. They never exceed the outage minutes.
+
+Example: a month of 30 days has 43,200 minutes. An EVSE was down for 1,500 minutes, of which 300 were a utility outage you excluded. Its uptime is (43,200 - (1,500 - 300)) / 43,200 x 100 = 97.2%.
+
+Only known time counts:
+
+| Month | What the **Uptime** sheet shows |
+|---|---|
+| Before the EVSE had its first status or session | `Not in Service` |
+| The month the EVSE was put into service | Uptime from that day on |
+| Began before the outages of the EVSE are known | `Not Recorded` |
+| The running month | Uptime so far |
+| Has not begun | Empty |
+
+The CSMS keeps outages for 13 months. The export section says from which date outages are known. Export each quarter within that time.
 
 ## Exclude Approved Downtime
 
@@ -57,7 +71,9 @@ Track additional station data required for NEVI reporting:
 2. Choose the quarter and year.
 3. Click **Generate EV-ChART**.
 
-The Excel file covers one quarter: station data, sessions, uptime, outages and costs. Use it for the compliance submission.
+The Excel file covers one quarter: station data, sessions, uptime, outages and costs. The **Outage** sheet lists every outage of the quarter with its own start and end, also one that began before the quarter. Use the file for the compliance submission.
+
+Before you generate the file, the section says when no station data is entered yet. The sheets that need it then hold their headers only.
 
 ## API
 

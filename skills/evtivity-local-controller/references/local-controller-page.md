@@ -10,7 +10,7 @@ The header shows **Online** or **Offline**, and **Unsupported Version** when the
 
 | Tab | What it holds | Needs |
 |---|---|---|
-| **Details** | The controller fields, the **Member List**, the **Server Certificate**, **Controller Software** and **Functions**. It also holds **CSMS Password**, **Station Certificate Organization** and **Certificate Requests Supported**. | `stations:read` |
+| **Details** | The controller fields, the **Member List**, the **Server Certificate**, **Installation**, **Controller Software** and **Functions**. It also holds **CSMS Password**, **Station Certificate Organization** and **Certificate Requests Supported**. | `stations:read` |
 | **Members** | The member stations and **Add Member** | `stations:read` |
 | **Load Management** | The **Delegated Panel** | `loadManagement:read` |
 | **Local Auth List** | The RFID cards the controller authorizes while the CSMS is unreachable | `tokens:read` |
@@ -30,6 +30,8 @@ The header shows **Online** or **Offline**, and **Unsupported Version** when the
 | **Own Connection** | **Open its connection, logs and commands**: the controller's own station page, with its OCPP log and **OCPP Commands** tab |
 
 **Member List** shows **Current** when the controller accepted the latest member list, else **Not Current**, with the time it last accepted one. The CSMS sends the list after every membership change and when the controller boots. **Send Again** sends it now. For an **OCA Standard** controller, the card says that the controller keeps its own list of the stations it admits, and **Send Again** is not shown.
+
+**Installation** shows how the controller is installed and creates its setup code. See [Set Up a Local Controller With a Setup Code](https://www.evtivity.com/docs/csms/local-controller-setup-code#the-installation-card).
 
 **Server Certificate** shows the expiry date and any request waiting for a signature. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
 

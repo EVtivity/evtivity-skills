@@ -16,12 +16,18 @@ At the end the station holds the EVSE for the driver, now or from the start time
 
 1. Navigate to **Reservations** in the sidebar.
 2. Click **Create Reservation**.
-3. Select a station and EVSE.
+3. Select a station and EVSE. Without an EVSE, the reservation is for the whole station: the station keeps one EVSE free for the driver.
 4. Select a driver (optional).
-5. Set the start time and expiry time.
+5. Set the start time and expiry time. The times count in the time zone of the site, which the form names.
 6. Click **Create**.
 
 ![Create Reservation form with the station, EVSE, driver, start and expiry time](https://www.evtivity.com/screenshots/csms/reservations-create.png)
+
+### Whole Station or One EVSE
+
+A reservation of the whole station needs one free EVSE at the start. Example: a station has 2 EVSEs, and a car charges at EVSE 1. You can still reserve the station, and it keeps EVSE 2 free. You cannot reserve EVSE 1 for a start within the next 3 hours.
+
+When the driver charges at another connector than the one the station kept free, the station frees that connector.
 
 ### Scheduled Reservations
 

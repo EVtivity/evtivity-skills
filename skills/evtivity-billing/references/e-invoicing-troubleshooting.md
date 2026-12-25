@@ -31,8 +31,16 @@ Fix: the PDF invoice is not affected. An e-invoice that failed for another reaso
 
 ### Download E-Invoice Answers EINVOICE_NOT_AVAILABLE
 
-Cause: the invoice has no e-invoice, because no default format was set when it was issued, or it is a draft.
-Fix: set the **Default E-Invoice Format**. It applies to invoices issued after the change. An issued invoice keeps its decision: credit it and issue a new one when the customer needs an e-invoice.
+Cause: the invoice has no e-invoice. The **E-Invoice** card on the invoice page gives the reason.
+
+| Reason on the card | Fix |
+|---|---|
+| No default format was set when it was issued | Set the **Default E-Invoice Format** |
+| The billing address of the recipient names no country | Add the country to the billing address |
+| The recipient has no e-invoice address, such as a Peppol ID | Enter the endpoint of the fleet, or choose a format that needs none |
+| The credited invoice has no e-invoice | Nothing. A credit note gets an e-invoice only when its invoice has one. |
+
+The fix applies to invoices issued after the change. An issued invoice keeps its decision: credit it and issue a new one when the customer needs an e-invoice.
 
 ### A Fleet Invoice Has No E-invoice
 

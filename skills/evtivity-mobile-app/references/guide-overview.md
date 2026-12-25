@@ -12,7 +12,7 @@ This guide is for drivers. It walks through every part of the EVtivity mobile ap
 
 The app is your charging account on your phone. With it you can:
 
-- Find a charger by search, by nearby location, or by scanning a QR code on the station.
+- Find a charger by search, by nearby location, or by scanning a QR code on the station, and compare the prices of the moment.
 - Start and stop a charging session and watch it live.
 - Pay with a saved credit card.
 - Reserve a connector for later.
@@ -26,7 +26,7 @@ Download the app from the App Store (iOS) or Google Play (Android). The exact na
 
 ## Finding Your Way Around
 
-The home screen greets you by name and shows your active session, your recent sessions, and quick links to Scan QR Code, Payment Methods, RFID Cards and Vehicles. Choose your own 2 to 4 cards under **Account** > **Home Screen**. The star and bell at the top open your favorite stations and your notifications.
+The home screen greets you by name and shows your active session, your recent sessions, and quick links to Scan QR Code, Payment Methods, RFID Cards and Vehicles. Choose your own 2 to 4 shortcuts under **Account** > **Home Screen**. The star and bell at the top open your favorite stations and your notifications.
 
 The bottom of every screen has five tabs:
 

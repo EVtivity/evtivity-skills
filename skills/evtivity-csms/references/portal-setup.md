@@ -22,7 +22,7 @@ The portal uses a bottom navigation bar with four tabs, and a **Reserve** tab wh
 
 ## QR Code Charging
 
-Each EVSE has a unique QR code linking to:
+Each EVSE has a unique static QR code to print. It links to:
 
 ```bash
 /charge/:stationId/:evseId
@@ -35,13 +35,13 @@ Scanning the QR code routes drivers based on their authentication state:
 
 ### Dynamic QR Codes
 
-OCPP 2.1 stations whose firmware implements `WebPaymentsCtrlr` and that have a display can show a dynamic QR code instead. The code links to:
+OCPP 2.1 stations whose firmware implements `WebPaymentsCtrlr` and that have a display can also show a dynamic QR code. Printed QR codes keep working at these stations. The dynamic code links to:
 
 ```bash
 /qr/:stationId/:evseId/:password/v1
 ```
 
-The password is a time-based one-time password that the station renews every validity period. The portal checks it and then opens the same `/charge/:stationId/:evseId` page. An expired or copied code shows **QR Code Not Valid**. Check support, then enable, rotate, or disable dynamic QR codes on the station QR Codes tab (see [Stations](https://www.evtivity.com/docs/csms/stations)).
+The password is a time-based one-time password that the station renews every validity period. The portal checks it and then opens the same `/charge/:stationId/:evseId` page. An expired or copied code shows **QR Code Not Valid**. Check support, then enable, rotate, or disable dynamic QR codes on the station QR Codes tab (see [Dynamic QR Codes for a Station](https://www.evtivity.com/docs/csms/station-dynamic-qr-codes)). For many stations at once, use the QR Codes tab of the site (see [Dynamic QR Codes for a Site](https://www.evtivity.com/docs/csms/site-dynamic-qr-codes)).
 
 Both QR code types accept the limits a station adds to the URL: `maxcost`, `maxenergy` (Wh), and `maxtime` (seconds).
 
@@ -50,7 +50,9 @@ Both QR code types accept the limits a station adds to the URL: `maxcost`, `maxe
 Guests can start a session without creating an account. Two modes:
 
 - **Free** - If the site has free vend enabled or the tariff is free, the guest plugs in and taps **Start Charging**, with no payment.
-- **Paid** - The active payment provider (Stripe or Adyen) handles payment. The portal collects the card details and starts the session after payment authorization.
+- **Paid** - The active payment provider (Stripe or Adyen) handles payment. The guest sees every part of the price and the amount held, enters a credit card and an email address, and the session starts after the bank placed the hold.
+
+A guest who closes the page finds the session again with the link in the email, or by scanning the QR code again on the same phone.
 
 ## Authenticated Charging
 
@@ -70,7 +72,7 @@ The Account tab contains these sections:
 | Section | Features |
 |---|---|
 | Profile | Name and phone number. The email address is shown and cannot be changed. |
-| Security | Password change, MFA setup (email, SMS or authenticator app), passkeys |
+| Security | Password change, two-factor authentication (email, SMS or authenticator app), passkeys |
 | Notifications | Email and SMS checkbox per event type |
 | Payment Methods | Add, remove, set default card through the active payment provider (Stripe or Adyen) |
 | RFID Cards | Register and manage RFID tags for tap-to-charge |
@@ -91,7 +93,7 @@ Drivers can star stations from the station detail page. The star icon in the hea
 
 ## Notifications
 
-A notification bell in the header shows an unread badge count. Tapping it opens the notification list with session updates, payment receipts, and system messages.
+A notification bell in the header shows an unread badge count. Tapping it opens the notification list. Each entry shows its text and a link to the session, reservation, support case or invoice it is about.
 
 ## Customization
 

@@ -12,7 +12,7 @@ This page starts the CSMS dashboard, the driver portal and the charging station 
 - Git and OpenSSL. macOS and most Linux distributions include both.
 - At least 8 GB of memory and 20 GB of free disk space for Docker. In Docker Desktop, set both under **Settings > Resources**.
 
-You need no Node.js on your machine. The database seed runs inside a Docker container.
+You need no Node.js on your machine.
 
 ## 1. Clone the Latest Stable Release
 
@@ -31,7 +31,7 @@ The default branch `main` holds the newest stable release, the version these doc
 
 The script is optional. A plain `docker compose up` needs no `.env` file: it generates the secrets on the first start and keeps them in a Docker volume (see [Secrets](https://www.evtivity.com/docs/deployment/docker-compose#secrets)). The script adds the setup questions below, a database reset with a seed, and the list of URLs.
 
-The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It also asks five questions. Press Enter to accept each default:
+The script creates `.env` from `.env.example` and writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY` and the Redis passwords into it. It keeps values that are already set. It writes the random database password into `DATABASE_URL`. It also asks five questions. Press Enter to accept each default:
 
 | Question | Default | What it does |
 |---|---|---|
@@ -39,7 +39,7 @@ The script creates `.env` from `.env.example` and writes random values for `JWT_
 | Start dev tools? | No | pgAdmin, Mailpit, notify-sink, FTP, SFTP, file receiver and MinIO |
 | Start OCPI roaming? | No | The OCPI server and its two simulators |
 | Start monitoring? | No | Prometheus, Grafana, Loki and Alloy |
-| Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json` when that file exists, one dev site and five dev stations. |
+| Restart postgres and redis (wipes DB + Redis data, reseeds)? | No | Yes deletes all data, then seeds the database inside Docker with the settings of `packages/database/seed.config.json` when that file exists, one dev site and ten dev stations. |
 
 The script skips the network question when `BIND_IP` is set in `.env`. When it finds no LAN IP, it binds to `127.0.0.1` without asking. A plain `docker compose up` with no `BIND_IP` set also binds to `127.0.0.1`.
 

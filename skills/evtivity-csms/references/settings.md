@@ -12,6 +12,16 @@ No settings tab and no settings API read returns a stored secret, such as an API
 
 ![Settings page with its tabs](https://www.evtivity.com/screenshots/csms/settings.png)
 
+## Save Your Changes
+
+- **Only changed fields are saved.** Two people can work on the same tab. When another person changed a field you did not touch, their change is kept and a note names it.
+- **The same field changed twice.** When another person changed a field you changed too, nothing is saved, and a message names the field. Save again to replace their value with yours, or reload the page to see theirs.
+- **Values are checked first.** A number outside its range, an unclear number or a wrong web address shows a message at its field, and nothing is saved.
+- **Leaving a form.** In the whole CSMS, a link, a tab or the back button asks before it drops unsaved changes. **Keep Editing** stays on the form, **Leave Without Saving** drops them.
+- **No connection.** In the whole CSMS, a change without a connection fails at once: "You are offline. Nothing was saved. Check your connection and try again." The CSMS sends nothing later by itself.
+
+Example: you and a colleague open **Company Info**. Your colleague saves a new **Support Phone**, then you save a new **Support Email**. Both values are stored.
+
 ## Settings by Tab
 
 | Tab | What you set | Page |
@@ -24,7 +34,7 @@ No settings tab and no settings API read returns a stored secret, such as an API
 | **Integrations & Features** | Set the PKI provider, the certificate renewal and the OCSP hosts of Plug & Charge. | [Plug & Charge Settings](https://www.evtivity.com/docs/csms/settings-plug-and-charge) |
 | **Integrations & Features** | Set the messages on the station screens, their language, their templates and the maintenance message. | [Station Message Settings](https://www.evtivity.com/docs/csms/settings-station-messages) |
 | **Integrations & Features** | Connect Amazon S3, Cloudflare R2, Wasabi or MinIO for images, documents and reports. | [Storage Settings](https://www.evtivity.com/docs/csms/settings-storage) |
-| **Security** | Set up reCAPTCHA, MFA, single sign-on, password rules, and sessions. | [Security Settings](https://www.evtivity.com/docs/csms/settings-security) |
+| **Security** | Set up reCAPTCHA, two-factor authentication, single sign-on, password rules, and sessions. | [Security Settings](https://www.evtivity.com/docs/csms/settings-security) |
 | **API Keys** | Create, limit and revoke the API keys for programmatic access to the REST API. | [API Key Settings](https://www.evtivity.com/docs/csms/settings-api-keys) |
 | **AI** | Choose the AI providers and set up the assistant, support, automatic insights, MCP, budgets and alerts. | [AI Settings](https://www.evtivity.com/docs/csms/settings-ai) |
 | **AI** | Set the model, the limits and the scope of automatic insights, and the background AI workers. | [Automatic Insight Settings](https://www.evtivity.com/docs/csms/settings-ai-insights) |
@@ -41,6 +51,8 @@ Google Analytics tracking configuration.
 - **Portal GTAG Measurement ID** - Google Analytics measurement ID for the driver portal (e.g., `G-XXXXXXXXXX`).
 - **CSMS GTAG Measurement ID** - Google Analytics measurement ID for the operator dashboard.
 
+Only Google Analytics 4 measurement IDs work. They start with `G-`. See [Google Analytics](https://www.evtivity.com/docs/csms/settings-google-analytics) for what Google receives and which figures are missing.
+
 ## Legal Documents
 
 **Permission:** `legalDocuments:read` / `legalDocuments:write`, and access to all sites.
@@ -51,7 +63,7 @@ The **Legal Documents** tab holds the legal documents that drivers see in the po
 
 **Permission:** `settings.system:read` / `settings.system:write`
 
-Parameters for CO₂ emissions calculations on the sustainability report.
+These values are used by the Sustainability report on the **Generate** tab of Reports. The CO₂ avoided on the Dashboard, of sessions and on the **Sustainability** tab of Reports does not use them. It compares the carbon region of each site with a gasoline car at 0.46 kg CO₂ per kWh.
 
 - **Grid Emission Factor (kg CO₂/kWh)** - kg CO₂ per kWh from the grid (default 0.386).
 - **EV Efficiency (miles/kWh)** - miles per kWh for electric vehicles (default 3.3).

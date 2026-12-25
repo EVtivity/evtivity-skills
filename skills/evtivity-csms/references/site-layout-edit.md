@@ -2,58 +2,95 @@ Generated from https://www.evtivity.com/docs/csms/site-layout-edit. Do not edit.
 
 # Edit the Layout
 
-Move stations and set the spots, rows and bays of a site.
+Move chargers and power equipment, set rows and bays, change the site type and save.
+
+At the end the layout shows the site as it is, and every user who opens the site sees it.
 
 ## Before You Start
 
 - You need the `sites:write` permission.
-- The site has its stations. See [Create a Station](https://www.evtivity.com/docs/csms/station-create).
-- The site has the right **Site Type**. You set it on the **Details** tab. See [Site Types in the Layout](https://www.evtivity.com/docs/csms/site-layout-types).
+- The site has its stations. See [Create a Station](https://www.evtivity.com/docs/csms/station-create). You can also draw an empty site first: click **Draw Layout** on its **Layout** tab.
+- To move power equipment, you need `loadManagement:read` to see it.
 
-## Move a Station
+## Move a Charger
 
-1. To move stations, click **Edit Layout** in the 3D view.
-2. In 3D, the outlined spots show where a station can go, and a station snaps to the nearest free spot of the layout and never lands on another station.
-3. Moves stay pending until you click **Save**, which stores them and leaves edit mode.
+1. Open the site and click the **Layout** tab.
+2. Click **Edit**. The toolbar opens out, and the live data is hidden.
+3. Click a charger to select it, or choose it under **Stations and Controllers** in the **Items** panel.
+4. Drag it to its place. Its parking spots move with it. The arrow keys move it by 0.1 m, or by 1 m with Shift.
+5. Press R to turn it by 15 degrees, or Shift+R to turn it by 1 degree.
+6. Click **Save** in the toolbar.
 
-Click **Done Editing** to leave edit mode. When the save fails, edit mode stays on with your changes, and the error shows above the layout. **Reset** drops them.
+You can move chargers on every site type. A charger may stand anywhere. A red outline and a note warn you when it stands in a bad place, for example on the spot of another station. See [Warnings](https://www.evtivity.com/docs/csms/site-layout-tools#warnings).
 
-## Set the Spots, Rows and Bays
+You cannot copy or delete a charger here. Stations are added and deleted on the **Stations** tab.
 
-In edit mode, the **Site Settings** panel shows the **Site Type** with a link to the **Details** tab, where you change it, and only the settings of that type. Spot sizes are standard and have no settings.
+## Set the Rows, Spots and Bays
 
-- **Parking Lot**: **Spots per Row** and **Rows** (1 to 100 each) and **Facing** (0°, 90°, 180° or 270°, which turns the rows and chargers). The **Station Placement** shows here read-only; change it on the **Details** tab.
-- **Office or Retail**: **Stations**, the number of charger positions along the building, one spot each (1 to 100; until you set it, one per station at the site), and **Station Mounting**: **Wall** (the default) or **Stall**.
-- **Curbside**: **Stations on the Left Side** and **Stations on the Right Side** (0 to 100 each, at least 1 in all), left and right as seen driving along the street.
-- **Depot**: **Bus Bays** and **Truck Lanes** (0 to 100 each, at least 1 in all), and **Facing**. Until you set them, the site has one of the bus bays for each DC station without a Megawatt Charging System (MCS) connector. It has one of the truck lanes for each station with one. AC stations get neither.
-- **Custom**: no counts.
+The **Site Layout** bar at the bottom changes the size of the drawing. Click **Site Layout** to open it. It shows the values of the site type:
 
-![Site Settings of a Depot](https://www.evtivity.com/screenshots/csms/site-layout-3d-fleet-depot-settings.png)
+| Site type | Values |
+|---|---|
+| **Parking Lot** | **Spots per Row** and **Rows** (1 to 100 each), **Turn 90 Degrees**, **Islands** or **Lot Edge** |
+| **Office or Retail** | **Charger Spots** (1 to 100), **Wall Boxes on the Facade** or **Posts at the Spots** |
+| **Curbside** | **Left Curb Chargers** and **Right Curb Chargers** (0 to 100 each, at least 1 in all), left and right as seen driving along the street |
+| **Depot** | **Bus Bays** and **Truck Lanes** (0 to 100 each, at least 1 in all), **Turn 90 Degrees** |
 
-The values of the other site types are kept, and come back when you switch the type back. The 3D view shows every change at once, and **Save** stores it with the station moves. A site that never saved its layout is a Parking Lot with 2 rows of 10 spots. It grows so every station it already has fits on the lot in its group. A station that serves two spots counts two, and the lot keeps room for the access aisle and one row to spare.
+Click plus or minus to change a count by one, or click the number to type it. The other site types have no such values.
 
-## Place Transformers, Batteries and Solar
+What you drew or moved stays where it still fits. When something must go, the layout first asks and names it, for example "This removes 1 tree".
 
-On a Parking Lot, a Depot or a Custom site, drag a transformer or a battery to move it on the grass. Dragging a switchboard that stands at a transformer moves the transformer with it.
+You cannot make the site smaller than its stations need. **Example:** a parking lot of 2 rows with 10 spots has 20 spots and holds 16 stations. **Rows** cannot go down to 1, because 10 spots cannot hold 16 stations.
 
-On a Parking Lot, a Depot and a Custom site, a note under the settings links to the **Load Management** tab. There you add transformers, batteries and solar arrays, rename and rate them, connect them and, on a Parking Lot, pick the **Row** a solar carport covers (see [Load Management](https://www.evtivity.com/docs/csms/load-management-transformers)).
+![Edit mode of a Depot with the Site Layout bar](https://www.evtivity.com/screenshots/csms/site-layout-3d-fleet-depot-settings.png)
 
-In the layout you place them: drag a transformer or a battery, and on a Depot or a Custom site also a solar canopy, then click **Save**. A transformer you have not placed stands next to the stations it feeds: on a Parking Lot 2.5 m past the lot edge, level with them, on a Depot behind the yard, and on a Custom site beside the stations.
+## Change the Site Type
 
-## When the Layout Changes Size or Type
+1. In **Edit** mode, click **Site Type** in the toolbar.
+2. Choose one of the 14 tiles, or drag it onto the drawing. See [Site Types in the Layout](https://www.evtivity.com/docs/csms/site-layout-types).
+3. Read what the question says, then click **Change Site Type**.
+4. Click **Save**.
 
-When you make the layout smaller, a station outside it moves to the nearest free position, and the save stores its new place. When the layout has fewer positions than the site has stations, **Save** is not available until you add positions. A transformer or a battery that would stand on the lot moves to the grass beside it. A solar canopy over a row the lot no longer has moves to the last row.
+The site is drawn as the new type around the same stations and equipment. The question tells you what you drew that has no place on it. It also tells you what the type change turns off:
 
-## Where New Stations Go
+- A site that stops being a **Depot** loses its **Fleet Readiness** tab, and depot systems cannot choose it. Its counts of bays and truck positions are kept for when it is a Depot again.
+- A **Parking Lot** with **Lot Edge** gives that placement up. A parking lot drawn later starts with **Islands**.
+- **Office or Retail** and **Curbside** do not show transformers, switchboards, batteries and solar canopies. They stay in Load Management.
 
-A new station, an imported station and a station moved to this site get a free position automatically. AC and DC chargers are kept apart: on a Parking Lot, an Office or Retail site and a Curbside site, a DC station takes the free spot nearest the site's first transformer. An AC station takes the free spot farthest from it. So the two groups fill from opposite ends. An Office or Retail site and a Curbside site keep their transformers without showing them; a site without a transformer measures from the right end of the first row.
+## Move Power Equipment
 
-Each group is one continuous run of charging spots. A station never takes a spot past the first spot of the other group: when its own group has no free spot, it stands off the lot until you move it or add positions. A station that serves two spots takes two free spots side by side.
+Drag a transformer, a switchboard, a panelboard or a battery to its place. On a Parking Lot and a Depot, a transformer stays on the grass, clear of the paving. The cables follow the equipment. Select a transformer and press R to turn it.
 
-A station whose connectors are not known yet takes the first free spot. When you switch a site to one of these types, the stations regroup the same way. Stations you move by hand keep their place when you save. When every position is taken, the station stands off the lot until you move it or add positions.
+Solar canopies move and turn on every type but the **Parking Lot**. There a canopy covers one row. You pick the **Row** on the **Load Management** tab before you save the layout for the first time.
+
+You add, rename, rate and delete this equipment on the **Load Management** tab. See [Transformers](https://www.evtivity.com/docs/csms/load-management-transformers).
+
+## Save or Discard
+
+- **Not Saved** shows while the server does not have your changes. They are kept in this browser, so a reload keeps them. Other users do not see them.
+- **Save** stores the whole drawing. The site then has a saved layout, and you change its **Site Type** here, not on the **Details** tab.
+- **Discard Changes** in the **File** menu deletes your changes and opens the saved layout again.
+- Signing out, or signing in as another user, deletes changes you did not save.
+
+## When Someone Else Saved First
+
+When another user saved the layout after you opened it, **Save** asks what to do:
+
+- **Keep My Version** saves your drawing over theirs.
+- **Open Their Version** opens their drawing and removes your unsaved changes.
+
+Changes from an earlier visit can also be older than the saved layout. A note then offers **Open My Changes** and **Delete My Changes**.
+
+## Undo and History
+
+**Undo** and **Redo** step through your changes since you opened the layout. **History** at the bottom shows each change as an icon. Click one to go back to it. To take out only some changes, select them with Ctrl or Cmd and a click, then press Delete. Later changes stay.
+
+## Keep a Copy
+
+**Export Draft** in the **File** menu downloads the drawing as a JSON file. **Import Draft** loads such a file into the same site as an unsaved change. A file of another site is refused.
 
 ## Next Steps
 
-- [Edit a Custom Site or a Depot](https://www.evtivity.com/docs/csms/site-layout-edit-custom): Place and turn the stations of a Custom site, and move stations between the bays of a Depot.
-- [Transformers](https://www.evtivity.com/docs/csms/load-management-transformers): Add the transformers of a site and link them to the panels they feed.
-- [Use the Live Layout](https://www.evtivity.com/docs/csms/site-layout-live): Move around the layout, open its windows and replay a past day.
+- [Draw the Site](https://www.evtivity.com/docs/csms/site-layout-draw): Add parking, buildings, streets, signs and planting, and give the site floors.
+- [Choose Charger Styles](https://www.evtivity.com/docs/csms/site-layout-styles): Pick how each station and Local Controller looks.
+- [Layout Tools and Keys](https://www.evtivity.com/docs/csms/site-layout-tools): Every tool, key, touch gesture, warning and limit of the editor.

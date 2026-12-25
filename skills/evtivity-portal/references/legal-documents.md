@@ -77,6 +77,10 @@ The page lists every document that has a published version, in the provider's or
 
 The **Terms of Service** and **Privacy Policy** links on the sign-in page show the current versions to everyone, also before you sign in. Every other document has its own public page at `/legal/<key>`, which the checkboxes link to. A document the provider has withdrawn shows "Legal document not found."
 
+## Usage Statistics Choice
+
+When your charging provider uses Google Analytics, the portal asks once, under **Usage Statistics**, whether it may use it to see how the site is used. Tap **Accept** or **Decline**. The portal works the same either way. To change your answer, tap **Usage Statistics Choice** at the bottom of **Legal Information**, or below the form on the sign-in page.
+
 ## Next Steps
 
 - [Your Data and Account](https://www.evtivity.com/docs/portal/your-data): download your data or delete your account.

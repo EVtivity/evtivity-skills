@@ -1,41 +1,51 @@
 Generated from https://www.evtivity.com/docs/csms/site-layout-2d. Do not edit.
 
-# 2D Layout View
+# 2D Plan View
 
-The board of station cards, what each card shows, and how to move around and arrange it.
+The site from straight above, true to scale, and what each symbol shows.
 
-The 2D view is a board of station cards, the same on every site type.
+The 2D Plan View shows the same drawing as the 3D View, from straight above with north up. Click **2D Plan View** in the navigation bar under the drawing, and **3D View** to go back.
 
 ![Site layout in 2D](https://www.evtivity.com/screenshots/csms/site-layout-tab.png)
 
-## Station Cards
+Use it to read distances, to line things up and to select several items at once in **Edit** mode. A scale bar at the bottom left shows how long a stretch of the drawing is in meters.
 
-Each card shows the station ID, its connection icon and, when an active payment terminal is paired to the station, a card reader icon, green while the terminal is online.
+## What the Symbols Show
 
-Below them are:
+| On the drawing | Shows as |
+|---|---|
+| Station | The outline of its charger, with a core in the color of the station state |
+| EVSE | A small triangle on the side of its connector, in the color of the EVSE state |
+| Pedestal, post | A diamond in the outline |
+| Wall box | A line at the back edge, where the wall is |
+| DC dispenser, bus and megawatt dispenser | A diagonal line |
+| Dispenser of a split system | A cross |
+| Pantograph pole | An X |
+| Transformer, switchboard, battery | A filled footprint of its real size |
+| Solar canopy | An outline only, so the spots and chargers below it stay visible |
+| Drawn element | Its own outline. A tree is a round crown |
 
-- A small picture of the station's charger as it looks in 3D, in your charger plate color. It is greyed out while the station is offline.
-- The station status badge.
-- The power and session energy while the station charges, else its maximum power.
+The station ID stands under each charger. When you zoom far out, the symbols grow so you can still see them, and IDs that would cover each other are left out.
 
-The bottom row shows each port as the face of its connector type, outlined in the connector's status color and grouped by EVSE. Point at a port icon to see its EVSE, type and state. A colored bar along the left edge shows the station state.
-
-Click a card, or focus it and press Enter, to open the same details popup as in the 3D view.
-
-## Move Around the Board
-
-Drag the empty board, or press W, A, S or D, to pan. Scroll, pinch, press + and -, or click **Zoom In** and **Zoom Out** to zoom; a two-finger swipe on a trackpad pans.
-
-**Fit to View**, or Home, frames every card. The board opens with every card in view.
+In **View** mode the state markers, the details popup, driver avatars and the live windows work as in 3D. See [Station States in the Layout](https://www.evtivity.com/docs/csms/site-layout-states).
 
 ![Custom site in 2D](https://www.evtivity.com/screenshots/csms/site-layout-2d-custom.png)
 
-When the site is load managed, the **Power Draw** strip sits above the board and never covers a card.
+## Move Around
 
-## Arrange the Cards
+- Drag the ground, or press W, A, S, D or the arrow keys, to pan.
+- Scroll or pinch to zoom.
+- Press Home or click **Fit to View** to see the whole site.
 
-With `sites:write`, drag a card anywhere on the board: it lands where you drop it, with no grid. A card dropped on another moves the shortest distance until it is clear. Focus a card and use the arrow keys to move it in small steps, with Shift for larger ones.
+The plan does not turn or tilt. **Orbit** is off while you look at it. A click on the view cube goes back to 3D.
 
-**Save** on the layout stores the card positions for everyone who opens the site, and **Reset** drops your moves. Moving a card on the board never moves the station in the 3D view. A card you never moved stands in its default place, in the order of the site type: on a Depot the bus bays come before the truck lanes, and on a Custom site the cards follow where the stations stand.
+## Shown in 3D Only
+
+From above you cannot read what faces sideways: charger screens, price displays, number plates and signs. The plan also has no shadows.
 
 ![Depot in 2D](https://www.evtivity.com/screenshots/csms/site-layout-2d-fleet-depot.png)
+
+## Next Steps
+
+- [Edit the Layout](https://www.evtivity.com/docs/csms/site-layout-edit): Move chargers, set rows and bays, change the site type and save.
+- [Use the Live Layout](https://www.evtivity.com/docs/csms/site-layout-live): Move around the layout, open its windows and replay a past day.

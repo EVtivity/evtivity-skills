@@ -25,7 +25,7 @@ Bill the session from the session detail page:
 
 1. Open the session from the Sessions page.
 2. On the **Details** tab, click **Bill Session** in the **Billing** card.
-3. Confirm in the **Bill This Session?** dialog.
+3. Check the amount in the **Bill This Session?** dialog and confirm.
 
 ![Session with the status Faulted, and the Billing card with the Not Billed badge and Bill Session](https://www.evtivity.com/screenshots/csms/session-rebill-detail.png)
 
@@ -40,6 +40,7 @@ The CSMS recomputes the cost from the tariff up to the last meter value of the s
   - The prepaid balance cannot be debited.
 
   The session becomes completed with its recomputed cost and shows the **Manual Billing** badge. Collect the amount shown in the **Billing** card outside the platform, for example by invoice or bank transfer. Select **Manual Billing** in the status filter of the Sessions page to list these sessions.
+- **The session is completed, but its payment failed.** This page does not apply. Open the **Payment** tab and click **Generate Invoice** next to **Still owed**. When the tab says **Waiting for the payment provider**, wait for the answer first. See [Still Owed](https://www.evtivity.com/docs/csms/session-page#still-owed).
 - **No Bill Session button.** The button requires both the `sessions:write` and `payments:write` permissions.
 - **The button is disabled.** Its tooltip gives the reason, for example a payment the provider has not settled yet or another billing of the session in progress. Roaming sessions, free vend sessions, sessions without a tariff, and sessions already paid cannot be billed.
 

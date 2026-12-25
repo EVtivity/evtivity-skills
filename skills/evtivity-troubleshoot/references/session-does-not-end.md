@@ -26,7 +26,7 @@ A charging session is normally closed in the CSMS when one of these arrives from
 - `StopTransaction` (OCPP 1.6)
 - The result of an operator-initiated `RequestStopTransaction`
 
-If the station never sends one of these, the session record stays `active` until the CSMS ends it: when a new transaction starts on the EVSE, when the station boots and reports the connector Available, or after 24 hours without an update from an offline or silent station. Common causes:
+If the station never sends one of these, the session record stays `active` until the CSMS ends it: when a new transaction starts on the EVSE, when the station boots and reports the connector Available, or after 24 hours without an update from an offline or silent station. In the first two cases, the session is billed until the last thing the station reported about it. After 24 hours without an update, the session becomes faulted, is not billed, and its hold is released. Common causes:
 
 - Firmware bug or network drop right at session end so the stop event was never delivered.
 - Station crashed or lost power without flushing its buffered events.
@@ -52,6 +52,10 @@ The button is enabled while the station is online. If the EVSE has no active ses
 - **Station offline.** The button is disabled while the station is offline. Bring the station online, or open the session and click **End Session**. The CSMS then ends and bills it at its last metered energy, without the station.
 - **Station rejected the stop.** Some firmware refuses `RequestStopTransaction` if it has already cleared its own transaction state. When the station answers `Rejected` with reason `TxNotFound`, the CSMS ends the session the normal way (completed at its last metered energy, with final cost and receipt). Any other rejection leaves the session active, and the dashboard still shows **Stop request sent**: check the station's OCPP message log for the reply. Power-cycle the station; on reconnect it usually emits a fresh `StatusNotification` and the missing end event.
 - **No active session on this EVSE.** The button reports `No active session on this EVSE`. The session you're seeing might belong to a different EVSE on the same station - check the Sessions tab and locate the EVSE the session was started on.
+
+## Stops the CSMS Sends Itself
+
+The CSMS stops a session on its own when it must not go on, for example because the payment failed. If the station refuses this stop, the CSMS sends it again after 2, 5 and 10 seconds. While the station keeps reporting the session, the CSMS repeats the stop once a minute. A station that refuses every stop charges on without a payment. Block it or switch it off, and contact its manufacturer.
 
 ## Next Steps
 

@@ -47,7 +47,7 @@ These settings apply to OCPP 2.1 stations that show a changing QR code for ad ho
 
 **EVSE Hold After QR Scan**:
 
-- **Hold EVSE After QR Scan** - on by default. After a driver scans a valid dynamic QR code, the CSMS tells the station. The station shows that the scan worked and keeps local users off that EVSE until the hold time ends or the paid session starts. Off, the station gets no message and local use stays open.
+- **Hold EVSE After QR Scan** - on by default. After a driver scans a valid dynamic QR code, the CSMS tells the station. The station shows that the scan worked and keeps local users off that EVSE until the hold time ends or the paid session starts. Meanwhile no other guest can start there with the printed QR code. Off, the station gets no message and local use stays open.
 - **Hold Time (seconds)** - how long the station may keep the EVSE for the driver, from 30 to 300 seconds (default 180). The station frees it earlier when the paid session starts.
 
 The CSMS sends the hold once per QR code, and one QR code holds at most one EVSE. A station holds at most one EVSE at a time: while a hold runs at a station, a scan at any of its EVSEs sends no new hold. Scanning the same code again, or a new code during a running hold, does not extend it. A station that is offline at the scan gets no hold, and the driver can still start.
@@ -73,6 +73,7 @@ The **Webhooks** card creates and lists the two Stripe endpoints:
 
 - **Webhook Endpoint URL** - the URL Stripe sends events to, ending in `/v1/webhooks/payments/stripe`. It starts as the API URL of your deployment. Edit the host to use a tunnel. The URL must use `https`.
 - **Create Webhook** button - creates the platform and Connect endpoints in Stripe at the Webhook Endpoint URL with their events and API version `2026-09-30.endive`, and stores both signing secrets. If EVtivity endpoints already exist at that URL, a dialog asks before replacing them, because Stripe issues new signing secrets. The **Endpoints** table lists the endpoints at that URL with their scope, URL, events, API version, and state. **Other EVtivity deployments** lists the EVtivity endpoints of other deployments that share the Stripe account. EVtivity never changes them.
+- A warning names the events that the webhook at this URL does not send. Click **Create Webhook** and confirm the replacement to add them. See [Add Missing Events](https://www.evtivity.com/docs/integrations/stripe-webhooks#add-missing-events).
 - **Manual setup** - the events of each endpoint, the API version, and the `stripe listen` command for local tests, for when you create the endpoints in Stripe yourself.
 
 ## Adyen

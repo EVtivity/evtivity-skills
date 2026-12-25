@@ -33,6 +33,8 @@ The fee is charged when all of these hold:
 - The cancel happens with `minutesUntilStart` less than `cancellationWindowMinutes`.
 - The driver has a default credit card.
 
+Without a default credit card, a cancel by the driver is free, and the portal and the app say so.
+
 It is charged as a one-shot payment with idempotency key `cancellation-fee-{reservationId}`. The amount charged includes tax and is stored on the reservation. The fee amount, tax rate, and tax basis are the ones in effect when the reservation was created. The window is the current setting.
 
 ### Who Pays
@@ -45,19 +47,32 @@ The actor that triggered the cancel decides whether the fee is even considered:
 | `operator` | **Opt-in.** The operator must tick **Charge cancellation fee** in the cancel dialog. Defaults to off so a typical operator-side cancel does not surprise-bill the driver. The window check still applies on top of the opt-in. |
 | `system` | **Never charges.** System paths (station rejected or did not answer ReserveNow, station offline at activation time, station outage during the reservation, station-side `ReservationStatusUpdate(Removed)`) always waive the fee. |
 
+### The Amount the Driver Agreed To
+
+A driver is charged only the amount shown in the question before the cancel:
+
+1. The portal and the app read what the cancel costs at that moment (`cancellationFeeNow` of the reservation).
+2. The driver confirms, and the cancel sends this amount as `agreedFeeCents`.
+3. When the cancel costs another amount by then, nothing is cancelled and nothing is charged. The API answers `409 RESERVATION_CANCEL_FEE_CHANGED` with the new amount, and the driver is asked again.
+
+Example: the fee is 5.00 within 30 minutes of the start at 17:00. The driver opens the question at 16:29 and reads that cancelling is free. The confirmation at 16:32 is refused with the 409, because the cancel costs 5.00 by then.
+
+A client that sends no `agreedFeeCents` is charged the fee that applies.
+
 ### Charge Attempt Failures
 
 The audit row writes `cancellation_fee_cents = 0` first; only after Stripe confirms is it updated to the actual amount. If the Stripe charge throws (declined or expired credit card, network error), the row stays at `0`. The API response then includes `feeChargeFailed: true` so the caller knows to reconcile against Stripe. The cancellation itself still succeeds - the reservation is gone whether or not the fee was collected.
 
-Both the CSMS detail tab and the portal detail page render a "Cancellation policy" card when the policy is active. Both show the fee as it is charged, tax included, with a tax label, for example "€5.95 incl. 19% tax". In the CSMS cancel dialog the **Charge cancellation fee** option shows the same amount. In the portal the cancel-confirm dialog adds a fee warning when the cancel will fall inside the window, for example "A cancellation fee of €5.95 incl. 19% tax will be charged to your default payment method."
+Both the CSMS detail tab and the portal detail page render a "Cancellation policy" card when the policy is active. Both show the fee as it is charged, tax included, with a tax label, for example "€5.95 incl. 19% tax". In the CSMS cancel dialog the **Charge cancellation fee** option shows the same amount. The portal names the fee and its window before the driver reserves, and says so when the start is that close already. In the portal the question before a cancel names the fee, or says "Cancelling is free." An example is "A cancellation fee of €5.95 incl. 19% tax will be charged to your default payment method."
 
 ## Tax, Payment Records, and Revenue
 
-Both fees are entered in the company tax basis (Settings > Company Info > **Tariff prices are entered**) and taxed once at the tax rate of the station's tariff for the driver. On the net basis the tax is added. On the gross basis the amount includes it. The fee terms are the holding fee per minute, cancellation fee, tax rate, and tax basis. They are fixed when the reservation is created, so a later tariff or settings change does not change them. Each charge:
+Both fees are entered in the company tax basis (Settings > Company Info > **Tariff prices are entered**) and taxed once at the tax rate of the station's tariff for the driver. On the net basis the tax is added. On the gross basis the amount includes it. The fee terms are the holding fee per minute, cancellation fee, tax rate, and tax basis. They are fixed when the reservation is created, so a later tariff or settings change does not change them. The holding fee inside a session cost uses the same terms. Each charge:
 
 - Creates a payment record (`reservation_cancellation` or `reservation_no_show`) with the tax rate, before the charge. A retry or a concurrent call for the same reservation and fee type charges nothing.
 - Goes through the site's Stripe connected account with the platform fee of its net amount.
 - Counts in revenue (split into net and tax at its own rate) and appears as a line on the driver's aggregated invoice.
+- Shows by name to the driver, with its amount and refunds: on the reservation, in the activity list and in the monthly statement.
 
 ## Free Vend Sites
 

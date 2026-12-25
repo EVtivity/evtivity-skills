@@ -6,22 +6,22 @@ The markers, legend, driver avatars, details popup and screen messages of the li
 
 ## State Markers
 
-Each station shows its state icon above it on a solid white round background, without a border. This applies on every site type and at any number of stations. The 2D cards show the state with a colored bar and a status badge. The markers and avatars shrink with the site as you zoom out, down to a readable size, and when the markers crowd each other only the state icons show.
+Each station shows its state icon above it on a solid white round background, without a border. This applies on every site type, at any number of stations and in both views. **Edit** mode shows no markers. The markers and avatars shrink with the site as you zoom out, down to a readable size, and when the markers crowd each other only the state icons show.
 
 The station names show only when you point at a station or tap it.
 
-When several states apply, the marker shows the first in this order: **Faulted**, **In Maintenance**, **Unavailable**, **Offline**, **Reserved**, **Charging**, **Available**. A station in an active maintenance window shows **In Maintenance**, even though the window turns it off.
+When several states apply, the marker shows the first in this order: **Faulted**, **In Maintenance**, **Unavailable**, **Offline**, **Reserved**, **Charging**, **EV Connected**, **Available**. **EV Connected** means that a car is plugged in and does not charge. A station in an active maintenance window shows **In Maintenance**, even though the window turns it off.
 
 Click the station or its marker, or tap it on a touch screen, to open its details.
 
 ## Legend
 
-One legend is under the view, the same in the 2D and the 3D view. It lists only what that site shows in that view, each once:
+One legend is under the drawing, the same in 2D and 3D. It lists only what the site has, each once:
 
-- The charger kinds it has (in 3D).
+- The charger kinds it has.
 - Its batteries and solar canopies.
-- Its spot types.
-- The states: **Faulted**, **Unavailable**, **Offline**, **Charging** and **Available**, plus **In Maintenance**, **Reserved** and **Online** when a station shows them.
+- The building, the street, the parking spots, or the bus bays and truck lanes of its site type.
+- The states: **Faulted**, **Unavailable**, **Offline**, **Charging** and **Available**, plus **In Maintenance**, **Reserved**, **EV Connected** and **Online** when a station shows them. **Reserved** also shows while the site takes reservations.
 - The connection types its stations have: **Cellular**, **Wi-Fi** and **Wired**, each with its own icon, and **Wi-Fi or Wired** for a station that did not report which.
 
 The **Reserved** and **Maintenance** overlays carry their own text and are not in the legend.
@@ -49,7 +49,7 @@ The layout updates live. Station states, connector statuses, charging, power, se
 
 ## Summary Chip and Station List
 
-The summary chip in the corner of the view counts the **Faulted**, **Offline** and **Charging** stations. Click a count to turn the view to the next station in that state and open its details. The list button at the top right (**Show Station List**) opens a list of every station with its ID, state, power now, session energy and driver name. Choose a station to turn the view to it and open its details. The list works with the keyboard, where Up and Down move between stations, and with screen readers.
+The summary chip in the corner of the view counts the **Faulted**, **Offline** and **Charging** stations. Click a count to turn the view to the next station in that state and open its details. **Stations** in the toolbar opens the **Items** panel. Its **Stations and Controllers** part lists every station with its ID, state, power now, session energy and driver name. From 8 stations on, **Search Stations** finds one by its ID or state, for example `faulted`. Choose a station to turn the view to it, mark it with a ring and open its details. When it stands on another floor, that floor opens. The list works with the keyboard, where Up and Down move between stations, and with screen readers.
 
 ## Driver Avatars
 
@@ -63,7 +63,7 @@ Click a station or its marker to open its details.
 
 ![Station details in the 3D layout](https://www.evtivity.com/screenshots/csms/site-layout-3d-popup.png)
 
-The 2D and 3D views show the same popup:
+The popup is the same in 2D and 3D:
 
 - The model with **DC Fast**, **Level 2**, **Level 1** or **AC**.
 - The **Status** and its **Reason**.

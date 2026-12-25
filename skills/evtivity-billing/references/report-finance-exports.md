@@ -28,5 +28,5 @@ Rules:
 - Finance exports need access to every site. A user restricted to some sites does not see them.
 - The lists show each row in its own currency without totals. Invoice Revenue and Invoice Tax count the company currency only.
 - Invoice PDFs holds at most 2000 invoices and 100 MB of PDF data. Choose a shorter period when the filters select more. It cannot be scheduled, because the file is too large for email.
-- A [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager-role) sees only the finance exports. Station and session reports and NEVI Compliance are not offered to it.
+- A [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager-role) sees only the finance exports and the [Revenue report](https://www.evtivity.com/docs/csms/report-columns#revenue-report). Station and session reports and NEVI Compliance are not offered to it.
 - The Invoices page **Export CSV** button queues an Invoices report with the page filters. See [Export the list](https://www.evtivity.com/docs/csms/invoices#export-the-list).

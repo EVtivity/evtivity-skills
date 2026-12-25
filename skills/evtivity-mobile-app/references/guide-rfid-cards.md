@@ -20,7 +20,7 @@ Each card is listed with its identifier masked except the last few characters, i
 
 1. Open the **Account** tab and tap **RFID Cards**.
 2. Tap **Add RFID Card**.
-3. Enter the card identifier printed on the card.
+3. Enter the number printed on the RFID card, without spaces.
 4. Tap **Add**. The card appears in your list, ready to use.
 
 ## Activate or Deactivate an RFID Card

@@ -22,7 +22,7 @@ Required keys:
 | `SETTINGS_ENCRYPTION_KEY` | AES-256 encryption key for settings |
 
 ```bash
-helm install evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
+helm install evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.57 \
   --namespace evtivity --create-namespace \
   --set fullnameOverride=evtivity \
   --set dependencies.postgresHost="db.example.com" \
@@ -33,11 +33,10 @@ helm install evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.
   --set secrets.redisUrls.worker="redis://worker:..." \
   --set secrets.jwtSecret="..." \
   --set secrets.settingsEncryptionKey="..." \
-  --set initialAdmin.password="..." \
-  --set api.env.cookieDomain=".evtivity.local"
+  --set initialAdmin.password="..."
 ```
 
-Istio and the Gateway API CRDs must already be in the cluster: this command installs only the chart. `secrets.jwtSecret` and `secrets.settingsEncryptionKey` need at least 32 characters. `api.env.cookieDomain` is the domain that the host names share. Without it, changes in the dashboard fail with 403. `fullnameOverride` gives the Services the short names that this page uses, such as `evtivity-api`. To install from a checkout, use the path of the folder in place of the package address and its version.
+Istio and the Gateway API CRDs must already be in the cluster: this command installs only the chart. `secrets.jwtSecret` and `secrets.settingsEncryptionKey` need at least 32 characters. The pages call the API under their own host, so `api.env.cookieDomain` stays empty. Only with routes of your own that lack `/v1` on the hosts of the pages, set it to the domain the hosts share. `fullnameOverride` gives the Services the short names that this page uses, such as `evtivity-api`. To install from a checkout, use the path of the folder in place of the package address and its version.
 
 ### External Secrets
 
@@ -71,9 +70,9 @@ The chart refuses to render while `secrets.redisUrl` is set.
 
 ### Redis TLS
 
-Off by default. With TLS on, the per-service passwords and all Redis traffic are encrypted between the pods and Redis, which sits outside the Istio mesh.
+Off by default. With TLS on, the per-service passwords and all Redis traffic are encrypted between the pods and Redis. The bundled Redis does not need it with [Istio encryption](https://www.evtivity.com/docs/deployment/helm-traffic-protection), which covers the same traffic.
 
-- **Bundled Redis:** run `REDIS_TLS=true ./scripts/install.sh` (or answer yes to the TLS prompt). The script stores the Redis server certificate in the Secret `<release>-redis-tls`, starts Redis with TLS only, switches the service URLs to `rediss://`, and sets `redisTls.enabled` and `redisTls.caSecret`. By default it makes a private CA. With cert-manager, set `REDIS_TLS_ISSUER` (and `REDIS_TLS_ISSUER_KIND`, default `ClusterIssuer`) to a CA or self-signed issuer. A re-run keeps an existing certificate.
+- **Bundled Redis:** run `REDIS_TLS=true ./scripts/install.sh` (or answer yes to the TLS prompt). On a running installation, add `KEEP_SETTINGS=false`. The script stores the Redis server certificate in the Secret `<release>-redis-tls`, starts Redis with TLS only, switches the service URLs to `rediss://`, and sets `redisTls.enabled` and `redisTls.caSecret`. By default it makes a private CA. With cert-manager, set `REDIS_TLS_ISSUER` (and `REDIS_TLS_ISSUER_KIND`, default `ClusterIssuer`) to a CA or self-signed issuer. A re-run keeps an existing certificate.
 - **Chart values:** `redisTls.enabled: true` and `redisTls.caSecret` (key `redisTls.caKey`, default `ca.crt`) give every service the CA in `REDIS_TLS_CA_PEM`. The chart refuses to render while a service URL is not `rediss://`.
 - **Managed Redis with a public certificate:** use `rediss://` URLs and leave `redisTls` off.
 
@@ -126,7 +125,7 @@ When you enable rotation, a `pre-install`/`pre-upgrade` hook copies `DATABASE_UR
 | `credentialRotation.redis.aclFile.name` | `""` | Its name (required for the bundled Redis) |
 | `credentialRotation.redis.aclFile.key` | `users.acl` | Its key |
 
-The admin passwords are not rotated. `CREDENTIAL_ROTATION=true ./scripts/install.sh` turns rotation on for the bundled PostgreSQL and Redis and sets the admin Secrets and the Redis ACL file.
+The admin passwords are not rotated. `CREDENTIAL_ROTATION=true ./scripts/install.sh` turns rotation on for the bundled PostgreSQL and Redis and sets the admin Secrets and the Redis ACL file. On a running installation, add `KEEP_SETTINGS=false`.
 
 ### External Databases
 

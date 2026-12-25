@@ -6,9 +6,11 @@ Pages: `references/load-management-setup.md`, `references/load-management-statio
 
 ## Dashboard
 
-- Load management: Site > Load Mgmt. Add panels and circuits, assign stations to circuits, add unmanaged loads. Toggle **Enable Load Management**, pick Equal Share or Priority Based (1 to 10, default 5). Stations without a circuit are not managed. Priority and minimum power per station: `references/load-management-stations.md`. To find out which limit method a station follows, run the Charging Limit Check (`references/load-management-limit-check.md`).
+- Load management: Site > Load Mgmt. Add panels and circuits, assign stations to circuits, add unmanaged loads. Toggle **Enable Load Management**, pick Equal Share or Priority Based (1 to 10, default 5). Stations without a circuit are not managed. Priority and minimum power per station: `references/load-management-stations.md`. A **Safety Margin (kW)** must be below the capacity of its panel or transformer. DC chargers draw an estimated 4 to 8 percent more than their limit, so panels that feed them at a **Continuous Load (%)** of 100 need one (`references/load-management-capacity.md`). To find out which limit method a station follows, run the Charging Limit Check (`references/load-management-limit-check.md`).
 
 Confirm: the Load Mgmt power bar and allocation history, Station > Smart Charging > View Composite Schedule (`references/smart-charging-stations.md`).
+
+**Above Its Limit** on a station is urgent: it draws more than the limit it accepted. Tell the user at once, stop the session or lower the power at the station, then run the Charging Limit Check when it is idle (`references/load-management-station-status.md`).
 
 ## API
 

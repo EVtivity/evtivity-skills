@@ -19,7 +19,9 @@ The Activity tab is your charging history. It shows every session by month, a tr
 3. Scroll the Sessions list to see each session for that month.
 4. Tap a session to open its full detail.
 
-Each row shows the station, the date, the energy delivered, and the cost, followed by "incl. tax" when the session has tax.
+Each row shows the station, the date, the energy delivered, and the cost, followed by "incl. tax" when the session has tax. A running session shows its cost so far. A session that failed or ended with a fault shows the reason in a sentence. **Refunded** names an amount that was paid back, and **Payment failed** a session whose payment did not go through.
+
+Reservation fees and cancellation fees charged outside a session are listed under **Reservation Charges**.
 
 A session billed to your fleet also shows the fleet and its billing state: Not invoiced yet, Invoiced to the fleet, or Paid by the fleet.
 
@@ -31,7 +33,7 @@ While your operator has fleet management turned off, sessions show no fleet and 
 
 Above the list is a chart for the trailing six months. Use the toggle to switch what it measures:
 
-- **Cost** - what you spent.
+- **Cost** - what you spent, reservation charges included, less refunds.
 - **Energy** - kilowatt-hours delivered.
 - **Distance** - estimated range added, in your distance unit, at 3.5 miles (5.6 km) per kWh.
 
@@ -43,7 +45,11 @@ The selected month is highlighted. Tap any bar to jump to that month. Below the 
 
 1. On the Activity tab, tap **Monthly statement**.
 2. Review the itemized list: each session with its date, location, energy, cost, and CO₂. The cost reads **Cost (incl. tax)** when a session cost includes tax.
-3. The **Totals** card below the list sums the session count, energy, cost, and CO₂ for the month.
+3. The **Totals** card below the list sums the session count, energy, cost, and CO₂ for the month. Reservation charges and refunds have rows of their own. **Total (incl. tax)** adds the reservation charges and takes off the refunds.
+
+**Example**: sessions of $48.00, reservation charges of $5.00 and a refund of $8.00 give a total of 48.00 + 5.00 - 8.00 = $45.00.
+
+Sessions billed in an earlier currency are left out of the total, and a note counts them.
 
 Use the statement for expense reports or to reconcile your charging spend.
 

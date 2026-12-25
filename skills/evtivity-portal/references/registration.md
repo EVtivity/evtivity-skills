@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/portal/registration. Do not edit.
 
 # Registration and Authentication
 
-Create a driver account, verify your email, log in, reset your password, and set up multi-factor authentication.
+Create a driver account, verify your email, log in, reset your password, and set up two-factor authentication.
 
 On this page you create your driver account and confirm your email address. You need the account to charge while signed in, and for your session history and payment methods.
 
@@ -16,9 +16,9 @@ On this page you create your driver account and confirm your email address. You 
 1. Open the Portal and tap **Create One** on the login screen. The link shows only while your charging provider allows self-registration.
 2. Fill in the registration form:
    - **First name** and **Last name**
-   - **Email** (used for login and notifications)
+   - **Email** (used for login and notifications). When the address looks mistyped, the form asks, for example, "Did you mean anna@gmail.com?" You can keep what you entered
    - **Password**. By default it needs at least 12 characters, an uppercase letter, a lowercase letter, and a number. Your charging provider can change these rules. The form lists the rules in effect under the field and checks them as you type.
-   - **Phone (optional)** (used for SMS notifications and MFA)
+   - **Phone (optional)** (used for SMS notifications and sign-in codes)
    - **Avatar (optional)**: tap **Edit Avatar** to create a generated avatar. Uploading a photo is possible after you sign in, from [Account > Personal Info](https://www.evtivity.com/docs/portal/personal-info#avatar).
 3. Check the legal document boxes: one box for each document your charging provider asks you to answer, in the provider's order. A document you must accept reads "I accept the ...", for example "I accept the **Terms of Service**". A document you must acknowledge reads "I have read the ...", for example "I have read the **Privacy Policy**". The document names open the documents in a new tab. Without such documents, no box shows. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents).
 4. Tap **Create Account**.
@@ -51,13 +51,23 @@ After registration, the system sends a verification email to the address you pro
 2. Click the verification link.
 3. The page shows "Email verified. Redirecting...", then opens the Portal home page, or the sign-in page when you are signed out.
 
-You cannot start authenticated charging sessions until your email is verified.
+You cannot start authenticated charging sessions until your email is verified. You can sign out from this screen.
 
 When you sign in before you verify and owe an answer to a legal document, the portal first shows **Review the Legal Documents**, then **Verify Your Email**. See [Review the Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#review-the-legal-documents).
 
 The verification link is sent by email only, never by SMS.
 
 If the email does not arrive, tap **Resend verification email** on the **Verify Your Email** screen. Each request sends a new link and replaces the previous one. You can request one email a minute and five emails in 24 hours, the first one included. Over the limit, the screen explains the limit and keeps the button disabled until you can request again.
+
+### Correct a Mistyped Email Address
+
+1. Sign in with the address and password you registered with. The **Verify Your Email** screen shows.
+2. Tap **Wrong email address? Correct it**.
+3. Enter the right address and your password.
+4. Tap **Send Link**.
+5. Open the email sent to the new address and click the link.
+
+The new address replaces the old one when you open the link. Until then, you sign in with the old address. Links sent to the old address stop working. When the operator entered your address, you cannot change it here: ask the operator.
 
 ![Verify Your Email screen](https://www.evtivity.com/screenshots/portal/verify-email.png)
 

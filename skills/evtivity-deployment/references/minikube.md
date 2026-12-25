@@ -42,9 +42,11 @@ istioctl install --set profile=minimal -y
 
 ### Envoy Gateway
 
+Envoy Gateway 1.10.1 needs Kubernetes 1.34 or later.
+
 ```bash
 helm install eg oci://docker.io/envoyproxy/gateway-helm \
-  --version v1.3.2 \
+  --version v1.10.1 \
   --namespace envoy-gateway-system \
   --create-namespace
 ```
@@ -62,17 +64,19 @@ cd evtivity-csms-helm
 Without Git, use the public chart package instead:
 
 ```bash
-helm pull oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 --untar
+helm pull oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.57 --untar
 bash evtivity-csms/scripts/install.sh
 ```
 
 The script asks these questions. Press Enter to accept a default:
 
 1. **Gateway implementation** - 1 for Istio (default) or 2 for Envoy Gateway
-2. **Bundled PostgreSQL** - accept the default (yes)
-3. **Bundled Redis** - accept the default (yes)
-4. **Redis over TLS** - accept the default (no)
-5. **Monitoring** - accept the default (no)
+2. **Protection of the traffic between the services** - accept the default (no)
+3. **Domain** - accept the default (`evtivity.local`), a test installation over HTTP
+4. **Bundled PostgreSQL** - accept the default (yes)
+5. **Bundled Redis** - accept the default (yes)
+6. **Redis over TLS** - accept the default (no)
+7. **Monitoring** - accept the default (no)
 
 The script auto-generates secrets, TLS certificates, and database passwords. It installs the gateway implementation, PostgreSQL, Redis, and the CSMS chart in order.
 
@@ -80,7 +84,7 @@ The last step waits until the LoadBalancer Services have an address, and `miniku
 
 After completion, the script prints the admin email and password.
 
-Use the script for the first installation only. For a new version, see [Upgrade to the latest version](#upgrade-to-the-latest-version). A run on an existing installation resets settings you added outside the script.
+On a working installation the script asks "Upgrade and keep all settings?" first. For a new version, see [Upgrade to the latest version](#upgrade-to-the-latest-version).
 
 ## Access Services
 
@@ -156,10 +160,10 @@ Prereleases (tags such as `v0.1.38-alpha.1` or `v0.1.38-beta.1`) are marked **Pr
 
 ### Run the Upgrade
 
-Use the chart package. Replace `0.1.56` with the version you want:
+Use the chart package. Replace `0.1.57` with the version you want:
 
 ```bash
-helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
+helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.57 \
   -n evtivity --reset-then-reuse-values
 ```
 
@@ -176,7 +180,7 @@ git pull
 helm upgrade evtivity . -n evtivity --reset-then-reuse-values
 ```
 
-To run another version, run `git fetch --tags` and check out its tag, for example `git checkout v0.1.56`, before `helm upgrade`.
+To run another version, run `git fetch --tags` and check out its tag, for example `git checkout v0.1.57`, before `helm upgrade`.
 
 With Argo CD or Flux, point the application at the package address, or at the Git repository and a release tag.
 

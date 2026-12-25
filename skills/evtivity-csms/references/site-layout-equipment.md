@@ -4,21 +4,25 @@ Generated from https://www.evtivity.com/docs/csms/site-layout-equipment. Do not 
 
 What the chargers, cables, readers, signs and vehicles in the 3D layout show.
 
+This page describes the drawing of a site in the United States. [Layout by Country](https://www.evtivity.com/docs/csms/site-layout-countries) lists what differs at a site in Germany or another EU country.
+
 ## Charger Models
 
 An AC station shows as an **AC Pedestal** (or a wall box or curbside post), a DC station as a **DC Fast Charger**. A station is DC when one of its connectors is DC. Megawatt Charging System (MCS) and pantograph connectors count as DC.
 
 A DC station with three or more EVSEs is a split system, as Kempower and other makers build them: one power cabinet beside the switchboards and one slim dispenser per EVSE, each in its own spot, side by side in the DC group. A dispenser with more connectors than EVSEs shows one holstered cable per connector.
 
-The chargers, vehicles and power equipment are generic models of their kind, sized from typical products and not copied from one product.
+The chargers, vehicles and power equipment are generic models of their kind, sized from typical products and not copied from one product. You can pick another look for a station. See [Choose Charger Styles](https://www.evtivity.com/docs/csms/site-layout-styles).
+
+While Local Controllers are on, each Local Controller of the site shows too: an enclosure on the wall beside the switchboard, or the style you picked.
 
 ## Chargers That Serve Two Spots
 
 On a Parking Lot, an AC station with two EVSEs and a DC dispenser with two EVSEs stand on the line between two spots and serve both. Each spot that is plugged in has a car. EVSE 1 serves the left spot, seen from the front of the charger. Spots pair up along each row from the first spot.
 
-On an Office or Retail site, a two-port wall box (**Wall** mounting) hangs on the facade between two spots. A two-port post (**Stall** mounting) stands on the sidewalk between two stalls. Both take one car per port. A DC charger there keeps one spot.
+On an Office or Retail site, a two-port wall box (**Wall Boxes on the Facade**) hangs on the facade between two spots. A two-port post (**Posts at the Spots**) stands on the sidewalk between two stalls. Both take one car per port. A DC charger there keeps one spot.
 
-A station with one EVSE keeps its own spot. A station keeps both spots only while the second one is free: when another station holds it, the station serves its own spot only. When every charger of a group serves two spots, the accessible charging space is one of the paired spots.
+A station with one EVSE keeps its own spot. On an automatic layout, a station keeps both spots only while the second one is free: when another station holds it, the station serves its own spot only. When every charger of a group serves two spots, the accessible charging space is one of the paired spots.
 
 ## Where Chargers Stand
 
@@ -42,11 +46,11 @@ A reserved station and a station in maintenance show a translucent **Reserved** 
 
 ## Logo and Plate Colors
 
-The back panel of every DC charger and AC pedestal carries your company logo from **Settings** > **Company Info**, or stays plain without one. The front plate of each charger takes the **AC Station Plate Color** or the **DC Station Plate Color** from **Settings** > **Company Info**, else the **Brand Color**.
+The back panel of every DC charger and AC pedestal carries your company logo from **Settings** > **Company Info**, or stays plain without one. A wall box carries no logo. The front plate of each charger takes the **AC Station Plate Color** or the **DC Station Plate Color** from **Settings** > **Company Info**, else the **Brand Color**.
 
 ## Connectors and Cables
 
-Each connector shows its real type, in its holster and in the car. An idle cable runs in one piece from the charger. It hangs in loops over a simple J hook close to the charger body and ends in the handle in its holster. The cable falls in natural bends, never tighter than a real cable bends, and never crosses itself or another cable. A plugged cable leaves its hook empty and runs to the charge port of the car, outside the car.
+Each connector shows its real type, in its holster and in the car. An idle cable runs in one piece from the charger. It hangs in loops over a simple J hook close to the charger body and ends in the handle in its holster. The cable falls in natural bends, never tighter than a real cable bends, and never crosses itself or another cable. A plugged cable lays only the length the charge port of the car needs, outside the car. The rest stays in turns on the hook.
 
 A DC dispenser that serves two spots has 6 m cables, which reach the car in either spot; another DC dispenser has 3.6 m cables. A wall box docks its handle in the middle of its front, angled down along the face of the box. A two-port wall box has two docks side by side, each with its own cable and hook, and its signs hang above the box. A megawatt truck dispenser carries its heavy cable on a cable management arm, which swings toward the truck while it charges.
 
@@ -58,7 +62,7 @@ Every charger has an RFID reader where a driver taps an RFID card: a pad with a 
 
 ## Payment Terminals
 
-A payment terminal paired to a station shows as a small card reader on the front of the charger, on every site type: on the left for connector 1, on the right for connector 2, and in the middle when it is paired to the whole station. A reader with its own screen (VP6825) shows the screen; a VP7200 shows its contactless area. The light on the reader is green while it is online and grey otherwise.
+A payment terminal paired to a station shows as a small card reader on the front of the charger, on every site type: on the left for connector 1, on the right for connector 2, and in the middle when it is paired to the whole station. On a split system it is on the front of the dispenser of its EVSE, below the screen. A reader with its own screen (VP6825) shows the screen; a VP7200 shows its contactless area. The light on the reader is green while it is online and grey otherwise.
 
 Click the reader to open its station. You need `paymentTerminals:read` to see terminals.
 
@@ -68,11 +72,11 @@ On the public demo sites every DC fast charger has a card reader of its own, pai
 
 Each charging stall on a Parking Lot, an Office or Retail site and a Curbside site shows a **No Parking Except While Charging** sign. The car spots of a Custom site show it too. It is modeled on the US MUTCD R7-113 sign, with its bottom 7 ft above the ground. It stands on a galvanized post set in the ground at the head of the stall, on the facade above a wall box, or on a post along the curb. The text on the sign faces shows in your CSMS language; real signs in the US are in English.
 
-A stall off the street at a site in California also shows a tow-away sign below it; a Curbside stall, on a public street, does not. A Depot, a private fleet yard, shows no parking signs. The 2D view is a schematic and shows no signs. The signs show a typical installation; they are not a sign plan for your site.
+A stall off the street at a site in California also shows a tow-away sign below it; a Curbside stall, on a public street, does not. A Depot, a private fleet yard, shows no parking signs. The signs show a typical installation; they are not a sign plan for your site.
 
 ## Accessible Charging Space
 
-A Parking Lot and an Office or Retail site show one accessible charging space, after the US Access Board guidance for accessible EV charging: the station spot at the end of a group of charging spots, nearest the electrical equipment. It gets a wider vehicle space and a striped 5 ft (60 in) access aisle in the spot beside it. A new station placed automatically continues the group past the aisle, and the accessible space moves to the group's new end, so no empty spot stays inside a group. The space shows no International Symbol of Accessibility sign, which the Access Board does not recommend at EV charging spaces unless a state or local code requires it. A Depot, a Custom site and a Curbside site show none. It shows where such a space could go; it is not an accessibility plan for your site.
+A Parking Lot and an Office or Retail site show one accessible charging space, after the US Access Board guidance for accessible EV charging: the station spot at the end of a group of charging spots, nearest the electrical equipment. It gets a wider vehicle space and a striped 5 ft (60 in) access aisle in the spot beside it. On an automatic layout, a new station continues the group past the aisle. The accessible space moves to the group's new end, so no empty spot stays inside a group. A saved layout keeps the space where it is drawn, and you can draw more. See [Draw the Site](https://www.evtivity.com/docs/csms/site-layout-draw). The space shows no International Symbol of Accessibility sign, which the Access Board does not recommend at EV charging spaces unless a state or local code requires it. The automatic layout of a Depot, a Custom site and a Curbside site shows none. It shows where such a space could go; it is not an accessibility plan for your site.
 
 ## Vehicles
 

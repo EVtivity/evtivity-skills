@@ -29,7 +29,7 @@ The amount cannot be more than the invoice still owes or more than the payment h
 
 When a payment names a payer, its money normally goes to that payer's invoices. The CSMS asks you to confirm before it assigns the money to an invoice billed to another driver or fleet. This keeps one payer's money off another payer's invoice by mistake.
 
-1. On the **Record Payment** page or in the **Assign to Invoice** dialog, pick the invoice and enter the amount.
+1. On the **Record Payment** page, check **Also offer invoices of other customers**, then pick the invoice and enter the amount. In the **Assign to Invoice** dialog, pick the invoice and enter the amount.
 2. Click **Record Payment** or **Assign to Invoice**. The CSMS shows "The invoice is billed to another payer than the payment. Confirm the allocation to another payer".
 3. Check that the invoice is the right one.
 4. Select **Assign to an invoice of another payer**.
@@ -44,7 +44,7 @@ The CSMS does not ask when the payment names no payer, or when the invoice is bi
 A driver of a fleet sends 120.00 EUR by bank transfer to pay the fleet's invoice C.
 
 1. Record a payment of 120.00 with payer type **Driver** and that driver.
-2. Add invoice C with 120.00 and click **Record Payment**. Invoice C is billed to the fleet, not the driver, so the CSMS asks for the confirmation.
+2. Check **Also offer invoices of other customers**, add invoice C with 120.00 and click **Record Payment**. Invoice C is billed to the fleet, not the driver, so the CSMS asks for the confirmation.
 3. Select **Assign to an invoice of another payer** and click **Record Payment** again. Invoice C moves to **Paid**.
 
 ## Release an Allocation

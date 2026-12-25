@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/portal/vehicles. Do not edit.
 
 Add vehicles to your account for estimated miles driven, and charge by plugging in with Autocharge.
 
-Adding a vehicle to your account enables the Portal to estimate miles driven from energy consumed during charging sessions. Open the Vehicles page from **Account** > **Vehicles**, or tap the **Vehicles** card on the Home page. Vehicles is one of the default Home cards; drivers choose their cards under **Account** > **Home Screen**.
+Adding a vehicle to your account enables the Portal to estimate miles driven from energy consumed during charging sessions. Open the Vehicles page from **Account** > **Vehicles**, or tap the **Vehicles** card on the Home page. Vehicles is one of the default Home cards; drivers choose their shortcuts under **Account** > **Home Page**.
 
 ![Vehicles page with a Tesla Model 3 and the form to add a vehicle](https://www.evtivity.com/screenshots/portal/vehicles.png)
 
@@ -26,7 +26,7 @@ These estimates help you track how far your EV travels on the energy you consume
 ## Adding a Vehicle
 
 1. Open **Account** > **Vehicles**, or tap the **Vehicles** card on the Home page.
-2. Enter the make, model, and optional year.
+2. Enter the make, model, and optional year. The year goes from 1990 to next year.
 3. Optionally choose the color and the body type.
 4. Tap **Add Vehicle**.
 5. The system looks up the vehicle's efficiency in a built-in list of 24 common EVs. It includes Tesla Model 3, Chevy Bolt, Nissan Leaf, BMW i4, Ford Mustang Mach-E, Hyundai Ioniq 5, and others. An entry for the year of your vehicle comes first. Without one, the entry for the make and model of any year applies.

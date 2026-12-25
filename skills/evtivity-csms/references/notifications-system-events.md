@@ -12,10 +12,11 @@ The **System Events** tab groups them:
 - **Support Cases**: `supportCase.NewCaseFromDriver`, `supportCase.DriverReply`, `supportCase.DriverClosed`
 - **Session Alerts**: `session.EndRequestFailed`
 - **Site Hosts**: `site.PayoutOnboarding` (email only)
-- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.InvoiceRunFailed`, `fleet.BillingTaxIdChanged`
+- **Fleet Billing Alerts**: `fleet.CreditLimitWarning`, `fleet.CreditLimitReached`, `fleet.UsageLimitWarning`, `fleet.UsageLimitReached`, `fleet.LimitTooLittleLeft`, `fleet.InvoiceRunFailed`, `fleet.BillingTaxIdChanged`
 - **Fleet Invitations**: `fleet.InvitationNewDriver`, `fleet.InvitationAccepted`, `fleet.InvitationDeclined`, `fleet.InvitationExpired`
 - **Load Management Alerts**: `loadManagement.StationHeldCharging`
 - **Payment Terminal Alerts**: `paymentTerminal.Offline`
+- **Payment Alerts**: `operator.PaymentsNeedAttention`
 - **Fleet Manager Notices**: `fleet.ManagerCreditLimitWarning`, `fleet.ManagerCreditLimitReached`, `fleet.ManagerInvoiceIssued`
 - **Fleet Departure Alerts**: `fleet.DepartureAtRisk`, `fleet.DepartureMissed`, `fleet.DepotRequestsRefused`
 - **Account Security**: the `security.*` events, such as a new second factor or a changed password
@@ -24,6 +25,10 @@ The **System Events** tab groups them:
 - **AI**: `ai.ProposalDigest` (email only), `ai.ProviderQuotaExceeded`, `ai.BudgetWarning`, `ai.BudgetExhausted`
 
 Two of the **Fleet Billing Alerts** watch the open amount on account against the fleet's credit limit. `fleet.CreditLimitWarning` goes to the fleet's billing contacts at the warning percent, `fleet.CreditLimitReached` at the limit, each once per month. The reached alert also goes to every active operator with the `fleets:write` permission, and so does the warning while the fleet has no billing contact. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit). `fleet.UsageLimitWarning` and `fleet.UsageLimitReached` go to the fleet's fleet users with `payments:read` and to every active operator with `fleets:write` when a usage limit nears or is reached. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleet-usage-limits#usage-alerts).
+
+`fleet.LimitTooLittleLeft` (**Fleet Limit Too Low for Another Car**) tells the same people that a start was refused although a limit is not used up. The money left under the limit was too little for another car.
+
+**Payments Need Attention** (`operator.PaymentsNeedAttention`) goes to every active operator with the `payments:write` permission and access to all sites. It lists the payments an operator must look at, for example a payment whose outcome the payment provider has not given, or a hold that only an operator settles. Each entry links to the page where the operator can act. The links use the address in `CSMS_URL`. See [Payments That Need Attention](https://www.evtivity.com/docs/csms/payments-need-attention).
 
 The **Fleet Invitations** events go to the sender of an invitation when the driver accepts, declines or lets it expire. `fleet.InvitationNewDriver` goes to an invited address without a driver account, with a link to create one. See [Invite a Driver](https://www.evtivity.com/docs/csms/fleet-create#invite-a-driver).
 

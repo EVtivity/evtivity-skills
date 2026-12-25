@@ -13,10 +13,10 @@ EVtivity requires PostgreSQL 17.
 ### Default Connection
 
 ```bash
-postgres://evtivity:evtivity@localhost:5433/evtivity
+postgres://evtivity:<password>@localhost:5433/evtivity
 ```
 
-Set via the `DATABASE_URL` environment variable.
+Set via the `DATABASE_URL` environment variable. Programs you start on your machine read it from `.env`. The Docker Compose services do not use the value in `.env`: they build their own from the stored database password.
 
 ### Using Docker
 
@@ -26,7 +26,34 @@ The included `docker-compose.yml` runs PostgreSQL on port 5433 (external) mapped
 docker compose up postgres
 ```
 
-Compose publishes port 5433 on `127.0.0.1` only. The `evtivity` / `evtivity` login is fixed in `docker-compose.yml`. Set `INFRA_BIND_IP` in `.env` to expose the port only on a trusted network, or use an SSH tunnel. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding).
+Compose publishes port 5433 on `127.0.0.1` only. The user and the database are both named `evtivity`. Set `INFRA_BIND_IP` in `.env` to expose the port only on a trusted network, or use an SSH tunnel. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#port-binding).
+
+### Database Password
+
+Docker Compose generates a random database password on the first start and keeps it in the secrets volume of the stack. To choose the password yourself, set `POSTGRES_PASSWORD` in `.env` before the first start. It cannot hold spaces or line breaks. On an existing database `POSTGRES_PASSWORD` changes nothing.
+
+An installation whose database was created with the fixed password `evtivity` keeps it, and the services log a warning at each start. Change it with the script below.
+
+Run the script from the repository root:
+
+| Command | What it does |
+|---|---|
+| `./scripts/compose-secrets-env.sh --show-database-password` | Prints the password, for psql, pgAdmin and other tools. Changes nothing. |
+| `./scripts/compose-secrets-env.sh --new-database-password` | Gives the database a new random password |
+| `./scripts/compose-secrets-env.sh --own-database-password` | Gives the database a password you type |
+| `./scripts/compose-secrets-env.sh --database-url` | Writes `DATABASE_URL` with the password into `.env` |
+| `./scripts/compose-secrets-env.sh` | Writes `DATABASE_URL`, the settings key and the Redis admin password into `.env` |
+
+A password change keeps all data and restarts the services that use the database. When it is interrupted, run it again. The script also updates `DATABASE_URL` in `.env`.
+
+Example: to open the database with psql, print the password and enter it at the prompt.
+
+```bash
+./scripts/compose-secrets-env.sh --show-database-password
+psql -h localhost -p 5433 -U evtivity evtivity
+```
+
+Helm and AWS installations have their own database passwords. This section does not apply to them.
 
 pgAdmin is available on port 7109 when you start with the tools profile:
 
@@ -56,7 +83,7 @@ Run these from the repository root:
 | Command | Description |
 |---|---|
 | `npm run check:migrations` | Check the migrations journal: every SQL file has an entry, indexes are sequential, and timestamps increase |
-| `npm run db:migrate` | Apply pending migrations to the database |
+| `npm run db:migrate` | Apply pending migrations to the database of `DATABASE_URL` in `.env` |
 | `npm run db:seed` | Seed the database with initial data. Re-running adds only missing settings, roles, and users and keeps existing values, including the admin password. `npm run db:seed -- --apply-config` writes the values from `packages/database/seed.config.json` over existing settings. |
 
 Write each migration by hand. A schema change in `packages/database/src/schema/` needs a migration in the same change: the next numbered, idempotent SQL file in `packages/database/src/migrations/` (guarded statements such as `CREATE TABLE IF NOT EXISTS` and `ADD COLUMN IF NOT EXISTS`) and its entry in `packages/database/src/migrations/meta/_journal.json`. Do not use `npm run db:generate`: the Drizzle snapshot baseline is frozen, so it cannot diff the schema correctly. Run `npm run check:migrations`, then `npm run db:migrate`.

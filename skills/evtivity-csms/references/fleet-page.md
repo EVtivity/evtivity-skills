@@ -8,13 +8,17 @@ Click any fleet in the list to open the detail page. The default Details view ed
 
 ![Details tab of a fleet with its name, description and the Metrics card](https://www.evtivity.com/screenshots/csms/fleet-detail.png)
 
-The **Metrics** card covers the sessions started in the last 12 months: **Total Sessions**, **Total Energy**, **Avg Session Duration**, **Active Drivers** (drivers with at least one session) and **Session Success** (the share of completed sessions). **Total Vehicles** counts the vehicles the fleet's drivers have now.
+The fleet page and its figures count the sessions of a member from the day the driver joined the fleet. They also count every session billed to the fleet account and the sessions of the fleet's RFID cards. Example: a driver joined on March 10 and paid a session on March 5 by credit card. That session is not in the fleet's list or figures.
+
+The **Metrics** card covers the sessions started in the last 12 months: **Total Sessions**, **Total Energy**, **Avg Session Duration**, **Active Drivers** (drivers with at least one session) and **Session Success** (the share of completed sessions among the ended ones). **Total Vehicles** counts the vehicles the fleet's drivers have now.
 
 ## Sessions
 
-View the charging sessions of the fleet's drivers and of its RFID cards across all stations. Filter the list by **Member**, by **RFID Card** (with the `fleetCards:read` permission) and by the start date with **From** and **To**. A member filter lists only sessions of that member of the fleet, and an RFID card filter only sessions of that fleet RFID card.
+View the charging sessions of the fleet's drivers and of its RFID cards across all stations. Filter the list by **Member**, by **RFID Card** (with the `fleetCards:read` permission) and by the start date with **From** and **To**. A member filter lists only sessions of that member of the fleet, and an RFID card filter only sessions of that fleet RFID card. The page address keeps both filters.
 
-**Export CSV** (with the `sessions:read` permission) downloads the list with the filters on screen, newest first: session ID, start and end, status, site, station, unit, EVSE, connector, connector type, driver name, the label of a fleet RFID card, and energy in kWh. The cost and currency are included with the `payments:read` permission. Operators also get the RFID card value and the OCPP transaction ID; [fleet users](https://www.evtivity.com/docs/csms/fleet-users) never do. One export covers at most 366 days of start dates (without a date it covers the 366 days up to now) and at most 50,000 sessions.
+A [fleet user](https://www.evtivity.com/docs/csms/fleet-users) sees a line with the sum of all sessions the filters select, for example "42 sessions, 1,250.40 kWh, $487.66 incl. tax". The cost shows with `payments:read`. A click on a session shows the driver, the reason it ended and, with `payments:read`, the parts of its cost and the prices it was charged at.
+
+**Export CSV** (with the `sessions:read` permission) downloads the list with the filters on screen, newest first: session ID, start and end, status, site, station, unit, EVSE, connector, connector type, driver name, the label of a fleet RFID card, and energy in kWh. Operators need `tokens:read` for the label. The cost and currency are included with the `payments:read` permission. Operators also get the RFID card value and the OCPP transaction ID; [fleet users](https://www.evtivity.com/docs/csms/fleet-users) never do. One export covers at most 366 days of start dates (without a date it covers the 366 days up to now) and at most 50,000 sessions. A message after the download says when the file does not hold every session.
 
 ![Sessions tab of a fleet with the filters and the list of sessions](https://www.evtivity.com/screenshots/csms/fleet-sessions-tab.png)
 

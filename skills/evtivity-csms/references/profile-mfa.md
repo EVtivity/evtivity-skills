@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/csms/profile-mfa. Do not edit.
 
 Add a code method, a passkey or a security key to your account, and keep your recovery codes.
 
-The **Two-Factor Authentication** tab shows whether your account uses a second factor and lets you add, change or remove one. The methods offered are the ones an admin switched on in Settings > Security > MFA (see [MFA settings](https://www.evtivity.com/docs/csms/settings-security#mfa)).
+The **Two-Factor Authentication** tab shows whether your account uses a second factor and lets you add, change or remove one. The methods offered are the ones an admin switched on in Settings > Security > Two-Factor Authentication (see [two-factor settings](https://www.evtivity.com/docs/csms/settings-security#two-factor-authentication)).
 
 ## Before You Start
 
@@ -22,9 +22,9 @@ The **Two-Factor Authentication** tab shows whether your account uses a second f
 4. For the authenticator app, scan the QR code. For email or SMS, check for the code.
 5. Enter the 6-digit code and click **Verify**.
 
-The first factor turns MFA on and shows your recovery codes once.
+The first factor turns two-factor authentication on and shows your recovery codes once.
 
-An account has one code method. To switch methods, turn MFA off and set up the new method.
+An account has one code method. To switch methods, turn two-factor authentication off and set up the new method.
 
 ## Passkeys and Security Keys
 
@@ -37,9 +37,9 @@ To add one:
 3. Click **Continue** and follow the browser prompt: use your fingerprint, face or screen lock, or insert and touch your security key.
 4. Enter a name you recognize and click **Save**, or click **Keep This Name**.
 
-A first passkey on an account without MFA turns MFA on, signs out your other sessions and shows your recovery codes once. You can register up to 20.
+A first passkey on an account without two-factor authentication turns two-factor authentication on, signs out your other sessions and shows your recovery codes once. You can register up to 20.
 
-**Rename** changes the name. **Remove** asks you to confirm with a factor you have or a recovery code, never your password alone. Removing your only factor turns MFA off and deletes your recovery codes. When your organization requires MFA for your role, your only passkey cannot be removed: add another factor first.
+**Rename** changes the name. **Remove** asks you to confirm with a factor you have or a recovery code, never your password alone. Removing your only factor turns two-factor authentication off and deletes your recovery codes. When your organization requires two-factor authentication for your role, your only passkey cannot be removed: add another factor first.
 
 When an admin turns on Passkey Sign-In, **Sign In with a Passkey** on the sign-in page signs you in with the passkey alone. At the verification step after your password, **Use a Passkey or Security Key** uses it as the second factor.
 
@@ -54,16 +54,16 @@ Recovery codes sign you in when you lose your second factor. Each code works onc
 
 The card shows how many codes are left. **Regenerate Recovery Codes** replaces every code: confirm it is you with a code of your method or a passkey. When you have no codes, the card says so and offers to generate them. At the verification step after your password, **Use a Recovery Code** takes one.
 
-## Turn MFA Off
+## Turn Two-Factor Authentication Off
 
-1. Click **Disable MFA**.
+1. Click **Turn Off Two-Factor Authentication**.
 2. Confirm it is you with a factor you have or a recovery code. Your password alone is not enough.
 3. Confirm.
 
-Turning MFA off also removes your passkeys and recovery codes and signs out your other sessions. When your organization requires MFA for your role, the tab says so and MFA cannot be turned off. To change your method then, ask an admin to reset your MFA.
+Turning two-factor authentication off also removes your passkeys and recovery codes and signs out your other sessions. When your organization requires two-factor authentication for your role, the tab says so and two-factor authentication cannot be turned off. To change your method then, ask an admin to reset your two-factor authentication.
 
 ## Next Steps
 
 - [Profile](https://www.evtivity.com/docs/csms/profile)
 - [Security Settings](https://www.evtivity.com/docs/csms/settings-security)
-- [How MFA Sign-In Works](https://www.evtivity.com/docs/configuration/mfa-sign-in)
+- [How Two-Factor Sign-In Works](https://www.evtivity.com/docs/configuration/mfa-sign-in)

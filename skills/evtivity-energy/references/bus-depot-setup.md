@@ -9,11 +9,12 @@ On this page you prepare a depot, create the depot system in the CSMS and give y
 ## Before You Start
 
 - You need `settings.integrations:write` and access to every site.
-- The API is reachable over TLS, and the proxy in front of it is trusted. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
+- On Kubernetes and AWS, the API is reachable over TLS, and the proxy in front of it is trusted. See [Bus Depot Systems](https://www.evtivity.com/docs/integrations/bus-depot-systems).
+- With Docker Compose, the web server of the dashboard passes the bus depot interface to the API. The address the CSMS shows works as it is: `ws://`, or `wss://` when you open the dashboard over HTTPS.
 
 ## Step 1: Prepare the Depot
 
-The depot must be a site whose **Site Type** is **Depot**. See [Sites](https://www.evtivity.com/docs/csms/sites). Each bus must be a vehicle of a driver of a fleet that charges at the depot, with the body type bus, its VIN and its battery capacity. See [Fleets](https://www.evtivity.com/docs/csms/fleets) and [Set Vehicle Battery Data](https://www.evtivity.com/docs/csms/route-aware-setup#step-2-set-vehicle-battery-data).
+The depot must be a site whose **Site Type** is **Depot**. See [Sites](https://www.evtivity.com/docs/csms/sites). Each bus must be a vehicle of a driver of a fleet that charges at the depot, with the body type bus, its VIN and its battery capacity. The fleet holds a station of the depot (**Stations** tab of the fleet). See [Fleets](https://www.evtivity.com/docs/csms/fleets) and [Set Vehicle Battery Data](https://www.evtivity.com/docs/csms/route-aware-setup#step-2-set-vehicle-battery-data).
 
 Turn on **Fleet Charging** and choose the **Departure Aware** strategy on the depot's **Load Management** tab, so the requests are planned. See [Route Aware Charging](https://www.evtivity.com/docs/csms/route-aware-setup).
 
@@ -42,7 +43,7 @@ EVtivity generates the password and shows it once, after the create. Copy it the
 
 | Detail | Value |
 |--------|-------|
-| URL | `wss://<api host>/vdv463` |
+| URL | The **WebSocket URL** the **Bus Depot Systems** tab shows, for example `wss://<api host>/vdv463` |
 | WebSocket subprotocol | `v1.463.vdv.de` |
 | User name | The **System ID** |
 | Password | The password shown at the create |

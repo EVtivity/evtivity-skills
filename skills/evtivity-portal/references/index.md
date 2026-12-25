@@ -4,10 +4,11 @@ Generated from the page titles and descriptions of https://www.evtivity.com/docs
 
 Every documentation page of this skill, in website menu order. The files are in this directory.
 
-- `registration.md`: Registration and Authentication. Create a driver account, verify your email, log in, reset your password, and set up multi-factor authentication.
+- `registration.md`: Registration and Authentication. Create a driver account, verify your email, log in, reset your password, and set up two-factor authentication.
 - `sign-in.md`: Sign In. Sign in to the Portal, and set a new password when you forgot yours.
-- `mfa.md`: Two-Step Sign-In and Passkeys. Protect your account with a second sign-in step (MFA), a passkey or a security key, and keep your recovery codes.
+- `mfa.md`: Two-Factor Authentication and Passkeys. Protect your account with a second sign-in step, a passkey or a security key, and keep your recovery codes.
 - `charging.md`: Start a Charging Session. Find a station, select a connector, choose a payment method, and start charging as an authenticated driver.
+- `start-problems.md`: When Charging Does Not Start. What each message at the start means, for drivers with an account and for guests, and what happens to the hold on your credit card.
 - `station-page.md`: Station Detail Page. What the station page shows: the station, the price, the connectors and what each status color means.
 - `reservations.md`: Reserve a Connector. Hold a connector before you arrive, and see when a fee applies.
 - `guest-charging.md`: Guest Charging. Charge without an account using a QR code, pay with a credit card through the operator's payment provider, and track your session.

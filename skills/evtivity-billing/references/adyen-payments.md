@@ -30,16 +30,20 @@ If the guest confirms at the issuer but never comes back, Adyen still reports th
 
 Adyen confirms a capture or a cancellation later, through the webhook. EVtivity does not wait:
 
-- When a session ends, the payment shows `captured` at once. The session's Payment tab marks it **Capture awaiting confirmation** under **Provider Confirmation** until the `CAPTURE` event arrives, usually within minutes. A cancellation shows **Cancellation awaiting confirmation** the same way.
-- When Adyen reports `CAPTURE_FAILED` for that capture, the payment becomes `failed`, and the driver gets the capture failed notification. A later `CAPTURE` event does not undo the failure.
+- When a session ends, the payment shows `captured` at once. The session's Payment tab marks it **Capture awaiting confirmation** under **Provider Confirmation** until the `CAPTURE` event arrives, usually within minutes. A cancellation shows **Cancellation awaiting confirmation**.
+- When Adyen reports `CAPTURE_FAILED` for that capture, the payment becomes `failed`, and the driver gets the capture failed notification. With a collected top-up, the payment [stays `captured` with that amount](https://www.evtivity.com/docs/csms/payment-outcomes#a-hold-that-fails-after-the-top-up). A later `CAPTURE` event does not undo this.
 - A cancelled hold shows `cancelled` at once. If Adyen cannot cancel it, EVtivity logs the error, and the hold expires at the issuer.
 - When an open hold expires at Adyen (`EXPIRE`), the payment becomes `cancelled` with the reason `Adyen authorisation expired`. The driver gets no notification.
 
 ## Refunds
 
-A refund starts as pending. The dashboard shows "Refund requested. The payment provider confirms it shortly." The refund counts toward the refunded amount only when Adyen confirms it with a `REFUND` event. The session's Payment tab lists every refund under **Refunds** with its state: **Pending confirmation**, **Succeeded**, or **Failed**. A `REFUND_FAILED` event marks the refund failed, and the amount stays charged. A refund you start in the Adyen Customer Area appears when its `REFUND` event arrives.
+A refund starts as pending. The dashboard shows "Refund requested. The payment provider confirms it shortly." The refund counts toward the refunded amount only when Adyen confirms it with a `REFUND` event. The session's Payment tab lists every refund under **Refunds** with its state: **Pending confirmation**, **Succeeded**, or **Failed**. A `REFUND_FAILED` event marks the refund failed, and the amount stays charged. This also happens when the bank returns a refund that succeeded before. See [Refund a Session Payment](https://www.evtivity.com/docs/csms/session-refund). A refund you start in the Adyen Customer Area appears when its `REFUND` event arrives.
 
 While a capture awaits confirmation, the Payment tab says "Refunds are possible once the provider confirms the capture.", and a refund through the API answers 409 `PAYMENT_OPERATION_PENDING`. Try again after the capture is confirmed. This keeps EVtivity from recording a refund of money that was never taken.
+
+## When Adyen Does Not Answer
+
+No answer, or one without a result (`Pending`, `Received`), is not a decline. EVtivity repeats the request, and Adyen charges once. After a week, [you give the answer](https://www.evtivity.com/docs/csms/payment-request-answer). See [How Session Payments Are Settled](https://www.evtivity.com/docs/csms/payment-outcomes).
 
 ## Costs Above the Hold
 
@@ -48,20 +52,20 @@ When a registered driver's session costs more than the hold, the **Authorization
 - **Off** (default): EVtivity captures the hold and charges the difference as a second payment on the same saved card (a top-up), as with Stripe.
 - **On**: EVtivity asks Adyen to raise the hold to the final cost. The Payment tab shows **Hold increase awaiting confirmation** until the `AUTHORISATION_ADJUSTMENT` event arrives. On success, EVtivity captures the final cost in one payment, and the driver gets the payment received notification. If Adyen refuses the adjustment, or the request fails, EVtivity captures the hold and charges the difference as a top-up, as with the switch off.
 
-Turn it on only after Adyen enables authorisation adjustment for your merchant category code (see [Adyen Support Enablements](https://www.evtivity.com/docs/integrations/adyen#6-adyen-support-enablements)). It was verified on the Adyen test account. A live account without the enablement refuses the adjustment, and every such session falls back to a top-up. A guest has no saved card, so a guest session is never adjusted and a cost above the hold is not collected.
+Turn it on only after Adyen enables authorisation adjustment for your merchant category code (see [Adyen Support Enablements](https://www.evtivity.com/docs/integrations/adyen#6-adyen-support-enablements)). A live account without the enablement refuses the adjustment, and every such session falls back to a top-up. A guest has no saved card, so a guest session is never adjusted and a cost above the hold is not collected.
 
 ## What Each Event Does
 
 | Event code | Effect |
 |---|---|
-| `AUTHORISATION` | Attaches a guest hold confirmed after 3D Secure, or cancels a hold that belongs to no session |
-| `CAPTURE` | Confirms the capture |
-| `CAPTURE_FAILED` | Marks the payment `failed` and notifies the driver |
+| `AUTHORISATION` | Attaches a guest hold confirmed after 3D Secure, or cancels a hold that belongs to no session. Settles a top-up, reservation fee or **Bill Session** charge whose answer got lost. |
+| `CAPTURE` | Confirms the capture, also of a payment whose answer got lost |
+| `CAPTURE_FAILED` | Marks the payment `failed`, or `captured` with the top-up only, and notifies the driver |
 | `AUTHORISATION_ADJUSTMENT` | Success: captures the final cost on the raised hold. Failure: captures the hold and charges a top-up. |
 | `CANCELLATION`, `TECHNICAL_CANCEL` | Confirms the cancellation EVtivity asked for. For an open hold that Adyen ended on its own, or that was cancelled in the Customer Area, cancels the payment with the reason `Adyen cancelled the authorisation`. |
 | `EXPIRE` | Cancels an open hold that expired |
 | `REFUND` | Confirms a refund and raises the refunded amount |
-| `REFUND_FAILED` | Marks the refund failed |
+| `REFUND_FAILED` | Marks the refund failed and lowers the refunded amount if the refund had succeeded |
 | `CHARGEBACK` | Writes a dispute warning to the log |
 | `NOTIFICATION_OF_CHARGEBACK` | Accepted, no action |
 

@@ -9,14 +9,14 @@ Operators add passkeys and FIDO2 security keys on their Profile, drivers in the 
 Wherever an account depends on a passkey, the apps then show a note. It says why the passkey cannot be used (the page is not secure, or the browser does not support passkeys) and what to do instead. The note shows:
 
 - In the verification step at sign-in.
-- In MFA setup.
+- In two-factor setup.
 - In the step that confirms it's you before a security change.
 - On the passkey cards (Profile for operators, Account > Security for drivers).
 
 The **Sign In with a Passkey** button on the sign-in page stays hidden without a note, since the password form is there. The portal offers no passkey option while `PORTAL_URL` is an IP address.
 
 - A passkey works as the second factor after the password. When an admin turns on **Passkey Sign-In**, a passkey also signs in on its own and counts as both factors. Passkey sign-in needs user verification, such as a fingerprint, face or PIN, so a security key without a PIN works as a second factor only.
-- The first passkey of an account without MFA turns MFA on, signs out the account's other sessions and shows the recovery codes once.
+- The first passkey of an account without two-factor authentication turns two-factor authentication on, signs out the account's other sessions and shows the recovery codes once.
 - Any FIDO2 authenticator is accepted. The server keeps only the public key.
 
 The relying party ID is the host of `CSMS_URL` for operators and the host of `PORTAL_URL` for drivers. `WEBAUTHN_RP_ID` sets one ID for both apps:

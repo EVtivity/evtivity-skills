@@ -31,6 +31,7 @@ Creating a key, or widening the permissions of a key, asks you to confirm first 
   - Created date
   - Last used date
   - Expiration date (with expired badge)
+  - Permissions: **All Rights of the User**, **Read Only**, or the number of permissions the key holds
   - Actions (edit permissions, revoke)
 - **Token display dialog** - shown once after creation with a copy button. The raw token is only visible at creation time.
 - **Quick Start** card - code examples in cURL, JavaScript, and Python showing how to use the API key with Bearer authentication.
@@ -43,6 +44,6 @@ API keys use the same permission and site access model as the user who created t
 
 API keys inherit the creating user's site access at request time. Revoking a key is permanent. Deactivating or deleting a user revokes the user's API keys, and the user page shows them on its [Security tab](https://www.evtivity.com/docs/csms/user-security#security-tab).
 
-API keys cannot use the account routes of the signed-in user: profile, password, MFA, notification preferences, and personal AI configuration. These answer 403 `SESSION_REQUIRED`.
+API keys cannot use the account routes of the signed-in user: profile, password, two-factor authentication, notification preferences, and personal AI configuration. These answer 403 `SESSION_REQUIRED`.
 
 A [fleet user](https://www.evtivity.com/docs/csms/fleet-users) sees only this tab of Settings. It creates and revokes its own keys here, and each key carries its fleets and holds only the permissions a fleet user can have.

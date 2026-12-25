@@ -28,7 +28,7 @@ A transformer limits the power of everything it feeds. Two types exist:
    - **Phases** and **Secondary Voltage (V)**. A three-phase transformer does not accept a line-to-line secondary voltage, as for panels.
    - **Power Factor**: turns kVA into kW, 0.80 to 1.00, default 0.95.
    - **Loading Limit (%)**: the share of the nameplate rating load management may use, 50 to 100 percent, default 100.
-   - **Safety Margin (kW)**: optional.
+   - **Safety Margin (kW)**: optional. Power held back from the capacity. It must be below the capacity of the transformer.
    - **Fed from Panel**: for a step-down transformer, the panel whose breaker feeds it (required).
 4. Save the form.
 

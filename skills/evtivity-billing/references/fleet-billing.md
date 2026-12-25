@@ -46,7 +46,7 @@ The session page shows a badge with the fleet and the billing state:
 
 Driver invoices leave account sessions out, so the CSMS never bills a session twice.
 
-A session that was paid by credit card, for example through a hold an operator placed, shows no badge and is not billed to the fleet.
+A session that was paid by credit card, for example through a hold an operator placed, shows no badge and is not billed to the fleet. When that credit card payment was refused, or its hold was released without a charge, the session is billed to the fleet.
 
 Drivers see the fleet and the billing state of their account sessions in the portal and the mobile app. They never see the fleet invoice. A driver whose fleet invoices each member sees their own member invoices. See [Invoices](https://www.evtivity.com/docs/portal/invoices). Earlier versions of the mobile app show the driver's saved credit card instead of the fleet for an account session, and do not charge it.
 
@@ -63,7 +63,7 @@ It counts on the day the invoice is paid, not on the day of the session. A sessi
 A fleet RFID card that no member holds charges on account to its fleet:
 
 - It works only while **Enable Fleet** and the fleet's charge on account are on. Otherwise stations refuse the RFID card.
-- Its sessions count against the fleet's [credit limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit). Stations refuse the RFID card when the limit is reached.
+- Its sessions count against the fleet's [credit limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit). Stations refuse the RFID card when too little of the limit is left.
 - Its sessions are priced with the fleet's pricing group.
 - The fleet invoice lists its sessions under **Fleet RFID Cards**, without a driver.
 - It never charges from a prepaid balance, as an anonymous or guest session, or for free when its fleet cannot bill it. An RFID card of a fleet holds no prepaid balance.
@@ -91,7 +91,7 @@ Drivers receive `fleet.AccountBillingChanged` when their billing changes:
 
 The session receipt of an account session names the fleet and says that no credit card was charged. For a session invoiced to the driver, it says that the session is invoiced to the driver monthly via the fleet.
 
-The fleet's fleet users with `payments:read` receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit. Those with `invoices:read` receive `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
+The fleet's fleet users with `payments:read` receive `fleet.LimitTooLittleLeft` when a money limit refuses a car because too little is left. They also receive `fleet.ManagerCreditLimitWarning` and `fleet.ManagerCreditLimitReached` when the fleet nears or reaches its credit limit. Those with `invoices:read` receive `fleet.ManagerInvoiceIssued` once for each new fleet invoice, with a link to it in the CSMS. Members receive `token.FleetCardAssigned` when a fleet RFID card is given to them and `token.FleetCardTakenBack` when it is taken back.
 
 The sender of a fleet invitation receives `fleet.InvitationAccepted`, `fleet.InvitationDeclined` or `fleet.InvitationExpired`. A driver with a portal account receives `fleet.InvitationExistingDriver` with a link to the portal's **Fleet Invitations** page. Anyone else receives `fleet.InvitationNewDriver` with a link to create an account and join. See [Usage Alerts](https://www.evtivity.com/docs/csms/fleet-usage-limits#usage-alerts) for the usage limit alerts.
 

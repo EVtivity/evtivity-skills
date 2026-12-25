@@ -32,7 +32,7 @@ The Favorites page lists all saved stations as cards. Each card displays the fol
 - **Site name** - the site where the station is located
 - **Address** - full street address of the site
 - **EVSE count** - total number of EVSEs (ports) at the station
-- **Available count** - how many EVSEs are currently available, for example "2/4 Available"
+- **Available count** - how many EVSEs are currently available, for example "2/4 Available". A port with a car plugged in does not count as available
 
 ### Status Indicators
 

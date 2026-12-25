@@ -50,7 +50,7 @@ View all charging sessions for this driver. Click a column header to sort.
 
 ## Authorize Log
 
-Cross-token forensic view filtered to this driver: every OCPP Authorize attempt the CSMS has seen where the matched driver is this one. Useful for diagnosing why a specific driver's RFID card was rejected (blocked / expired / concurrent_tx / no_credit) regardless of which of their RFID cards was tapped. Same underlying data as the global **/tokens/authorize-log** page.
+Cross-token forensic view filtered to this driver: every OCPP Authorize attempt the CSMS has seen where the matched driver is this one. Useful for diagnosing why a specific driver's RFID card was rejected, for example **Expired** or **Already Charging**, regardless of which of their RFID cards was tapped. Same underlying data as the global **/tokens/authorize-log** page.
 
 ![Driver authorize log](https://www.evtivity.com/screenshots/csms/driver-authorize-log-tab.png)
 
@@ -70,6 +70,6 @@ The **Legal** tab shows the driver's answers to the [legal documents](https://ww
 - **Owed**: the driver must answer before they can use the portal or the app again. Charging with an RFID card continues. A document set to **Accept It** is owed while the driver only acknowledged it.
 - **Not Required**: drivers only see this document, or it has no published version yet. **Current Version** then shows **Not published**.
 
-**Acceptance History** lists every answer, newest first: **Time**, **Document**, **Version**, **Answer** (**Accepted** or **Acknowledged**), **Where** (**Registration**, **Driver Portal** or **Mobile App**), **IP Address** and **User Agent**. The IP address and user agent show only to users with access to every site. Other users see n/a. Answers to an archived document stay in the history with an **Archived** badge. Records never change.
+**Acceptance History** lists every answer, newest first: **Time**, **Document**, **Version**, **Answer** (**Accepted** or **Acknowledged**), **Where** (**Registration**, **Driver Portal** or **Mobile App**), **IP Address** and **User Agent**. The IP address and user agent show only to users with access to every site. Other users see a dash. Answers to an archived document stay in the history with an **Archived** badge. Records never change.
 
 ![Driver Legal tab](https://www.evtivity.com/screenshots/csms/driver-legal-tab.png)

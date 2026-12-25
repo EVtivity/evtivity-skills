@@ -26,7 +26,7 @@ Printed QR codes keep the address they were printed with. If you change the port
 
 ## Helm / Gateway API
 
-For Kubernetes deployments, set your host names, the listener host name and `api.env.cookieDomain` as described in [Your Own Domain](https://www.evtivity.com/docs/deployment/helm-networking#your-own-domain). Without `cookieDomain`, the sign-in to the dashboard and the portal fails.
+For Kubernetes deployments, set your domain and its certificate with the install script. See [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain).
 
 For the OCPP TLS endpoint (Mutual TLS stations), set `ocpp.tls.enabled: true`, `ocpp.tls.certSecret` and `ocpp.tls.serviceAnnotations` to provision a cloud LoadBalancer and point a separate DNS record at it.
 
@@ -35,4 +35,4 @@ DNS records for all hostnames must point at the Gateway's external IP. The Gatew
 ## Next Steps
 
 - [Set Up Your Company Branding](https://www.evtivity.com/docs/setup/branding-company) to set your logo, name and colors.
-- [Helm Networking](https://www.evtivity.com/docs/deployment/helm-networking) for the host names, listeners and TLS of a Kubernetes deployment.
+- [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain) for the host names and the certificate of a Kubernetes deployment.

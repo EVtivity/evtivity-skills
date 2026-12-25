@@ -15,7 +15,7 @@ At the end the user holds only the permissions you checked.
 
 1. Open the user detail page.
 2. Open the **Permissions** tab and click **Edit**.
-3. Check or uncheck individual permissions.
+3. Check or uncheck individual permissions. **Select All**, **Read Only** and **Clear All** set them all at once.
 4. Click **Save**.
 
 ![Permissions tab of a user, with the page permissions of the role](https://www.evtivity.com/screenshots/csms/user-permissions.png)

@@ -63,7 +63,7 @@ Confirming a change needs a signed-in CSMS session. A client that uses an API ke
 Some actions are never available to the assistant, even with confirmation:
 
 - settings and stored secrets
-- API keys, sign-in and MFA, users and permissions
+- API keys, sign-in and two-factor authentication, users and permissions
 - the AI configuration itself
 - payments, refunds, invoices, pricing, and free vend
 - station credentials, certificates, network profiles, configuration variables, and firmware

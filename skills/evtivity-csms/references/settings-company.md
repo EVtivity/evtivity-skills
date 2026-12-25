@@ -10,12 +10,12 @@ Company branding, contact information, and SEO configuration.
 
 **Branding:**
 
-- **Logo** - upload a logo image (max 512 KB). Displayed in the CSMS, on its sign-in page and in the driver portal.
+- **Logo** - upload a logo image. Displayed in the CSMS, on the sign-in pages and in the driver portal. Emails show the company name only, and PDFs have [their own logo](#pdf-branding).
 - **QR Code Icon** - upload an SVG icon that appears in the center of station QR codes. Includes a live QR preview.
-- **Favicon** - upload a custom favicon image for the portal (max 512 KB).
-- **Social Share Image** - upload an Open Graph image for social media link previews (max 512 KB).
+- **Favicon** - upload a custom favicon image for the portal.
+- **Social Share Image** - upload an Open Graph image for social media link previews.
 
-Uploading a new image replaces the current one.
+The logo, the favicon and the share image take PNG, JPEG, WebP, GIF or SVG files up to 512 KB. The QR code icon takes an SVG file up to 512 KB. The CSMS checks the content of each file. A file the browser cannot show as a picture is refused, and nothing is saved. A new picture replaces the current one at once.
 
 **SEO and Social:**
 
@@ -32,7 +32,7 @@ Uploading a new image replaces the current one.
 **Company Details:**
 
 - **Company Name** - used in emails, portal header, and receipts.
-- **Currency** - the one currency for all tariffs, credit card payments, and invoices. Changing it does not relabel past sessions, payments, or invoices. It supports these currencies:
+- **Currency** - the one currency for all tariffs, credit card payments, and invoices. A change asks you to confirm. Amounts are not converted: every tariff price, fee and limit keeps its number and is read in the other currency. For example, a tariff of 0.30 USD per kWh becomes 0.30 EUR per kWh. Check all prices after saving. Past sessions, payments and invoices stay in the earlier currency, and the Dashboard and the reports do not count them. It supports these currencies:
   - Americas: USD, CAD, BRL, MXN, COP, ARS
   - Europe: EUR, GBP, CHF, SEK, NOK, DKK, PLN, CZK, HUF, TRY
   - Asia and Pacific: AUD, NZD, CNY, INR, SGD, HKD, TWD, THB, PHP, MYR, IDR

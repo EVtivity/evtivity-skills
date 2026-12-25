@@ -33,7 +33,8 @@ Ask the user before any of these, and say which stations are affected:
 - Moving stations on or off a controller, delegating a panel, or changing panel and circuit ratings. Enter the real ratings.
 - Deleting refused or held messages. A deleted message never reaches the CSMS, so a session can stay unbilled.
 - Uploading or replacing certificates. Stations that do not trust the new one can no longer connect.
-- Never print the admin password, station passwords or private keys.
+- Creating a setup code for a controller that runs: when the code is used, the controller gets a new password and a running one is disconnected.
+- Never print the admin password, setup codes, station passwords or private keys.
 
 ## What happens in an outage
 
@@ -50,6 +51,7 @@ Ask the user before any of these, and say which stations are affected:
 | Delegated panel | `references/local-controller-delegate-panel.md` | Controller > Load Management | `loadManagement:write`, `stations:write` |
 | Controller offline, held messages, faults | `references/local-controller-offline.md`, `references/local-controller-held-messages.md`, `references/local-controller-troubleshooting.md` | Controller > Details | `stations:write` |
 | Serve From Local Controller, Update Controller | `references/local-controller-firmware.md`, `references/local-controller-update.md` | Firmware Campaign, controller > Details | `settings.firmware:write` |
+| Connect a new controller with a one-time setup code | `references/local-controller-setup-code.md` | Controller > Details > Installation | `stations:write`, `settings.stationConfig:write` |
 | Gateway setup, test without a charger | `references/local-controller-gateway.md`, `references/local-controller-try.md` | Gateway | None |
 | Universal mode (any CSMS): start, stations | `references/local-controller-universal-start.md`, `references/local-controller-universal-stations.md` | Controller admin page | None |
 | EVtivity mode, other vendors | `references/local-controller-evtivity-mode.md`, `references/local-controller-other-vendors.md` | Local Controllers | `stations:write` |

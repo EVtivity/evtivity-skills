@@ -12,20 +12,22 @@ Stations represent physical charging hardware that communicates with the CSMS ov
 
 ## Find a Station
 
-The search matches any part of a station's station ID, internal ID, model, serial number, site name or vendor name. It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
+The search matches any part of a station's station ID, internal ID, model, serial number, site name or vendor name. It finds a station ID as a person says it, without case, separators and leading zeros: `cs 955` finds `CS-0955`. It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
 
 Filter the list with these fields. A station must match all the filters you set.
 
 | Filter | Choices |
 |---|---|
 | **Sites** | One of your sites |
-| **Status** | **Charging**, **Reserved**, **Available**, **Faulted**, **Unavailable** |
+| **Status** | **Charging**, **EV Connected**, **Reserved**, **Available**, **Faulted**, **Unavailable** |
 | **Connectivity** | **Online**, **Offline** |
 | **Onboarding Status** | **Pending**, **Accepted**, **Blocked** |
 | **Type** | **Simulators**, **Real Stations** |
 | **AI Insights** | **In Scope**, **Suppressed** |
 
-The list shows each station's connectors as icons. For a station with [units](https://www.evtivity.com/docs/csms/station-units), the icons are grouped by unit and the unit count, such as **8 Units**, shows under the model.
+The filters stay in the page address too. The faults number on the Dashboard opens the list filtered to stations with a fault.
+
+The list marks blocked and pending stations with a badge. It shows each station's connectors as icons. For a station with [units](https://www.evtivity.com/docs/csms/station-units), the icons are grouped by unit and the unit count, such as **8 Units**, shows under the model.
 
 ![Stations list with a station divided into units](https://www.evtivity.com/screenshots/csms/stations-list-units.png)
 

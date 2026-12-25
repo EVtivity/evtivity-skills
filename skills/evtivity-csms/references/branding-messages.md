@@ -33,13 +33,13 @@ Use two placeholders:
 
 Standard variables also available: `companyContactEmail`, `companySupportEmail`, `companySupportPhone`, `companyStreet`, `companyCity`, `companyState`, `companyZip`, `companyCountry`, `companyCurrency`.
 
-Click any variable pill to copy. The live preview updates as you type. Save commits the new wrapper for all subsequent emails (driver notifications, MFA codes, password resets, scheduled reports).
+Click any variable pill to copy. The live preview updates as you type. Save commits the new wrapper for all subsequent emails (driver notifications, two-factor codes, password resets, scheduled reports).
 
 Invoice emails (driver invoices and credit notes, fleet invoices, member invoices) also pass `invoiceLogo` and `invoiceAccentColor`. They come from the invoice itself: the PDF logo it was issued with, sent as an inline image (`cid:invoice-logo`), and the accent color of its invoice template. The default layout shows the logo inside `{{#if invoiceLogo}}` and colors its header with the accent color. A custom layout can use the same variables. To send the PDF with driver invoice emails, turn on **Attach the PDF to Driver Invoice Emails** on the Invoices tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings-invoices#invoices). Fleet and member invoice emails always carry the PDF.
 
 ### Per-Event Templates
 
-The Notifications page (separate from Settings &rarr; Notification) has per-event template editors for driver events (session.Started, session.Completed, etc.) and system events (welcome emails, password resets, MFA codes, support cases). Each template supports email and SMS body variants in 5 languages.
+The Notifications page (separate from Settings &rarr; Notification) has per-event template editors for driver events (session.Started, session.Completed, etc.) and system events (welcome emails, password resets, two-factor codes, support cases). Each template supports email and SMS body variants in 5 languages.
 
 The dashboard's WYSIWYG editor produces HTML that renders inside the wrapper from above. **Reset Template** reverts to the file-based template.
 

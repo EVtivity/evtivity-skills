@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/mobile-app/portal-links. Do not edi
 
 Set up your brand and the CSMS so a phone camera scan of a station QR code opens your app.
 
-A station QR code holds your portal's https address, for example `https://portal.example.com/qr/CS-1000/1/aHicux89/v1` for a dynamic QR code or `https://portal.example.com/charge/CS-1000/1` for a printed one. With the steps below, a phone camera scan opens your app when it is installed. A phone without the app opens the web portal, as before. The in-app scanner handles the same addresses without this setup.
+A station QR code holds your portal's https address, for example `https://portal.example.com/qr/CS-1000/1/aHicux89/v1` for a dynamic QR code or `https://portal.example.com/charge/CS-1000/1` for a printed one. A station can use both kinds at the same time. With the steps below, a phone camera scan opens your app when it is installed. A phone without the app opens the web portal, as before. The in-app scanner handles the same addresses without this setup.
 
 ## Before You Start
 
@@ -28,8 +28,9 @@ A station QR code holds your portal's https address, for example `https://portal
 
 - It sends the address only to its own CSMS, and only for your link domains or the portal address the CSMS reports. A charger of another network opens in the browser.
 - A dynamic QR code is checked by the CSMS first, the same check as in the web portal. An invalid or expired code stops with **QR code not valid**.
+- A link whose charger does not exist shows **Charger Not Found** with the number in the link. Any other unknown link shows **Page Not Found**.
 - A signed-in driver lands on the station with the scanned connector and starts charging as usual. Limits the driver set on the charger (energy, time, cost) are shown. The charger enforces them.
-- A signed-out driver chooses **Sign In to Charge** or **Pay as Guest in the Browser**. The browser opens the portal page under `/web/`, a path that never opens the app.
+- A signed-out driver sees the prices and chooses **Sign In to Charge** or **Pay as Guest in the Browser**. The browser opens the portal page under `/web/`, a path that never opens the app.
 
 ## Test the Links
 

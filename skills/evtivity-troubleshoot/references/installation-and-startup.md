@@ -39,6 +39,53 @@ The stored credentials were encrypted with the key in the secrets volume. A diff
 1. Remove `SETTINGS_ENCRYPTION_KEY` from `.env`, or set it to the stored key. `./scripts/compose-secrets-env.sh` writes the stored key into `.env`.
 2. Run `docker compose up -d` again.
 
+## A Service Cannot Open the Database
+
+### Symptom
+
+A service exits or keeps restarting. Its log shows `the stored password does not open the database`.
+
+### Why It Happens
+
+The database has another password than the one in the secrets volume. This can happen after you restore a backup of only one of the two volumes, or change the password by hand in PostgreSQL.
+
+### Fix
+
+1. Run `./scripts/compose-secrets-env.sh --new-database-password`. It gives the database a new random password and stores it. The data stays.
+2. Run `docker compose up -d`.
+
+To use a password of your own instead, run the script with `--own-database-password`.
+
+## A Service Waits for the Database
+
+### Symptom
+
+The log of a service shows `waiting for the database: none answers`. After 10 minutes `docker compose up` stops, because the `migrate` service gave up.
+
+### Why It Happens
+
+PostgreSQL does not run, or it is still starting.
+
+### Fix
+
+1. Read its log with `docker compose logs postgres`.
+2. Correct the cause, for example a full disk.
+3. Run `docker compose up -d` again.
+
+## Nobody Can Sign In
+
+### Symptom
+
+Every sign-in fails with a message about the security check or reCAPTCHA, also with the right password.
+
+### Why It Happens
+
+The keys were deleted or changed at Google, or the server cannot reach `www.google.com`.
+
+### Fix
+
+Turn reCAPTCHA off on the server, sign in and correct the keys. See [Get Back In When Nobody Can Sign In](https://www.evtivity.com/docs/configuration/recaptcha#get-back-in-when-nobody-can-sign-in).
+
 ## A Service Refuses to Start on an Older Docker Engine
 
 ### Symptom

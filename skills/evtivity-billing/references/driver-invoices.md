@@ -4,9 +4,7 @@ Generated from https://www.evtivity.com/docs/csms/driver-invoices. Do not edit.
 
 How EVtivity bills the sessions of a driver, corrects an invoice and states amounts and tax.
 
-This page explains how EVtivity bills the sessions of a driver and how you correct an invoice.
-
-Monthly invoices for the driver's charging sessions. The tab needs the `invoices:read` permission, and **Generate Invoice** needs `invoices:write`. Click **Generate Invoice** to aggregate the driver's completed, uninvoiced sessions over a date range into one invoice. The invoice has one line per session and tax rate, plus one line for each reservation cancellation or no-show fee charged in the range. Statuses: draft, issued, paid, void, credited. An invoice is created as paid when every session on it was already charged in full to the driver's credit card or prepaid balance, or cost nothing. It is created as issued when an amount is still open. Sessions billed to a fleet (charge on account) are left out: the fleet invoice bills them. See [Fleets](https://www.evtivity.com/docs/csms/fleets). When the fleet invoices each member, the tab also lists the driver's member invoices, each with a "Via" badge that names the fleet. See [Member Invoices](https://www.evtivity.com/docs/csms/fleet-member-invoices).
+This page explains how EVtivity bills the sessions of a driver and how you correct an invoice. The tab needs the `invoices:read` permission, and **Generate Invoice** needs `invoices:write`. Click **Generate Invoice** to aggregate the driver's completed, uninvoiced sessions over a date range into one invoice. Both days count in full, in the company time zone. Click **Show Total** to see the amount, then confirm it. A session whose payment [waits for the payment provider](https://www.evtivity.com/docs/csms/payment-request-answer#while-the-answer-is-missing) is left out. A note names the number and the days of these sessions. Invoice them once the answer is known. If a session was added meanwhile, no invoice is issued, and EVtivity shows the changed total and asks again. The invoice has one line per session and tax rate, plus one line for each reservation cancellation or no-show fee charged in the range. Statuses: draft, issued, paid, void, credited. An invoice is created as paid when every session on it was already charged in full to the driver's credit card or prepaid balance, or cost nothing. It is created as issued when an amount is still open. Sessions billed to a fleet (charge on account) are left out: the fleet invoice bills them. See [Fleets](https://www.evtivity.com/docs/csms/fleets). When the fleet invoices each member, the tab also lists the driver's member invoices, each with a "Via" badge that names the fleet. See [Member Invoices](https://www.evtivity.com/docs/csms/fleet-member-invoices).
 
 ![Invoices tab of a driver with the invoice list and Generate Invoice](https://www.evtivity.com/screenshots/csms/driver-invoices-tab.png)
 
@@ -19,7 +17,7 @@ Click an invoice number to open the detail page, which shows the billed driver, 
 An issued invoice is never changed. You record a payment or correct the invoice with these actions on the detail page:
 
 - **Mark Paid** (needs `invoices:read` and `payments:write`) records money received outside EVtivity, such as a bank transfer, on an issued invoice. Enter the **Payment Date** and, optionally, the **Payment Reference**. EVtivity records one bank transfer payment of the outstanding amount, and the invoice moves to paid. For a partial payment, use **Record Payment**. See [Invoices](https://www.evtivity.com/docs/csms/invoice-payment#record-a-payment-for-an-invoice).
-- **Issue Credit Note** (needs `creditNotes:write`) cancels an issued or paid invoice in full. Enter the **Reason**. The credit note has its own number (`CN-YYYYMM-NNNN`), lists every line of the invoice with negative amounts, and names the invoice it credits. The invoice keeps its content and moves to credited, and its sessions can be invoiced again with the correct amounts. Reservation fees on it are not invoiced again. When the invoice was paid, refund the money outside EVtivity; the credit note says so. The driver gets the **Credit Note Issued** notification. An invoice can be credited once.
+- **Issue Credit Note** (needs `creditNotes:write`) cancels an issued or paid invoice in full. Enter the **Reason**. The credit note has its own number (`CN-YYYYMM-NNNN`), lists every line of the invoice with negative amounts, and names the invoice it credits. The invoice keeps its content and moves to credited, and its sessions can be invoiced again with the correct amounts. Reservation fees on it are not invoiced again. A credit note pays no money back. Refund a credit card payment on the [Payment tab of its session](https://www.evtivity.com/docs/csms/session-refund), and other payments the way the money arrived. The driver gets the **Credit Note Issued** notification. An invoice can be credited once.
 
 Only a draft invoice can be voided. EVtivity creates no draft invoices, so correct every issued invoice with a credit note. This follows the German GoBD rules for electronic records. The invoice history shows who marked an invoice paid or credited it.
 
@@ -28,6 +26,12 @@ The **History** section at the bottom of the detail page lists every change made
 ![Invoice history, collapsed](https://www.evtivity.com/screenshots/csms/invoice-detail-history.png)
 
 Invoice and credit note numbers have no gaps: a number is used only when the invoice is saved. The running number (NNNN) continues across months and does not restart each month.
+
+## Days on an Invoice
+
+The first and last day, the session dates, the issue date and the due date are days in the company time zone (**Settings** > **Company Info**). An issued invoice keeps the time zone it was issued with.
+
+Example: the company time zone is Europe/Berlin (UTC+1 in January). A session starts on January 31 at 23:30 UTC, which is February 1 at 00:30 in Berlin. It belongs on the February invoice, and its line shows February 1.
 
 ## Amounts and Tax
 

@@ -59,7 +59,7 @@ EVtivity is an AI-powered, open-source charging station management system (CSMS)
 ### Security and Platform
 
 - **[Roles and permissions](https://www.evtivity.com/docs/csms/users)**: Admin, Operator, Viewer, Fleet Manager and Finance Manager roles, permissions per user and access limited to chosen sites.
-- **[Sign-in security](https://www.evtivity.com/docs/configuration/authentication)** with MFA by email, authenticator app or SMS, passkeys, recovery codes and SAML single sign-on.
+- **[Sign-in security](https://www.evtivity.com/docs/configuration/authentication)** with two-factor authentication by email, authenticator app or SMS, passkeys, recovery codes and SAML single sign-on.
 - **[Audit logs](https://www.evtivity.com/docs/csms/audit-logs)** of every operator change, and an [access log](https://www.evtivity.com/docs/csms/access-logs) of operator, driver, API and background activity.
 - **[Charging station simulator](https://www.evtivity.com/docs/simulator/overview)** for OCPP 1.6, 2.0.1 and 2.1 stations, to test without hardware.
 - **Deployment** with [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose), a [Helm chart](https://www.evtivity.com/docs/deployment/helm-chart) or [AWS CDK](https://www.evtivity.com/docs/deployment/aws), with optional Prometheus, Grafana and Loki monitoring.

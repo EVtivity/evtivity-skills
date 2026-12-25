@@ -11,6 +11,8 @@ Pages: `references/user-create.md`, `references/settings.md`, `references/user-p
 - Settings tab permissions: Company Info, Marketing, Content, Sustainability `settings.system`; Notification `settings.notification`; Payment `settings.payment` (provider actions also `payments:write`); Integrations & Features `settings.integrations`; Security `settings.security`; API Keys `settings.apiKeys`.
 - API keys show the token once. Revoking is permanent (`references/settings-api-keys.md`).
 
+- Locked out after failed sign-ins: **Unlock** on the Security tab of the user, or **Reset Two-Factor Sign-In** when the second factor is lost (`references/user-security.md`). Make sure who is asking before a reset.
+
 ## Users and audit by API
 
 - Create a user (`users:write`): `POST /v1/users` with `email`, `roleId` (`GET /v1/roles`), optional `hasAllSiteAccess` or `siteIds`. The API sends an invitation email with a setup link. Resend: `POST /v1/users/{id}/resend-invite`.

@@ -22,6 +22,8 @@ At the end you know how much CO₂ your sites avoided, and you have the monthly 
 | Monthly trend chart | CO₂ avoided over time, grouped by month |
 | Site breakdown table | Per-site CO₂ totals with session counts |
 
+A line above the figures says how many sessions are left out, because their site had no carbon region when they ended. When no session of the period has a figure, the totals show `-` instead of 0.
+
 ![Sustainability tab of the Reports page](https://www.evtivity.com/screenshots/csms/sustainability.png)
 
 ## Filter the Report

@@ -14,7 +14,9 @@ The detail page has these tabs, plus **History** for users with `audit:read`:
 
 - **Details** - Edit group name, description, and default status.
 - **Tariffs** - List of tariffs in the group with their restrictions and rates.
-- **Schedule** - Visual timeline showing which tariff is active at each point in time, with the current tariff highlighted. A pricing group has no site, so the group page marks the current tariff in the system timezone (Settings). On a site's or station's Pricing tab it uses the site's timezone.
+- **Schedule** - Visual timeline showing which tariff is active at each point in time, with the current tariff highlighted. Times count in the time zone of each site. A pricing group has no site, so the group page marks a tariff as **Currently active** only when it is active at every site at that moment. A tariff that is active at some of them reads **Active at some sites**. On a site's or station's Pricing tab the site's time zone decides.
+
+Example: a night tariff runs from 22:00 to 06:00. You have sites in New York and Los Angeles. At 23:00 in New York it is 20:00 in Los Angeles, so the group page shows **Active at some sites**.
 
 ## Pricing Audit Log
 

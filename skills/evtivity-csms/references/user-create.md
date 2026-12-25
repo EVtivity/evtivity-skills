@@ -33,7 +33,7 @@ At the end the new user has a role and an access, and gets an email to set a pas
 
 ![Site access required](https://www.evtivity.com/screenshots/csms/users-create-site-required.png)
 
-5. Click **Create**. The role's default permissions are copied to the new user. EVtivity emails the user an invitation with a link to set a password. The link expires after 24 hours.
+5. Click **Create**. The role's default permissions are copied to the new user. When the role has permissions you do not hold, the form says so: choose another role, or remove those permissions in the form. EVtivity emails the user an invitation with a link to set a password. The link expires after 24 hours.
 
 ## Next Steps
 

@@ -51,7 +51,7 @@ A user with the `users:write` permission can also set or remove another user's a
 
 ## Your Own Account
 
-Opening your own user opens your [Profile](https://www.evtivity.com/docs/csms/profile). You cannot reset your own MFA or change your own role, status, site access or permissions. Your own email and phone number never change on the Users page: change your phone number on your Profile, and ask another admin to change your email address.
+Opening your own user opens your [Profile](https://www.evtivity.com/docs/csms/profile). You cannot reset your own two-factor authentication or change your own role, status, site access or permissions. Your own email and phone number never change on the Users page: change your phone number on your Profile, and ask another admin to change your email address.
 
 ## Next Steps
 

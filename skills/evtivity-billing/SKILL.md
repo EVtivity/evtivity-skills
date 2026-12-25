@@ -17,7 +17,7 @@ The website docs are the source of truth. Read the reference for a step before y
 
 ## Safety rules
 
-- Ask the user before any call that moves money or changes live payment behavior: capture, refund, retry capture, pre-authorize, ad hoc payment, changing `payments.provider`, saving provider keys, creating or replacing webhooks, creating payout accounts, changing the company currency or tax basis.
+- Ask the user before any call that moves money or changes live payment behavior: capture, refund, retry capture, pre-authorize, ad hoc payment, telling EVtivity whether a payment was taken, changing `payments.provider`, saving provider keys, creating or replacing webhooks, creating payout accounts, changing the company currency or tax basis.
 - Never print, log, commit or echo secret keys (`sk_...`, `rk_...`, `whsec_...`, Adyen API key, HMAC key, webhook password). Ask the user to enter them in the dashboard.
 - `GET /v1/settings/stripe` and `GET /v1/settings/adyen` never return stored secrets: each secret field is `null`, and its `*Configured` flag says whether it is stored.
 - Stay in Stripe test mode, the Adyen test environment, or the test provider until the user says to go live.
@@ -78,6 +78,7 @@ Read only the one you need. Each names the documentation pages behind it.
 | Holds, capture, top-ups, refunds, reconciliation | `references/workflow-holds-and-refunds.md` |
 | Guest checkout, QR code, prepaid balance | `references/workflow-guest-and-prepaid.md` |
 | Payment terminals | `references/workflow-payment-terminals.md` |
+| Payments that need attention, a payment without an answer | `references/workflow-payments-need-attention.md` |
 | Payments are set up and something failed | `references/workflow-failed-payment.md` |
 
 ## In the dashboard
@@ -88,6 +89,10 @@ Read only the one you need. Each names the documentation pages behind it.
 | Invoice list, Record Payment, Mark Paid | `references/invoices.md`, `references/invoice-payment.md` | Invoices | `invoices:read`, pay `payments:write` |
 | Credit note for an invoice | `references/invoice-credit-note.md` | Invoices > invoice | `creditNotes:write` |
 | Record, assign, release, refund, reverse a payment | `references/payment-record.md`, `references/payment-assign.md`, `references/payment-refund.md` | Payments | `payments:write`, assign also `invoices:read` |
+| Payments that wait for a decision | `references/payments-need-attention.md`, `references/payment-request-answer.md` | Payments > Only Payments That Need Attention | `payments:write` |
+| Refund a session | `references/session-refund.md` | Session > Payment | `payments:write` |
+| Sessions marked Check Billing | `references/session-check-billing.md`, `references/session-energy-and-time.md` | Sessions > Status filter | `sessions:write`, refund `payments:write` |
+| Money limits of a fleet or RFID card | `references/fleet-money-limits.md` | Fleets > fleet > Billing | `fleets:write`, credit also `payments:write` |
 | Bill session after a failed end | `references/session-manual-billing.md` | Session > Details | `sessions:write` + `payments:write` |
 | Charge on account, fleet invoices, monthly run | `references/fleet-billing-setup.md`, `references/fleet-invoices.md` | Fleets > fleet | `fleets:write`, invoices `invoices:write` |
 | Pricing groups, tariffs, holidays | `references/pricing-create.md`, `references/tariff-restrictions.md` | Pricing | `pricing:write` |

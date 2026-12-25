@@ -14,7 +14,7 @@ In Live mode, the stat cards sit in three rows:
 2. **Charging activity and connectivity**: **Total Sessions**, **Energy Delivered**, **CO₂ Avoided**, **OCPP Connections**, **Ping Latency** and **Ping Success Rate**.
 3. **Financials**: the money cards described below.
 
-**Total Stations** and **Online** count accepted stations. Pending and blocked stations (see [Onboarding Status](https://www.evtivity.com/docs/csms/station-status#onboarding-status)) show as a small note under **Total Stations**. **Uptime** is the uptime percentage over the last 30 days. The ping cards show only to users with access to all sites, so the second row has 6 cards for them and 4 cards for other users.
+**Total Stations** and **Online** count accepted stations. Pending and blocked stations (see [Onboarding Status](https://www.evtivity.com/docs/csms/station-status#onboarding-status)) show as a small note under **Total Stations**. **Faults** counts the stations with a fault. Click it to list them. **Uptime** is described [below](#uptime). The ping cards show only to users with access to all sites, so the second row has 6 cards for them and 4 cards for other users.
 
 **Charging Units** shows when a station of your sites has [units](https://www.evtivity.com/docs/csms/station-units). Without units, the dashboard shows no such card, and the first row has 6 cards. It counts the physical chargers of the accepted stations. A station without [units](https://www.evtivity.com/docs/csms/station-units) counts as one. A station with units counts each unit that has an EVSE in service, plus one when it has EVSEs in service without a unit. For example, one station with 8 boxes of 2 EVSEs shows **Total Stations** 1, **Charging Units** 8 and **Total Ports** 16.
 
@@ -29,15 +29,31 @@ Every card in a Dashboard row has the height of the tallest card in that row, so
 
 In Live mode, two more cards can join the financial row: **Billed on Account** and **Unpaid Account Sessions**. They show while at least one account session at your sites waits for its fleet invoice to be paid. **Unpaid Account Sessions** counts these sessions and **Billed on Account** adds up their cost with tax. The amount counts as revenue once the invoice is paid.
 
+When some ended sessions have nobody to bill, **Uncollected** and **Uncollected Sessions** join the row too. See [Uncollected](#uncollected).
+
+A line under the row names the currencies the figures leave out, for example "These figures count amounts in EUR only. Left out: USD (12 sessions)." It shows only when sessions were billed in another currency.
+
+### Uptime
+
+The **Uptime** card covers the last 30 days. It averages the ports of each station first, then the stations:
+
+- A port is down while at least one of its connectors is faulted or unavailable and none of them works. A port with one broken and one working connector still counts as up.
+- A fault the station reports for itself as a whole takes all its ports down.
+- A port counts from the day of its first status or session, never from before.
+- The card shows a dash when no status is recorded.
+
+Example: station A has 2 ports, and one is down for 72 of the 720 hours of 30 days. Its uptime is (90% + 100%) / 2 = 95%. Station B had no outage. The card shows (95% + 100%) / 2 = 97.5%.
+
 ### Card States
 
 Every card and chart shows a loading state while its data loads. It shows an error with a **Retry** button when the data fails to load, and an empty state when there is no data. A card never shows a zero or 100% for data that did not load.
 
 ### Revenue
 
-Revenue counts money actually charged, in the company currency:
+Revenue counts what sessions and fees cost, in the company currency:
 
-- The final cost of ended sessions, minus refunds.
+- The final cost of ended sessions, minus refunds. Money a known driver still owes, for example after a declined credit card, is included.
+- A session billed to a fleet counts on the day its invoice is paid.
 - Reservation cancellation and no-show fees charged, minus refunds.
 - Active sessions are not counted. Their running cost is an estimate until the session ends.
 
@@ -47,11 +63,21 @@ Revenue includes tax. Every session stores its net amount and tax with its cost,
 profit = revenue (excl. tax) - electricity cost
 ```
 
-Profit can be negative. Today's values count sessions started today and fees charged today. Sessions billed in an earlier company currency are left out of revenue totals.
+Profit can be negative. Today's values count sessions started today and fees charged today. Sessions billed in an earlier company currency are left out of revenue totals. A refund or credit note lowers the day of its session, so an earlier month can still change.
 
 **Revenue/Session** divides the revenue of billed sessions by the number of billed sessions. Reservation fees are left out. Live and historical mode use the same definition.
 
 Profit counts only sessions with an electricity cost. To find the sessions it leaves out, select **Missing** in the electricity cost filter of the [sessions list](https://www.evtivity.com/docs/csms/sessions#session-list). See [Electricity Rates](https://www.evtivity.com/docs/csms/site-electricity-rates) and [Recalculate Electricity Cost](https://www.evtivity.com/docs/csms/site-electricity-rates#recalculate-electricity-cost). Profit also leaves out the electricity cost of unpaid account (fleet) sessions until their invoice is paid. The electricity cost counts the same sessions as the revenue, on the same date: a paid account session counts on its invoice payment date.
+
+### Uncollected
+
+**Uncollected** is the cost of ended sessions that nobody can be billed for: no driver, no fleet account, no guest payment and no roaming partner. An example is a session a station started for an unknown RFID card. The amount includes tax. It is not part of revenue, tax or profit.
+
+- Click the link on the card to open these sessions in the sessions list, under the status **Uncollected**.
+- The figure exists only while a payment provider is chosen in **Settings** > **Payment**. Without one, you bill outside EVtivity, and every session with a cost counts as revenue.
+- Money a known driver still owes is not uncollected. It stays in revenue.
+
+Example: the ended sessions of a day cost 119.00 with 19% tax. One of them cost 11.90, and a station started it for an unknown RFID card. Revenue is 107.10, tax 17.10, and **Uncollected** 11.90.
 
 ## Charts
 
@@ -80,9 +106,9 @@ These charts are hidden by default, like the [Security Events](https://www.evtiv
 
 ### Chart Date Ranges
 
-Chart date ranges are whole calendar days in the system timezone. Days without data show as zero.
+Chart date ranges are whole calendar days in the system timezone. **This Month** covers the first of the month up to today, **Last Month** the whole month before. Days without data show as zero.
 
-These charts have date pickers: energy, sessions, revenue, peak usage, utilization, Plug & Charge and free vend. The pickers constrain the **start** input to `max = end` and the **end** input to `min = start`, so the UI cannot produce an inverted range.
+These charts have date pickers: energy, sessions, revenue, peak usage, utilization, Plug & Charge and free vend. Two days in the wrong order stay in the fields with a message, and the chart does not load them.
 
 The API mirrors the rule on its side. It answers these requests with `400 VALIDATION_ERROR` instead of silently returning the data of the last 7 days:
 

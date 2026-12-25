@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity Driver Portal
 
-Not for: the native driver app (use evtivity-mobile-app), the operator side such as creating drivers, invitations, tokens and pricing (use evtivity-csms), payment provider setup (use evtivity-integrations).
+Not for: the native driver app (use evtivity-mobile-app), the operator side such as creating drivers, invitations, tokens and pricing (use evtivity-csms), payment provider setup (use evtivity-billing).
 
 The driver portal is the web app EV drivers use to charge on an EVtivity network. It talks to the CSMS through the driver API under `/v1/portal/`. The docs pages are the source of truth: open the reference for exact steps, labels and field rules.
 
@@ -27,7 +27,7 @@ On Helm or AWS the hosts come from the deployment. Use placeholders such as `htt
 
 1. Self-registration: "Create an Account". If the form shows a "contact your operator" message, or the API answers `PORTAL_REGISTRATION_DISABLED`, the operator must create the driver and send an invitation (evtivity-csms). The driver then follows "Accept an Invitation".
 2. The email must be verified before an authenticated charge. Accepting an invitation also verifies it.
-3. Sign in (`references/sign-in.md`, forgotten password too). With MFA, the driver enters a code after the password.
+3. Sign in (`references/sign-in.md`, forgotten password too). With two-factor authentication (MFA), the driver enters a code after the password.
 4. Optional MFA under Account > Security (`references/mfa.md`): one code method, passkeys and security keys, and ten recovery codes. To switch methods, disable MFA first (`MFA_ALREADY_ENABLED` otherwise). Disabling MFA or removing a passkey needs a code of a factor or a recovery code, never the password alone. When the operator requires MFA for drivers, the portal asks for the setup at sign-in.
 
 Passwords follow the operator's password policy (Settings > Security > Passwords and Sessions, evtivity-configuration). By default: at least 12 characters with an uppercase letter, a lowercase letter and a number, no symbol required. The form lists the rules in effect. A password that misses one answers 400 `WEAK_PASSWORD`, whose `missing` list names the rules. An invitation link works once and expires after 7 days. A reset link is valid for 1 hour and signs the driver out on every device.
@@ -50,7 +50,7 @@ curl -s "$EVTIVITY_API/v1/portal/auth/me" -H "Authorization: Bearer $DRIVER_TOKE
 
 1. Entry: the station QR code (`/charge/:stationId/:evseId` or `/charge/:stationId`; a signed-in driver goes to `/start/:stationId`, a signed-out one to the guest page), or the Charge tab search (nearby within 10 miles with location access, else by name, ID or address).
 2. On the station page check: online and not unavailable, and pricing (gross or net per the driver's Show prices choice) or a **Free charging** badge.
-3. Select a connector tile with a startable status (available, occupied, preparing, ev_connected). The portal runs a status check: if no cable is detected, it asks the driver to plug in.
+3. Select a connector tile with a startable status (**Available**, **Preparing**, **Plugged In** or **Unplug to Finish**). The portal runs a status check: if no cable is detected, it asks the driver to plug in.
 4. Confirm the payment method. A paid tariff needs a saved card (Workflow 5).
 5. **Start Charging** opens the session page with energy, estimated cost and duration. **Stop Charging** ends it, or it ends when the vehicle stops drawing power.
 6. To hold a connector before arrival: `references/reservations.md`.
@@ -62,16 +62,18 @@ curl -s -X POST "$EVTIVITY_API/v1/portal/chargers/CS-001/evse/1/start" \
 curl -s "$EVTIVITY_API/v1/portal/chargers/sessions/active" -H "Authorization: Bearer $DRIVER_TOKEN"
 ```
 
+A start is refused: `references/start-problems.md` explains each message (no car detected, connector in use, fleet limit, offline station) and what happens to the hold. When the connection drops, the portal finds out whether charging started: never tell the driver to start twice.
+
 Starting sends a real command to a station: confirm with the user on a live network, or use evtivity-simulator stations. A start at an unavailable station returns `409 STATION_UNAVAILABLE`. If the station rejects the start because of a transaction the CSMS does not know, the system stops it and retries once.
 
 ## Workflow 4: guest charging by QR (`references/guest-charging.md`, `references/guest-checkout.md`, `references/guest-session.md`)
 
 1. The driver scans the QR code: `/charge/:stationId/:evseId` (one connector) or `/charge/:stationId` (pick one).
-2. Free tariff: **Start Charging** starts at once. Paid tariff: **Pay with card** opens guest checkout with the provider's card form and shows the hold amount. An optional email gets the receipt.
+2. Free tariff: **Start Charging** starts at once. Paid tariff: **Pay with card** opens guest checkout with the provider's card form and shows the hold amount. The email address is required: the link to the running session and the receipt go there.
 3. Card verification: Adyen can send the driver to the bank and back to `/payments/return`. Stripe guest checkout declines a card that requires 3D Secure. The test provider shows a **Test card** list.
 4. The driver tracks the session at `/guest-session/:sessionToken`. Anyone with the URL can view it.
 
-If the station does not begin the transaction within 15 minutes the guest session expires and the hold is cancelled. A cost above the hold is not charged. Guest sessions never appear in Activity.
+A start ends when the driver does not plug in before the time left on the page is over, or does not finish the payment step within 15 minutes. The hold is then cancelled. A cost above the hold is not charged. Guest sessions never appear in Activity.
 
 ## Workflow 5: payment methods (`references/payment-methods.md`)
 

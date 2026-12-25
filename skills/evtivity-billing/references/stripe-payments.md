@@ -10,6 +10,8 @@ This page explains what EVtivity does with a hold, a platform fee, 3D Secure and
 
 The hold is a PaymentIntent with manual capture. For a registered driver it is charged off-session to the saved card. The amount is the site's pre-auth amount when the site has an enabled payment configuration, otherwise the **Default Pre-Auth Amount** of the General tab. At session end, EVtivity captures at most the hold, because Stripe rejects a capture above it. A cost above the hold is charged as a separate off-session top-up on the same card and connected account.
 
+When Stripe does not answer, the payment is not treated as declined. EVtivity asks again and charges once. See [How Session Payments Are Settled](https://www.evtivity.com/docs/csms/payment-outcomes).
+
 ## Platform Fee
 
 The platform fee (`application_fee_amount`) is a percent of the net amount actually charged, tax excluded. Tax is owed to the tax authority, so the platform takes no fee on it. Example: a session charged 11.90 EUR at 19% tax has a net amount of 10.00 EUR, so a 10% platform fee is 1.00 EUR.
@@ -28,7 +30,11 @@ Guest checkout has no authentication step yet. A guest card that requires 3D Sec
 
 ## Refunds
 
-Operators refund from the session's payment tab or from a support case. Full and partial refunds are supported, up to the captured amount minus earlier refunds. See [Support Cases](https://www.evtivity.com/docs/csms/support-cases).
+Operators refund from the session's payment tab or from a support case. Full and partial refunds are supported, up to the captured amount minus earlier refunds. See [Refund a Session Payment](https://www.evtivity.com/docs/csms/session-refund).
+
+Most refunds are done at once. Stripe can also accept a refund as pending, and a bank can return a refund days after it succeeded. EVtivity then reads the refunds of the payment from Stripe and corrects the refunded amount. Refunds you make in the Stripe Dashboard show in EVtivity the same way.
+
+Example: 30.00 EUR of a 30.00 EUR session were refunded, and the payment is **Refunded**. Three days later the bank returns the money, and Stripe reports the refund as failed. The payment is **Captured** again with 0.00 EUR refunded, and operators get the [Payments Need Attention](https://www.evtivity.com/docs/csms/payments-need-attention) email.
 
 ## API Version
 

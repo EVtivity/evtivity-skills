@@ -25,4 +25,5 @@ Pages: `references/reservation-create.md`, `references/reservation-manage.md`, `
 3. Window errors (`references/reservation-page.md`): `RESERVATION_WINDOW_TOO_SHORT`, `RESERVATION_EXPIRES_TOO_SOON`, `RESERVATION_STARTS_IN_PAST`, `RESERVATION_TOO_LONG`, `RESERVATION_CONFLICT`, `RESERVATION_DURING_MAINTENANCE`.
 4. Confirm: `GET /v1/reservations/{id}` shows `active` after the station accepts. `GET /v1/reservations/{id}/commands` shows the ReserveNow result.
 5. Cancel: `DELETE /v1/reservations/{id}` with optional `{"chargeCancellationFee":true,"reason":"..."}`. Confirm before charging a fee. A failed charge returns `feeChargeFailed: true` and the cancel still succeeds.
-6. Move: `POST /v1/reservations/{id}/reassign` with `newStationOcppId` and optional `newEvseId`.
+6. Move the start of a `scheduled` reservation: **Edit** on its page. The start of an `active` one is fixed (409 `RESERVATION_START_FIXED`).
+7. Move to another station: `POST /v1/reservations/{id}/reassign` with `newStationOcppId` and optional `newEvseId`.

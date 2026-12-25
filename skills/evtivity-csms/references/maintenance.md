@@ -18,7 +18,9 @@ Use it for planned electrical work, firmware rollouts, software upgrades, networ
 
 1. **Create an Event**
 
-   From the Site Detail page Maintenance tab, click **Schedule Maintenance**. Choose **Now** for an immediate window or **Scheduled** with a future start time. Pick the end time. Under **Affected stations**, keep **All stations at this site** or select some. Under **Active sessions**, choose **Leave running** (the default) or **Stop gracefully**. You cannot change this choice later. A custom display message and a reason are optional. When sessions or reservations are affected, check **I understand and want to proceed**.
+   From the Site Detail page Maintenance tab, click **Schedule Maintenance**. Choose **Now** for an immediate window or **Scheduled** with a future start time. Pick the end time. Under **Affected stations**, keep **All stations at this site** or select some. Under **Active sessions**, choose **Leave running** (the default) or **Stop gracefully**. You cannot change this choice later. **Custom display message** and **Reason** are optional. Drivers see both texts at the station, in the driver portal and in notices.
+
+   Before you save, the form says how many active sessions will be stopped or keep running, and how many reservations will be cancelled. When sessions will be stopped or reservations cancelled, check **I understand and want to proceed**.
 
    ![Site Maintenance tab with an active window and the Maintenance Windows table](https://www.evtivity.com/screenshots/csms/site-maintenance.png)
 
@@ -113,5 +115,5 @@ Every transition writes a row to `maintenance_event_audit_log`. Actions: `create
 ## Next Steps
 
 - [Follow a Maintenance Window](https://www.evtivity.com/docs/csms/maintenance-rollout) to check that every station went out of service and came back
-- [Disable or Delete a Station](https://www.evtivity.com/docs/csms/station-disable) to take one station out of service with no end time
+- [Disable, Block or Delete a Station](https://www.evtivity.com/docs/csms/station-disable) to take one station out of service with no end time
 - [Firmware Updates](https://www.evtivity.com/docs/csms/firmware-updates) to update stations during a window

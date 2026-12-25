@@ -22,6 +22,15 @@ Changing the site's **Country** recomputes the capacity of every panel and circu
 - North America: set 100 only when the breaker and the panel it sits in are listed for 100 percent continuous load (UL 489, the NEC 210.20(A) exception, CEC Rule 8-104). A breaker alone is not enough. The listing covers the breaker in its enclosure.
 - IEC countries: your installer may set a lower value in two cases. The first is when the breaker runs hotter than its reference temperature. The second is when breakers are grouped in one enclosure and the panel builder declares a rated diversity factor below 1 (IEC 61439).
 
+## DC Chargers Draw More Than They Deliver
+
+A limit in kW is what a DC charger may deliver to the car. The charger loses power when it converts AC to DC, so it draws an estimated 4 to 8 percent more from the grid than its limit. **Above Its Limit** does not show for so small a difference.
+
+- At a **Continuous Load (%)** of 80, this extra draw stays below the breaker rating.
+- At 100 percent, the default in IEC countries, enter a **Safety Margin (kW)** on each panel that feeds DC chargers.
+
+Example: a 400 A panel in Germany carries 400 A x 230 V x 3 = 276 kW at 100 percent. With a **Safety Margin (kW)** of 21, load management shares 255 kW. DC chargers that lose 8 percent then draw 255 kW x 1.08 = 275.4 kW, which stays within 276 kW.
+
 ## Ratings You Enter
 
 Load management assumes every charger is installed to code, at most the continuous capacity of its branch circuit. So an EVSE without a rating counts at the continuous capacity of its circuit.

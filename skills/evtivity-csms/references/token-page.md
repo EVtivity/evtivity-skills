@@ -15,7 +15,7 @@ The detail page has these tabs:
 - **Details** - token value, type, assigned driver, **Sessions at Once**, creation date, and active status. Edit and Delete actions live here. The page header shows the label under the token value; edit it here.
 - **Sessions** - charging sessions whose OCPP Authorize matched this specific token (filtered by `charging_sessions.token_id`, not driver id).
 - **History** - paginated `token_audit_log` showing every lifecycle event (created, updated, activated, deactivated, revoked, deleted, imported) with the actor name (operator or driver, linked to their detail page) and free-text notes.
-- **Authorize Log** - paginated `authorize_attempts` filtered to this token, including the matched outcome (accepted / blocked / expired / concurrent_tx / no_credit / invalid / unknown / not_at_this_location / not_at_this_time / db_error). Useful for forensic triage when a driver reports a swipe was rejected.
+- **Authorize Log** - paginated `authorize_attempts` filtered to this token, with the outcome and the reason in plain words. The code stands beside it, for example **Already Charging** (`concurrent_tx`) or **Not Allowed Here** (`not_at_this_location`). See [Authorize Log](https://www.evtivity.com/docs/csms/token-authorization#authorize-log). Useful for forensic triage when a driver reports a swipe was rejected.
 
 ## Token Statuses
 
@@ -26,7 +26,7 @@ The detail page has these tabs:
 | Inactive | Token is turned off without a recorded deactivation time and is rejected as Blocked |
 | Expired | Token is active but past its expiry and is rejected as Expired |
 
-Toggle a token between active and inactive from the detail page. Deactivated tokens are rejected by the OCPP authorize handler. For a deactivated token, the **Details** tab shows when it was deactivated, by whom (Operator, Driver, System or Fleet), and the reason.
+Toggle a token between active and inactive from the detail page. Deactivated tokens are rejected by the OCPP authorize handler. For a deactivated token, the **Details** tab shows when it was deactivated, by whom (Operator, Driver, System or Fleet), and the reason. You can enter or change the **Deactivation Reason** of an inactive token.
 
 ### Expiry
 
@@ -38,7 +38,7 @@ A driver can turn an RFID card back on in the portal only when the driver turned
 
 ### Deactivated Drivers
 
-When a driver is deactivated, the driver's tokens are deactivated. While the driver is inactive, you cannot create a token for the driver, reactivate one of the driver's tokens, or assign an active token to the driver. The CSMS also refuses an active token of an inactive driver at authorization.
+When a driver is deactivated, the driver's tokens are deactivated. When you make the driver active again, you choose which of these tokens to reactivate. See [Reactivate a Driver](https://www.evtivity.com/docs/csms/driver-remove#reactivate-a-driver). A token you leave out can be reactivated later on its own page. While the driver is inactive, you cannot create a token for the driver, reactivate one of the driver's tokens, or assign an active token to the driver. The CSMS also refuses an active token of an inactive driver at authorization.
 
 ### Driver Self-Service
 

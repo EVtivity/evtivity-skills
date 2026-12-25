@@ -23,8 +23,8 @@ The Certificates page has four tabs. The History tab shows only with the `audit:
 
 Root and intermediate CA certificates used for certificate chain validation.
 
-- **Upload**: Click **Upload CA Certificate** and paste the PEM-encoded certificate.
-- **Delete**: Remove a CA certificate from the system.
+- **Upload**: Click **Upload CA Certificate** and paste the PEM-encoded certificate. An expired certificate and one that is already stored are refused.
+- **Delete**: Remove a CA certificate from the system. The CSMS asks first, because vehicles and contracts that depend on the certificate are then refused.
 - **Refresh from Provider**: Fetch root certificates from the configured PKI provider (Hubject only).
 
 CA certificates include hash fields (issuer name hash, issuer key hash) used for OCSP status lookups.
@@ -33,8 +33,17 @@ CA certificates include hash fields (issuer name hash, issuer key hash) used for
 
 Certificates installed on charging stations for PnC (V2G) or Mutual TLS authentication.
 
-- View certificate details: subject, issuer, serial number, expiration date, and source.
-- Track certificate status: active, expiring, or expired.
+- View certificate details: station, subject, issuer, serial number and expiration date. The column menu also offers **Valid From** and **Source**.
+- Track certificate status:
+
+| Status | Meaning |
+|---|---|
+| **Active** | The station can use the certificate. **Waiting for the station** shows while the station has not accepted it yet. |
+| **Expiring** | The certificate expires within 30 days. |
+| **Expired** | The certificate is past its end date. |
+| **Revoked** | An operator withdrew the certificate. The CSMS refuses a station that signs in with it. |
+| **Refused** | The station did not take the certificate. |
+
 - Filter by status: **All**, **Active**, **Expired**, **Revoked**.
 
 ### CSR Requests
@@ -45,11 +54,36 @@ Certificate signing requests submitted by stations via OCPP `SignCertificate`.
 |------------|-------------|
 | Pending | CSR received, awaiting signing (Manual provider) |
 | Submitted | CSR sent to PKI provider for signing (Hubject) |
-| Signed | Certificate issued and sent to station |
+| Sent | The certificate was sent. The station has not answered yet, but it can already use the certificate. |
+| Installed | The station accepted the certificate |
+| Refused | The station refused the certificate. The reason of the station shows below the status. |
 | Rejected | CSR rejected by operator or provider |
-| Expired | CSR timed out without being signed |
+| Expired | The station asked again with a new key before this request was signed |
 
-For the Manual provider, pending CSRs have a **Sign** button. Paste the signed certificate PEM to complete the signing process.
+Each request names its station. The view button (the eye icon) shows the request text, to copy or download.
+
+#### Sign a Request
+
+For the Manual provider, pending requests have a **Sign** button:
+
+1. Click the view button of the request, then **Download Request**.
+2. Sign the request with your certificate authority.
+3. Click **Sign** and paste the signed certificate of the station first, followed by the certificates of its chain (PEM format).
+4. Click **Sign**. The request shows **Sent**, then **Installed** once the station accepts the certificate.
+
+If no answer comes, or the station refused the certificate, click **Sign Again**. You can do this until the certificate is installed.
+
+The CSMS stores the certificate before it sends it. So the station can sign in with it even when its answer is lost.
+
+The CSMS refuses these certificates before it sends anything:
+
+| Refused with | Cause |
+|---|---|
+| `CERTIFICATE_NOT_FOR_REQUEST` | The certificate was made from another request. |
+| `CERTIFICATE_CHAIN_ORDER` | The certificate of the station is not first. |
+| `CERTIFICATE_EXPIRED` | The certificate is past its end date. |
+| `CERTIFICATE_NOT_YET_VALID` | The certificate starts more than 5 minutes from now. |
+| `CERTIFICATE_REVOKED` | This certificate was revoked. Sign the request again for another certificate. |
 
 ### History
 
@@ -59,7 +93,7 @@ The audit trail of certificate changes: who uploaded, deleted, signed, or reject
 
 An hourly background task monitors certificate expiration:
 
-1. Certificates within the **critical window** (default 7 days): triggers renewal on the station: `TriggerMessage(SignChargingStationCertificate)`, `SignV2GCertificate` or `SignV2G20Certificate` by certificate type, `ExtendedTriggerMessage(SignChargePointCertificate)` on OCPP 1.6. A renewal is not repeated while its CSR is open. Root certificates are not renewed this way.
+1. Certificates within the **critical window** (default 7 days): triggers renewal on the station: `TriggerMessage(SignChargingStationCertificate)`, `SignV2GCertificate` or `SignV2G20Certificate` by certificate type, `ExtendedTriggerMessage(SignChargePointCertificate)` on OCPP 1.6. A renewal is not repeated within one day while its request is open, or its new certificate is not installed yet. The old certificate stays valid until the station has the new one. Root certificates are not renewed this way.
 2. Certificates within the **warning window** (default 30 days): generates an expiration warning event.
 3. Expired certificates are marked as expired.
 

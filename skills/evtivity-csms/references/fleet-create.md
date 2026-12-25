@@ -30,7 +30,7 @@ To add drivers:
 2. Search for drivers by name or email.
 3. Select a driver in the results and click **Add Driver**. A fleet with charge on account also needs `payments:write`.
 
-To remove a driver, click the remove icon next to their name.
+To remove a driver, click the remove icon next to their name and confirm with **Remove Driver**. The driver account stays. The fleet's RFID cards the driver holds are taken back and turned off, and the driver's vehicles leave the vehicle list. A session that is running goes on and stays billed to the fleet.
 
 ![Drivers tab of a fleet with its members, Add Driver and Invite Driver](https://www.evtivity.com/screenshots/csms/fleet-drivers-tab.png)
 
@@ -47,7 +47,7 @@ A driver with a portal account gets an email and sees the invitation on the port
 The **Invitations** card lists each invitation with its status (**Pending**, **Accepted**, **Declined**, **Revoked** or **Expired**), **Invited By**, **Sent** and **Expires**. **Revoke** closes a pending invitation, and its link stops working.
 
 - An invitation expires after 7 days.
-- Sending to an address with a pending invitation replaces it.
+- Sending to an email address with a pending invitation replaces it. The older one shows **Replaced by a newer invitation**. **Revoked** shows only for an invitation somebody closed.
 - At most 5 invitations per address and fleet go out per 24 hours. Revoked and declined ones count. The other limits are 20 per user per hour and 100 per fleet per 24 hours. Past these the CSMS answers `FLEET_INVITATION_RATE_LIMITED` with the limit reached, its size and the seconds until it frees (`details`, and the `Retry-After` header). The Invite Driver dialog names the limit and the time you can send again. Each limit is deployment configuration (`FLEET_INVITATION_ADDRESS_DAILY_LIMIT`, `FLEET_INVITATION_USER_HOURLY_LIMIT`, `FLEET_INVITATION_FLEET_DAILY_LIMIT`, see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables)). The numbers here are the defaults.
 - The CSMS answers the same for every address, so nobody learns from the reply whether a driver account exists. An inactive or erased driver gets no email.
 - The sender receives a notice when the driver accepts or declines, or when the invitation expires.

@@ -15,7 +15,7 @@ Drivers are EV owners who charge at your stations. Each driver has an account wi
 - [Driver Invoices](https://www.evtivity.com/docs/csms/driver-invoices): How EVtivity bills the sessions of a driver, corrects an invoice and states amounts and tax.
 - [Set the Billing Address and Invoice Template](https://www.evtivity.com/docs/csms/driver-invoice-setup): Set the address and the template a driver's invoices use.
 - [Give a Driver Portal Access](https://www.evtivity.com/docs/csms/driver-portal-access): Invite a driver you created in the CSMS to sign in to the driver portal.
-- [Deactivate or Erase a Driver](https://www.evtivity.com/docs/csms/driver-remove): Block a driver from charging, or erase the driver's personal data for good.
+- [Deactivate or Erase a Driver](https://www.evtivity.com/docs/csms/driver-remove): Block a driver from charging, make a driver active again, or erase the driver's personal data for good.
 
 ## Next Steps
 

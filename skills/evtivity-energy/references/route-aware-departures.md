@@ -31,6 +31,13 @@ Changing a schedule changes its upcoming departures, except the ones someone cha
 
 The plan counts the vehicle from its arrival and uses that state of charge until the vehicle reports one.
 
+### Two Departures of One Vehicle
+
+A vehicle can leave one depot only once at a time:
+
+- A second departure of the vehicle at the same depot and minute is refused (`409 DEPARTURE_SAME_TIME`). Choose another time, or edit the existing departure.
+- For another departure within 10 minutes, the dialog shows the time and the target of the existing one. Save only if the vehicle needs both.
+
 ## Targets
 
 Every departure has a target of one of two kinds (**Target Type**):
@@ -41,6 +48,8 @@ Every departure has a target of one of two kinds (**Target Type**):
 ## The Departures List
 
 **Departures** lists the departures of the next 7 days, each with its **State**, **Delivered** energy of the target, **Predicted Ready** time, **Reason** and **Source**.
+
+The **State** of a departure that is still ahead is its [readiness](https://www.evtivity.com/docs/csms/route-aware-readiness#readiness-states), while the depot plans its charging. After the departure time it is **Completed**, or **Missed** with the reason: **Left without its target** or **Was not plugged in**.
 
 Edit a departure to change its time, target, priority or expected arrival for that day only, or click **Cancel Departure** to cancel it. A completed or cancelled departure cannot change.
 
@@ -62,6 +71,10 @@ A [bus depot system](https://www.evtivity.com/docs/integrations/bus-depot-system
 - **Charging point**: the point the depot system expects the bus at. The bus may still plug in at another point.
 
 While the depot system is enabled, its departures show **Managed by the bus depot system** and you cannot change or cancel them in the CSMS (`409 DEPARTURE_MANAGED_BY_DEPOT_SYSTEM`). Change them in the depot system. A departure of the depot system within 60 minutes of a departure you entered for the same bus replaces yours.
+
+## Before You Delete a Vehicle
+
+Deleting a vehicle also deletes its planned departures and weekly schedules. The question names how many there are. The charging sessions of the vehicle stay and keep its year, make and model.
 
 ## Next Steps
 

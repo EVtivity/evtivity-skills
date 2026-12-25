@@ -18,11 +18,16 @@ Before carbon tracking works, each site needs a carbon region assignment.
 3. Select a region from the list. Regions are grouped by country and include:
    - 27 EPA eGRID US subregions (e.g., CAMX, RFCW, SRSO)
    - 33 Ember country-level factors (e.g., Germany, France, United Kingdom)
-4. The CSMS saves your choice at once. All future sessions at this site will use the selected region's carbon intensity.
+4. The CSMS saves your choice at once. Every session that ends after that uses the carbon intensity of the region. Sessions that already ended do not change.
 
 ![Carbon Region tab of a site](https://www.evtivity.com/screenshots/csms/site-carbon-region-tab.png)
 
 To clear a region assignment, select **No carbon region assigned**. This saves at once too.
+
+The tab tells you when the figures of the site need attention:
+
+- Without a region, the sessions of the site have no CO₂ avoided figure and are left out of the CO₂ totals.
+- In some regions, electricity causes at least as much CO₂ per kWh as the gasoline car it is compared with. Sessions there show 0 kg CO₂ avoided. An example is Thailand: 0.466 kg per kWh against 0.46 kg.
 
 ## Next Steps
 

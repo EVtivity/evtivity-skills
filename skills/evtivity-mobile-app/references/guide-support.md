@@ -15,7 +15,7 @@ When you need help, the app lets you open a support case and chat with the opera
 
 ## Notifications
 
-Tap the bell at the top of the home, charge, or account screen to open your notifications. They cover session receipts, when a charge starts and completes, reservation changes, and replies on your support cases. Opening the inbox marks the notifications as read and clears the badge. You choose which channels you receive (push, email, SMS) under [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings).
+Tap the bell at the top of the home, charge, or account screen to open your notifications. They cover session receipts, when a charge starts and completes, reservation changes, and replies on your support cases. Each notification shows its full text. Tap it to open what it is about: the session, the reservation, the support case, the invoice or the charger. Opening the inbox marks the notifications as read and clears the badge. You choose which channels you receive (push, email, SMS) under [Account and settings](https://www.evtivity.com/docs/mobile-app/guide/account-and-settings).
 
 ## Open a Support Case
 
@@ -92,7 +92,7 @@ The case header shows the case number, the category, and a status badge so you a
 
 ## Close a Case
 
-When your issue is solved, tap **Close Case** under the case details and confirm. The case shows **Resolved**, the chat shows **Closed by the driver**, and the support team is notified. A resolved or closed case keeps its message box with the note **Sending a message reopens this case.** Send a message and the case opens again for the support team.
+When your issue is solved, tap **Close Case** under the case details and confirm. The case shows **Resolved**, the chat shows **You closed the request**, and the support team is notified. A resolved or closed case keeps its message box with the note **Sending a message reopens this case.** Send a message and the case opens again for the support team.
 
 Back from a case returns to the Support list, and back from the list returns to the screen you opened it from, home or Account.
 

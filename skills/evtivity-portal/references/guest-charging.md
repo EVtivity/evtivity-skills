@@ -6,7 +6,7 @@ Charge without an account using a QR code, pay with a credit card through the op
 
 ## Overview
 
-Guest charging lets drivers use a charging station without creating a Portal account. Drivers scan a QR code, see pricing, pay with a credit card (if required), and monitor the session on a temporary tracking page.
+Guest charging lets drivers use a charging station without creating a Portal account. Drivers scan a QR code, see every part of the price, pay with a credit card (if required), and follow the session on its own page.
 
 ## In This Section
 
@@ -19,26 +19,34 @@ Guest charging lets drivers use a charging station without creating a Portal acc
 2. The Portal opens the guest landing page showing station info, connector details, and pricing.
 3. If the tariff is free, the driver taps **Start Charging** directly.
 4. If the tariff requires payment, the driver taps **Pay with card** to proceed to checkout.
-5. The session starts and the driver monitors progress on a temporary session page.
+5. The session starts, and the driver follows it on the session page. An email with the link to that page goes to the address the driver entered.
 
 ## Guest Landing Page
 
 The QR code URL follows the format `/charge/:stationId/:evseId` (specific connector) or `/charge/:stationId` (station level).
 
-### Dynamic QR Codes
+### Printed and Dynamic QR Codes
 
-Some OCPP 2.1 stations show a QR code on their display that changes over time instead of a printed one. The code holds a one-time password that is valid only for a short period, so a photo or copy of the code expires. The operator turns this on per station (see [Stations](https://www.evtivity.com/docs/csms/stations)).
+A station can have both kinds of QR code at the same time:
+
+| | Printed QR code | Dynamic QR code |
+|---|---|---|
+| Where it is | A sticker or sign at the charger | The screen of an OCPP 2.1 station that has one |
+| What it holds | The web address `/charge/...`, always the same | A one-time password that changes after a short time |
+| A photo of it | Works | Stops working when the password expires |
+
+Both lead to the same charger page and the same prices. A printed QR code starts a guest at every station, with dynamic QR codes on or off. The operator turns dynamic QR codes on per station (see [Station QR Codes](https://www.evtivity.com/docs/csms/station-qr-codes#dynamic-qr-codes)).
+
+### Dynamic QR Codes
 
 When a driver scans a dynamic QR code, the portal opens `/qr/...` and checks the password:
 
-- **Valid code**: the portal continues to the landing page of that connector, the same page a static QR code opens. With **Hold EVSE After QR Scan** on (the default), the station also shows that the scan worked. It keeps local users off that EVSE for the hold time (default 180 seconds) or until the session starts. See [Dynamic QR Codes](https://www.evtivity.com/docs/csms/settings-payments#dynamic-qr-codes).
+- **Valid code**: the portal continues to the landing page of that connector, the same page a printed QR code opens. With **Hold EVSE After QR Scan** on (the default), the station also shows that the scan worked. It keeps local users off that EVSE for the hold time (default 180 seconds) or until the session starts. See [Dynamic QR Codes](https://www.evtivity.com/docs/csms/settings-payments#dynamic-qr-codes).
 - **Expired or invalid code**: the portal shows **QR Code Not Valid** and does not start a session. Scan the QR code shown on the station again.
-
-A valid scan gives the browser a scan token for that connector, valid for 10 minutes. At a station with dynamic QR codes, a guest start needs this token. A printed or bookmarked `/charge/...` link, or a start more than 10 minutes after the scan, is refused. The page then shows "Scan the QR code shown on the charger to start charging." (`QR_SCAN_REQUIRED`). Scan the code on the charger again.
 
 ![QR code not valid page](https://www.evtivity.com/screenshots/portal/qr-invalid.png)
 
-If the station let the driver enter a maximum cost, energy, or time before it showed the code, the code URL carries them as `maxcost`, `maxenergy` (Wh), and `maxtime` (seconds). They limit the session the same way for static and dynamic QR codes.
+Only one driver starts at a connector at a time. For what a second guest sees, see [Someone Else Is Starting](https://www.evtivity.com/docs/portal/start-problems#someone-else-is-starting).
 
 ### Single Connector Landing (`/charge/:stationId/:evseId`)
 
@@ -48,7 +56,8 @@ This page shows the details for a specific connector:
 - **Connector type** - one line per connector of the port: CCS2, CHAdeMO, Type 2, J1772 or another standard
 - **Power rating** - maximum output in kW
 - **Status badge** - current connector availability
-- **Pricing breakdown** - tariff components (per-kWh, per-minute, flat fee, etc.). Guests see prices excluding or including tax as the operator's price display setting sets, with a note naming the tax rate.
+- **Hours of Operation** - the opening hours of the site, with the time at the site beside them
+- **Prices** - each part by name: **Energy**, **Charging time**, **Start fee** and **Idle fee**, then the amount held on the credit card. Guests see prices excluding or including tax as the operator's price display setting sets, with a note naming the tax rate. See [Pricing](https://www.evtivity.com/docs/portal/station-page#pricing) for how to read them.
 
 Two buttons appear at the bottom:
 
@@ -96,6 +105,7 @@ Some stations are configured for free charging. On these stations:
 - The receipt, idling and payment failure notices go out in the language the guest used at checkout, else in the company language.
 - Expired guest sessions with pending card holds are cleaned up automatically every 5 minutes.
 - No account creation is required at any point in the guest flow.
+- When the operator turns guest charging off, sessions that run go on. The guest still follows and stops them.
 
 ## Next Steps
 

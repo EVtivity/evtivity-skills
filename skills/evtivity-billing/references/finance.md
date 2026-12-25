@@ -109,7 +109,7 @@ A Finance Manager sees these sidebar entries:
 | Fleets | Read only, the fleet billing details (while fleets are on) |
 | Invoices | Every invoice and credit note, with the payment actions |
 | Payments | Every payment, with recording, assigning and refunds |
-| Reports | The finance exports only |
+| Reports | The finance exports and the Revenue report |
 | Audit | The audit trail, read only |
 
 The sidebar has no **Sites** or **Stations** entry. A Finance Manager can still pick a site or a station in the filters and pickers of these pages, for example the site filter on **Sessions**. The search shows basic information only: for a site, its ID, name, and full address, and for a station, its station ID, model, online status, and site name. The role holds `sites:search` and `stations:search` for this, not `sites:read` or `stations:read`. See [Site and Station Search](https://www.evtivity.com/docs/csms/user-permissions#site-and-station-search).

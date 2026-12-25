@@ -11,7 +11,7 @@ metadata:
 
 # EVtivity configuration
 
-Not for: sign-in that fails right now or a service that does not start (use evtivity-troubleshoot), Helm values and CDK config (use evtivity-deployment), payment provider credentials (use evtivity-integrations).
+Not for: sign-in that fails right now or a service that does not start (use evtivity-troubleshoot), Helm values and CDK config (use evtivity-deployment), payment provider credentials (use evtivity-billing).
 
 This skill tells you where a setting lives and how to change it safely. The website docs are the source of truth: read the reference, then follow the workflow here.
 
@@ -34,6 +34,7 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Change the first admin or driver login | `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD`, `INITIAL_ADMIN_MUST_RESET_PASSWORD`, `INITIAL_DRIVER_*` (first seed only) | `references/environment-variables.md` |
 | Allow other machines to reach Compose ports | `BIND_IP` for user-facing ports, `INFRA_BIND_IP` (default `127.0.0.1`) for Postgres, pgAdmin, Mailpit, FTP and monitoring | `references/environment-variables.md` |
 | Expose the worker queue depth to Prometheus | `WORKER_METRICS_PORT` (unset: the endpoint does not listen; 9092 is the usual port) | `references/environment-variables.md` |
+| Show or change the database password of a Docker Compose stack | `./scripts/compose-secrets-env.sh --show-database-password`, `--new-database-password`, `--own-database-password`. `POSTGRES_PASSWORD` counts only before the first start | `references/database-setup.md` |
 | Point at another database or Redis | `DATABASE_URL`, `REDIS_URL` | `references/database-setup.md` |
 | Keep the database small, change how long logs and meter values are kept | Settings > Data Retention in the CSMS (`logs.*.retentionDays` and the other retention settings, `PUT /v1/settings/data-retention`); Helm and CDK do not set them | `references/data-retention.md` |
 | Fix "too many connections" | `DB_POOL_MAX` per process, sum below Postgres `max_connections` | `references/environment-variables.md` |
@@ -41,7 +42,8 @@ This skill tells you where a setting lives and how to change it safely. The webs
 | Make station QR codes open the operator's mobile app | Settings > Company Info > Driver Portal URL as the https base address (a public domain), plus the deployment settings `mobile.app.iosAppIds` and `mobile.app.androidAppLinks` (Helm `appSettings.mobile.app.*`, CDK `mobileAppLinks`) and the domain in each app brand; an http LAN address always opens the browser | evtivity-csms skill, Settings page; evtivity-mobile-app skill, white-labeling page |
 | Script against the API | API key from the dashboard, sent as Bearer | `references/authentication.md` |
 | Restrict what a user can do | Custom role from `resource:action` permissions | `references/authentication.md` |
-| Turn on MFA or reCAPTCHA | Settings > Security in the dashboard | `references/multi-factor-authentication.md`, `references/authentication.md` |
+| Turn on two-factor authentication (MFA), switch a method off | Settings > Security > Two-Factor Authentication | `references/multi-factor-authentication.md`, `references/mfa-method-off.md` |
+| Turn on reCAPTCHA, or get back in when it refuses everyone | Settings > Security > reCAPTCHA; the way back is `RECAPTCHA_DISABLED=true` on the API | `references/recaptcha.md` |
 | Change the password rules or how long sessions last | Settings > Security > Passwords and Sessions | `references/passwords-and-sessions.md` |
 | Stations on TLS (profiles 2 and 3) | `OCPP_TLS_PORT`, `OCPP_TLS_CERT`, `OCPP_TLS_KEY`, `OCPP_TLS_CA` (or the `*_PEM` variants), `OCPP_STATION_TLS_URL` on the API | `references/ocpp-tls.md`, `references/environment-variables.md` |
 | Run several OCPP servers | `OCPP_INSTANCE_ID` per instance | `references/ocpp-server.md` |

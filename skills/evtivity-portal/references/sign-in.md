@@ -18,7 +18,9 @@ On this page you sign in to the Portal, or set a new password when you forgot yo
 
 ![Sign-in page with the email and password fields](https://www.evtivity.com/screenshots/portal/login.png)
 
-If MFA is enabled on your account, the portal asks for a verification code after you enter your email and password. See [Multi-Factor Authentication (MFA)](https://www.evtivity.com/docs/portal/mfa#multi-factor-authentication-mfa).
+If two-factor authentication is on for your account, the portal asks for a verification code after you enter your email and password. For email and SMS codes, it names the shortened address or number the code went to. See [Two-Factor Authentication](https://www.evtivity.com/docs/portal/mfa#two-factor-authentication).
+
+When the operator uses reCAPTCHA and your browser or network does not let it run, nothing is sent. The page then says to allow `www.google.com` and `www.gstatic.com` and to try again.
 
 When you owe an answer to a legal document, the portal shows **Review the Legal Documents** after sign-in. This includes your first sign-in after accepting an invitation. See [Legal Documents](https://www.evtivity.com/docs/portal/legal-documents#review-the-legal-documents).
 
@@ -37,6 +39,6 @@ The reset link also confirms your email address.
 
 ## Next Steps
 
-- [Two-Step Sign-In and Passkeys](https://www.evtivity.com/docs/portal/mfa): protect your account with a second step.
+- [Two-Factor Authentication and Passkeys](https://www.evtivity.com/docs/portal/mfa): protect your account with a second step.
 - [Account Settings](https://www.evtivity.com/docs/portal/account): find every setting of your account.
 - [Start a Charging Session](https://www.evtivity.com/docs/portal/charging): start a charging session.

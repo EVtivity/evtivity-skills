@@ -19,6 +19,7 @@ The list shows each controller's **Identity**, **Site**, **DNS Name**, **Status*
 ## In This Section
 
 - [The Local Controller Page](https://www.evtivity.com/docs/csms/local-controller-page): Every tab and field of a Local Controller page, with the permission each tab needs.
+- [Set Up a Local Controller With a Setup Code](https://www.evtivity.com/docs/csms/local-controller-setup-code): Create a one-time code in the CSMS and enter it on the controller, in place of a complete bootstrap file.
 - [Manage a Local Controller](https://www.evtivity.com/docs/csms/local-controller-manage): Set what a Local Controller does for its members, fill its Local Auth List, change its CSMS password, or delete it.
 
 ## Before You Start

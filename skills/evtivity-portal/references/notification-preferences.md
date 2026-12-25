@@ -34,6 +34,8 @@ While your operator has fleet management turned off, the notifications about fle
 
 The bell icon in the Portal header shows your unread notification count. Tap it to open the notification drawer, which slides up from the bottom of the screen and displays your notification history. Opening the drawer marks all notifications as read.
 
+Each notification shows its text and how long ago it came. A link under it opens what it is about, such as **Open the charging session**, **Open the reservation**, **Open the support case** or **Open the invoice**.
+
 The unread count refreshes every 60 seconds.
 
 ## Next Steps

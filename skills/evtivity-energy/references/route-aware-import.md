@@ -30,4 +30,4 @@ NGF-102,Northgate Fleet Depot,2026-11-02T06:15:00-08:00,180,8,,
 
 - The file holds at most 2000 rows and 512 KB.
 - A row that matches a manual or imported departure of the same vehicle within 10 minutes updates it, so you can import the same file again.
-- The result lists the created, updated, unchanged and refused rows. A refused row names its row number, the field and the reason (missing, not found, matches more than one, not valid).
+- The result lists the created, updated, unchanged and refused rows. A refused row names its row number, the field and the reason (missing, not found, matches more than one, not valid, the vehicle already leaves at this time).

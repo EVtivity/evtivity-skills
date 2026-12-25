@@ -25,7 +25,7 @@ To disable, toggle the channel to inactive. This removes the settings row and st
 
 ## The Events
 
-OCPP events cover station connectivity, status changes, transaction events, meter values, firmware updates, certificate events, and more. The list groups them as **Common (1.6, 2.0.1 and 2.1)**, **OCPP 1.6 Only**, **OCPP 2.x (2.0.1 and 2.1)** and **OCPP 2.1 Only**.
+OCPP events cover station connectivity, status changes, transaction events, meter values, firmware updates, certificate events, and more. The list groups them as **Common (1.6, 2.0.1 and 2.1)**, **OCPP 1.6 Only**, **OCPP 2.x (2.0.1 and 2.1)** and **OCPP 2.1 Only**. Each entry has a plain name in the list, for example **RFID Card Checked** for `ocpp.Authorize` and **Connector Status Changed** for `ocpp.StatusNotification`.
 
 - **Common (1.6, 2.0.1 and 2.1)**: `station.Connected`, `station.Disconnected`, `ocpp.Authorize`, `ocpp.BootNotification`, `ocpp.DataTransfer`, `ocpp.FirmwareStatusNotification`, `ocpp.Get15118EVCertificate`, `ocpp.GetCertificateStatus`, `ocpp.Heartbeat`, `ocpp.LogStatusNotification`, `ocpp.MessageLog`, `ocpp.MeterValues`, `ocpp.SecurityEventNotification`, `ocpp.SignCertificate`, `ocpp.StatusNotification`, `ocpp.TransactionEvent`
 - **OCPP 1.6 Only**: `ocpp.DiagnosticsStatus`
@@ -34,7 +34,7 @@ OCPP events cover station connectivity, status changes, transaction events, mete
 
 Every OCPP event is off until you enable it. `ocpp.MessageLog` fires for every OCPP message the CSMS logs, in both directions, so enable it only for a short investigation.
 
-Channels: email and webhook.
+Channels: email and webhook. An email shows only the last four characters of an RFID card number. The data of a webhook keeps the full number, see [Payload Format](https://www.evtivity.com/docs/integrations/webhooks#payload-format).
 
 ![The OCPP Events tab with the list of events by OCPP version.](https://www.evtivity.com/screenshots/csms/notifications-ocpp-events-tab.png)
 

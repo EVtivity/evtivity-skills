@@ -42,7 +42,7 @@ The chart runs the demo seed as a post-install job only when both are true. `ena
 
 ### When the Demo is Created
 
-The seed creates the demo only while the station `CS-0003` does not exist. It does not check for your own sites and stations. With `SEED_DEMO=true`, it adds the demo next to them. Never turn it on for a database that holds real data. When `CS-0003` exists, the seed skips the demo and prints a notice.
+The seed creates the demo only in a database without sites of your own. The sites an install starts with, Main Office and Dev Site, do not count. When the database holds another site, the seed adds no demo data and prints the name of that site. When the station `CS-0003` exists, the demo is there already, and the seed skips it with a notice.
 
 ## Accounts
 

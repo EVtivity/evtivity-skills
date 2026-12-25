@@ -11,7 +11,7 @@ Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it gen
 | Variable | Default | Description |
 |---|---|---|
 | `BIND_IP` | `127.0.0.1` | IP address to bind the user-facing Docker Compose ports to (CSMS, portal, API, OCPP, OCPP TLS, OCPI). Unset, only this machine reaches them. Set `0.0.0.0` to reach the stack from other machines. Change the default admin password first. `scripts/docker-build.sh` asks once (default yes, `0.0.0.0`) and saves the answer here. The MinIO S3 API of the tools profile also binds to it. |
-| `INFRA_BIND_IP` | `127.0.0.1` | IP address to bind the Docker Compose infrastructure and tool ports to (postgres, pgadmin, mailpit, ftp, prometheus, grafana, loki). The MinIO console of the tools profile also binds to it. They use default logins, so they stay on localhost unless you set `0.0.0.0` or a LAN IP on a trusted network. Redis and the Node inspector (9229) always stay on `127.0.0.1`. |
+| `INFRA_BIND_IP` | `127.0.0.1` | IP address to bind the Docker Compose infrastructure and tool ports to (postgres, pgadmin, mailpit, ftp, prometheus, grafana, loki). The MinIO console of the tools profile also binds to it. Some use default logins, so they stay on localhost unless you set `0.0.0.0` or a LAN IP on a trusted network. Redis and the Node inspector (9229) always stay on `127.0.0.1`. |
 | `COMPOSE_PROJECT_NAME` | `evtivity` | Docker Compose project name. Containers and volumes carry it. A second stack on the same machine needs its own name and free host ports. See [Docker Compose](https://www.evtivity.com/docs/deployment/docker-compose-ports#project-name). |
 | `POSTGRES_PORT` | `5433` | Docker Compose host port of PostgreSQL. Programs on the host then need the same port in `DATABASE_URL`. |
 | `REDIS_PORT` | `6379` | Docker Compose host port of Redis. Programs on the host then need the same port in `REDIS_URL`. |
@@ -21,7 +21,8 @@ Set variables in `.env` at the repo root. Docker Compose needs no `.env`: it gen
 
 | Variable | Default | Description |
 |---|---|---|
-| `DATABASE_URL` | `postgres://evtivity:evtivity@localhost:5433/evtivity` | PostgreSQL connection string |
+| `DATABASE_URL` | `postgres://evtivity:evtivity@localhost:5433/evtivity` | PostgreSQL connection string. In `.env` it is for programs on the host. `scripts/docker-build.sh`, `npm run dev:infra` and `scripts/compose-secrets-env.sh` write the database password of the Docker Compose stack into it. The containers do not read it. |
+| `POSTGRES_PASSWORD` | - | Docker Compose only. Password of a new database. Unset, the first start generates a random one and keeps it in the secrets volume. On an existing database it changes nothing: use `scripts/compose-secrets-env.sh --new-database-password`. See [Database Password](https://www.evtivity.com/docs/configuration/database-setup#database-password). |
 | `DB_POOL_MAX` | `20` | Connections each process pools (api, ocpp, ocpi, worker; the simulator defaults to `10`). Keep the sum over all processes below the PostgreSQL `max_connections` (docker-compose sets `200`). The OCPP server authenticates at most half its pool of station connections at once. |
 | `DB_POOL_IDLE_TIMEOUT` | `30` | Seconds before an unused database connection closes. `0` keeps it open |
 | `DB_POOL_MAX_LIFETIME` | `300` | Seconds a database connection may live before a new one replaces it |
@@ -69,9 +70,10 @@ Created by the migrate container's seed steps on first `docker compose up -d`. I
 | `CSMS_URL` | `http://localhost:7100` | Public URL of the CSMS frontend |
 | `PORTAL_URL` | `http://localhost:7101` | Public URL of the driver portal. Links that carry a one-time code (password reset, account activation, email verification, fleet invitations, payout onboarding), payment terminal receipt links, driver passkeys and System Information always use it. QR codes, payment return pages and the other portal links use **Driver Portal URL** of Settings > Company Info when it is set, else this value. See [Company Info](https://www.evtivity.com/docs/csms/settings-company). |
 | `COOKIE_DOMAIN` | - | Domain for auth cookies. Set for cross-subdomain cookies. |
-| `TRUST_PROXY` | - | API and OCPI. Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the service. The service then takes the client address from their `X-Forwarded-For` (and the scheme from `X-Forwarded-Proto`), so rate limits, the guest charging limits per IP address, and audit and access logs see the real client behind a load balancer or ingress. Empty trusts no proxy, and behind a proxy the guest charging limits per IP address are then off. A hop count or `true` is refused at startup. Leave it empty when the ports are published directly, as in Docker Compose. |
+| `TRUST_PROXY` | - | API and OCPI. Comma-separated IP addresses or CIDR ranges of the proxies or load balancers in front of the service. The service then takes the client address from their `X-Forwarded-For` (and the scheme from `X-Forwarded-Proto`), so rate limits, the guest charging limits per IP address, and audit and access logs see the real client behind a load balancer or ingress. Empty trusts no proxy, and behind a proxy the guest charging limits per IP address are then off. A hop count or `true` is refused at startup. Leave it empty when the ports are published directly, as in Docker Compose. The exception with Docker Compose: bus depot systems connect through the dashboard container, so they share one IP address and its connection limit. With several of them, enter the IP address of that container. |
 | `WEBAUTHN_RP_ID` | - | Relying party ID of passkeys and security keys. Unset, operators use the host of `CSMS_URL` and drivers the host of `PORTAL_URL`. Set it to the CSMS host or a parent domain of it, for example `example.com` for `csms.example.com` and `portal.example.com`, to share one ID. The portal uses it only when it also covers the portal host. The API refuses to start on an IP address, a single label other than `localhost`, a value that does not cover the CSMS host, or any value while the CSMS host is an IP address. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties. See [Passkeys and Security Keys](https://www.evtivity.com/docs/configuration/passkeys). |
-| `OCPP_STATION_TLS_URL` | - | Public `wss://` address of the OCPP TLS endpoint, without the station ID. Used when upgrading a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS (TLS + Basic Auth or Mutual TLS). Unset: those upgrades are refused. |
+| `RECAPTCHA_DISABLED` | `false` | `true` switches reCAPTCHA off for the CSMS and the driver portal, whatever the settings say. Use it to get back in when reCAPTCHA refuses every sign-in, and remove it afterwards. Helm: `api.env.recaptchaDisabled`. AWS CDK: `services.api.env`. See [Set Up reCAPTCHA](https://www.evtivity.com/docs/configuration/recaptcha#get-back-in-when-nobody-can-sign-in). |
+| `OCPP_STATION_TLS_URL` | - | Public `wss://` address of the OCPP TLS endpoint, without the station ID. Local Controller setup codes need it too. Used when upgrading a connected OCPP 2.0.1 or 2.1 station from `ws://` to TLS (TLS + Basic Auth or Mutual TLS). Unset: those upgrades are refused. |
 
 ## Worker
 
@@ -138,7 +140,7 @@ A standalone eMSP/CPO partner simulator for testing OCPI roaming.
 | `OCPI_SIM_AUTO_SESSION` | `false` | CPO role only. Automatically generate charging sessions. |
 | `OCPI_SIM_SESSION_INTERVAL` | `60` | Seconds between auto-generated sessions |
 | `OCPI_SIM_SESSION_DURATION` | `30` | Duration of each auto-generated session in seconds |
-| `OCPI_SIM_TARGET_ORIGIN` | - | Docker Compose only. Replaces the scheme, host and port of every URL the simulator calls, so the Compose simulators reach the OCPI server at `http://ocpi:7104`. |
+| `OCPI_SIM_TARGET_ORIGIN` | - | Replaces the scheme, host and port of every URL the simulator calls, so it reaches the OCPI server inside the stack. Docker Compose sets `http://ocpi:7104`, and the Helm chart sets the service of the OCPI server. |
 
 ## Payments
 

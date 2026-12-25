@@ -37,6 +37,8 @@ Open **Local Controllers**, click **Register Local Controller**, and enter the i
 
 ## Step 3: Start the Controller
 
+With a controller of version 0.1.57 or newer, you can use a [setup code](https://www.evtivity.com/docs/csms/local-controller-setup-code) in place of the complete bootstrap file below.
+
 1. Create the files with [Prepare the Gateway](https://www.evtivity.com/docs/csms/local-controller-gateway).
 2. Write the bootstrap file `config/bootstrap.json` in the `local-controller` folder:
 

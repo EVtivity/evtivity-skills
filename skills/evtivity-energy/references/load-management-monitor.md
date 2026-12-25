@@ -11,8 +11,13 @@ Each tab of the Load Management tab shows part of the status:
 - **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. The arrows after the item name (**Previous item** and **Next item**) move through the items of the same kind under the same parent, in tree order. For a station, that is every station on the circuits of its panel. The arrows are disabled at the first and last item. Each station in the tree shows its icon in the color of its [limit status](https://www.evtivity.com/docs/csms/load-management-station-status). A selected station shows its badges (**Active Session** and its limit status) with the status message under them, and its limit settings. It also shows the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
   - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
   - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
+  - **Per-Phase Utilization**: the measured load on each phase of a three-phase panel, circuit or transformer. Each car counts on the phases it charges on.
   - **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity. The badge names the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
+  - **Circuit warning**: a circuit that gives less than one vehicle needs shows a warning with both values. See [Set Up Load Management](https://www.evtivity.com/docs/csms/load-management-setup#when-a-circuit-gives-too-little-power).
+  - **Safety Margin (kW)** and **Limit After Margin**: a panel or transformer with a safety margin shows both, and its bar shows the load against the limit after the margin.
+  - **Stations Above Their Limit**: an alert at the top of **Electrical Infrastructure** that lists the stations that draw more than the limit they accepted. See [Above Its Limit](https://www.evtivity.com/docs/csms/load-management-station-status#above-its-limit).
   - **Charging Limits Not Confirmed**: an alert at the top of **Electrical Infrastructure** while stations whose limits are not in force may put a limit point over its limit. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-unconfirmed#the-over-limit-alert).
+- **No Power Left for Charging**: an alert above the tabs that names each panel or transformer whose safety margin uses up its whole capacity. Load management pauses every station below it. Edit it and enter a smaller safety margin.
 - **Live View**: the stations with a charging session, their limits and their sessions.
 - **Allocation**: the **Allocation Chart** card with the limits sent over time, the sessions and tariffs, and the CSV export. Below it, the **Allocations** card, a timestamped log of allocation changes. The list loads while its tab is open.
 - **Battery and Solar**: each battery and solar array with its supply state, last reading and credit.
@@ -33,6 +38,8 @@ Each card shows:
 - A table with one row per session, with `sessions:read`: **EVSE** (with a **Paused** badge while load management pauses the session), **Draw**, **Limit** (the EVSE limit in A or kW), **Reason** (what set the EVSE limit) and **Started**.
   - **Tariff**, with `pricing:read`: the tariff name, its **Load Management Priority** and its **Max Current** when it has one.
   - **Driver**, with `drivers:read`: the driver's name, linked to the driver.
+
+Under the table, each paused session says why it is paused and until when. A paused car waits at least 15 minutes, or until another session on the same supply ends. After that it resumes as soon as enough power is free.
 
 The cards refresh with the rest of the tab. The tab also holds the **Automatic Simulation** card on a site with simulator stations. See [Automatic Simulation](https://www.evtivity.com/docs/simulator/automatic-simulation).
 

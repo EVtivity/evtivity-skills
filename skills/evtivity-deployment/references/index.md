@@ -11,7 +11,9 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `docker-compose-mail.md`: Set Up the Mail Server. Read the emails of a Docker Compose stack in Mailpit, or send real email through your mail server.
 - `ocpp-tls-certificate.md`: Create an OCPP TLS Certificate. Give the OCPP server of a Docker Compose stack a certificate with the name of your CSMS.
 - `helm-chart.md`: Helm Chart. Install the EVtivity CSMS on Kubernetes with the Helm chart and its install script.
-- `helm-networking.md`: Helm Networking and TLS. Set up the gateway, DNS, your own domain and OCPP TLS.
+- `helm-networking.md`: Helm Networking and TLS. Set up the gateway, DNS, the client address and OCPP TLS.
+- `helm-own-domain.md`: Use Your Own Domain with HTTPS. Serve the dashboard, the driver portal, the API and the station connections of a Helm installation under your domain.
+- `helm-traffic-protection.md`: Protect the Traffic Between the Services. Encrypt or restrict the traffic between the pods of a Helm installation.
 - `helm-secrets.md`: Helm Secrets. Store the secrets of the chart and rotate the database and Redis credentials.
 - `helm-operations.md`: Helm Operations. Size the database storage, run migrations, scale the services and monitor them.
 - `helm-values.md`: Helm Values. The values of the chart and the environment variables they set.

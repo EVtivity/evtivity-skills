@@ -21,7 +21,7 @@ The notification system dispatches messages to operators and drivers via email, 
 
 ## Operator Notification Preferences
 
-Operators can opt out of SMS notifications from their Profile page. The `smsEnabled` preference defaults to true (opt-out model). Operators must set their phone number in Profile to receive SMS notifications. MFA codes always go out by SMS, whatever this preference says.
+Operators can opt out of SMS notifications from their Profile page. The `smsEnabled` preference defaults to true (opt-out model). Operators must set their phone number in Profile to receive SMS notifications. Two-factor codes always go out by SMS, whatever this preference says.
 
 ## Next Steps
 

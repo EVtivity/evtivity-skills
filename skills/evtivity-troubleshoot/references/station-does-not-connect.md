@@ -7,7 +7,7 @@ The station stays offline, stays pending, is refused or shows no connectors.
 **Station retries forever, never connects.** The auth middleware is rejecting it. Check the **Security Event Log** on the station's **Security** tab (after creation) for **Authentication Failed** entries. The most common causes:
 
 - Station ID mismatch: the URL path doesn't match what you registered. The path is case-sensitive. The CSMS answers 404, and no station's log shows it.
-- Wrong password: for Basic Auth and TLS + Basic Auth.
+- Wrong password: for Basic Auth and TLS + Basic Auth. The **Security** tab then shows **Password Refused**. Set the same password on the station and in the CSMS. See [Station Passwords](https://www.evtivity.com/docs/csms/station-passwords#password-refused).
 - Wrong security profile: station configured for Basic Auth but DB record says TLS + Basic Auth (or vice versa).
 - TLS handshake failure: for TLS + Basic Auth and Mutual TLS, missing or invalid certificate chain.
 

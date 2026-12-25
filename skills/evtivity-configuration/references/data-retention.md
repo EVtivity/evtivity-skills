@@ -48,7 +48,7 @@ The daily `log-retention-prune` job deletes rows older than these settings. Each
 | `logs.domainEvents.retentionDays` | 30 | Domain events (`domain_events`) |
 | `logs.access.retentionDays` | 30 | Access logs (`access_logs`): the CSMS, Portal and API tabs of [Access Logs](https://www.evtivity.com/docs/csms/access-logs) |
 | `logs.workerJob.retentionDays` | 30 | Worker job logs (`worker_job_logs`): the Workers tab of Access Logs. Rows count from the job end, so a running job is never deleted. |
-| `logs.portStatus.retentionDays` | 30 | Connector status history (`port_status_log`) |
+| `logs.portStatus.retentionDays` | 30 | Connector status history (`port_status_log`). Changes that begin or end an outage stay at least 400 days, for the uptime figures and the NEVI report. |
 | `logs.connection.retentionDays` | 90 | Station connection log (`connection_logs`) |
 | `logs.notifications.retentionDays` | 90 | Notification history (`notifications`) |
 | `logs.loadAllocation.retentionDays` | 90 | Allocations list of [Load Management](https://www.evtivity.com/docs/csms/load-management) (`load_allocation_log`) |

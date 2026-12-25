@@ -45,7 +45,7 @@ The API base URL is baked into the JavaScript bundle at build time from the `EXP
 
 ## Languages
 
-The app ships full translations for five languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), and Traditional Chinese (繁體中文). A driver picks their language in Account. The choice applies when the driver saves and persists across launches. It also syncs to their server profile, so emails and SMS use the same language. A white-label brand can narrow the offered set to any subset of the five; see [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling).
+The app ships full translations for five languages: English, Spanish, Simplified Chinese (简体中文), German (Deutsch), and Traditional Chinese (繁體中文). A driver picks their language in Account. The choice applies when the driver saves and persists across launches. It also syncs to their server profile, so emails and SMS use the same language. Dates, times, numbers and every error message follow the app language too. The app never shows the English sentence of the API. A white-label brand can narrow the offered set to any subset of the five; see [Brand the Mobile App](https://www.evtivity.com/docs/mobile-app/white-labeling).
 
 ## The Guides
 

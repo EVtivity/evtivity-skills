@@ -19,7 +19,7 @@ The tab shows to operators with `reservations:read`. Creating and cancelling bul
 
 1. Open the **Bulk Reservations** tab on the fleet detail page.
 2. Click **New Bulk Reservation**.
-3. Set a name (optional), starts-at, and expires-at.
+3. Set a name (optional), starts-at, and expires-at. The form names the time zone of the times. It is the time zone of the site while all chosen stations share one, else your own.
 4. For each station you want to reserve, add a slot:
    - Search for a station (search-as-you-type).
    - Pick a connector from the dropdown that appears once a station is chosen. A station without connectors shows **No Connectors**.
@@ -52,6 +52,8 @@ Each slot is processed independently. The result toast reports the count of conf
 | completed | Every slot ended, and at least one was used |
 | expired | Every slot ended, none was used, and at least one expired |
 | cancelled | Every slot was cancelled, or an operator cancelled the bulk reservation |
+
+A slot whose own times were changed later shows its times under the bulk reservation.
 
 The status follows the slots. `completed`, `expired` and `cancelled` are final: a later slot change does not move the bulk reservation.
 

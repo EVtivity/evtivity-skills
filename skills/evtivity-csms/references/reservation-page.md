@@ -22,7 +22,7 @@ The detail page has the following tabs:
 
 - **Details** - station, EVSE, driver, token (linked to its detail page when bound), time range, current status, and the cancel action.
 - **Session** - the linked charging session when one exists (status `in_use` or `used`).
-- **History** - paginated `reservation_audit_log` with the action (see [Audit Trail](#audit-trail)) and the actor name (operator or driver, linked to their detail page). It shows a field-by-field diff of `driverId`, `tokenId`, `evseId`, `expiresAt`, and `status`.
+- **History** - paginated `reservation_audit_log` with the action (see [Audit Trail](#audit-trail)) and the actor name (operator or driver, linked to their detail page). It shows a field-by-field diff of `driverId`, `tokenId`, `evseId`, `startsAt`, `expiresAt`, and `status`.
 - **OCPP Logs** - the OCPP ReserveNow / CancelReservation commands the CSMS dispatched for this reservation, with their results. RFID card values in the commands show as `[redacted]` without `tokens:read`, and costs, prices, and display message text without `sessions:read`.
 - **AI Insights** - the AI insights about the reservation, for users with the `aiInsights:read` permission while AI Insights are on.
 
@@ -34,7 +34,7 @@ Every reservation mutation writes to `reservation_audit_log`. The History tab on
 |--------|--------------|
 | `created` | Operator POST, portal POST, or fleet bulk POST |
 | `activated` | The worker sent ReserveNow for a scheduled reservation at its start time |
-| `updated` | Operator PATCH that changed `driverId`, `tokenId`, `evseId`, or `expiresAt`, operator reassign to a different station, or an edit the station did not answer, after which the CSMS sent the previous hold again |
+| `updated` | Operator PATCH that changed `driverId`, `tokenId`, `evseId`, `startsAt`, or `expiresAt`, operator reassign to a different station, or an edit the station did not answer, after which the CSMS sent the previous hold again |
 | `cancelled` | Operator, driver, or system cancel - see the cancellation metadata section below |
 | `station_rejected` | The station refused ReserveNow or did not answer. The reason names which |
 | `station_cancel_failed` | The station refused CancelReservation, did not answer, or was offline. The reservation stays cancelled |
@@ -118,7 +118,8 @@ The API rejects reservations with malformed time windows:
 | `400 VALIDATION_ERROR` | A field is not valid, or the token does not belong to the driver |
 | `404 STATION_NOT_FOUND` | The station does not exist or is not at one of your sites |
 | `404 EVSE_NOT_FOUND` | The station has no such EVSE in service |
-| `409 EVSE_IN_USE` | The reservation starts within the next 3 hours and a connector of the EVSE is not available |
+| `409 RESERVATION_START_FIXED` | An edit moves the start of a reservation the station already holds |
+| `409 EVSE_IN_USE` | The reservation starts within the next 3 hours and a connector of the EVSE is not available. For a reservation of the whole station: no EVSE is free. |
 | `409 STATION_UNAVAILABLE` | The station is out of service |
 | `409 RESERVATION_DURING_MAINTENANCE` | The window overlaps a planned maintenance event |
 | `502 RESERVATION_REJECTED` | The command could not be sent to the station |

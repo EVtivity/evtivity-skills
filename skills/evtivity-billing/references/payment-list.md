@@ -10,17 +10,17 @@ Each row is one payment or refund, in its own currency. The list shows no totals
 
 | Column | Shows |
 |---|---|
-| Date | When the money arrived or was paid back |
-| Source | **Recorded**, **Credit Card** or **Refund** |
+| Date | When the money arrived or was paid back. The day of a recorded payment or refund is a day of the company time zone. |
+| Source | **Recorded**, **Credit Card**, **Prepaid** or **Refund** |
 | Payer | The driver or fleet that paid, when known |
 | Amount | The amount. A refund shows as a negative amount. |
 | Method | The payment method, or the payment provider of a credit card payment |
-| Status | The state of the payment (see below) |
+| Status | The state of the payment (see below). **Still owed** and an amount show when a driver has not paid the whole session. **Waiting for the payment provider** and an amount show while the provider has not answered. A payment that needs a person shows the reason below its status. |
 | Reference | The bank or provider reference |
 
-Click a row to open it. A recorded payment opens its own page. A credit card payment opens its session or reservation. A refund opens its payment, session or invoice. A row stays plain text when you lack the permission to open its target.
+Click a row to open it. A recorded payment opens its own page. A credit card or prepaid balance payment opens its session or reservation. One that needs attention opens the **Payment** tab of its session. A refund opens its payment, session or invoice. A row stays plain text when you lack the permission to open its target.
 
-A credit card payment that paid an invoice shows twice: as a credit card payment, and as a recorded payment of method **Payment Provider**. Filter by **Source** to see one of them.
+A credit card payment that paid an invoice shows once. Check **Show credit card payments assigned to invoices** to also see the entry **Assigned to Invoice** that assigns it to its invoice.
 
 ### Search and Filters
 
@@ -28,11 +28,13 @@ The search field matches the payer name or the reference.
 
 | Filter | Finds |
 |---|---|
-| Source | **Recorded**, **Credit Card Payments** or **Refunds** |
+| Source | **Recorded**, **Credit Card Payments**, **Prepaid Balance Payments** or **Refunds** |
 | Method | Payments of that method |
 | Status | Payments in that status. The choices follow the chosen source. |
-| From, To | Payments in these days |
+| From, To | Payments in these days, in the company time zone |
 | Only Money to Assign | Recorded payments that still hold money to assign to invoices |
+| Only Payments That Need Attention | Credit card payments that wait for your decision, such as an open hold or a refused payment. See [Payments That Need Attention](https://www.evtivity.com/docs/csms/payments-need-attention). |
+| Show credit card payments assigned to invoices | Also the entries that assign a credit card payment to its invoice |
 
 The filters stay in the page address. The **Received**, **Refunds** and **Payments to Assign** cards on the [Dashboard](https://www.evtivity.com/docs/csms/finance-cards) open this page with their filters set.
 
@@ -58,14 +60,16 @@ Credit card payments show their provider status: **Pending**, **Pre-authorized**
 | Direct Debit | Money you collected by direct debit |
 | Credit Card (Outside EVtivity) | A credit card payment taken on a terminal or service outside EVtivity |
 | Other | Anything else |
+| Prepaid Balance | Set by EVtivity for a session paid from the balance of a prepaid RFID card. You cannot pick it. |
 | Payment Provider | Set by EVtivity for a credit card payment that paid an invoice. You cannot pick it. |
 
 ## Payment Detail
 
 The payment page shows the payment amount in its title and these tabs:
 
-- **Details** - **Amount**, **Assigned**, **Refunded**, **To Assign**, **Payment Date**, **Payment Method**, **Reference**, **Payer**, **Note**, the refund date and reference, and **Recorded At**.
+- **Details** - **Amount**, **Assigned**, **Refunded**, **To Assign**, **Payment Date**, **Payment Method**, **Reference**, **Payer**, **Note** and **Recorded At**.
 - **Allocations** - the invoices the payment is assigned to, active and released, with the date, status, release reason and amount. Click a row to open the invoice.
+- **Refunds** - every refund of the payment, each with its **Refund Date**, **Refund Reference**, **Recorded By** and amount. The tab shows once a refund is recorded.
 - **History** - every change to the payment, with who made it and when, and the amounts before and after. It needs `audit:read`.
 
 ![Payment page with the amounts and the Assign to Invoice, Record Refund and Reverse Payment buttons](https://www.evtivity.com/screenshots/csms/payment-detail.png)

@@ -19,13 +19,14 @@ Every dashboard action calls the REST API, so each workflow also works with curl
 
 Ask the user before any destructive or customer-visible action, with what it affects:
 
-- Deletes of any kind (sites, tokens, tariffs, pricing groups, CA certificates, partners, templates, API keys). A station delete blocks the station.
+- Deletes of any kind (sites, tokens, tariffs, pricing groups, CA certificates, partners, templates, API keys). Delete works only for a station that never connected, for every other one use Block Station.
+- Saving a site layout over one another user drew. Turning dynamic QR codes on or off for many stations.
 - Deactivating a driver or token, rejecting or blocking a station, disabling a station.
 - Maintenance windows, above all with the Stop gracefully policy (it stops live sessions and cancels reservations).
 - OCPP Reset, ChangeAvailability, ClearCache, UnlockConnector, remote stop, SIM Reset Network, Detach SIM, Deactivate SIM, Delete SIM.
 - Starting a firmware campaign. Pushing configuration templates, charging profiles or a local auth list.
 - Turning free vend on or off at a site.
-- Publishing a site or tariff to OCPI partners, registering a partner, issuing a credit CDR.
+- Publishing a site or tariff to OCPI partners, registering a partner, approving a role of a partner, suspending or disconnecting it, crediting, reissuing or closing a CDR.
 - Role, permission and site access changes. Revoking an API key (permanent).
 - Refunds, cancellation fees, and changes to currency, tax basis or price display.
 - Bill session (charges the saved card or prepaid balance). Stopping an active session.
@@ -64,6 +65,7 @@ Default roles: admin has all permissions, operator has operational read and writ
 | Approve, block, disable stations, read their state | `references/workflow-run-stations.md` |
 | Monitor sessions, session cost, idle | `references/workflow-monitor-sessions.md` |
 | Drivers, RFID cards, fleets, fleet managers, local auth list | `references/workflow-drivers-and-fleets.md` |
+| Draw the site layout, floor plan, dynamic QR codes for many stations | `references/workflow-layout-and-qr-codes.md` |
 | How drivers start and pay | `references/workflow-drivers-start-and-pay.md` |
 | Reservations | `references/workflow-reservations.md` |
 | Notifications, station display messages | `references/workflow-messages.md` |

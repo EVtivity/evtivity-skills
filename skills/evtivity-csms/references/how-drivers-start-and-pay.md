@@ -21,7 +21,7 @@ This page compares the five ways. The pages under [In This Section](#in-this-sec
 | Portal or mobile app | Yes | The driver, in the portal or the app | Free vend, the fleet account, or the selected saved credit card. Nothing on a free tariff. | A hold is placed before the station starts. A decline means charging never begins. | Yes. At Start, the portal and the app check the cable. Without a detected car, they ask the driver to plug in, start nothing and place no hold. | Yes |
 | RFID card with a prepaid balance | No. The operator issues the RFID card. It can belong to a driver. | The driver plugs in and taps the RFID card | The prepaid balance only | Never. No credit card is used. | Yes. The driver plugs in, then taps the RFID card. | Only when the RFID card belongs to a driver |
 | RFID card without a prepaid balance | Yes. The RFID card is linked to a driver. A fleet RFID card needs none. | The driver plugs in and taps the RFID card | The fleet account, else the driver's default saved credit card | A hold is placed right after the session starts. Without a saved credit card, or on a decline, the session stops at once and nothing is billed. | Yes. The driver plugs in, then taps the RFID card. | Yes |
-| Guest QR checkout (browser) | No | The driver, on the QR code page | The credit card entered in the browser | A hold is placed before the station starts | Not required. The session waits up to 15 minutes for the station to begin. | No. The driver gets a session page and an optional email receipt. |
+| Guest QR checkout (browser) | No | The driver, on the QR code page | The credit card entered in the browser | A hold is placed before the station starts | The page checks the cable like the portal. After the start, the page shows the time left to plug in. | No. The driver gets a session page, its link by email and an email receipt. |
 | Payment terminal | No | The pairing of the terminal in the CSMS | The credit card presented at the terminal only | The bank places a hold at the terminal before any session exists | No. The driver pays first, then plugs in. | No. The driver gets a receipt link. |
 
 ## In This Section
@@ -46,7 +46,7 @@ The session keeps this decision. A later change, for example to the fleet, does 
 ## Common Questions
 
 **Can two drivers start on one connector at once?**
-No. One connector runs one session at a time, and the first start wins. The other start is refused. A payment terminal shows "Another session is already active on this connector".
+No. One connector runs one session at a time, and the first start wins. This is the same for guests and for drivers with an account. The other start is refused before a credit card is held. A payment terminal shows "Another session is already active on this connector".
 
 **Does selecting a connector in the app hold it for me?**
 No. Selecting a connector reserves nothing. Another driver can start there first. To hold a connector, make a [reservation](https://www.evtivity.com/docs/basics/reservations).

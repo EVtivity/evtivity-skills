@@ -16,14 +16,16 @@ Click any case in the list to open the detail page.
 
 The message thread shows all messages in chronological order. Operators can send two types of messages:
 
-- **Public messages** - Visible to both the operator and the driver.
+- **Public messages** - Visible to both the operator and the driver. The message box says "The driver sees this text."
 - **Internal notes** - Visible to operators only. Marked with a distinct visual style.
 
 System messages are automatically generated when the case status, priority, or assignment changes.
 
 ### Attachments
 
-Attach files to any message. Click the paperclip icon when composing a message, select files, and send. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings-storage)).
+Attach files to any message. Click the paperclip icon when composing a message, select files, and send. The message goes out only with all its files. When one file is refused, nothing is sent, and the page names the file and the reason.
+
+When you change an internal note into a message to the driver, the files you chose for the note are removed. They never go to the driver by mistake. Attachments need storage (see [Settings](https://www.evtivity.com/docs/csms/settings-storage)).
 
 Allowed file types:
 
@@ -32,7 +34,7 @@ Allowed file types:
 - CSV, plain text, and log files
 - JSON and JSONL
 
-The maximum file size is the **Maximum attachment size (bytes)** limit in **Settings > AI > Usage and Limits** (10 MB by default). Drivers who attach files in the portal get the same checks.
+The maximum file size is the **Maximum attachment size (bytes)** limit in **Settings > AI > Usage and Limits** (10 MB by default).
 
 The server checks every file before it stores it:
 
@@ -46,7 +48,7 @@ With a self-managed S3 bucket, add a CORS rule that allows `POST` from the CSMS 
 
 ### Linked Sessions
 
-Link charging sessions to a case for context. The **Sessions** table in the case detail shows each linked session with its station, driver, status, and charged and refunded amounts. Add a session with the plus button above the table, or remove one in its row.
+Link charging sessions to a case for context. The **Sessions** table in the case detail shows each linked session with its station, driver, status, and charged and refunded amounts. Add a session with the plus button above the table, or remove one in its row. When the case has a driver, the search offers only the sessions of that driver.
 
 ### Sidebar Controls
 

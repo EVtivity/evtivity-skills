@@ -14,7 +14,7 @@ A fleet manager is a CSMS user who sees only the fleets assigned to them: when a
 
 ## 1. Add the Fleet's RFID Cards
 
-Open the fleet and select the **RFID Cards** tab. Add cards one at a time with **Add RFID Card**, or many at once with **Import CSV**. Give a card to a member, or leave it with no member so it charges to the fleet account. You can set a **Monthly Limit** on each card (see [Monthly Limit](https://www.evtivity.com/docs/csms/fleet-rfid-card-limits#monthly-limit)). The fleet manager can also do this later.
+Open the fleet and select the **RFID Cards** tab. Add RFID cards one at a time with **Add RFID Card**, or many at once with **Import CSV**. Give an RFID card to a member, or leave it with no member so it charges to the fleet account. You can set a **Monthly Limit** on each RFID card (see [Monthly Limit](https://www.evtivity.com/docs/csms/fleet-rfid-card-limits#monthly-limit)). The fleet manager can also do this later.
 
 ## 2. Create the Fleet Manager
 
@@ -54,13 +54,13 @@ The **Monthly Limit** field of the edit dialog sets the most a card may cost in 
 
 ## 6. Follow the Fleet's Charging
 
-The **Sessions** tab lists the sessions billed to the fleet at every site. Filter by member, RFID card, or date, and download the list with **Export CSV**. Click a session for its details.
+The **Sessions** tab lists the sessions billed to the fleet at every site. Filter by member, RFID card, or date, and download the list with **Export CSV**. A line above the list adds up the sessions, energy and cost of the filters. Click a session for its details: who charged, why it ended, the parts of its cost and the prices.
 
 ![Sessions tab of a fleet with filters and completed sessions](https://www.evtivity.com/screenshots/csms/fleet-guide-sessions.png)
 
 ## 7. Download the First Invoice
 
-Fleet invoices show on the **Invoices** sub-tab of the fleet's **Billing** tab once they are issued: each month by the monthly run when **Automatic monthly invoice** is on in the billing profile, or when an operator clicks **Generate Invoice**. The **Billing Settings** sub-tab shows the credit limit, and the **Unbilled Sessions** sub-tab shows the sessions not invoiced yet.
+Fleet invoices show on the **Invoices** sub-tab of the fleet's **Billing** tab once they are issued: each month by the monthly run when **Automatic monthly invoice** is on in the billing profile, or when an operator clicks **Generate Invoice**. The **Billing Settings** sub-tab shows the credit limit, and the **Unbilled Sessions** sub-tab shows the sessions not invoiced yet, also of the running month.
 
 ![Fleet Billing tab](https://www.evtivity.com/screenshots/csms/fleet-guide-billing.png)
 
@@ -81,7 +81,7 @@ The driver accepts in the driver portal, or creates an account from the email li
 
 ## 9. Set Usage Limits
 
-With `fleetBilling:write`, which you grant on the user's **Permissions** tab, the fleet manager sets the fleet's usage limits on the **Usage Limits** sub-tab of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached. See [Usage Limits](https://www.evtivity.com/docs/csms/fleet-usage-limits).
+With `fleetBilling:write`, which you grant on the user's **Permissions** tab, the fleet manager sets the fleet's usage limits on the **Usage Limits** sub-tab of the **Billing** tab: sessions per day, sessions at once, energy per month, and the monthly spending limits of the fleet and of each member. Fleet managers with `payments:read` get an alert when a limit nears or is reached, or leaves too little for another car. A saved energy or spending limit applies to the running sessions at once. See [How Fleet Money Limits Work](https://www.evtivity.com/docs/csms/fleet-money-limits). See [Usage Limits](https://www.evtivity.com/docs/csms/fleet-usage-limits).
 
 ## What a Fleet Manager Cannot Do
 

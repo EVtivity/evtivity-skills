@@ -15,7 +15,7 @@ Stripe is the production card payment provider of EVtivity. This page walks thro
 
 1. In the Stripe Dashboard, open [API keys](https://dashboard.stripe.com/apikeys). Start in a sandbox or test mode.
 2. Copy the **Publishable key** (`pk_test_...`).
-3. Copy the **Secret key** (`sk_test_...`), or create a restricted key (`rk_test_...`). A restricted key needs write access to PaymentIntents, SetupIntents, Customers, PaymentMethods, Refunds, Ephemeral Keys, and Webhook Endpoints. It needs read access to Balance, Transfers, and Application Fees. For Stripe Connect, it also needs write access to Accounts and Account Links. For Apple Pay and Google Pay, it also needs read and write access to Payment Method Domains.
+3. Copy the **Secret key** (`sk_test_...`), or create a restricted key (`rk_test_...`). A restricted key needs write access to PaymentIntents, SetupIntents, Customers, PaymentMethods, Refunds, Ephemeral Keys, and Webhook Endpoints. Write access includes read access: EVtivity reads PaymentIntents and Refunds back, for example to find a payment whose answer got lost. The key also needs read access to Balance, Transfers, and Application Fees. For Stripe Connect, it also needs write access to Accounts and Account Links. For Apple Pay and Google Pay, it also needs read and write access to Payment Method Domains.
 4. In EVtivity, open Settings > Payment > Stripe and enter both keys in **Secret Key** and **Publishable Key**. Click **Save**.
 5. Click **Test Connection**. A success message confirms the secret key.
 
@@ -32,7 +32,7 @@ On Helm, you can pass the secret key as `appSettings.sensitive.stripeSecretKey`.
 
 ## 2. Webhooks
 
-Stripe reports refunds, disputes and account changes through webhooks. Click **Create Webhook** on the Stripe tab. [Stripe Webhooks](https://www.evtivity.com/docs/integrations/stripe-webhooks) has the steps, the manual setup and local testing.
+Stripe reports refunds, failed refunds, disputes and account changes through webhooks. Click **Create Webhook** on the Stripe tab. [Stripe Webhooks](https://www.evtivity.com/docs/integrations/stripe-webhooks) has the steps, the manual setup and local testing.
 
 ## 3. Select Stripe
 
@@ -40,7 +40,7 @@ Open Settings > Payment > General, select **Stripe** in **Provider for New Payme
 
 ## 4. Going Live
 
-When you go live, repeat step 1 with the live keys (`sk_live_...`, `pk_live_...`) and create the webhooks again in live mode. Test and live webhook endpoints have different signing secrets.
+When you go live, repeat step 1 with the live keys (`sk_live_...`, `pk_live_...`) and create the webhooks again in live mode. Test and live webhook endpoints have different signing secrets. EVtivity checks the mode: it refuses a test event while a live key is stored, and a live event while a test key is stored.
 
 ## In This Section
 

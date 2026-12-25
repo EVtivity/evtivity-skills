@@ -28,7 +28,7 @@ On the station detail page, the **Charging Profiles** card on the **Smart Chargi
 1. Open the station detail page and select the **Smart Charging** tab.
 2. Click **Push Charging Profile**.
 3. Pick a template that matches the station's OCPP version.
-4. Click **Push Charging Profile**.
+4. Click **Push Charging Profile**. On a station that load management controls, the dialog says that load management sets its own limit for each session there.
 
 EVtivity dispatches the same Clear-then-Set sequence as a batch push, but only to this station. After Accepted, a `GetChargingProfiles` runs in the background (2.1 only) so the table refreshes automatically.
 

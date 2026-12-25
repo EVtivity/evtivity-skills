@@ -22,7 +22,7 @@ Left and right arrows with an uppercase month label (for example, JANUARY 2026).
 
 Three segments above the bar chart: **Cost**, **Energy**, and **Distance**. Tap a segment to switch the chart to that metric.
 
-- **Cost** - total charging cost for the selected month, tax included, formatted as currency
+- **Cost** - total charging cost for the selected month, tax included, formatted as currency. Reservation charges of the month are part of the total, and refunds are taken off
 - **Energy** - total energy consumed in kWh
 - **Distance** - estimated miles or km driven, calculated from energy using your vehicle's efficiency (mi/kWh)
 
@@ -47,10 +47,16 @@ Each row in the session list shows:
 - **Status dot** - color-coded by session status
 - **Location** - the site name, or the station when it has no site name, and the city
 - **Distance** - estimated miles or km driven
-- **Duration** - how long the session lasted
-- **Cost** - total session cost, followed by "incl. tax" when the session's tariff has tax
+- **Duration** - how long the session lasted. A running session shows **Charging**, **Idle** or **Paused by the Charger** instead.
+- **Fleet** - "Billed to" your fleet and the billing state, when your fleet pays the session
+- **Cost** - total session cost, or the cost so far of a running session, followed by "incl. tax" when the session's tariff has tax
+- **Refunded** or **Payment failed** - when money was paid back, with the amount, or when a payment did not go through
 
 Tap any session row to view the full session detail page.
+
+### Reservation Charges
+
+When the month has reservation fees or cancellation fees charged outside a session, they are listed under **Reservation Charges** with their amount. A charge can read **Being charged** or **Could not be charged**, and a refund shows beside the amount.
 
 ## Session Status Dots
 
@@ -76,7 +82,7 @@ The statement table includes the following columns:
 - **Est. Miles** or **km** - estimated distance driven (based on vehicle efficiency and your **Distance Unit**)
 - **Cost** - total cost of the session. The column reads **Cost (incl. tax)** when a session cost includes tax.
 
-A totals row at the bottom sums energy, distance and cost for the month.
+Reservation charges of the month have rows of their own. A totals row at the bottom sums energy, distance and cost for the month, reservation charges included and refunds taken off. **Example**: sessions of $48.00, reservation charges of $5.00 and a refund of $8.00 give 48.00 + 5.00 - 8.00 = $45.00.
 
 ## Notes
 

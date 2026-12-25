@@ -44,6 +44,7 @@ The default branch `main` holds the newest stable release, the version these doc
 - It writes random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `REDIS_ADMIN_PASSWORD` and the service Redis passwords when they are empty or a published example value. Each value is 64 hexadecimal characters.
 - When `REDIS_URL` is the default, it points it at the Redis `admin` user with that password, so `npm run dev:*` can sign in to Redis.
 - It keeps every value that is already set. When the database volume already exists, it keeps the settings key the stored credentials were encrypted with, because a new key cannot read them.
+- After the start, it writes `DATABASE_URL` with the password of the database into `.env`. See [Database Password](https://www.evtivity.com/docs/configuration/database-setup#database-password).
 - When the stack's secrets volume exists, it leaves the settings key out of `.env`. Run `./scripts/compose-secrets-env.sh` to copy the stored settings key and Redis admin password into `.env` for the services you start on your machine.
 
 All other defaults in `.env.example` work as they are.
@@ -137,12 +138,7 @@ npm run db:migrate       # Apply pending migrations
 npm run db:seed          # Add missing seed data (keeps existing settings, respects SEED_DEMO env var)
 ```
 
-`db:migrate` reads `DATABASE_URL` from your shell, not from `.env`. Without it, it uses port 5433. When your PostgreSQL uses another port, load `.env` first. Otherwise the migrations run on the database at port 5433, which can belong to another stack:
-
-```bash
-set -a; . ./.env; set +a
-npm run db:migrate
-```
+Both commands read `DATABASE_URL` from `.env`. A `DATABASE_URL` set in your shell wins over the one in `.env`, so check that it names the database you mean.
 
 ## Code Quality
 
@@ -158,7 +154,7 @@ The `.env` file (created by `npm run dev:infra` in step 2) provides default valu
 
 The Vite dev servers read `CSMS_PORT`, `PORTAL_PORT` and `API_PORT` from your shell, not from `.env`. When you change these ports, export them in the terminal before `npm run dev:csms` or `npm run dev:portal`. When port 7100 or 7101 is taken, Vite moves to the next free port and still forwards API calls to port 7102.
 
-To move PostgreSQL or Redis on the host, set `POSTGRES_PORT` (default 5433) or `REDIS_PORT` (default 6379) in `.env`. Then use the same port in `DATABASE_URL` and `REDIS_URL`, which the dev services read.
+To move PostgreSQL or Redis on the host, set `POSTGRES_PORT` (default 5433) or `REDIS_PORT` (default 6379) in `.env`. Then use the same port in `REDIS_URL`, which the dev services read. `npm run dev:infra` writes the port into `DATABASE_URL`.
 
 ## Stopping
 

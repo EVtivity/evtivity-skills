@@ -10,7 +10,7 @@ This page lists the ports of a Docker Compose stack, the variables that move the
 
 User-facing ports (csms, portal, api, ocpp including 8443, ocpi, and the MinIO S3 API 7114 of the tools profile) bind to `BIND_IP`. With no `BIND_IP` set, Docker Compose publishes them on `127.0.0.1` only, so only this machine reaches the stack. To reach it from other machines, set `BIND_IP=0.0.0.0` in `.env`. `scripts/docker-build.sh` asks once whether other devices on your network may connect and saves the answer as `BIND_IP` in `.env`: `0.0.0.0` for yes (the default), `127.0.0.1` for no.
 
-Infrastructure and tool ports bind to `INFRA_BIND_IP` (default `127.0.0.1`), because these services use default logins:
+Infrastructure and tool ports bind to `INFRA_BIND_IP` (default `127.0.0.1`), because some of these services use default logins:
 
 - postgres 5433, pgadmin 7109
 - mailpit 7108 and SMTP 1025, notify-sink 7111
@@ -52,7 +52,7 @@ Programs on the host then need the same port, for example in `DATABASE_URL` and 
 
 ### Exposing Infrastructure Ports
 
-To expose the infrastructure ports, set `INFRA_BIND_IP=0.0.0.0` (or a LAN IP) in `.env`. Do this only on a trusted network. PostgreSQL then accepts its fixed `evtivity` / `evtivity` login from your network. The safer way to reach these ports from another machine is an SSH tunnel, for example for Grafana:
+To expose the infrastructure ports, set `INFRA_BIND_IP=0.0.0.0` (or a LAN IP) in `.env`. Do this only on a trusted network. PostgreSQL then answers on your network. Its password is random on a new installation. When yours still has the fixed password `evtivity`, [change it](https://www.evtivity.com/docs/configuration/database-setup#database-password) first. The safer way to reach these ports from another machine is an SSH tunnel, for example for Grafana:
 
 ```bash
 ssh -N -L 7107:localhost:7107 user@your-host

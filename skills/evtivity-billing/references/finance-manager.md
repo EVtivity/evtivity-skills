@@ -35,7 +35,7 @@ The **Finance Manager** role starts with these permissions, and a Finance Manage
 | `invoices:read`, `invoices:write` | View every invoice and credit note, the finance cards on the Dashboard (without `dashboard:read`), generate, resend, and void invoices |
 | `creditNotes:read`, `creditNotes:write` | Issue credit notes |
 | `payments:read`, `payments:write` | View every payment, record, assign, refund, and reverse payments, and mark invoices paid |
-| `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/report-finance-exports) |
+| `reports:read`, `reports:write` | Generate, schedule, and download the [finance exports](https://www.evtivity.com/docs/csms/report-finance-exports) and the [Revenue report](https://www.evtivity.com/docs/csms/report-columns#revenue-report) |
 | `sites:search`, `stations:search` | Search sites and stations in filters and pickers, with basic information only. No **Sites** or **Stations** page. |
 | `sessions:read` | View the sessions an invoice bills |
 | `drivers:read` | View the driver an invoice belongs to |
@@ -52,7 +52,7 @@ You can remove permissions on the user's **Permissions** tab. The tab offers onl
 - Add, delete, or set the default of a driver's saved credit cards, or pre-authorize a session through the API.
 - Change settings, site payment settings, or payout accounts.
 - See or change users, roles, or permissions.
-- Generate station or session reports or NEVI Compliance reports. The **Reports** page offers only the finance exports.
+- Generate station or session reports or NEVI Compliance reports. The **Reports** page offers only the finance exports and the Revenue report.
 
 SSO never creates a Finance Manager: the **Finance Manager** role is not offered as the default role of users SSO creates, and the CSMS refuses it there.
 

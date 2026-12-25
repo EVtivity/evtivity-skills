@@ -13,8 +13,9 @@ Pages: `references/stripe.md`.
    ```
 
    409 `PAYMENT_WEBHOOK_EXISTS` means endpoints exist at that URL. Ask before you resend with `"replace":true`: Stripe issues new secrets.
+   An endpoint made by hand needs every event of the table in `references/stripe-webhooks.md`, `refund.updated` and `refund.failed` included. The Stripe tab names missing events only for endpoints that EVtivity created.
 3. Local stack: Stripe cannot reach `localhost`. Use `stripe listen` with `--forward-to` and `--forward-connect-to` as `references/stripe-webhooks.md` shows, and enter its one `whsec_...` in both secret fields.
 4. Select Stripe (confirm first): `PUT /v1/settings/payments` with `{"provider":"stripe"}`.
-5. Going live: repeat with live keys and create the webhooks again in live mode. Apple Pay and Google Pay for guests: `references/stripe-wallets.md`.
+5. Going live: repeat with live keys and create the webhooks again in live mode. Events of the other mode are refused. Apple Pay and Google Pay for guests: `references/stripe-wallets.md`.
 
 Confirm: Stripe shows `configured: true`, a test session paid with `4242 4242 4242 4242` reaches `captured`, and the webhook deliveries succeed.

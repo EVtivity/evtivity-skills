@@ -27,8 +27,8 @@ On the driver's **Vehicles** tab, open the vehicle (or click **Create Vehicle**)
 
 - **Battery Capacity (kWh)**: the usable battery size, 1 to 2000 kWh. Needed only for departures with a state of charge target.
 - **Max Charge Power (kW)**: the highest power the vehicle accepts, 1 to 3750 kW. Empty means the charger maximum.
-- Preconditioning power: the power in kW the vehicle draws to heat or cool itself before it leaves, 0.5 to 500 kW. Empty reserves nothing.
-- Preconditioning window: how long before the departure preconditioning starts, 5 to 240 minutes, 30 by default.
+- **Preconditioning Power (kW)**: the power in kW the vehicle draws to heat or cool itself before it leaves, 0.5 to 500 kW. Empty reserves nothing.
+- **Preconditioning Window (Minutes)**: how long before the departure preconditioning starts, 5 to 240 minutes, 30 by default.
 
 The plan reserves the preconditioning power in the window when a [bus depot system](https://www.evtivity.com/docs/integrations/bus-depot-requests#preconditioning) asks for preconditioning.
 
@@ -43,7 +43,7 @@ Panels, circuits and unmanaged loads set the limits as for every load managed si
 
 ![Load Management with the Departure Aware strategy](https://www.evtivity.com/screenshots/csms/site-load-management-departure-aware.png)
 
-Sessions without a departure at the site share the power the plan leaves, equally.
+Sessions without a departure at the site each take an equal share of the power. See [Sessions Without a Departure](https://www.evtivity.com/docs/csms/route-aware-plan#sessions-without-a-departure).
 
 ## Next Steps
 

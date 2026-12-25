@@ -50,6 +50,8 @@ Load management of a site: `GET`, `PUT /v1/sites/{id}/load-management` (`loadMan
 | How load management shares and pauses | `references/load-management-how-it-works.md`, `references/load-management-sharing.md` | Site > Load Mgmt | `loadManagement:read` |
 | Set up panels, circuits, strategy | `references/load-management-setup.md`, `references/load-management-stations.md` | Site > Load Mgmt | `loadManagement:write` |
 | Allocation, limit status of a station | `references/load-management-monitor.md`, `references/load-management-station-status.md` | Site > Load Mgmt | `loadManagement:read` |
+| A station draws more than its limit (Above Its Limit), No Power Left for Charging | `references/load-management-station-status.md`, `references/load-management-monitor.md` | Site > Load Mgmt | `loadManagement:read` |
+| DC chargers, safety margin, Continuous Load (%) | `references/load-management-capacity.md` | Site > Load Mgmt > panel | `loadManagement:write` |
 | Limit methods, test a station | `references/load-management-limit-methods.md`, `references/load-management-limit-check.md` | Site > Load Mgmt > station | `loadManagement:write` |
 | Depot departures, readiness | `references/route-aware-setup.md`, `references/route-aware-readiness.md` | Fleets > fleet, Site > Fleet Readiness | `fleets:write`, plan `loadManagement:read` |
 

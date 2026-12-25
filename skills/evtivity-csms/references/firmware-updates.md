@@ -52,6 +52,8 @@ Define which stations receive the update:
 
 Filters can be combined. Leave them empty to target all stations. The **Matching Stations** tab lists every matching station, online and offline. Through the API, `targetFilter.firmwareVersion` also limits the campaign to stations that run that firmware version.
 
+A blocked station is never a target.
+
 A user without access to all sites must choose a site or a station.
 
 ## Start the Campaign
@@ -90,15 +92,15 @@ Each station in the campaign progresses through these statuses:
 | Installed | Firmware update completed |
 | Failed | Update failed or never started (check error info for details) |
 
-The campaign detail page shows a summary of station statuses and a per-station breakdown. Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
+The campaign detail page counts the stations as **Installed**, **Failed** and **Open** out of the **Total**, and lists every station with its status. A failed station shows the reason as a sentence, for example "The station could not download the firmware." Station status updates arrive via OCPP `FirmwareStatusNotification` messages from the stations. Installed and Failed are final: a late or repeated status report does not change them.
 
-When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station.
+When all stations reach a terminal state (installed or failed), the campaign status changes to **Completed**. A station that is online but never answers the update command fails after 10 minutes. See [Updates a Station Never Answers](#updates-a-station-never-answers). A station that never connects keeps the campaign **Active**: cancel the campaign to stop waiting for that station. Blocking a station ends its open update as **Failed**, so the campaign can complete.
 
 Cancelling cannot stop an update a station already received, because OCPP has no firmware cancel. Updates still queued for an offline station are dropped: they are never sent, and their stations show Failed.
 
 ### Updates a Station Never Starts
 
-Some updates end before the station downloads anything. The station row shows **Failed** with the reason as error info, and the station's **Firmware Updates** tab shows the update as `Rejected` with the same reason:
+Some updates end before the station downloads anything. The station row shows **Failed** with the reason, and the station's **Firmware Updates** tab shows the update as **Rejected** with the same reason. The API returns these codes:
 
 | Reason | Meaning |
 |--------|---------|
@@ -109,6 +111,7 @@ Some updates end before the station downloads anything. The station row shows **
 | `QueueExpired` | The station went offline before the command reached it and stayed offline until the queued command expired. |
 | `AcceptedCanceled` | A newer firmware update replaced this one on the station, so this one never finishes. |
 | `CommandTimeout` | The station did not answer the update command and sent no firmware status report for 10 minutes while it was online. |
+| `StationBlocked` | An operator blocked the station while the campaign was active. |
 
 The campaign completes once every other station has finished.
 

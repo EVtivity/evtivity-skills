@@ -48,7 +48,7 @@ These settings apply to every provider. Set them in Settings > Payment > General
 
 Existing payments stay with their provider. A saved card, and every hold, capture, top-up, refund, and fee on a payment, always goes to the provider that created it, never to the active one. Switching the active provider affects only new cards and new holds. Keep the credentials of the previous provider set until its open payments are settled and no more refunds are expected.
 
-A saved credit card can belong to a provider that is no longer set up, while another provider is active. The CSMS then stops a session that needs a hold on it as `MissingPaymentMethod`. A portal start with that credit card answers 400 `PAYMENT_METHOD_REQUIRED` and asks the driver to add a new credit card. When the selected provider cannot be used, for example because its credentials are missing, the CSMS stops paid sessions and bills nothing. A portal start of a paid session then answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`. A capture or refund on a payment whose provider is not set up answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`.
+A saved credit card can belong to a provider that is no longer set up, while another provider is active. A driver without a usable payment method is [refused before charging starts](https://www.evtivity.com/docs/csms/payment-outcomes#before-a-session-starts). A portal start with that credit card answers 400 `PAYMENT_METHOD_REQUIRED` and asks the driver to add a new credit card. When the selected provider cannot be used, for example because its credentials are missing, the CSMS stops paid sessions and bills nothing. A portal start of a paid session then answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`, and a remote start by an operator 409 `PAYMENT_PROVIDER_UNAVAILABLE`. A capture or refund on a payment whose provider is not set up answers 400 `PAYMENT_PROVIDER_NOT_CONFIGURED`.
 
 ## Payment Lifecycle
 
@@ -72,6 +72,8 @@ Reservation cancellation and no-show fees are entered in the company tax basis (
 ### Retries
 
 Every call that moves money carries an idempotency key built from an EVtivity ID, such as the session or the payment record. A retried request returns the original result and never charges twice.
+
+A provider that does not answer has not declined. EVtivity asks again with the same key. See [How Session Payments Are Settled](https://www.evtivity.com/docs/csms/payment-outcomes).
 
 ## Webhooks
 
@@ -97,11 +99,15 @@ Settings > Payment can create the Stripe and Adyen webhooks for you. All three r
 | `failed` | Payment attempt failed |
 | `cancelled` | Hold cancelled, for example for a session that cost 0 |
 
-Every status change names the statuses it may start from. A delayed or duplicate event never moves a payment back. For example, a failure event does not change a captured payment. The one exception is Adyen's `CAPTURE_FAILED` for the capture EVtivity waits for, which turns `captured` into `failed`.
+Every status change names the statuses it may start from. A delayed or duplicate event never moves a payment back. Three cases change a finished payment:
+
+- Adyen's `CAPTURE_FAILED` for the capture EVtivity waits for turns `captured` into `failed`. With a collected top-up, it stays `captured` with that amount.
+- A capture the provider confirms later turns `failed` into `captured`.
+- A refund that fails after it succeeded turns `refunded` or `partially_refunded` back, by the amount of that refund.
 
 ## Reconciliation
 
-A daily job at 4 AM compares the payment records of the last 48 hours with the provider each payment was made with. It catches delayed or missed webhooks. Discrepancies are stored with the run and logged for manual review. Run it on demand with `POST /v1/payments/reconciliation/run`. Payments of the test provider are skipped, because it has no payment status lookup. Adyen has none either. For Adyen payments, the job lists captures, cancellations, and refunds that have waited more than 24 hours for their webhook. See [Adyen reconciliation](https://www.evtivity.com/docs/integrations/adyen-payments#reconciliation). A session billing by an operator whose card charge got no answer from the provider for 23 hours is listed as a discrepancy of kind `rebill_pending`. Check the provider for a payment with the idempotency key `rebill_<sessionId>`. See [Sessions](https://www.evtivity.com/docs/csms/session-manual-billing).
+A daily job at 4 AM compares the payment records of the last 48 hours with the provider each payment was made with. It catches delayed or missed webhooks. Discrepancies are stored with the run, and operators get the [Payments Need Attention](https://www.evtivity.com/docs/csms/payments-need-attention#the-daily-check) email. Run it on demand with `POST /v1/payments/reconciliation/run`. Payments of the test provider are skipped, because it has no payment status lookup. Adyen has none either. See [Adyen reconciliation](https://www.evtivity.com/docs/integrations/adyen-payments#reconciliation).
 
 ## Currencies
 

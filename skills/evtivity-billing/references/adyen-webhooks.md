@@ -72,6 +72,7 @@ Every request must carry the Basic auth username and password, and every event i
 | 401 `WEBHOOK_SIGNATURE_MISSING` or `WEBHOOK_AUTH_INVALID` | Basic auth credentials missing or wrong |
 | 400 `WEBHOOK_SIGNATURE_INVALID` | An event has a wrong HMAC signature, or the merchant account or live flag does not match |
 | 400 `WEBHOOK_SIGNATURE_MISSING` | An event has no HMAC signature |
+| 500 | EVtivity could not apply the event yet, for example a refund of a charge whose answer it still waits for. Adyen delivers it again. |
 | 500 `WEBHOOK_NOT_CONFIGURED` | No HMAC key, username, or password stored. Adyen retries later. |
 
 Adyen retries failed deliveries for up to 30 days. Adyen publishes no IP ranges and advises against IP allowlists, so do not restrict the endpoint by address. On AWS (CDK), the WAF exempts exactly this path from the country rule and gives it its own rate limit.

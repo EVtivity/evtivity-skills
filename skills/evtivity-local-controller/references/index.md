@@ -29,6 +29,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `local-controller-sign-certificate.md`: Sign or Replace a Controller Certificate. Sign the certificate request of a Local Controller by hand, or have the controller request a new certificate now.
 - `local-controller-station-organization.md`: Station Certificate Organization. Have a Local Controller check which company the client certificate of a station names.
 - `local-controller-register.md`: Register a Local Controller. Register a Local Controller before it connects, and handle a station that reports itself as an unregistered controller.
+- `local-controller-setup-code.md`: Set Up a Local Controller With a Setup Code. Create a one-time setup code in the CSMS and enter it on the admin page of the Local Controller.
 - `local-controller-page.md`: The Local Controller Page. Every tab and field of a Local Controller page, with the permission each tab needs.
 - `local-controller-manage.md`: Manage a Local Controller. Set what a Local Controller does for its members, fill its Local Auth List, change its CSMS password, or delete it.
 - `local-controller-members.md`: Local Controller Members. Connect stations through a Local Controller and back to the CSMS directly, and see what the member list and the station page show.

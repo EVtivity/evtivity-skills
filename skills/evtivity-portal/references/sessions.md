@@ -23,7 +23,7 @@ The top of the page displays a bar chart of six months with your selected metric
 
 | Metric   | Unit  | Source |
 |----------|-------|--------|
-| Cost     | Company currency | Sum of session final costs for the month, tax included |
+| Cost     | Company currency | Sum of session final costs and reservation charges for the month, less refunds, tax included |
 | Energy   | kWh   | Sum of energy delivered across all sessions |
 | Distance | miles or km | Estimated from energy and your vehicle's efficiency rating |
 
@@ -46,6 +46,7 @@ Below the dashboard, your sessions for the selected month are listed with:
 - Estimated distance driven, in miles or km
 - Session duration
 - Total cost, followed by "incl. tax" when the session's tariff has tax
+- **Refunded** with the amount when money was paid back, or **Payment failed** when a payment did not go through
 
 Tap a session to open the session detail page.
 
@@ -57,7 +58,7 @@ Tap **View All** on the home page to open **Charging Sessions**, the list of all
 
 1. Tap the monthly statement banner on the Activity page, or navigate to it directly.
 2. The statement shows an itemized table with columns for date, location, energy, duration, estimated miles, and cost. The cost column reads **Cost (incl. tax)** when a session cost includes tax.
-3. A footer row shows totals for the month. Sessions your fleet pays on account show "Billed to" and the fleet name in the cost column and are left out of the total. Sessions billed in an earlier currency are left out of the total too, and a note below the table counts them.
+3. Reservation charges of the month have rows of their own, and a refund shows below the cost of its session. A footer row shows totals for the month, less refunds. Sessions your fleet pays on account show "Billed to" and the fleet name in the cost column and are left out of the total. Sessions billed in an earlier currency are left out of the total too, and a note below the table counts them.
 4. When a session of the month has CO₂ data, a CO₂ avoided column appears.
 
 While your operator has fleet management turned off, sessions show no fleet name and no Fleet Billing card. In the monthly statement, a session billed to your fleet shows "Billed on account" in the cost column.
@@ -68,10 +69,14 @@ Tap any session in the list to view the full receipt.
 
 The session detail page shows:
 
-- **Status badge** - Charging, Idle, Completed, Faulted, Failed, Invalid
+- **Status badge** - Charging, Idle, Paused by the Charger, Completed, Faulted, Failed, Invalid
 - **Duration** - Total charging time in hours and minutes
 - **Energy delivered** - Total energy in kWh
 - **Total cost** - Final cost in the session currency. While the session is active, the row shows the estimated cost. Faulted and failed sessions show their final cost, and a faulted or failed session at no cost shows **Not Charged**. See Cost and tax below.
+- **Parts of the cost** - After the session, one row each for energy, charging time, start fee, idle fee and reservation fee, tax included. Only the parts that were billed show, and a session billed for energy alone has no such rows.
+- **Stop reason** - Why the session ended, in a sentence, for example "Your car ended charging." or "The charger lost power. Your car may not be fully charged."
+- **Idle fee note** - While the car stands without charging at a price with an idle fee, the time at which the fee starts, or since when it counts
+- **Refunded** - What was paid back of the session
 - **CO₂ avoided** - Carbon savings in kg (when available)
 - **Station details** - the charging point on one line (site, station, unit, EVSE, and connector type) and the site address
 - **Start and end timestamps**

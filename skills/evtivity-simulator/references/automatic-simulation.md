@@ -13,7 +13,7 @@ The card shows in the **Live View** tab of the site's [Load Management](https://
 - You have the `stations:write`, `loadManagement:write` and `drivers:read` permissions.
 - The site has at least one enabled simulated station. See [Managing Simulated Stations](https://www.evtivity.com/docs/simulator/stations).
 
-A run starts only on a site that has simulated stations only and is not published to roaming partners, while at least one of its stations is online.
+A run starts only on a site that has simulated stations only and is not published to roaming partners, while at least one of its stations is online. Blocked stations do not count.
 
 ## Start a Run
 

@@ -10,7 +10,7 @@ Each operator uses its own merchant account with the terminal provider. EVtivity
 
 ![Payment Terminals list](https://www.evtivity.com/screenshots/csms/payment-terminals-list.png)
 
-**Export CSV** on the list exports the terminals with the search and the filters on screen: label, provider, device ID, model, serial number, mode, status, device status, site, station, connector and the time the terminal was last seen. The file holds no credentials and no card data. The API is `GET /v1/payment-terminals/export`.
+**Export CSV** exports the list with its search and filters: label, provider, device ID, model, serial number, mode, status, device status, site, station, connector and the time the terminal was last seen. The file holds no credentials and no card data. The API is `GET /v1/payment-terminals/export`.
 
 ## Before You Start
 
@@ -64,7 +64,7 @@ ID TECH sends payment results to:
 POST /v1/webhooks/payment-terminals/idtech
 ```
 
-Enter this URL on your API host at the gateway, and enter the signing secret of the gateway as the webhook secret. The CSMS refuses a request with a wrong signature, one older than 5 minutes and one larger than 256 KiB. A retried delivery is applied once. The CSMS also reads open payments back from the provider every 5 minutes, so a lost webhook does not leave a payment open.
+Enter this URL on your API host at the gateway, and enter the signing secret of the gateway as the webhook secret. The CSMS refuses a request with a wrong signature, one older than 5 minutes and one larger than 256 KiB. A retried delivery is applied once. The CSMS also reads open payments back from the provider every 5 minutes, so no payment stays open. See [captures without an answer](https://www.evtivity.com/docs/csms/payment-outcomes#payment-terminals).
 
 ## Add and Pair a Terminal
 
@@ -92,7 +92,7 @@ The API is `/v1/payment-terminals` (`GET`, `POST`, `PATCH`, `DELETE`), with `POS
 2. The driver presents the card. The provider places the hold.
 3. When the card is authorized, the CSMS starts charging on the paired connector, or on the connector the driver picked. When neither applies, the driver plugs in at any connector of the station. The hold is the cost limit of the session.
 4. When the session ends, the CSMS captures the final cost, at most the hold. A session that cost nothing releases the hold.
-5. When the card is declined, nothing is charged and charging does not start. When charging cannot start after the card was authorized, the CSMS releases the hold at once.
+5. When the card is declined, nothing is charged and charging does not start. When charging cannot start after the card was authorized, the CSMS releases the hold at once, or within 20 minutes when no car is plugged in.
 
 Charging never runs without a hold: when a hold is released during a session, the session stops.
 
@@ -104,7 +104,7 @@ The texts on the station display (card prompt, payment result, receipt link) com
 
 ### Refunds
 
-Refund a terminal payment from the session, like any other session payment. The refund needs `payments:write` and goes back to the card through the terminal provider. The API is `POST /v1/sessions/:id/refund`.
+[Refund a terminal payment from the session](https://www.evtivity.com/docs/csms/session-refund). The refund needs `payments:write` and goes back to the card through the terminal provider. The API is `POST /v1/sessions/:id/refund`.
 
 ![Payments tab of a payment terminal](https://www.evtivity.com/screenshots/csms/payment-terminal-payments.png)
 

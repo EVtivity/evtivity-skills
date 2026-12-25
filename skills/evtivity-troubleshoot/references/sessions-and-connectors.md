@@ -12,6 +12,9 @@ Find the symptom you see in the list. Each page gives the cause, the fix, and wh
 - [A Connector Shows the Wrong Status](https://www.evtivity.com/docs/troubleshooting/connector-status-stuck): The status of a connector in the dashboard does not match the station.
 - [A Session Starts Without Power](https://www.evtivity.com/docs/troubleshooting/session-without-power): The session is active and the cable is in, but the car takes no energy (SuspendedEV).
 - [A Session Was Not Billed](https://www.evtivity.com/docs/troubleshooting/session-not-billed): The CSMS could not end a session, set it to faulted and charged nothing (EndRequestFailed).
+- [Check the Billing of a Session](https://www.evtivity.com/docs/csms/session-check-billing): A session shows Check Billing, because its station sent a value that does not fit.
+- [Payments That Need Attention](https://www.evtivity.com/docs/csms/payments-need-attention): You got an email about payments without an answer, open holds or failed refunds.
+- [Refund a Session Payment](https://www.evtivity.com/docs/csms/session-refund): A refund was refused, failed or stays pending.
 
 ## Next Steps
 

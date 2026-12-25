@@ -20,7 +20,7 @@ Available variables depend on the event type. Common variables include:
 {{siteName}}
 {{stationId}}
 {{transactionId}}
-{{energyDeliveredWh}}
+{{energyFormatted}}
 {{costFormatted}}
 {{companyName}}
 ```
@@ -35,7 +35,8 @@ Money variables are formatted in the recipient's language and the record's curre
 | `session.PaymentReceived`, `payment.Complete`, `payment.Refunded`, `payment.FeeRefunded` | `amountFormatted` | `amountCents`, `currency` |
 | `payment.CaptureFailed` | `amountFormatted` | |
 | `session.IdlingStarted` | `idleFeeFormatted`, `taxRatePercent` | `idleFeePricePerMinute`, `currency` |
-| `reservation.Cancelled` | `cancellationFeeFormatted` (includes tax, empty without a fee) | `cancellationFeeCents`, `currency` |
+| `reservation.Cancelled` | `cancellationFeeFormatted` (includes tax, empty without a fee) | `cancellationFeeCents`, `currency`, and for a cancel by the system `portInUse`, `stationUnavailable`, `stationNoResponse` or `notAvailable`. Use with `{{#if}}`. |
+| `reservation.Expired` | `noShowFeeFormatted` (the reservation fee charged, includes tax, empty without a fee) | `noShowFeeCents`, `currency` |
 | `invoice.Sent` | `total` | `totalCents`, `currency` |
 | `invoice.CreditNote` | `total` (the amount credited) | `totalCents`, `currency` |
 | `invoice.MemberInvoice`, `invoice.MemberCreditNote`, `invoice.MemberOverdue` | `total` (the invoice total or the amount credited) | `totalCents`, `currency` |
@@ -43,6 +44,8 @@ Money variables are formatted in the recipient's language and the record's curre
 | `invoice.FleetInvoice`, `invoice.FleetCreditNote`, `invoice.FleetOverdue` | `total` (the invoice total or the amount credited) | `totalCents`, `currency` |
 
 Session costs always include tax. `costIncludesTax` is true when the cost contains tax, as stored with the session cost, and the default templates add "incl. tax" only inside `{{#if costIncludesTax}}`. A session whose tariffs charged no tax never reads "incl. tax". In `session.IdlingStarted`, `idleFeeFormatted` shows the idle fee as the recipient sees prices (with or without tax, see [Settings](https://www.evtivity.com/docs/csms/settings-company#price-display)), and `idleFeeIncludesTax` says which. Test fee text with `{{#if idleFeeFormatted}}`.
+
+`energyFormatted` shows the energy in kWh in the recipient's language, for example `12.50 kWh`. In `invoice.Sent`, `isPaid` is true when the invoice is paid. Use it with `{{#if isPaid}}`.
 
 ## Receipt Variables
 

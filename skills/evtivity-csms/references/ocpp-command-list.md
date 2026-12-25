@@ -17,8 +17,9 @@ Commands vary by OCPP version. Common commands available for both 1.6 and 2.1:
 | TriggerMessage | Request the station to send a specific message (StatusNotification, MeterValues, etc.) |
 | GetConfiguration / GetVariables | Read the station's current configuration |
 | ChangeConfiguration / SetVariables | Update a station configuration variable |
-| RemoteStartTransaction / RequestStartTransaction | Start a charging session remotely |
-| RemoteStopTransaction / RequestStopTransaction | Stop an active charging session |
+| RemoteStartTransaction / RequestStartTransaction | Start a charging session remotely (**Start Session**) |
+| RemoteStopTransaction / RequestStopTransaction | Stop an active charging session (**Stop Session**) |
+| GetDiagnostics / GetLog | Upload the log of the station to your own server (**Get Log**) |
 | ClearCache | Clear the station's authorization cache |
 | ChangeAvailability | Set a connector or station to available or unavailable |
 

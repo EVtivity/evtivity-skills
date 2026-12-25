@@ -29,7 +29,7 @@ You can add a member from the controller page or from the station page.
 ### From the Controller Page
 
 1. Open the controller page and click the **Members** tab.
-2. Select the **Station**. The list shows only the stations that can join. **No station of this site can join** means none qualifies.
+2. Select the **Station**. The list shows the stations of this site that use security profile 2 or 3 and belong to no Local Controller. **No station of this site can join** means none qualifies. Raise the security profile of any other station first, on its **Security** tab.
 3. Click **Add Member**.
 
 ![The Members tab with the stations that connect through the controller.](https://www.evtivity.com/screenshots/csms/local-controller-members.png)
@@ -48,6 +48,7 @@ You can add a member from the controller page or from the station page.
 
 - A connected OCPP 2.x station gets the controller's address and restarts when idle. The message **The station got the new address and connects there when idle.** appears.
 - An OCPP 1.6 station or an offline station shows **Enter this address on the station:** with the controller's `wss://` address. Enter it in the station's own setup.
+- When the controller has not connected yet, the message says that its address is not known. The address shows on the controller page once the controller connects. Enter it on the station then.
 
 The station then appears on the controller's **Members** tab with its **Status**, **OCPP Version** and **Security Profile**, and the **Member List** on the **Details** tab shows **Current**.
 

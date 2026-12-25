@@ -62,4 +62,6 @@ The **EVSE & Connectors** tab of a station shows each status as a colored badge:
 | finishing | Violet | Session ending |
 | discharging | Green | V2G energy flow |
 | faulted | Red | Hardware fault |
-| unavailable | Red | Out of service |
+| unavailable | Gray | Out of service |
+
+When a connector is faulted, its EVSE card shows the last fault with the cause the station named and its time. The **Details** tab of the station lists the same faults for 30 days. See [Station Page](https://www.evtivity.com/docs/csms/station-page#details).

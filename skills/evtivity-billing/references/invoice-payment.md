@@ -26,7 +26,9 @@ Use this when money arrived for one invoice, for example a bank transfer that na
 
 The invoice shows the payment in its **Payments** card. When the payment covers the outstanding amount, the invoice moves to **Paid**. Otherwise it is **Partially Paid** until the rest arrives.
 
-An amount larger than the outstanding amount is an overpayment. The invoice is paid, and the rest stays on the payment as money to assign. Assign it to another invoice later on the [Payments](https://www.evtivity.com/docs/csms/payment-assign#assign-money-to-an-invoice) page.
+EVtivity asks **Record This Payment Again?** when you record the same payment twice within 15 minutes. See [Record a Payment](https://www.evtivity.com/docs/csms/payment-record#record-the-payment).
+
+An amount larger than the outstanding amount is an overpayment. EVtivity asks **This Is More Than the Outstanding Amount**. Click **Record anyway** to go on. The invoice is paid, and the rest stays on the payment as money to assign. Assign it to another invoice later on the [Payments](https://www.evtivity.com/docs/csms/payment-assign#assign-money-to-an-invoice) page.
 
 To split one payment across several invoices, record it on the Payments page instead. See [Record a Payment](https://www.evtivity.com/docs/csms/payment-record).
 
@@ -41,7 +43,11 @@ To split one payment across several invoices, record it on the Payments page ins
 
 EVtivity records one **Bank Transfer** payment of the outstanding amount and assigns it to the invoice. On a partially paid invoice it records only what the invoice still owes. The invoice moves to **Paid**.
 
-The payment date cannot be in the future or before the invoice was issued.
+The payment date is a day in the company time zone. It cannot be in the future or before the day the invoice was issued.
+
+## Worked Example
+
+An invoice of 120.00 EUR is open. The customer transfers 150.00 EUR. You record 150.00 and click **Record anyway**. The invoice is **Paid**, and 150.00 - 120.00 = 30.00 EUR stay on the payment as money to assign.
 
 ## Next Steps
 

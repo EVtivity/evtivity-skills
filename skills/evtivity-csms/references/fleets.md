@@ -16,6 +16,7 @@ Fleets group drivers, stations, and vehicles under a single organizational entit
 - [Fleet RFID Cards](https://www.evtivity.com/docs/csms/fleet-rfid-cards): Add, assign, limit and block the RFID cards of a fleet.
 - [Charge on Account](https://www.evtivity.com/docs/csms/fleet-billing): Bill the charging of a fleet to the fleet instead of to each driver.
 - [Fleet Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits): Limit how much a fleet can owe on account, and see what happens when it reaches the limit.
+- [How Fleet Money Limits Work](https://www.evtivity.com/docs/csms/fleet-money-limits): What counts toward a money limit, when a start is refused, and when running cars stop.
 - [Fleet Usage Limits](https://www.evtivity.com/docs/csms/fleet-usage-limits): Limit how many sessions, how much energy and how much money a fleet uses.
 - [Fleet Invoices](https://www.evtivity.com/docs/csms/fleet-invoices): Create fleet and member invoices, by hand or in the monthly run.
 

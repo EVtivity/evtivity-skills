@@ -16,7 +16,7 @@ At the end the case is in the Support Cases list, with its own case number.
 2. Click **Create Case**.
 3. Select a category and priority, and optionally a driver and an operator under **Assigned To**.
 4. Enter a subject and description.
-5. Optionally link one or more charging sessions.
+5. Optionally link one or more charging sessions. When a driver is selected, only the sessions of that driver are offered.
 6. Click **Create**.
 
 ![Support Cases list with the Create Case button](https://www.evtivity.com/screenshots/csms/support-cases-list.png)

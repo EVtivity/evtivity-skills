@@ -12,7 +12,7 @@ https://<api host>/v1/webhooks/payments/stripe
 
 | Endpoint | Listens to | Events | Signing secret |
 |---|---|---|---|
-| Platform | Your account | `payment_intent.payment_failed`, `charge.refunded`, `charge.dispute.created` | **Webhook Signing Secret** |
+| Platform | Your account | `payment_intent.payment_failed`, `charge.refunded`, `refund.updated`, `refund.failed`, `charge.dispute.created` | **Webhook Signing Secret** |
 | Connect | Connected accounts | `account.updated` | **Connect Webhook Signing Secret** |
 
 Both endpoints use API version `2026-09-30.endive`, the version the EVtivity server pins. Destination charges happen on your platform account, so their payment events come from the platform endpoint. The Connect endpoint carries only the status changes of site host accounts.
@@ -43,12 +43,25 @@ EVtivity manages only the endpoints at the URL you enter (same host and path). I
 | 400 `PAYMENT_PROVIDER_CONNECTION_FAILED` | Stripe refused the request, for example a URL it cannot reach or Connect not enabled. The message is Stripe's. | Fix the cause Stripe names |
 | 409 `PAYMENT_WEBHOOK_EXISTS` | EVtivity endpoints already exist at this URL | Confirm the replacement |
 
+## Add Missing Events
+
+A webhook can miss the events for changed and failed refunds, for example when you created it by hand. EVtivity then learns late, or not at all, that a refund changed or failed.
+
+The **Webhooks** card in Settings > Payment > Stripe names the missing events in a warning. It checks the endpoints at the **Webhook Endpoint URL** that EVtivity created. To add the events:
+
+1. Click **Create Webhook**.
+2. Confirm **Replace the Existing Webhooks?** with **Replace**.
+
+The warning disappears. EVtivity stores the signing secrets of the replaced endpoints.
+
+The card does not check an endpoint you created by hand. Open it in the Stripe Dashboard and compare its events with the table at the top of this page. The endpoint of **Your account** needs `refund.updated` and `refund.failed`. If you click **Create Webhook** instead, delete the endpoint you created by hand afterwards, because its signing secret is replaced in EVtivity.
+
 ## Create the Webhooks by Hand
 
 Use this when you prefer to manage endpoints in Stripe yourself.
 
 1. Open the [Webhooks](https://dashboard.stripe.com/webhooks) tab in Stripe Workbench and click **Create an event destination**.
-2. Select **Your account**, select API version `2026-09-30.endive`, and select the events `payment_intent.payment_failed`, `charge.refunded`, and `charge.dispute.created`.
+2. Select **Your account**, select API version `2026-09-30.endive`, and select the events `payment_intent.payment_failed`, `charge.refunded`, `refund.updated`, `refund.failed`, and `charge.dispute.created`.
 3. Click **Continue**, select **Webhook endpoint**, click **Continue**, and enter the URL `https://<api host>/v1/webhooks/payments/stripe`. Create the destination.
 4. On the endpoint page, click **Reveal secret** and copy the `whsec_...` value into **Webhook Signing Secret** in Settings > Payment > Stripe.
 5. If you use Stripe Connect, repeat steps 1 to 4 with **Connected accounts** instead of **Your account**, the event `account.updated`, and the same URL. Copy its secret into **Connect Webhook Signing Secret**.
@@ -61,7 +74,7 @@ On Helm, set `appSettings.sensitive.stripeWebhookSecret` and `appSettings.sensit
 | Event | Action |
 |---|---|
 | `payment_intent.payment_failed` | Marks a pending or pre-authorized payment as failed. A captured, refunded, or cancelled payment is not changed. |
-| `charge.refunded` | Updates a captured payment to refunded or partially refunded. A delayed event never lowers the refunded amount. |
+| `charge.refunded`, `refund.updated`, `refund.failed` | Reads the refunds of the payment from Stripe and updates the refunded amount and the status. A failed refund lowers the refunded amount again. When Stripe does not answer, the event answers 500, and Stripe delivers it again. |
 | `charge.dispute.created` | Logs a dispute warning for operator review |
 | `account.updated` | Reads the connected account from Stripe and updates the payout account status of its site. The event content itself is not trusted. |
 

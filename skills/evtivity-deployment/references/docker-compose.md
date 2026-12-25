@@ -42,16 +42,18 @@ docker compose up
 - `SETTINGS_ENCRYPTION_KEY`
 - `REDIS_ADMIN_PASSWORD` and the passwords of the service Redis users (`REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`)
 - `MINIO_ROOT_PASSWORD`, the password of the MinIO root user `evtivity` (tools profile)
+- `POSTGRES_PASSWORD`, the password of the database user `evtivity`
 
 For each secret, it stores the value set in `.env` or the shell. Without one, it generates a random value. Later starts reuse the stored values, so deleting `.env` changes nothing.
 
 - A value set later in `.env` or the shell that differs from the stored one replaces it. This applies to the JWT secret, the Redis passwords and the MinIO root password. To sign in to the MinIO console with a password you know, set `MINIO_ROOT_PASSWORD` in `.env`.
+- `POSTGRES_PASSWORD` counts only until the database exists. Change the password of an existing database with `./scripts/compose-secrets-env.sh --new-database-password`. See [Database Password](https://www.evtivity.com/docs/configuration/database-setup#database-password).
 - `SETTINGS_ENCRYPTION_KEY` in `.env` must equal the stored key. Otherwise the services refuse to start, because the stored credentials were encrypted with the stored key.
 - `docker compose down -v` deletes the secrets together with the database. The secrets stay while a service of a [profile](https://www.evtivity.com/docs/deployment/docker-compose-profiles#profiles) still runs. To remove everything, name the profiles: `docker compose --profile tools --profile ocpi --profile monitoring down -v`.
 
 `scripts/docker-build.sh` and `npm run dev:infra` also create `.env` from `.env.example` when it is missing. They write random values for the secrets into it when a value is missing or a published example value. Values that are already set stay. When the stack's secrets volume exists, they leave the settings key out of `.env`. They keep `.env` readable by its owner only (mode 600), because it holds secrets.
 
-Programs you start on the host (`npm run dev:*`) need the stored settings key and the Redis admin password. They read their other settings from `.env` too, so create the file from `.env.example` when it is missing. The script then writes both values into it:
+Programs you start on the host (`npm run dev:*`) need the stored settings key, the Redis admin password and the database password. They read their other settings from `.env` too, so create the file from `.env.example` when it is missing. The script then writes the values into it:
 
 ```bash
 [ -f .env ] || cp .env.example .env
@@ -73,7 +75,8 @@ Persistent data is stored in named Docker volumes. Each name starts with the pro
 
 - `pgdata` - PostgreSQL data. It grows with the number of connected stations, most of all in `ocpp_message_logs` and `meter_values`. Chaos mode with many simulated stations can fill tens of gigabytes. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention).
 - `redisdata` - Redis data
-- `secrets` - The JWT secret, the settings key, the Redis passwords and the MinIO root password (see [Secrets](#secrets))
+- `secrets` - The JWT secret, the settings key, the Redis passwords, the database password and the MinIO root password (see [Secrets](#secrets))
+- `database-secret` - A copy of the database password that PostgreSQL reads
 - `ftpdata` - FTP server files
 - `pgadmindata` - pgAdmin configuration
 - `prometheusdata` - Prometheus metrics
@@ -83,7 +86,7 @@ Persistent data is stored in named Docker volumes. Each name starts with the pro
 
 ## Environment Variables
 
-Set variables in your shell or in a `.env` file before you run `docker compose up`. `.env.example` lists most of them. Variables without a value use the default in `docker-compose.yml`. Some values are fixed there, among them the PostgreSQL user, password and database name. `CORS_ORIGIN`, `LOG_LEVEL` and `OCPP_SERVER_URL` are fixed too.
+Set variables in your shell or in a `.env` file before you run `docker compose up`. `.env.example` lists most of them. Variables without a value use the default in `docker-compose.yml`. Some values are fixed there, among them the PostgreSQL user and database name. `CORS_ORIGIN`, `LOG_LEVEL` and `OCPP_SERVER_URL` are fixed too.
 
 ```bash
 # Example: move the dashboard to port 7200

@@ -19,7 +19,7 @@ Local Controllers are off by default. At the end of this page, the **Local Contr
 
 ## What You'll See
 
-After you turn it on, the **Local Controller CA** card appears below the switch, and **Local Controllers** shows in the navigation.
+After you turn it on, the **CSMS Root CA** and **Local Controller CA** cards appear below the switch, and **Local Controllers** shows in the navigation.
 
 ![The Local Controllers switch and the configured Local Controller CA in the settings.](https://www.evtivity.com/screenshots/csms/settings-local-controllers.png)
 

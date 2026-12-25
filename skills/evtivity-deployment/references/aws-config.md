@@ -46,7 +46,7 @@ The database job writes only deployment settings from `appSettings`:
 
 The stack adds `s3.bucket` and `s3.region`. The config refuses credentials (keys ending in `Enc`): enter them in the dashboard. A rerun with the same values changes nothing.
 
-Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, payment terminals, notifications, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every deploy.
+Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (two-factor authentication, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, payment terminals, notifications, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every deploy.
 
 A config that still sets a dashboard setting in `appSettings` does not fail. The stack ignores the value:
 
@@ -68,11 +68,11 @@ See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-provi
 
 ## Sign-In Security
 
-Set the multi-factor authentication policy in the dashboard (Settings > Security > MFA). The config holds only the passkey relying party ID:
+Set the two-factor authentication policy in the dashboard (Settings > Security > Two-Factor Authentication). The config holds only the passkey relying party ID:
 
 - `services.api.env.WEBAUTHN_RP_ID`, the passkey relying party ID. Unset by default, so operators use the CSMS host and drivers the portal host. It must be the CSMS host or a parent domain of it, and not an IP address. When it does not cover the portal host, the config load prints a note and the portal uses its own host. Changing it later makes every registered passkey unusable. Never use a parent domain whose subdomains serve user content or are run by third parties.
 
-See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
+See [Two-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
 
 ## SIM Providers
 

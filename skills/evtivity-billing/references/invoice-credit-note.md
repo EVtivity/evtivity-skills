@@ -18,7 +18,7 @@ An issued invoice never changes. To correct it, cancel it with a credit note and
 
 > **Warning:**
 >
-> A credit note cancels the whole invoice and cannot be undone. When the invoice was paid, pay the money back outside EVtivity, then record the refund on the payment.
+> A credit note cancels the whole invoice and cannot be undone. It pays no money back. Refund a credit card payment on the **Payment** tab of its session. Pay other money back the way it arrived, then record the refund on the payment.
 
 1. Open the invoice.
 2. Click **Issue Credit Note**.
@@ -36,8 +36,13 @@ Every payment assigned to the invoice is released:
 
 An invoice can be credited once. Partial credit notes are not available. See [Drivers](https://www.evtivity.com/docs/csms/driver-invoices#mark-paid-and-credit-notes) for credit note numbers and the driver notification.
 
+### Worked Example
+
+A driver paid an invoice of 80.00 EUR by bank transfer, but one session of 15.00 EUR was billed by mistake. You credit the invoice, so 80.00 EUR become money to assign. You issue an invoice for the other sessions over 80.00 - 15.00 = 65.00 EUR and assign 65.00 EUR to it. You transfer the remaining 15.00 EUR back and record the refund on the payment.
+
 ## Next Steps
 
+- [Refund a Session Payment](https://www.evtivity.com/docs/csms/session-refund)
 - [Refund or Reverse a Payment](https://www.evtivity.com/docs/csms/payment-refund)
 - [Record the Payment of an Invoice](https://www.evtivity.com/docs/csms/invoice-payment)
 - [Driver Invoices](https://www.evtivity.com/docs/csms/driver-invoices)

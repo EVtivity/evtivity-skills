@@ -48,10 +48,11 @@ Two audiences: operators and developers who build, brand and ship the app (Part 
 ### A3. Change, test, run on a device (`references/develop.md`, `references/testing.md`, `references/real-device.md`)
 
 1. Follow the structure and conventions of the develop page. Do not use the React Native `Modal` component: render overlays in-tree.
-2. Static checks: `npx tsc --noEmit` and `npx eslint <changed-files>`. Run the repository's test script too when it has one (`npm test`).
-3. Verify on a simulator or device. i18n and native config changes need a full relaunch, not a Metro reload.
-4. Android over USB: `npx expo run:android`, then `adb reverse tcp:8081 tcp:8081`. Re-run `adb reverse` when the app shows "No script URL provided".
-5. Use a physical device for device attestation and push.
+2. Show an API error only through its text in the app language (`errors.<code>` in all five languages), never the English server message.
+3. Static checks: `npx tsc --noEmit` and `npx eslint <changed-files>`. Run the repository's test script too when it has one (`npm test`).
+4. Verify on a simulator or device. i18n and native config changes need a full relaunch, not a Metro reload.
+5. Android over USB: `npx expo run:android`, then `adb reverse tcp:8081 tcp:8081`. Re-run `adb reverse` when the app shows "No script URL provided".
+6. Use a physical device for device attestation and push.
 
 Check it worked: the items under "What to check after a change" on the testing page pass. When a release build behaves differently from the dev build, suspect native config first: cleartext HTTP, attestation, or a value that needs a rebuild.
 
@@ -100,6 +101,7 @@ Start with `references/guide-overview.md`: five tabs (Home, Charge, Activity, Re
 |---|---|
 | "How do I sign up or sign in?", forgot password, MFA, Face ID | `references/guide-getting-started.md` |
 | "Where is a charger?", QR scanning, location permission | `references/guide-find-a-charger.md` |
+| "What does it cost here?" | `references/guide-find-a-charger.md` (prices in Search and Nearby) |
 | "It will not start", "How do I stop?" | `references/guide-start-and-stop-a-charge.md` |
 | Card form, 3D Secure, "Update the app" message, test mode | `references/guide-payments.md` |
 | Booking or cancelling a connector, cancellation fee | `references/guide-reservations.md` |
@@ -117,6 +119,7 @@ Common answers:
 - "Update the app..." instead of a card form: the app version does not support the operator's payment provider. Install the latest version. Saved cards keep working.
 - "Payments are not set up for this operator.": operator-side setup (evtivity-billing).
 - Lost RFID card: deactivate it at once. Accurate distance: assign the right vehicle to each session.
+- Two-factor authentication: the app sets it up under Account and signs in with a code or a recovery code. It cannot use a passkey, and turning it off happens in the driver portal.
 - Push not arriving: check Account > Notifications, then the operator's push setup (A4).
 
 ## References

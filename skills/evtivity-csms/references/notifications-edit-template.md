@@ -27,7 +27,7 @@ This page shows you how to change the text of a notification and the layout arou
 
 SMS texts, push messages and email subjects are plain text: variables are inserted as is, without HTML escaping, so a link or an apostrophe arrives unchanged. Email bodies escape variables as HTML.
 
-Dates in a notification use the recipient's time zone. An operator's profile accepts only a valid time zone. A recipient without one gets the system time zone.
+The times of a reservation, a session or a maintenance window show in the time zone of the site and name it, for example "Dec 26, 2026, 9:05 AM MST". Without a site, they show in the recipient's time zone, named too. Other dates in a notification use the recipient's time zone. An operator's profile accepts only a valid time zone. A recipient without one gets the system time zone.
 
 Template variables use Handlebars syntax (e.g., `{{firstName}}`, `{{stationId}}`, `{{costFormatted}}`). Available variables are shown in the click-to-insert panel and vary by event type. Money variables such as `costFormatted` and `amountFormatted` are formatted in the recipient's language and the record's currency. See [Notification Template Variables](https://www.evtivity.com/docs/csms/notification-templates) for the full list.
 

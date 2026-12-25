@@ -24,8 +24,8 @@ The **RFID Cards** tab lists the RFID cards the fleet owns, with the RFID card v
 
 ## Actions on the Tab
 
-- **Add RFID Card** - enter the RFID card value and type, an optional label, and an optional member. A fleet user picks the type from two choices: **RFID card or key fob (most cards)**, the default, or **Other RFID card (ISO 15693)**. Operators pick from ISO14443, ISO15693, KeyCode, eMAID and Local, each with a short hint. A value that cannot be added answers a fleet user "This RFID card value cannot be added", whatever the reason.
-- **Edit RFID Card** - change the label, give the RFID card to an active member of the fleet or leave it with no member. Uncheck **Active** to turn the RFID card off. Check **Active** again to turn it on.
+- **Add RFID Card** - enter the RFID card value and type, an optional label, and an optional member. A fleet user picks the type from two choices: **RFID card or key fob (most cards)**, the default, or **Other RFID card (ISO 15693)**. Operators pick from ISO14443, ISO15693, KeyCode, eMAID and Local, each with a short hint. A number that cannot be added shows a fleet user the same message at the **RFID Card** field, whatever the reason. The message asks to check the number, and then to ask the operator.
+- **Edit RFID Card** - change the label, give the RFID card to an active member of the fleet or leave it with no member. Uncheck **Active** to turn the RFID card off. Check **Active** again to turn it on. A session that is running goes on, and the fleet pays for it until it ends. An operator can stop it.
 - **Deactivate** - operators only. Deactivates the RFID card for good after a confirmation. The RFID card stops working at every station, cannot be turned on again, and stays in the list as **Deactivated**.
 
 ## How Fleet RFID Cards Work
@@ -42,13 +42,13 @@ Drivers see a fleet RFID card in the portal and the mobile app as managed by the
 
 ## Import RFID Cards
 
-**Import CSV** (with `fleetCards:write`) adds many RFID cards at once. Click **Download Template** for the columns: `idToken`, `tokenType` (`ISO14443` when empty; a fleet user's file takes only `ISO14443` or `ISO15693`), an optional `label`, and an optional `memberEmail` of an active member of the fleet. Only operators give imported RFID cards to members by email: the template a fleet user downloads has no `memberEmail` column, and a fleet user's file that holds one is refused whole. A fleet user gives the RFID cards to members on this tab after the import. A file holds at most 2,000 RFID cards and 512 KB. Each row is checked like a single RFID card; the result lists the RFID cards added and each refused row with its line, field, and reason. A refused row adds nothing.
+**Import CSV** (with `fleetCards:write`) adds many RFID cards at once. Click **Download Template** for the columns: `idToken`, `tokenType` (`ISO14443` when empty; a fleet user's file takes only `ISO14443` or `ISO15693`), an optional `label`, and an optional `memberEmail` of an active member of the fleet. Only operators give imported RFID cards to members by email: the template a fleet user downloads has no `memberEmail` column. In a fleet user's file, each row with a member email is refused, and the other rows are added. A fleet user gives the RFID cards to members on this tab after the import. A file holds at most 2,000 RFID cards and 512 KB. Each row is checked like a single RFID card; the result lists the RFID cards added and each refused row with its line, field, and reason. A refused row adds nothing.
 
 ## Roaming and History
 
 Fleet RFID cards never charge on roaming partner networks. Partners get every fleet RFID card as not valid, whether a member holds it or not. An RFID card moved out of its fleet is listed to them as valid again.
 
-**History** on an RFID card's row lists the RFID card's changes while it belonged to the fleet: added, given to a member or taken back, renamed, monthly limit changed, turned off and on, and deactivated, each with its date and who made it. A fleet user sees the names of the fleet's own fleet users; every other person shows as **Operator**. RFID card values, earlier values, and notes never show.
+**History** on an RFID card's row lists the RFID card's changes while it belonged to the fleet: added, given to a member or taken back, renamed, limits changed, turned off and on, and deactivated, each with its date and who made it. A changed limit shows its name and its new value, for example "Monthly Limit set to 150.00". A fleet user sees the names of the fleet's own fleet users; every other person shows as **Operator**. RFID card values, earlier values, and notes never show.
 
 A fleet without RFID cards shows how to start, with **Import CSV** and **Add RFID Card** in the empty list.
 

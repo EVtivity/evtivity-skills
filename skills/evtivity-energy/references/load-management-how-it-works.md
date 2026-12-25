@@ -95,6 +95,7 @@ Act clearly, fix what ignores the rules.
 
 - **One limit per charging session**, owned by load management, so no other setting overrules it. See [One Limit per Session](https://www.evtivity.com/docs/csms/load-management-sharing#one-limit-for-each-session) and [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods).
 - **A car that ignores a pause** and keeps drawing has its session stopped. See [A Station That Ignores a Pause](https://www.evtivity.com/docs/csms/load-management-pausing#a-station-that-ignores-a-pause).
+- **A station above its limit is shown.** When a station draws more than the limit it accepted, it shows **Above Its Limit** and the tab lists it in an alert. See [Above Its Limit](https://www.evtivity.com/docs/csms/load-management-station-status#above-its-limit).
 - **Anything it cannot keep in bounds is recorded.** If a charger refuses every limit and could push a level over, that is logged for the operator. See [The Over Limit Alert](https://www.evtivity.com/docs/csms/load-management-unconfirmed#the-over-limit-alert) and [How Long a Limit May Be Passed](https://www.evtivity.com/docs/csms/load-management-unconfirmed#how-long-a-limit-may-be-passed).
 
 ## Next Steps

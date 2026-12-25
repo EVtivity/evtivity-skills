@@ -9,7 +9,7 @@ At the end the driver can sign in to the driver portal with their existing accou
 ## Before You Start
 
 - You have the `drivers:write` permission.
-- The driver is active and has an email address.
+- The driver is active and has an email address. To make a driver active again with their RFID cards, see [Reactivate a Driver](https://www.evtivity.com/docs/csms/driver-remove#reactivate-a-driver).
 
 ## Check the Access
 

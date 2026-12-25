@@ -17,7 +17,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `white-labeling.md`: Brand the Mobile App. Run the EVtivity mobile app as your own branded driver app, and ship many brands from one codebase.
 - `portal-links.md`: Open Portal Links in the App. Set up your brand and the CSMS so a phone camera scan of a station QR code opens your app.
 - `guide-overview.md`: End User Guide. How drivers use the EVtivity mobile app to find chargers, start sessions, pay, and manage their account.
-- `guide-getting-started.md`: Getting Started. Create an account, sign in, answer the legal documents, recover your password, and secure the app with MFA and biometrics.
+- `guide-getting-started.md`: Getting Started. Create an account, sign in, answer the legal documents, recover your password, and secure the app with two-factor authentication and an app lock.
 - `guide-find-a-charger.md`: Find a Charger. Search for a station, find chargers near you, or scan a QR code on the charger.
 - `guide-start-and-stop-a-charge.md`: Start and Stop a Charge. Pick a connector, start a session, watch it live, and stop when you are done.
 - `guide-payments.md`: Payments. Add a card with Stripe, Adyen, or the test provider, confirm it with your bank, set a default, manage your saved payment methods, and view your invoices.

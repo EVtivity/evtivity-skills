@@ -36,11 +36,22 @@ At the end of this page, the site has its panels, circuits and stations, and loa
 7. Add the site's transformers and link them to their panels (see [Transformers](https://www.evtivity.com/docs/csms/load-management-transformers)).
 8. Add batteries and solar arrays and their connection points (see [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar)).
 
-A panel also has a **Safety Margin (kW)**, held back from its capacity, and an **Oversubscription Ratio** from 1 to 3 (default 1). A station that takes the panel past the ratio is refused (`400 OVERSUBSCRIPTION_EXCEEDED`). Click **Add Sub-Panel** to place a panel under a **Parent Panel**.
+A panel also has a **Safety Margin (kW)**, held back from its capacity. It must be below the capacity of the panel, or the form refuses it. For DC chargers, see [DC Chargers Draw More Than They Deliver](https://www.evtivity.com/docs/csms/load-management-capacity#dc-chargers-draw-more-than-they-deliver).
+
+The **Oversubscription Ratio** of a panel, from 1 to 3 (default 1), says how much station power may be connected to it, as a multiple of its capacity. A station that takes the panel past the ratio is refused (`400 OVERSUBSCRIPTION_EXCEEDED`). Raise the ratio to connect more stations. Load management then shares the capacity between the cars that charge. Click **Add Sub-Panel** to place a panel under a **Parent Panel**.
 
 Stations must be on a circuit to take part in load management (**Add Station** on the circuit). Stations on no circuit show under **Unmanaged** and are excluded from allocation.
 
 ![Add Station dialog of a circuit](https://www.evtivity.com/screenshots/csms/site-load-management-assign-station.png)
+
+### When a Circuit Gives Too Little Power
+
+The circuit form and the circuit details show a warning when the circuit gives less power than one vehicle needs. You can still save the circuit, but expect sessions that do not charge.
+
+- A circuit with an AC station, or without stations, must give 6 A on each of its phases.
+- A circuit with DC stations only must give 5 kW.
+
+Example: a 10 A breaker on a 240 V single-phase circuit gives 10 A x 240 V x 0.8 = 1.92 kW. That is enough for one AC car, which needs 6 A x 240 V = 1.44 kW. It is too little for a DC station, so the circuit shows the warning when it feeds DC stations only. Raise the breaker rating or the continuous load to match the installed breaker, or put the station on another circuit.
 
 ## Step 2: Enable Load Management
 

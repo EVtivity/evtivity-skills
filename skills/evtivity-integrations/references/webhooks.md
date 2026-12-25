@@ -26,6 +26,10 @@ For each event type, enable the webhook channel and set a recipient URL. When th
 
 The payload includes `subject`, `body`, `eventType`, `occurredAt`, `stationId`, the company fields, and event-specific fields that vary by event type. The example shows a part of them.
 
+> **Warning:**
+>
+> The event-specific fields, such as `idToken`, hold the full number of an RFID card. The number alone can start charging, so send webhooks only to a system you trust. The texts `subject` and `body` show only its last four characters.
+
 When a signing secret is set, each request has the header `X-EVtivity-Signature: t=<unix seconds>,v1=<signature>`. The signature is the hex HMAC-SHA256 of `<t>.<raw body>` with your secret. Private addresses are blocked unless you allow them, and a delivery times out after 10 seconds. See [Notification Settings](https://www.evtivity.com/docs/csms/settings-notifications).
 
 ## Incoming Webhooks
@@ -101,8 +105,8 @@ Requests to the background worker, such as signed test payment provider events, 
 
 ## OCPI Push Notifications
 
-When EVtivity is connected to roaming partners via OCPI, it pushes real-time updates automatically:
+When EVtivity is connected to roaming partners via OCPI, it pushes real-time updates automatically. A partner gets only what its [approved roles](https://www.evtivity.com/docs/csms/roaming-partners#approve-the-partners-roles) allow:
 
-- **Station status changes**: connector availability updates sent to all registered eMSPs
+- **Station status changes**: connector availability updates sent to the partners that see the site
 - **Session updates**: active session data pushed during charging
-- **CDR generation**: Charge Detail Records sent to the eMSP when a roaming session ends
+- **CDR generation**: Charge Detail Records sent to the eMSP after a roaming session ends and its final cost is known

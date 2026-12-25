@@ -12,7 +12,7 @@ Each load-managed station has one limit status. It tells you whether the station
 |---|---|---|
 | Green | Check | **Limit in Force**. Every limit of the station is in force. |
 | Yellow | Clock | Waiting. Load management waits for a reply, a reading or a check. Nothing is wrong yet. |
-| Red | Warning triangle | Needs action. A limit is not in force, or a part of the site is over its limit. |
+| Red | Warning triangle | Needs action. A limit is not in force, a station draws more than its limit, or a part of the site is over its limit. |
 
 The status shows in three places:
 
@@ -29,6 +29,7 @@ A station can have several states at once. The badge shows the most severe one: 
 | State | Color | Message |
 |---|---|---|
 | **Over Limit** | Red | A circuit, panel or transformer this station is on draws more than its limit now, and a limit of this station is not in force. Load management records the breach and keeps sending the missing limits meanwhile. This ends when the draw is within the limit and every limit under that part is in force again. |
+| **Above Its Limit** | Red | The station accepted its limit but draws more than it allows. Load management keeps sending the limit, but the circuit, panel or transformer of this station may go over its own limit meanwhile. Stop the session or lower the charging power at the station now. This ends when a meter reading is within the limit. |
 | **Limit Refused, Retrying** | Red | The station refused its limit. Load management keeps power reserved for it and sends the limit again after a wait that doubles up to 5 minutes. This ends when the station accepts a limit. |
 | **No Reply, Retrying** | Red | The station did not answer its limit in time. Load management counts it at the higher of its old and new limit and sends the limit again meanwhile. This ends when the station accepts a limit. |
 | **Session Stop Refused** | Red | The station did not stop a session that kept charging while paused. Load management counts the station at its rating and sends the stop again meanwhile. This ends when the station stops the session. |
@@ -41,6 +42,25 @@ A station can have several states at once. The badge shows the most severe one: 
 | **Held for Limit Check** | Yellow | A Charging Limit Check runs on the station. Load management sends it no limit and keeps power reserved for it meanwhile. This ends when the check finishes. |
 
 **Over Limit** and **May Exceed Limit** come from the same cause, a limit that is not in force under a circuit, panel or transformer. **Over Limit** means the measured draw of that part is above its limit now. **May Exceed Limit** means the part could go over its limit if the station drew its full rating. When the station has its own cause, such as **Offline, Power Kept** or **Waiting for Reply**, that cause shows first and **May Exceed Limit** follows as the second state. The badge and the message stay red.
+
+## Above Its Limit
+
+**Above Its Limit** shows when the measured draw of a station, or of one EVSE with its own limit, passes the limit the station accepted. It shows when both of these hold:
+
+- The meter reading is at least 20 seconds newer than the accepted limit.
+- The draw is above the limit by more than 0.69 kW or 10 percent of the limit, whichever is larger.
+
+Example: a station accepted a limit of 22 kW. 10 percent of it is 2.2 kW, so the status shows when the station draws more than 24.2 kW. A station with a limit of 1.9 kW shows it above 2.59 kW (1.9 + 0.69).
+
+The top of **Electrical Infrastructure** on the **Load Management** tab lists every such station under **Stations Above Their Limit**. On the Dashboard, the site moves to the top of the Load Management card. The status changes no limit: load management keeps sending the station the same limit.
+
+What to do:
+
+1. Stop the session, or lower the charging power at the station.
+2. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-check) when the station is idle, to find a limit method it follows.
+3. Check with the manufacturer how the firmware applies charging profiles.
+
+## Waiting for Another Station
 
 **Waiting for** a station shows on a neighbor whose higher limit is held: the label names the station whose reading it waits for, for example **Waiting for CS-0042**. See [How a Charging Point Counts](https://www.evtivity.com/docs/csms/load-management-unconfirmed#how-a-charging-point-counts).
 

@@ -6,6 +6,9 @@ Every documentation page of this skill, in website menu order. The files are in 
 
 - `dashboard-fleet-finance.md`: Fleet and Finance Dashboards. What a fleet user and a Finance Manager see on the Live dashboard.
 - `session-page.md`: Session Page. Every tab of the session page, the parts of the cost, and the actions you can take.
+- `session-refund.md`: Refund a Session Payment. Pay all or part of a session back to the driver, and handle a refund that is pending, fails or gets no answer.
+- `session-energy-and-time.md`: How Energy and Time Are Billed. Which energy and which times of a session count when a station sends a wrong meter reading, has a wrong clock or never sends the end.
+- `session-check-billing.md`: Check the Billing of a Session. Find the sessions marked Check Billing, understand the reason, and mark them as checked.
 - `session-manual-billing.md`: Bill a Session the CSMS Could Not End. Bill a faulted session by hand, and know when to collect the money outside the platform.
 - `reservation-fees.md`: Reservation Fees. Charge drivers for late cancellations, no-shows and holding a connector.
 - `reservation-no-show-fee.md`: No-Show Fee. How a driver pays for the time a reservation held a connector, with or without charging.
@@ -14,6 +17,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `driver-invoice-setup.md`: Set the Billing Address and Invoice Template. Set the address and the template a driver's invoices use.
 - `fleet-billing.md`: Charge on Account. Bill the charging of a fleet to the fleet instead of to each driver.
 - `fleet-billing-setup.md`: Turn On Charge on Account. Turn on charge on account for a fleet, exclude members, and fill in the billing profile.
+- `fleet-money-limits.md`: How Fleet Money Limits Work. What counts toward a money limit of a fleet or RFID card, when a start is refused, and when running cars stop.
 - `fleet-limits.md`: Fleet Credit Limit. Limit how much a fleet can owe on account, and see what happens when it reaches the limit.
 - `fleet-usage-limits.md`: Fleet Usage Limits. Limit how many sessions, how much energy and how much money a fleet uses.
 - `fleet-invoices.md`: Fleet Invoices. Create fleet and member invoices, by hand or in the monthly run.
@@ -40,6 +44,9 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `payment-record.md`: Record a Payment. Record money that arrived outside EVtivity and assign it to invoices.
 - `payment-assign.md`: Assign or Release Money. Assign the money of a payment to an invoice, or take it back from one.
 - `payment-refund.md`: Refund or Reverse a Payment. Record money you paid back, or cancel a payment recorded by mistake.
+- `payment-outcomes.md`: How Session Payments Are Settled. What happens to the money when a session ends, who settles it, and what EVtivity does when the payment provider does not answer.
+- `payments-need-attention.md`: Payments That Need Attention. Find the credit card payments that wait for your decision, and collect, release or refund each one.
+- `payment-request-answer.md`: Say Whether a Payment Was Taken. Look up a payment the provider can no longer answer for, and tell EVtivity whether the amount was taken.
 - `invoice-templates.md`: Invoice Templates. Shape the invoice and credit note PDFs with templates, assign them to fleets and drivers, and check each change in a live preview.
 - `invoice-template-edit.md`: Create and Edit an Invoice Template. Create a template, write its texts in each language, check it in the preview, and save it.
 - `invoice-template-settings.md`: Invoice Template Settings. Every style, block, seller, recipient and page number setting of an invoice template.

@@ -19,9 +19,9 @@ Each saved credit card shows the brand, the last four digits, and a **Default** 
 ## Add a Credit Card
 
 1. Open the **Account** tab and tap **Payment Methods**.
-2. Tap **Add a Card**.
+2. Tap **Add a Credit Card**.
 3. Enter your credit card number, expiry, and security code in the provider's secure card form.
-4. Save. The app shows "Card saved" and the card appears in your list.
+4. Save. The app shows "Credit card saved" and the credit card appears in your list.
 
 ### Credit Card Verification (3D Secure)
 
@@ -30,18 +30,18 @@ Your bank can ask you to confirm the credit card:
 - **Stripe**: the verification opens inside the card sheet.
 - **Adyen**: the app opens your bank's page. Confirm the card there, and you return to the app, which finishes saving the card.
 
-If the bank refuses the card or the verification fails, the card is not saved and the app shows the reason.
+If the bank refuses the credit card or the verification fails, it is not saved. The app gives the reason and what to do, for example "There is not enough money on this credit card. Use another one."
 
 ### Test Mode
 
-When the operator runs the test payment provider, no real card is charged and the app does not say so. The card form asks for the card number, the expiration date and the CVC, and accepts only the numbers of the test cards. Any other card is declined and its number is not sent. A card that requires authentication asks you to **Confirm the card** with **Approve** or **Fail authentication**.
+When the operator runs the test payment provider, no real card is charged and the app does not say so. The card form asks for the card number, the expiration date and the CVC, and accepts only the numbers of the test cards. Any other card is declined and its number is not sent. A card that requires authentication asks you to **Confirm the Credit Card** with **Approve** or **Fail authentication**.
 
 ### Older App Versions
 
 If your app version does not support the operator's payment provider, the screen shows a message instead of the card form:
 
-- "Update the app to add a card with this payment provider."
-- "This app build cannot add a card with this payment provider. Install the latest version of the app."
+- "Update the app to add a credit card with this payment provider."
+- "This app build cannot add a credit card with this payment provider. Install the latest version of the app."
 
 Install the latest version from your app store. Cards you saved earlier keep working for charging in every version.
 

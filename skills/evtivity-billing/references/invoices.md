@@ -20,7 +20,7 @@ Open it from **Invoices** in the sidebar.
 - The page needs the `invoices:read` permission and access to every site.
 - Recording a payment and **Mark Paid** also need `payments:write`.
 - **Issue Credit Note** needs `creditNotes:write`.
-- **Resend** and **Void Invoice** need `invoices:write`.
+- **Send**, **Resend** and **Void Invoice** need `invoices:write`.
 - **Export CSV** needs `reports:write`.
 
 The [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager-role) role holds all of these.
@@ -33,16 +33,15 @@ The [Finance Manager](https://www.evtivity.com/docs/csms/finance#finance-manager
 |---|---|
 | Invoice # | The invoice or credit note number. Click a row to open the invoice. |
 | Issued | The issue date |
-| Recipient | The name on the invoice: the bill-to name, else the fleet or driver name |
-| Driver or Fleet | The driver or fleet the invoice belongs to |
-| Billing Period | The period a fleet or fleet member invoice bills. Driver invoices have none. |
-| Net | The total before tax |
-| Tax | The tax total |
+| Recipient | The name on the invoice: the bill-to name, else the fleet or driver name. The driver or fleet shows under it when it has another name. |
 | Gross | The total with tax |
 | Outstanding | What the invoice still owes |
 | Payment State | **Unpaid**, **Partially Paid**, **Paid** or **Overdue**. See [Payment States](https://www.evtivity.com/docs/csms/finance#payment-states). |
-| Payment Method | The method of the payments assigned to it, or **Mixed** when they differ |
 | Due | The due date |
+| Billing Period | The period a fleet or fleet member invoice bills. Driver invoices have none. |
+| Net | The total before tax |
+| Tax | The tax total |
+| Payment Method | The method of the payments assigned to it, or **Mixed** when they differ |
 | Status | **Draft**, **Issued**, **Paid**, **Void** or **Credited** |
 
 Click a column header to sort by it. Click it again to reverse the order.
@@ -81,8 +80,8 @@ Click an invoice to open it. The header shows its number, its status and its pay
 | Action | What it does | Shows when |
 |---|---|---|
 | Print | Prints the invoice PDF | Always |
-| Download | Saves the invoice PDF | Always |
-| Resend | Emails the invoice again | Driver and fleet invoices, with `invoices:write` |
+| Download | Saves the invoice PDF. The button reads **Download PDF (No E-Invoice)** when the invoice has an e-invoice, which you download in the **E-Invoice** card. | Always |
+| Send or Resend | Emails the invoice. The button reads **Send** until the invoice was emailed once, then **Resend**. | Driver and fleet invoices, with `invoices:write` |
 | Record Payment | Records money for this invoice. See [Record a payment for an invoice](https://www.evtivity.com/docs/csms/invoice-payment#record-a-payment-for-an-invoice). | Issued invoices with an amount outstanding |
 | Mark Paid | Records the outstanding amount as one bank transfer. See [Mark an invoice paid](https://www.evtivity.com/docs/csms/invoice-payment#mark-an-invoice-paid). | Issued invoices |
 | Issue Credit Note | Cancels the invoice in full. See [Issue a credit note](https://www.evtivity.com/docs/csms/invoice-credit-note). | Issued and paid invoices |
@@ -94,7 +93,8 @@ The page has these cards:
 - **Payments** - the money assigned to the invoice: payment date, method, reference, amount and whether each allocation is **Assigned**, **Released** or **Reversed**. Click a row to open the payment. It needs `payments:read` and does not show on credit notes.
 - **Line Items** and **Tax Summary** - the billed lines and the tax per rate. See [Drivers](https://www.evtivity.com/docs/csms/driver-invoices) for how invoices bill sessions and tax.
 - **Billed Sessions** - the charging session of each line with its station, start, energy and net amount. Click a session to open it. It needs `sessions:read`.
-- **E-Invoice** - the electronic invoice file, when the invoice has one.
+- **Refunds** - the credit card refunds of the sessions and fees on this invoice, each with a link to where it was made. The invoice keeps its amounts. It needs `payments:read` and shows once there is a refund.
+- **E-Invoice** - the electronic invoice file, or the reason why the invoice has none.
 - **History** - every change to the invoice, with who made it and when. It needs `audit:read`.
 
 Use the arrows next to the title to move to the previous or next invoice.

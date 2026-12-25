@@ -32,7 +32,7 @@ White labeling for your own network is single-tenant and falls under the free pa
 | Station displays | Per-state text on the EVSE screen | Settings &rarr; Integrations & Features &rarr; Messages |
 | Legal pages | Privacy Policy, Terms of Service per language | Settings &rarr; Legal Documents |
 | Analytics | Your own Google Analytics IDs | Settings &rarr; Marketing |
-| Domain | Portal URL, API URL, OCPP endpoint | DNS + Helm `gatewayAPI.routes` |
+| Domain | Portal URL, API URL, OCPP endpoint | DNS and Helm `gatewayAPI.domain`. See [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain). |
 
 What you CANNOT brand without a commercial license:
 - Removing the BUSL license header from source files.
@@ -78,7 +78,7 @@ Before announcing the launch:
 - [ ] Email wrapper preview matches your brand guidelines.
 - [ ] Invoice template live preview shows your logo, colors, seller details, and bank details.
 - [ ] Station display messages tested on at least one OCPP 2.x station.
-- [ ] Analytics IDs replaced with yours.
+- [ ] Your analytics IDs entered, if you use Google Analytics.
 - [ ] A driver can register, charge, and pay end-to-end.
 - [ ] An operator user with the right RBAC role can manage stations and view reports.
 - [ ] Backup and disaster-recovery plan documented for the database and Redis.

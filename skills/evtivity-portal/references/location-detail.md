@@ -30,7 +30,7 @@ The site name appears as the page heading with the full street address displayed
 
 ### Hours of Operation
 
-Shown when the operator has set hours in the site settings. This is a free-form text field, so the format varies by operator (for example, "Mon-Fri 6am-10pm" or "24/7").
+Shown when the operator has set hours in the site settings. This is a free-form text field, so the format varies by operator (for example, "Mon-Fri 6am-10pm" or "24/7"). The charger pages show the hours too, with the time at the site beside them.
 
 ### Stations
 

@@ -45,4 +45,4 @@ The card updates live, like the Layout tab. It shows the same live power on the 
 
 Pick the site in the list at the top of the card. Your choice is saved with your dashboard layout and follows you to every browser. Until you pick one, the card shows the first of your sites that has stations. When the site you picked is deleted or you lose access to it, the card shows that site instead and says so. The list shows only the sites you can access.
 
-The card needs the `sites:read` permission. Like the other panels, you can move or hide it in [customize mode](https://www.evtivity.com/docs/csms/dashboard-customize). The 3D view renders only while the card is on screen and the browser tab shows. When the browser cannot show 3D (WebGL is not available), the card shows a note and the **Open Site Layout** link.
+The card needs the `sites:read` permission. Like the other panels, you can move or hide it in [customize mode](https://www.evtivity.com/docs/csms/dashboard-customize). The 3D view renders only while the card is on screen and the browser tab shows. When the browser cannot show 3D (WebGL is not available), the card lists the stations with their state.

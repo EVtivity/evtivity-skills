@@ -21,11 +21,17 @@ The Revenue report has a **By Day** and a **By Site** table with these columns:
 | Revenue (incl. tax) | Amounts charged, as the [dashboard](https://www.evtivity.com/docs/csms/dashboard) defines revenue |
 | Tax | Tax contained in revenue |
 | Revenue (excl. tax) | Revenue minus tax, from the net amount and tax each session stores with its cost |
-| Electricity Cost | Wholesale electricity cost from the site rate periods |
-| Profit | Revenue (excl. tax) minus electricity cost |
+| Electricity Cost | What the electricity of the sessions counted as revenue cost you, from the site rate periods. A fleet session counts on the day its invoice is paid. |
+| Profit | Revenue (excl. tax) minus electricity cost, by the same rule as the Dashboard. Sessions without an electricity cost are left out. |
+| Uncollected (nobody to bill) | Cost of ended sessions that nobody can be billed for, tax included. It is not part of revenue, tax or profit. See [Uncollected](https://www.evtivity.com/docs/csms/dashboard-figures#uncollected). |
+| Billed on Account (unpaid) | Cost of fleet sessions whose invoice is not paid yet. It is not part of revenue. |
 | Sessions | Billed sessions |
 
-The By Site table adds **Energy (kWh)**, and a **Payments** table totals payments by status. The PDF summary lists the same totals.
+The By Site table adds **Energy (kWh)**, and a **Payments** table totals payments by status. The PDF summary lists the same totals. A note in the PDF, the last line of the CSV and the **Notes** sheet of the Excel file say what the profit leaves out.
+
+Example: a fleet session of 11.90 on March 28 is paid on April 20. The report of March lists it under **Billed on Account (unpaid)** until then. After the payment, the report of April counts it as revenue, with its electricity cost and profit.
+
+A [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager) can generate and schedule this report too. It needs `payments:read`.
 
 ## Sessions Report
 
@@ -33,7 +39,7 @@ One row per session, with **Cost (incl. tax)** (the final cost, or the running c
 
 ## Driver Activity Report
 
-**Total Spend (incl. tax)** per driver uses the revenue definition: final costs minus refunds.
+**Total Spend (incl. tax)** per driver uses the revenue definition: final costs minus refunds. All times in a report are in the company time zone.
 
 ## Tariff Usage Report
 

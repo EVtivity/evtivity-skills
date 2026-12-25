@@ -17,9 +17,10 @@ Create the site where your stations stand first. Add one by hand, or import many
 1. Navigate to **Sites** in the sidebar.
 2. Click **Create Site**.
 3. Enter the name (required) and the address.
-   Pick the **Site Type**: **Parking Lot** (the default), **Office or Retail**, **Curbside**, **Depot** or **Custom**. It decides how the [layout](https://www.evtivity.com/docs/csms/site-layout) shows the site. For a Parking Lot, also pick the **Station Placement**: **Islands** (the default) or **Lot Edge**.
+   Pick the **Site Type**: **Parking Lot** (the default), **Office or Retail**, **Curbside**, **Depot** or **Custom**. It decides how the [layout](https://www.evtivity.com/docs/csms/site-layout) shows the site. More types are in the layout itself, see [Site Types in the Layout](https://www.evtivity.com/docs/csms/site-layout-types). For a Parking Lot, also pick the **Station Placement**: **Islands** (the default) or **Lot Edge**.
 4. Optionally add coordinates (latitude/longitude) for map display, contact information, and hours of operation.
-   The **Country** field takes an ISO 3166-1 code (for example `US` or `DE`) or an English country name (for example `Germany`). It also sets the default **Continuous Load (%)** of the site's panels and circuits for [load management](https://www.evtivity.com/docs/csms/load-management-capacity).
+   The **Country** field takes an ISO 3166-1 code (for example `US` or `DE`) or an English country name (for example `Germany`). It also sets the default **Continuous Load (%)** of the site's panels and circuits for [load management](https://www.evtivity.com/docs/csms/load-management-capacity), and the spots, signs and chargers the [layout](https://www.evtivity.com/docs/csms/site-layout-countries) draws.
+   Choose the **Timezone** of the site. Its times and the times of its stations, sessions and reservations show in it.
 5. Click **Create**.
 
 ![Create Site form with the name, address and site type](https://www.evtivity.com/screenshots/csms/sites-create.png)
@@ -33,6 +34,7 @@ The last column, **stationUsesUnits**, holds `true` or `false` for each station 
 - It sets `true` while **Enable Station Units** is off.
 - It sets `false` for a station that has units.
 - It changes a model or serial number the station reported at its boot.
+- It creates a station whose ID has other characters than letters, digits and `* - _ = : + | @ .`, or more than 128 characters. Such a station could not connect.
 
 ## Next Steps
 

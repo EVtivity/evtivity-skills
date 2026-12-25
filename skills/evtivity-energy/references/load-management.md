@@ -56,7 +56,7 @@ Viewing transformers, batteries and solar needs `loadManagement:read`. Adding, e
 
 ## Notes
 
-- The site layout stores only the positions of transformers, batteries and solar. Their names and ratings come from load management, so an integration of an earlier release that writes them through the layout API is not compatible.
+- The [site layout](https://www.evtivity.com/docs/csms/site-layout) shows transformers, batteries and solar, and stores only where they stand. Their names and ratings come from load management.
 
 ## Next Steps
 

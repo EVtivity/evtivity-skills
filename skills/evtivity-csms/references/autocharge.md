@@ -46,6 +46,8 @@ Every start that carries a vehicle id stores it on the session, refused starts i
 - Session detail: the **Vehicle** row shows the linked vehicle, an **Autocharge** badge when the vehicle started the session, and the id with "Captured from the station".
 - **Authorize Log**: the **Vehicle ID** column shows the id of every start, so a refused Autocharge start is visible. The **ID Token** filter also finds it.
 
+Example: a charger sends `VID:92D50A693F80`. A vehicle with the **EVCCID (MAC Address)** `92:D5:0A:69:3F:80` and Autocharge on matches it, and the session starts as its driver.
+
 A session is linked to the driver's vehicle that holds the captured id.
 
 ## Authorization

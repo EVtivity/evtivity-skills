@@ -35,11 +35,12 @@ New stations start with a **pending** onboarding status. Operators can approve o
 
 - To approve a pending station, click **Approve** on the station detail page. A connected station is asked to boot again at once.
 - To block a pending station, click **Reject** and confirm. The station's OCPP connection is terminated immediately.
+- To block a station of any other status, click **Block Station** on its **Details** tab and confirm. See [Block a Station](https://www.evtivity.com/docs/csms/station-disable#block-a-station).
 - To unblock a blocked station, click **Unblock**. This sets the status back to pending. The station can reconnect but still requires approval before it can start charging sessions.
 
 ## Station Status
 
-The station list, the station detail page, the site **Stations** and **Layout** tabs, and the fleet **Stations** tab show one status per station. Station-level conditions come first. Otherwise the status summarizes the connectors in this order: charging, reserved, faulted, unknown, available, unavailable.
+The station list, the station detail page, the site **Stations** and **Layout** tabs, and the fleet **Stations** tab show one status per station. Station-level conditions come first. Otherwise the status summarizes the connectors in this order: charging, EV connected, reserved, faulted, unknown, available, unavailable. **Charging** shows only while a connector charges or a session runs at a connector with a vehicle on it. A vehicle that is plugged in without charging shows **EV Connected**.
 
 Hover the status badge to see why a station is unavailable or faulted. The **Status** row on the **Details** tab shows the same reason.
 
@@ -49,7 +50,7 @@ Hover the status badge to see why a station is unavailable or faulted. The **Sta
 | Disabled after a critical security event | unavailable | The station sent a critical `SecurityEventNotification` |
 | Firmware install failed | faulted | The last firmware install failed |
 | The station reports a fault | faulted | The station reported `Faulted` for itself |
-| A connector reports a fault | faulted | At least one connector is faulted |
+| A connector reports a fault | faulted | At least one connector is faulted, and no other connector is in use or reserved |
 | Installing firmware | unavailable | A firmware install is in progress |
 | The station reports itself unavailable | unavailable | The station reported `Unavailable` for itself |
 
@@ -76,6 +77,6 @@ When the whole station is unavailable (disabled, installing firmware, failed fir
 
 ## Next Steps
 
-- [Disable or Delete a Station](https://www.evtivity.com/docs/csms/station-disable) to take it out of service or put it back
+- [Disable, Block or Delete a Station](https://www.evtivity.com/docs/csms/station-disable) to take it out of service or put it back
 - [Approve or Reject a Station](https://www.evtivity.com/docs/setup/station-approval) to set the policy for new stations
 - [Connector Status](https://www.evtivity.com/docs/csms/connector-status) for every connector status

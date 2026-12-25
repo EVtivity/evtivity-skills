@@ -18,6 +18,18 @@ At the end the RFID card holds a balance that pays for its sessions.
 3. Check **Prepaid card** and enter the **Prepaid balance** in the company currency.
 4. Click **Save**.
 
+## Add Money
+
+To load money on a prepaid RFID card, use **Add Money**. Change the **Prepaid balance** field only to correct it.
+
+1. Open the token and select the **Details** tab.
+2. Click **Add Money**.
+3. Enter the **Amount to Add** and confirm.
+
+The amount is added to the stored balance, so a session that ends at the same moment is not lost. Example: the balance is 12.50 and you add 20.00. A session of 4.30 ends while the dialog is open. The balance is then 12.50 - 4.30 + 20.00 = 28.20.
+
+A session that runs keeps the limit it started with.
+
 ![Details tab of a prepaid RFID card with its prepaid balance and Sessions at Once](https://www.evtivity.com/screenshots/csms/token-detail.png)
 
 ## How the Balance Is Used
@@ -30,6 +42,8 @@ The driver gets two notices from the **Prepaid Cards** group on the Driver Event
 
 - `prepaid.LowCredit` - a debit took the balance below the low credit threshold. Each drop below the threshold sends it once. You set the threshold on the Prepaid Cards tab of the [Payment settings](https://www.evtivity.com/docs/csms/settings-payments#prepaid-cards).
 - `prepaid.CreditExhausted` - the CSMS stopped a session because its prepaid credit ran out. The station also shows a short message on its screen, which you edit with the station messages in [Settings](https://www.evtivity.com/docs/csms/settings-station-messages).
+
+Both notices name the RFID card by the last four characters of its number.
 
 ## Next Steps
 

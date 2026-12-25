@@ -24,7 +24,7 @@ Repositories: CSMS https://github.com/EVtivity/evtivity-csms, Helm chart https:/
 | --- | --- | --- |
 | Try EVtivity or develop on one machine | Docker Compose (evtivity-getting-started for the local setup) | `references/docker-compose.md`, `references/docker-compose-ports.md`, `references/docker-compose-profiles.md` |
 | Build or run single images, size containers | Docker images | `references/docker.md` |
-| Production on any Kubernetes cluster | Helm chart | `references/helm-chart.md`, `references/helm-values.md`, `references/helm-options.md`, `references/helm-secrets.md`, `references/helm-networking.md`, `references/helm-operations.md`, `references/helm-upgrade.md` |
+| Production on any Kubernetes cluster | Helm chart | `references/helm-chart.md`, `references/helm-values.md`, `references/helm-options.md`, `references/helm-secrets.md`, `references/helm-networking.md`, `references/helm-own-domain.md`, `references/helm-traffic-protection.md`, `references/helm-operations.md`, `references/helm-upgrade.md` |
 | Test the chart or gateway routing locally | minikube with the Helm chart | `references/minikube.md` |
 | Production on AWS without managing Kubernetes | AWS CDK (ECS Fargate) | `references/aws.md`, `references/aws-deploy.md`, `references/aws-config.md`, `references/aws-options.md` |
 
@@ -54,7 +54,7 @@ The Compose file builds every service from source with development Dockerfiles. 
 3. Back up the database with `pg_dump` first. Rollbacks never reverse migrations.
 4. Pin the target to an exact stable tag, then:
    - Compose: check out the release tag, then `docker compose up -d --build`.
-   - Helm (`references/helm-upgrade.md`): `git pull` in the chart repo, then `helm upgrade evtivity . -n evtivity --reuse-values --set image.tag=<version>`. The migration job runs `pre-upgrade`, so a failed migration stops the upgrade and old pods keep running.
+   - Helm (`references/helm-upgrade.md`): `helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version <version> -n evtivity --reset-then-reuse-values` (Helm 3.14 or later), or the install script of the new chart version with "Upgrade and keep all settings?" answered yes. Never `--reuse-values` or only another `image.tag`: the chart and the images have the same version. With Argo CD or `helm template` and pods in an Istio mesh of your own, read `../evtivity-troubleshoot/references/fix-istio-rules.md` first. The migration job runs `pre-upgrade`, so a failed migration stops the upgrade and old pods keep running.
    - AWS CDK: pull the CDK repo (each stable release bumps `image.tag`), review, then `npm run deploy -- --context env=<env> --all`.
 5. Confirm: `kubectl rollout status deployment -n evtivity` (Helm), the pod images match the tag, `GET /v1/version` shows the new version, and stations reconnect.
 
@@ -68,6 +68,8 @@ Helm rollback (`references/helm-upgrade.md`): `helm history evtivity -n evtivity
 - `PAYMENTS_ALLOW_SIMULATED=false` (Helm and CDK `payments.allowSimulatedProvider: false`) and `NODE_ENV=production`.
 - Pin exact image tags. Run only stable releases.
 - Set the public URLs (`CSMS_URL`, `PORTAL_URL`, `OCPP_STATION_TLS_URL`) and serve the frontends and API over HTTPS. Use OCPP security profile 2 or 3 for real stations.
+- Helm: serve your own domain with a certificate (`references/helm-own-domain.md`) and protect the traffic between the services (`references/helm-traffic-protection.md`, off by default).
+- Docker Compose: a database of an earlier installation keeps the password `evtivity`. Change it with `./scripts/compose-secrets-env.sh --new-database-password`.
 - Keep monitoring internal, change the Grafana admin password, back up PostgreSQL before every upgrade.
 
 ## References

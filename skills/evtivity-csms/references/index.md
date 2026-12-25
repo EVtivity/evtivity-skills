@@ -32,25 +32,32 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `sites.md`: Sites. Create and manage physical locations where charging stations are deployed.
 - `site-create.md`: Create or Import Sites. Add a charging site by hand, or many sites with their stations from a CSV file.
 - `site-page.md`: Site Page. Every tab of the site page, what it shows and which permission it needs.
+- `site-dynamic-qr-codes.md`: Dynamic QR Codes for a Site. Turn dynamic QR codes on or off for one or many stations of a site, and read the result of each station.
 - `site-electricity-rates.md`: Electricity Rates. Record what you pay for electricity at a site, so EVtivity can work out cost and profit.
-- `site-layout.md`: Site Layout. See where the stations of a site stand, in 3D and 2D, for each site type.
-- `site-layout-types.md`: Site Types in the Layout. What the 3D layout draws for a Parking Lot, an Office or Retail site, a Curbside site, a Depot and a Custom site.
-- `site-layout-2d.md`: 2D Layout View. The board of station cards, what each card shows, and how to move around and arrange it.
+- `site-layout.md`: Site Layout. See the live site in 3D or as a plan, and draw how the site looks.
+- `site-layout-automatic.md`: Automatic Layout. Where stations stand before you draw a layout, how large the parking lot is, and where new stations go.
+- `site-layout-types.md`: Site Types in the Layout. What each of the 14 site types of the layout draws, and where you pick the type.
+- `site-layout-2d.md`: 2D Plan View. The site from straight above, true to scale, and what each symbol shows.
 - `site-layout-live.md`: Use the Live Layout. Move around the layout, open its windows and replay a past day.
 - `site-layout-states.md`: Station States in the Layout. The markers, legend, driver avatars, details popup and screen messages of the live layout.
 - `site-layout-equipment.md`: Equipment in the Layout. What the chargers, cables, readers, signs and vehicles in the 3D layout show.
 - `site-layout-power-equipment.md`: Power Equipment in the Layout. What the transformers, batteries, solar canopies, switchboards and power links in the 3D layout show.
-- `site-layout-edit.md`: Edit the Layout. Move stations and set the spots, rows and bays of a site.
-- `site-layout-edit-custom.md`: Edit a Custom Site or a Depot. Place and turn the stations of a Custom site, and move stations between the bays of a Depot.
+- `site-layout-countries.md`: Layout by Country. Spot sizes, signs, chargers and transformers in the United States, Germany and other countries.
+- `site-layout-edit.md`: Edit the Layout. Move chargers and power equipment, set rows and bays, change the site type and save.
+- `site-layout-draw.md`: Draw the Site. Add parking, buildings, streets, signs and planting to the layout, and give the site floors.
+- `site-layout-floor-plan.md`: Use a Floor Plan. Put a PDF or a picture of the site under the drawing and set its real scale.
+- `site-layout-styles.md`: Choose Charger Styles. Pick how each station and Local Controller looks in the layout.
+- `site-layout-tools.md`: Layout Tools and Keys. Every tool, key, touch gesture, warning and limit of the layout editor.
 - `stations.md`: Stations. Register charging stations, manage connectors, and configure OCPP settings.
 - `station-create.md`: Create a Station. Add a charging station to the CSMS, so it can connect over OCPP.
 - `station-page.md`: Station Page. Every tab of the station page, what it shows and which permission it needs.
 - `station-status.md`: Station Status. What the onboarding status and the station status mean, and how to approve or block a station.
 - `connector-status.md`: Connector Status. Every status a connector can have, for OCPP 1.6 and OCPP 2.1.
-- `station-disable.md`: Disable or Delete a Station. Take a station out of service, put it back, or block it for good.
+- `station-disable.md`: Disable, Block or Delete a Station. Take a station out of service, block it from the CSMS, or delete one that never connected.
 - `station-evses.md`: EVSEs and Connectors. Add, edit, retire and delete the EVSEs and connectors of a station.
 - `station-units.md`: Station Units. Split one OCPP station into the charger boxes that drivers see.
-- `station-qr-codes.md`: Station QR Codes. Print static QR codes and set up dynamic QR codes for a station.
+- `station-qr-codes.md`: Station QR Codes. Print static QR codes for a station, and see how static and dynamic QR codes work side by side.
+- `station-dynamic-qr-codes.md`: Dynamic QR Codes for a Station. Check whether a station supports dynamic QR codes, turn them on, change their settings and turn them off.
 - `security-profiles.md`: Security Profiles. What the OCPP security profiles 0 to 3 are, what each one protects, and which one to use.
 - `station-passwords.md`: Station Passwords. Change or rotate the Basic Auth password of a station, and what happens after wrong passwords.
 - `security-profile-change.md`: Change a Security Profile. Prepare and change the OCPP security profile of a charging station, and fix a station that does not come back.
@@ -97,12 +104,14 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `support-case-refund.md`: Refund a Session from a Support Case. Refund all or part of a charging session that is linked to a support case.
 - `support-case-driver-ai.md`: Driver AI Support. How the AI gives a driver a first answer, and when a case reaches your team.
 - `roaming.md`: Roaming. Connect your charging network to roaming partners using OCPI 2.2.1 and 2.3.0 for cross-network EV charging.
-- `roaming-partners.md`: Connect a Roaming Partner. Register a roaming partner, approve its roles, and set how requests reach it.
+- `roaming-partners.md`: Connect a Roaming Partner. Register a roaming partner, approve its roles, and suspend, resume or disconnect it.
 - `roaming-locations.md`: Publish Sites to Partners. Choose which sites roaming partners see, and what they receive about each EVSE.
 - `roaming-tariffs.md`: Publish Tariffs to Partners. Publish your tariffs and pricing groups to roaming partners as OCPI tariffs.
-- `roaming-cdrs.md`: Roaming Sessions and CDRs. How a roaming session is authorized and billed to the partner, and how to credit a CDR.
+- `roaming-cdrs.md`: Roaming Sessions and CDRs. How a roaming session is authorized and billed to the partner.
+- `roaming-cdr-corrections.md`: Correct a CDR. Credit a CDR, issue it again, send it again, or close a credit you settled with the partner another way.
 - `reports.md`: Reports. Generate financial, energy, and sustainability reports and finance exports of invoices and payments, with carbon footprint tracking and revenue split by tax.
 - `report-periods.md`: Report Periods and Filters. Every report period and the site, station and driver filters of a report.
+- `report-schedule.md`: Schedule a Report. Send a report by email every day, week or month, run a schedule right away, and see why nobody got an email.
 - `report-columns.md`: Report Columns. The columns of the revenue, sessions, driver activity and tariff usage reports, and how each amount is counted.
 - `sustainability-report.md`: View the Sustainability Report. See how much CO₂ your charging network avoided, filter the figures and export them.
 - `carbon-footprint.md`: How CO₂ Avoided Is Calculated. The formula behind the CO₂ avoided figures, and where they appear in the CSMS.
@@ -119,6 +128,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `fleet-rfid-cards.md`: Fleet RFID Cards. Add, assign, limit and block the RFID cards of a fleet.
 - `fleet-rfid-card-limits.md`: Fleet RFID Card Limits. The spending, session, energy and location limits of a fleet RFID card.
 - `fleet-bulk-reservations.md`: Bulk Reservations. Reserve connectors at several stations for a fleet in one step.
+- `fleet-money-limits.md`: How Fleet Money Limits Work. What counts toward a money limit of a fleet or RFID card, when a start is refused, and when running cars stop.
 - `fleet-limits.md`: Fleet Credit Limit. Limit how much a fleet can owe on account, and see what happens when it reaches the limit.
 - `fleet-usage-limits.md`: Fleet Usage Limits. Limit how many sessions, how much energy and how much money a fleet uses.
 - `tokens.md`: Tokens. Manage driver authentication tokens including RFID cards and app-based tokens.
@@ -143,6 +153,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `ai-workers-turn-on.md`: Turn On a Background AI Worker. Choose which background AI workers run and how long a suggested action stays open.
 - `ai-usage.md`: AI Usage and Budgets. See how many AI tokens your company, sites, and users use, and set daily and monthly token budgets.
 - `settings.md`: Settings. Configure company info, marketing, legal documents, notifications, sustainability, payments, integrations, security, API keys, firmware, station configurations, smart charging, AI, data retention, and system.
+- `settings-google-analytics.md`: Google Analytics. Connect Google Analytics to the driver portal and the CSMS, and see what Google receives.
 - `settings-company.md`: Company Settings. Set the company name, address, currency, tax calculation, price display and PDF branding.
 - `settings-notifications.md`: Notification Settings. Set up email, SMS, webhooks and the email layout.
 - `settings-integrations.md`: Integration and Feature Settings. Set up OCPP, stations, reservations, RFID cards, fleets, guest charging, station messages and outside services.
@@ -151,7 +162,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `settings-storage.md`: Storage Settings. Connect Amazon S3, Cloudflare R2, Wasabi or MinIO for images, documents and reports.
 - `storage-cloudflare-r2.md`: Set Up Cloudflare R2 Storage. Create a Cloudflare R2 bucket with its token and CORS rule, and connect it to the CSMS.
 - `storage-minio-wasabi.md`: Set Up MinIO or Wasabi Storage. Create the access key, its policy and the CORS rule in MinIO or Wasabi, and connect the bucket to the CSMS.
-- `settings-security.md`: Security Settings. Set up reCAPTCHA, MFA, single sign-on, password rules, and sessions.
+- `settings-security.md`: Security Settings. Set up reCAPTCHA, two-factor authentication, single sign-on, password rules, and sessions.
 - `settings-api-keys.md`: API Key Settings. Create, limit and revoke the API keys for programmatic access to the REST API.
 - `settings-ai.md`: AI Settings. Choose the AI providers and set up the assistant, support, automatic insights, MCP, budgets and alerts.
 - `settings-ai-insights.md`: Automatic Insight Settings. Set the model, the limits and the scope of automatic insights, and the background AI workers.

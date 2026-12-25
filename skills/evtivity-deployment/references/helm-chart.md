@@ -14,11 +14,11 @@ PostgreSQL and Redis are not bundled as subcharts. They are installed separately
 
 ## Before You Start
 
-- Kubernetes cluster (1.27+)
+- Kubernetes cluster (1.27+). The Envoy Gateway that the install script installs needs Kubernetes 1.34 or later. On an older cluster the script stops and names a version that fits.
 - Helm 3.14 or later
 - A Gateway API implementation: [Istio](https://istio.io/) (recommended) or [Envoy Gateway](https://gateway.envoyproxy.io/)
 - `kubectl` configured for your cluster
-- OpenSSL for the install script, and Git when you install from the repository
+- OpenSSL for the install script, curl to check HTTPS, and Git when you install from the repository
 
 ## Install Script
 
@@ -35,7 +35,7 @@ cd evtivity-csms-helm
 Without Git, download the chart package. It is public and needs no login. Use the version you want:
 
 ```bash
-helm pull oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 --untar
+helm pull oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.57 --untar
 bash evtivity-csms/scripts/install.sh
 ```
 
@@ -44,10 +44,12 @@ In the examples below, replace `./scripts/install.sh` with this second command w
 The script asks these questions. Press Enter to accept a default:
 
 1. **Gateway implementation** - Istio (default) or Envoy Gateway (lightweight ingress-only routing). The script uses an implementation that is already in the cluster and installs it otherwise.
-2. **Bundled PostgreSQL** - yes (default, installs Bitnami PostgreSQL via Helm) or no (the script asks for the host, port, database, user and password)
-3. **Bundled Redis** - yes (default) or no. Yes installs Bitnami Redis via Helm with one ACL user per service. After a no, the script asks for the host, port, and the password of each service user.
-4. **Redis over TLS** - no (default) or yes, for the bundled Redis only (see [Redis TLS](https://www.evtivity.com/docs/deployment/helm-secrets#redis-tls))
-5. **Monitoring** - no (default) or yes (Prometheus and Grafana). After a yes, the script also asks about log aggregation with Loki and Alloy.
+2. **Protection of the traffic between the services** - no (default) or yes. Istio encrypts and restricts it, Envoy Gateway restricts it. See [Protect the Traffic Between the Services](https://www.evtivity.com/docs/deployment/helm-traffic-protection).
+3. **Domain of the web addresses** - `evtivity.local` (default), a test installation over HTTP, or your own domain with a certificate. See [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain).
+4. **Bundled PostgreSQL** - yes (default, installs Bitnami PostgreSQL via Helm) or no (the script asks for the host, port, database, user and password)
+5. **Bundled Redis** - yes (default) or no. Yes installs Bitnami Redis via Helm with one ACL user per service. After a no, the script asks for the host, port, and the password of each service user.
+6. **Redis over TLS** - no (default) or yes, for the bundled Redis only (see [Redis TLS](https://www.evtivity.com/docs/deployment/helm-secrets#redis-tls))
+7. **Monitoring** - no (default) or yes (Prometheus and Grafana). After a yes, the script also asks about log aggregation with Loki and Alloy.
 
 The script auto-generates random values for `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, and database passwords. Override any value with environment variables:
 
@@ -66,7 +68,7 @@ POSTGRES_HOST=db.example.com REDIS_HOST=redis.example.com ./scripts/install.sh
 
 The script asks for the passwords without showing them.
 
-Supported env var overrides: `POSTGRES_PASSWORD`, `REDIS_PASSWORD` (the Redis admin user), `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`, `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `REDIS_HOST`, `REDIS_PORT`, `GRAFANA_ADMIN_PASSWORD`.
+Supported env var overrides: `POSTGRES_PASSWORD`, `REDIS_PASSWORD` (the Redis admin user), `REDIS_API_PASSWORD`, `REDIS_OCPP_PASSWORD`, `REDIS_OCPI_PASSWORD`, `REDIS_WORKER_PASSWORD`, `REDIS_CSS_PASSWORD`, `JWT_SECRET`, `SETTINGS_ENCRYPTION_KEY`, `ADMIN_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `REDIS_HOST`, `REDIS_PORT`, `GRAFANA_ADMIN_PASSWORD`, `ENCRYPT_TRAFFIC`, `NETWORK_POLICY`, `KEEP_SETTINGS`, and the [variables of the domain](https://www.evtivity.com/docs/deployment/helm-own-domain#variables-of-the-script).
 
 After installation, the script prints the default admin credentials. The admin user is created with `mustResetPassword: true`, forcing a password change on first login.
 
@@ -74,9 +76,11 @@ The script installs the chart with `--wait --timeout 15m` (set `CSMS_WAIT_TIMEOU
 
 If the script stops with an error, correct the cause and run it again. A second run keeps the keys and the PostgreSQL password of the first one, and it does not change the password of an existing admin user.
 
+On a working installation the script asks "Upgrade and keep all settings?" first. Yes (default) upgrades the installation and keeps every setting. See [Upgrade](https://www.evtivity.com/docs/deployment/helm-upgrade#upgrade).
+
 > **Warning:**
 >
-> Use the script for the first installation only. A run on an existing installation resets settings you added outside the script, for example your own host names. To move to a new version, see [Upgrade](https://www.evtivity.com/docs/deployment/helm-upgrade#upgrade).
+> No goes through every question again and resets values that you set outside the script. It keeps the passwords, the keys, the domain and the certificates. Take a database backup before either answer.
 
 When the script stops with `no cached repo found`, run `helm repo update` once and start it again. Helm shows this error when it knows another chart repository but has not downloaded its index.
 
@@ -135,7 +139,9 @@ kubectl delete namespace evtivity
 
 ## In This Section
 
-- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking): Set up the gateway, DNS, your own domain and OCPP TLS.
+- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking): Set up the gateway, DNS, the client address and OCPP TLS.
+- [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain): Serve the web addresses under your domain with a certificate.
+- [Protect the Traffic Between the Services](https://www.evtivity.com/docs/deployment/helm-traffic-protection): Encrypt or restrict the traffic between the pods.
 - [Helm Secrets](https://www.evtivity.com/docs/deployment/helm-secrets): Store the secrets of the chart and rotate the database and Redis credentials.
 - [Helm Operations](https://www.evtivity.com/docs/deployment/helm-operations): Size the database storage, run migrations, scale the services and monitor them.
 - [Helm Values](https://www.evtivity.com/docs/deployment/helm-values): The values of the chart and the environment variables they set.
@@ -143,5 +149,6 @@ kubectl delete namespace evtivity
 
 ## Next Steps
 
-- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking) to use your own domain and connect stations over TLS
+- [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain) to serve the pages under your domain
+- [Helm Networking and TLS](https://www.evtivity.com/docs/deployment/helm-networking) to connect stations over TLS
 - [Helm Operations](https://www.evtivity.com/docs/deployment/helm-operations) to size the database disk before stations connect

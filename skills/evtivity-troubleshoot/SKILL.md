@@ -46,10 +46,15 @@ Start at the first symptom that matches and open the fix file it names.
 - The stack is healthy but sign-in fails with `RECAPTCHA_REQUIRED` or `RECAPTCHA_FAILED`: `references/fix-recaptcha.md`.
 - A charging station stays offline or reconnects in a loop: `references/fix-station-connection.md`.
 - Card payments, guest checkout or webhooks fail with `PAYMENT_PROVIDER_NOT_CONFIGURED` or `WEBHOOK_NOT_CONFIGURED`: `references/fix-payment-provider.md`.
+- Operators got a **Payments Need Attention** email, a payment stays on **Waiting for the payment provider**, or the Stripe tab names missing webhook events: `references/fix-payments-need-attention.md`.
+- A session shows **Check Billing**, or its energy, times or cost look wrong: `references/fix-check-billing.md`.
+- A start is refused although the station is online: `FLEET_CREDIT_LIMIT_REACHED`, `FLEET_USAGE_LIMIT_REACHED`, `PAYMENT_METHOD_REQUIRED`, `EVSE_IN_USE`, or an RFID card gets `NoCredit` or `Blocked`: `references/fix-start-refused.md`.
+- A connected roaming partner gets no locations, tariffs, RFID cards or sessions, or shows **No Approved Role**: `references/fix-roaming-partner.md`.
+- Helm with Istio: after an update the `PeerAuthentication` and `AuthorizationPolicy` rules are gone, Argo CD wants to delete them, or services cannot reach each other with traffic protection on: `references/fix-istio-rules.md`.
 - The problem started after `git pull`, a checkout of a new tag, or an image upgrade: `references/fix-stale-images.md`.
 - A cellular station shows no SIM data on its Connectivity tab, or the SIM routes answer `SIM_FEATURE_DISABLED`, `SIM_INACTIVE` or `SIM_ATTACHED_ELSEWHERE`: `references/fix-sim-data.md`.
 - The database disk fills up, or Postgres stops with `No space left on device`: `references/fix-database-disk.md`.
-- A session stays active after unplug or new starts get 409 `EVSE_IN_USE`, a session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert), a connector status is stale, or a car gets no power (`SuspendedEV`): `references/fix-sessions.md`.
+- A session stays active after unplug and blocks new starts with 409 `EVSE_IN_USE`, a session is `faulted` with stopped reason `EndRequestFailed` (Session End Failed alert), a connector status is stale, or a car gets no power (`SuspendedEV`): `references/fix-sessions.md`.
 - Reports stay `pending`, or the worker log shows `NOPERM` on `report_generate` or `ocpp:conn:*` after an upgrade to v0.1.40: `references/fix-redis.md`.
 - A driver does not get a notification (v0.1.51 and later): `references/fix-driver-notification.md`.
 - A firmware campaign stays Active, or a station shows Pending for a long time: `references/fix-firmware-campaign.md`.
@@ -59,6 +64,7 @@ Start at the first symptom that matches and open the fix file it names.
 - A CSMS gets CALLERROR `InternalError` for a command to a station behind an EVtivity Local Controller in Universal mode, or a station shows under **Members at their rating** or **Repeated CSMS lifts** on the controller Status page: `references/fix-controller-held-commands.md`.
 - Stations charge at 0 kW after a Local Controller restart (`HeldChargingProfilesLost`): send each held station's `TxProfile` again, then check the gateway storage. See evtivity-local-controller.
 - Drivers do not see the AI option on a support case, or a case went straight to the team: `references/driver-ai-support.md`.
+- A Local Controller refuses its setup code (used or expired): create a new code on its page in the CSMS. **Create Setup Code** is disabled: the **Installation** card names what is missing. See evtivity-local-controller.
 - None of these: collect diagnostics and use the evtivity-report-issue skill.
 
 ## 3. After the fix

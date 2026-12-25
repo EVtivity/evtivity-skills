@@ -18,7 +18,7 @@ With a vehicle, the app can estimate the range each session adds. You manage veh
 1. Open the **Account** tab and tap **Vehicles**.
 2. Tap **Add Vehicle**.
 3. Choose the make, then the model, from the lists.
-4. Optionally enter the year.
+4. Optionally enter the year, from 1990 to next year.
 5. Optionally choose the color and the body type, or leave **Not Set**.
 6. Tap **Add**.
 

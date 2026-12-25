@@ -24,7 +24,17 @@ Every audit table uses the same shape. Tokens, reservations, and pricing (split 
 ## Where to Find It
 
 - **Per-entity History tab.** Open any Site, Station, Driver, Fleet, User, Support Case, Roaming Partner, Smart Charging Template, Config Template, Firmware Campaign, or Invoice Template detail page. Click the History tab to see every change ever made to that entity, newest first.
-- **Global Audit Log page.** Choose **Audit** in the sidebar. Filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
+- **Global Audit Log page.** Choose **Audit** in the sidebar. Search by name, or filter by entity type, actor, action, entity id, or the **From** and **To** days (both included, in your browser's time zone). The filters stay in the page URL, so they survive a reload, the browser Back button and a shared link.
+
+### Find Who Did What
+
+Type a name in **Search a person, station, site or driver by name**. The page shows the entries made by a matching user, driver or API key. It also shows the entries about a matching user, driver, station, site or fleet, a deleted station included.
+
+Example: search `CS-0042` to see every change to that station and who made it. Search a colleague's name to see everything that person changed.
+
+The search finds only what you may see. A user limited to some sites finds no API keys and only the users of those sites. You find a user by email address only with `users:read`, and a driver only with `drivers:read`.
+
+Failed sign-ins are entries too. Set the action filter to failed sign-ins, or follow the link on the [Access Logs](https://www.evtivity.com/docs/csms/access-logs) page.
 
 Both views require the `audit:read` permission. Admins, Operators, Viewers and Finance Managers have it by default.
 
@@ -44,7 +54,7 @@ This covers these resources:
 
 History rows of the automatic site simulation leave out the chosen driver for users without `drivers:read`.
 
-Entity types, actions, and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action without a label shows its code in words.
+Entity types, actions, field names and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action or field without a label shows its code in words. Notes about money and stations read as sentences, such as "12.40 USD refunded" or "Station approved".
 
 ![Audit Log page](https://www.evtivity.com/screenshots/csms/audit.png)
 
@@ -85,7 +95,9 @@ Click a row on the Audit Log page or on any History tab to open the entry. The d
 - The AI channel when the change came through the AI assistant, MCP or a confirmed AI action.
 - The notes.
 
-The **Changes** table lists each changed field with its **Before** and **After** value. Nested values show as `address.city`. A created entity shows **After** only, a deleted one **Before** only. Click **Show Unchanged Fields** to list every field. A redacted value reads **Hidden**. Field names show in English in every language.
+The **Changes** table lists each changed field with its **Before** and **After** value. Nested values show as `address.city`. A created entity shows **After** only, a deleted one **Before** only. Click **Show Unchanged Fields** to list every field. A redacted value reads **Hidden**.
+
+**Not recorded** means that the entry holds no value for that side of the change. A field with **Not recorded** under **After** was not necessarily changed.
 
 **Go to Entity** opens the entity's page. It shows when the entity still exists, has its own page, and you have the permission for that page.
 
@@ -119,7 +131,7 @@ Audit rows older than 1095 days (`audit.retentionDays`) are deleted by a daily j
 The API serves the audit log under `/v1/audit`. It requires the `audit:read` permission, and each entity's history also needs its own read permission (see above).
 
 - `GET /v1/audit/{entityType}/{entityId}`: paginated history for one entity.
-- `GET /v1/audit`: cross-entity search with filters: `entityType`, `entityId`, `action`, `actor`, `actorUserId`, `actorDriverId`, `from`, `to`.
+- `GET /v1/audit`: cross-entity search with `search` (a name) and the filters `entityType`, `entityId`, `action`, `actor`, `actorUserId`, `actorDriverId`, `from`, `to`.
 
 See the [API reference](https://www.evtivity.com/api-reference/audit) for the full schemas.
 

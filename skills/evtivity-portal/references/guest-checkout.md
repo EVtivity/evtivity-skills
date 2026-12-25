@@ -18,16 +18,17 @@ When the tariff requires payment:
 
 1. Tap **Pay with card** on the guest landing page.
 2. The **Guest Checkout** page opens with the card form of the operator's payment provider (Stripe or Adyen). Card data goes straight to the provider.
-3. Enter your credit or debit card number, expiration date, and CVC.
-4. Enter your email address in **Email (for receipt)**. It is required.
-5. The pre-authorization amount is displayed above the button: "A hold of ... will be placed on your card. You will only be charged for the energy used."
-6. Tap **Start Charging** to authorize the hold and begin the session.
+3. Read the prices at the top. Tap **Show all prices** to see the prices of other times.
+4. Enter your credit or debit card number, expiration date, and CVC.
+5. Enter your email address in **Email (for receipt)**. It is required. The link to your session and the receipt go there. When the address looks mistyped, the page asks, for example, "Did you mean anna@gmail.com?"
+6. Read the amount above the button, for example "$50.00 is held on your credit card at the start. You pay the prices shown, the rest is released."
+7. Tap **Start Charging** to authorize the hold and begin the session.
 
 ![Guest Checkout page with the email field, the card form, the hold amount and Start Charging](https://www.evtivity.com/screenshots/portal/guest-checkout.png)
 
-The system places a pre-authorization hold on your credit card. The final charge is captured when the session ends based on actual energy consumed and time elapsed. If the final amount is less than the hold, the difference is released. A guest has no saved credit card, so a cost above the hold is not charged. When the station's QR code sets a maximum cost below the hold, that maximum is the limit instead: the session stops there and you are charged no more than it.
+The system places a pre-authorization hold on your credit card. The final charge is captured when the session ends based on actual energy consumed and time elapsed. If the final amount is less than the hold, the difference is released. For example, 20 kWh at $0.45 with a $1.00 start fee costs $10.00. Of a $50.00 hold, $40.00 is released. A guest has no saved credit card, so a cost above the hold is not charged. When the station's QR code sets a maximum cost below the hold, that maximum is the limit instead: the session stops there and you are charged no more than it.
 
-If the credit card is refused, the session does not start and the page shows the reason, for example "Your card was declined. Try a different card." Try another credit card.
+If the credit card is refused, the session does not start and the page shows the reason, for example "Your card was declined. Try a different card." Try another credit card. For what happens to the hold, and for a connection that drops at the start, see [When Charging Does Not Start](https://www.evtivity.com/docs/portal/start-problems).
 
 ### Apple Pay and Google Pay
 
@@ -59,11 +60,11 @@ When the operator runs the test payment provider, no real money moves and the pa
 
 When your charging provider asks drivers to accept or acknowledge legal documents, the guest start shows one unchecked checkbox that covers every document you must answer. The checkbox shows on the **Guest Checkout** page before you pay, and on the charger page before a free start. Its text depends on the documents:
 
-- Only documents to accept: "I accept the legal documents linked below."
-- Only documents to read: "I have read the legal documents linked below."
-- Both: "I accept the documents to accept and have read the documents to read, linked below." The links are listed under **To Accept:** and **To Read:**.
+- Only documents to accept: "I accept the Terms of Service."
+- Only documents to read: "I have read the Privacy Policy."
+- Both: "I accept the Terms of Service and have read the Privacy Policy."
 
-Each link opens the document. Check the box before you tap **Start Charging**. Without it, the page says "Accept the legal documents to start charging." The versions you accepted are recorded with the guest session. When the provider publishes a new version while the page is open, the checkbox clears and shows the new version.
+Each document name is a link that opens the document. Check the box before you tap **Start Charging**. Without it, the page says "Tick the box above to start charging." The versions you accepted are recorded with the guest session. When the provider publishes a new version while the page is open, the checkbox clears and shows the new version.
 
 ## Next Steps
 

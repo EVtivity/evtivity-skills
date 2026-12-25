@@ -43,6 +43,7 @@ The tab also has:
 - **Enable Station Units** - lets a station group its EVSEs into physical units, for example a master box and its extenders under one OCPP connection. Each station then has the **This station has multiple physical units** checkbox on its pages. The setting is off by default. While it is off, no station can use units and the checkbox is hidden. You can turn it off only while no station uses units. See [Units](https://www.evtivity.com/docs/csms/station-units).
 
 - **Enable Local Controllers** - shows the **Local Controllers** page and lets stations connect through a registered Local Controller. Off by default. While it is off, the CSMS does no local controller work. See [Local Controllers](https://www.evtivity.com/docs/csms/local-controllers).
+- **CSMS Root CA** - shows while **Enable Local Controllers** is on, to users with access to every site. Paste the root CA that issued the certificate of your public OCPP address, one to four certificates in PEM format. Never paste a private key. A [setup code](https://www.evtivity.com/docs/csms/local-controller-setup-code) hands these certificates to a controller.
 - **Local Controller CA** - shows while **Enable Local Controllers** is on, to users with access to every site. The CA and its controller domain suffix that sign controller server certificates automatically. See [Local Controller Certificates](https://www.evtivity.com/docs/csms/local-controller-certificates).
 
 ![Station settings with Enable Station Units](https://www.evtivity.com/screenshots/csms/settings-station.png)
@@ -78,13 +79,13 @@ Whether drivers manage their own RFID cards, and how many sessions one RFID card
 
 ## Fleet
 
-Fleet management feature toggle and the credit reservation of account sessions.
+Fleet management feature toggle and the limit for stations that charge without a connection.
 
 - **Enable Fleet** - toggle for fleet management. When disabled, fleet nav items and endpoints are hidden.
-- **Credit Reserved per Session** - fleet credit, in the company currency, that an account session reserves at its start (default 50.00). The session adds this amount again each time its cost nears the reservation. It applies to fleets with a credit limit. The other sessions of the fleet can use the rest of the limit. Setting `fleet.creditReservationCents`. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit).
+- **Most a Station May Charge Ahead** - an amount in the company currency (default 50.00, from 0.01 to 1,000,000). OCPP 2.1 stations are told how far a session under a limit of a fleet or an RFID card may go before they hear from the CSMS again. This is the most they are told beyond the cost so far. A lower amount leaves more of the limit to the other cars while a station is offline. Example: with 50.00, a session that costs 12.00 so far may go up to 62.00 at most. Setting `fleet.creditReservationCents`. See [Credit Limit](https://www.evtivity.com/docs/csms/fleet-limits#credit-limit).
 - **Fleet Charging** - plans depot charging by each vehicle's departure at sites that use the **Departure Aware** strategy. Off by default. See [Route-Aware Charging](https://www.evtivity.com/docs/csms/route-aware-charging).
 
-![Fleet settings with the credit reservation](https://www.evtivity.com/screenshots/csms/settings-fleet-charging.png)
+![Fleet settings with the amount a station may charge ahead](https://www.evtivity.com/screenshots/csms/settings-fleet-charging.png)
 
 ## Guest Charging
 

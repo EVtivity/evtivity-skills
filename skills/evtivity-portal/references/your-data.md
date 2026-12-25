@@ -21,7 +21,7 @@ Open **Account** > **Your Data and Account**. The page has two actions: **Downlo
 
 Tap **Download My Data**. The portal saves a JSON file named `driver-data-<date>.json`. It holds:
 
-- Your account: name, email, phone, language and other profile settings. It never holds your password or MFA secrets.
+- Your account: name, email, phone, language and other profile settings. It never holds your password or two-factor secrets.
 - Your vehicles.
 - Your RFID cards. Each card value is masked to its last 4 characters.
 - Your charging sessions, with the station and site.
@@ -46,7 +46,7 @@ Deleting your account removes your personal data. It cannot be undone. Download 
 3. Under **Confirm With**, pick how you confirm that it is you, and enter the password or code. See [Confirm It Is You](#confirm-it-is-you).
 4. Tap **Delete My Account**.
 
-The portal signs you out, shows "Your account was deleted." and opens the sign-in page.
+The portal signs you out, shows "Your account was deleted." and opens the sign-in page. A confirmation goes to the email address your account had.
 
 ### Confirm It Is You
 
@@ -64,7 +64,7 @@ The dialog shows "Your account cannot be deleted right now:" with the reason:
 - "A charging session is in progress. Stop it first."
 - "A payment is still open. Try again once it is settled."
 - "You have an unpaid invoice. Pay it first."
-- "Some charges are not settled yet. Wait until they are paid." This covers three cases: sessions billed to your fleet membership that are not invoiced yet, a payment that failed, and a session whose final payment could not be taken.
+- "Some charges are not settled yet. Contact support to settle them." This covers three cases: sessions billed to your fleet membership that are not invoiced yet, a payment that failed, and a session whose final payment could not be taken.
 
 The reasons are checked before your proof is used, so a one-time code is not used up by a refused deletion.
 
@@ -73,8 +73,10 @@ The reasons are checked before your proof is used, so a one-time code is not use
 Removed:
 
 - Your name, email address, phone number and billing address.
-- Your password, MFA methods, passkeys and recovery codes.
+- Your password, two-factor methods, passkeys and recovery codes.
 - Your vehicles, saved payment methods, avatar and notification preferences.
+- The text and recipient of the notices sent to you, and your name and email address in notices to others.
+- Your email address in fleet invitations.
 
 Your RFID cards stop working, and you are signed out on every device, the mobile app included. Your open reservations are cancelled without a fee. Prepaid credit on your RFID cards is lost and is not refunded.
 

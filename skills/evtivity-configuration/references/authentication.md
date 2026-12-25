@@ -2,7 +2,7 @@ Generated from https://www.evtivity.com/docs/configuration/authentication. Do no
 
 # Authentication
 
-Operator and driver authentication, API keys, RBAC, MFA, and security features.
+Operator and driver authentication, API keys, RBAC, two-factor authentication, and security features.
 
 This page explains how operators, drivers and API clients sign in to EVtivity, and what protects their accounts.
 
@@ -19,18 +19,19 @@ Both realms share one JWT signing key but the server rejects driver tokens on op
 
 ## In This Section
 
-- [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication): Set up codes, passkeys and recovery codes, and require MFA for operators and drivers.
+- [Two-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication): Set up codes, passkeys and recovery codes, and require two-factor authentication for operators and drivers.
+- [Set Up reCAPTCHA](https://www.evtivity.com/docs/configuration/recaptcha): Protect sign-in, sign-up and guest charging from bots, and get back in when it locks everyone out.
 - [Passwords and Sessions](https://www.evtivity.com/docs/configuration/passwords-and-sessions): What a password must contain, how long a session lasts and what ends it.
 
 ## Operator Login
 
-Operators authenticate with email and password. If MFA is enabled, a second factor is required after password verification.
+Operators authenticate with email and password. If two-factor authentication is enabled, a second factor is required after password verification.
 
 The server sets the JWT in the `csms_token` HTTP-only cookie and a paired `csms_refresh` cookie for refresh-token rotation. The response body also includes the access token for backward compatibility with integration tests and Bearer-only clients.
 
 ## Driver Login
 
-Drivers authenticate with email and password. SMS is available as an MFA second factor, not as a primary login method. Driver JWTs land in the `portal_token` HTTP-only cookie (path `/v1/portal`), with a `portal_refresh` cookie for rotation and a `portal_csrf` cookie for double-submit CSRF protection.
+Drivers authenticate with email and password. SMS is available as a second factor, not as a primary login method. Driver JWTs land in the `portal_token` HTTP-only cookie (path `/v1/portal`), with a `portal_refresh` cookie for rotation and a `portal_csrf` cookie for double-submit CSRF protection.
 
 ## API Keys
 
@@ -41,7 +42,7 @@ API keys provide programmatic access to the REST API.
 - Inherits the creating user's role and permissions.
 - Supports optional permission scoping to restrict access below the creator's level.
 - Creating a key, or widening the permissions of a key, from a signed-in session needs a fresh proof, the same as adding a sign-in method: a code of your current second factor or a passkey, else your current password. An SSO account without a second factor signs in again with SSO. A request made with an API key needs no proof.
-- Cannot change the account of the user: profile, password, MFA, notification preferences, and personal AI configuration. These answer 403 `SESSION_REQUIRED`.
+- Cannot change the account of the user: profile, password, two-factor authentication, notification preferences, and personal AI configuration. These answer 403 `SESSION_REQUIRED`.
 - Revoked when the user is deactivated or deleted.
 
 ## Role-Based Access Control
@@ -64,7 +65,7 @@ Operators and drivers get an email when the security of their account changes. A
 
 - A sign-in method or passkey is added or removed.
 - Two-factor authentication is turned on or off.
-- An administrator resets the account's MFA.
+- An administrator resets the account's two-factor authentication.
 - Recovery codes are regenerated, or a recovery code is used.
 - The phone number changes. The notice also goes to the previous number.
 - An administrator changes the email address. The notice goes to the previous address.
@@ -80,6 +81,7 @@ EVtivity uses Google reCAPTCHA v3 for bot protection.
 - Score-based with a configurable threshold (default 0.5).
 - Enable and configure in Settings > Security.
 - The site key, secret key, and threshold are dashboard settings, not environment variables. The secret key is stored encrypted.
+- The keys apply only after one real check in your browser, so wrong keys cannot lock anyone out. See [Set Up reCAPTCHA](https://www.evtivity.com/docs/configuration/recaptcha).
 - Turn it on when anyone can sign up in the driver portal. It protects the portal sign-in, sign-up, forgot password and reset password forms, and the guest charging start. The mobile apps prove themselves with device attestation instead.
 - While it is off, those forms are protected only by IP rate limits, and Settings > Security shows a warning.
 
@@ -99,6 +101,6 @@ API key and Bearer token authentication are not subject to CSRF protection.
 
 ## Next Steps
 
-- [Security Settings](https://www.evtivity.com/docs/csms/settings-security) to set the password policy and MFA
+- [Security Settings](https://www.evtivity.com/docs/csms/settings-security) to set the password policy and two-factor authentication
 - [API Key Settings](https://www.evtivity.com/docs/csms/settings-api-keys) to create and revoke API keys
 - [User Permissions](https://www.evtivity.com/docs/csms/user-permissions) for what each permission allows

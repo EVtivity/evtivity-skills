@@ -28,7 +28,7 @@ Content-Type: application/json
 }
 ```
 
-Returns 201 with the new station's id and record. The station is created without EVSEs. Use the CSV import or **Create EVSE** to define them. Returns 409 `STATION_ID_EXISTS` if the `stationId` is already taken.
+Returns 201 with the new station's id and record. The station is created without EVSEs. Use the CSV import or **Create EVSE** to define them. Returns 409 `STATION_ID_EXISTS` if the `stationId` is already taken. A station ID has 1 to 128 letters, digits and `* - _ = : + | @ .`, without spaces. The API and the CSV import refuse any other new station ID.
 
 ## CSV Bulk Import
 

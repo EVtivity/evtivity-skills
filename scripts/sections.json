@@ -39,6 +39,9 @@
       "csms/settings-payments",
       "csms/report-finance-exports",
       "csms/session-manual-billing",
+      "csms/session-refund",
+      "csms/session-check-billing",
+      "csms/session-energy-and-time",
       "csms/dashboard-fleet-finance",
       "csms/token-prepaid",
       "csms/reservation-fees",
@@ -63,12 +66,17 @@
     "evtivity-billing": [
       "csms/session-page",
       "csms/fleet-limits",
-      "csms/fleet-usage-limits"
+      "csms/fleet-usage-limits",
+      "csms/fleet-money-limits"
     ],
     "evtivity-troubleshoot": [
       "basics/ev-charging-behaviors",
       "basics/ev-behaviors-by-brand",
-      "csms/local-controller-troubleshooting"
+      "csms/local-controller-troubleshooting",
+      "csms/payments-need-attention",
+      "csms/payment-request-answer",
+      "csms/session-check-billing",
+      "portal/start-problems"
     ],
     "evtivity-csms": [
       "basics/charging-site-connection-setups",

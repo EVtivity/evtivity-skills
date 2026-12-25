@@ -70,7 +70,7 @@ Enter the plain values in the dashboard. On Helm, you can pass the secrets as `a
 
 ## 5. Webhook
 
-Adyen confirms captures and refunds through a webhook. Click **Create Webhook** on the Adyen tab, then run the webhook test. [Adyen Webhook](https://www.evtivity.com/docs/integrations/adyen-webhooks) has the steps, the manual setup and local testing.
+A webhook confirms captures and refunds. Click **Create Webhook** on the Adyen tab, then run the webhook test. [Adyen Webhook](https://www.evtivity.com/docs/integrations/adyen-webhooks) has the steps, the manual setup and local testing.
 
 ## 6. Adyen Support Enablements
 
@@ -101,7 +101,7 @@ Adyen cannot be selected while services of an earlier release are still connecte
 1. Repeat steps 1 to 3 in your live Customer Area: a live merchant account, an API credential with the same roles, and a client key with the live origins.
 2. In Settings > Payment > Adyen, set **Environment** to `live`, and enter the **Live URL Prefix** and **Live Region**.
 3. Enter the live API key and client key, click **Save** and **Test connection**.
-4. Click **Create Webhook** to create the live webhook. Live and test webhooks are separate.
+4. Click **Create Webhook** to create the live webhook. Live and test webhooks are separate. EVtivity refuses events of the other environment.
 5. Leave **Authorization Adjustment** off unless Adyen has enabled authorisation adjustment for your live merchant category code.
 
 ## Content Security Policy

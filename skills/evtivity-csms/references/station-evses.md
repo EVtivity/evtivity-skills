@@ -14,12 +14,14 @@ The **EVSE & Connectors** tab of a station lists its EVSEs and connectors. Each 
 ## Add an EVSE or Connector
 
 1. Open the station and select the **EVSE & Connectors** tab.
-2. Click **Create EVSE**. To add another connector to an existing EVSE, click **Create Connector** on the EVSE instead.
+2. Click **Create EVSE**. To add another connector to an existing EVSE, open the menu of the EVSE card (the three dots) and click **Create Connector** instead.
 3. Enter the EVSE ID and the connector ID.
 4. Select the **Connector Type**, and enter the max power (kW) and the max current (A).
 5. Click **Create**.
 
 ![EVSE & Connectors tab with the status, type and max power of each connector](https://www.evtivity.com/screenshots/csms/station-connectors-tab.png)
+
+The menu of each EVSE card holds the actions you need less often: **Create Connector**, **Edit EVSE**, **Retire EVSE** or **Restore EVSE**, and **Delete EVSE**. **Stop Active Session** and the status refresh stay as buttons on the card. The EVSE card of a faulted connector shows the cause the station named.
 
 The [Connector Status](https://www.evtivity.com/docs/csms/connector-status) page explains each status and its color.
 
@@ -33,7 +35,7 @@ On a simulator station, the paired simulator follows these changes: an added, ed
 
 A connector the CSMS creates automatically, because the station reported a connector it did not know, starts without a max power. OCPP 2.0.1 and 2.1 stations fill it in from their configuration report (`NotifyReport`, the `maxLimit` of the `EVSE` component's `Power` variable). The report never replaces a value an operator set. OCPP 1.6 has no equivalent report.
 
-A connector without a max power shows a **Max power unknown** badge. Load management cannot cap the connector at its rating until you set it, so it caps the connector at its equal share of the circuit. Click **Edit EVSE** to set the max power.
+A connector without a max power shows a **Max power unknown** badge. Load management cannot cap the connector at its rating until you set it, so it caps the connector at its equal share of the circuit. Click **Edit EVSE** in the menu of the EVSE card to set the max power.
 
 NACS, GB/T and Tesla connectors need a max power when you create or edit them. The power decides whether the connector is AC (22 kW or less) or DC (above 22 kW), and so which AC or DC tariffs price it. The form says so below the **Max Power** field. Connectors the station reports are not refused.
 

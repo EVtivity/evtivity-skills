@@ -20,14 +20,16 @@ The reaper job `reservation-expiry-check` runs every minute. A reservation that 
 - The station had no outage during the hold. An outage cancels the reservation instead (see [Station Outage During a Reservation](https://www.evtivity.com/docs/csms/reservation-page#station-outage-during-a-reservation)).
 - It has a driver, the recorded rate is not zero, and the driver has a default credit card.
 
-The fee is charged once. The expiry marks the fee as due in the same database write that expires the reservation, and the next run settles a fee that a crash left unsettled. Reconciliation resumes a charge that was started but not sent to the payment provider. A fee that stays unsettled for 24 hours is marked failed and recorded as **Fee charge failed** in the **History** tab. A station that reports the reservation expired gets the same check.
+The fee is charged once. The expiry marks the fee as due in the same database write that expires the reservation, and the next run settles a fee that a crash left unsettled. A charge the payment provider has not answered stays due until the answer is known, so the driver never pays twice. A fee whose charge was never sent within 24 hours is marked failed and recorded as **Fee charge failed** in the **History** tab. The driver gets one notice that the reservation expired, once the fee is settled. It names the fee that was charged. A station that reports the reservation expired gets the same check.
 
 The amount:
 
 ```
-holdingMinutes  = ceil((expiresAt - startsAt) / 60_000)
+holdingMinutes  = max(1, round((expiresAt - startsAt) / 60_000))
 amountCents     = round(holdingMinutes * ratePerMinute * 100)
 ```
+
+The minutes count to the nearest whole minute, at least one. The portal, the app and the charge use the same count, so the fee shown is the fee charged. Example: a hold of 60 minutes and 15 seconds counts as 60 minutes.
 
 The rate is in the company tax basis. On the net basis the tax rate is added, on the gross basis the amount includes the tax. The gross is charged to the driver's saved credit card through its payment provider with idempotency key `no-show-fee-{reservationId}`. When the holder actually charged, the rate already feeds into the session cost via the tariff resolver.
 
@@ -37,13 +39,23 @@ A session starts the reservation (`active → in_use`) when the station echoes t
 
 A start by another driver never uses the holder's reservation. The CSMS records **Taken by another driver**, notifies the holder, and waives the no-show fee for that reservation.
 
-The portal shows the no-show fee before the driver reserves and on the detail page of an open reservation, under a **No-Show Fee** card. The amount is the holding fee per minute times the minutes from the reservation start to its expiry, rounded up. For an instant reservation the minutes count from its creation. The terms are the ones fixed when the reservation was made. It is shown as charged, tax included, with a tax label, for example "If you do not start charging before the reservation expires, a no-show fee of €3.57 incl. 19% tax is charged to your default payment method."
+The portal shows every charge under **What This Reservation Costs** before the driver reserves:
+
+- The reservation fee per minute. It is also due when the driver comes, as part of the session cost.
+- The most the driver pays when nobody comes: the fee per minute times the minutes from the start to the expiry, to the nearest whole minute. For an instant reservation the minutes count from its creation.
+- The cancellation fee with its time window.
+
+Example: a fee of 0.10 per minute without tax, 19% tax and a window of 30 minutes. The most is 30 x 0.10 = 3.00, plus 0.57 tax = 3.57. The amounts are shown with a tax label, for example "€3.57 incl. 19% tax". The detail page of an open reservation shows the amount under **Reservation Fee**. The terms are the ones fixed when the reservation was made.
 
 ## In-Session Holding Fee
 
-When the holder DOES plug in, the same per-tariff `reservation_fee_per_minute` is rolled into the session cost. Computed in the `TransactionEvent.Started` projection as `holdingMinutes * tariff.reservationFeePerMinute`, taxed normally, and captured via the standard pre-auth / capture flow.
+When the holder does plug in, the fee per minute is part of the session cost. It counts the minutes from the start of the reservation to the start of the session, to the nearest whole minute and at least one. It is captured with the session.
 
-This is the in-band path of the no-show fee - the same rate applies whether or not the holder actually charges.
+The rate, tax rate and tax basis are the ones stored when the reservation was made, even when the tariff changed since. When that tax rate differs from the tax rate of the session, the fee has its own tax line. A reservation without stored terms uses the rate of the session's tariff.
+
+Example: the driver books at 0.10 per minute from 14:00. You raise the tariff to 0.20 at 14:05. The driver starts at 14:10 and pays 10 x 0.10 = 1.00 without tax for the reservation.
+
+The same rate applies whether or not the holder charges. The session page and the receipt name it as **Reservation fee**.
 
 ## Next Steps
 

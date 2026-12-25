@@ -14,6 +14,8 @@ The Sent Notifications tab shows a log of all sent notifications with three sub-
 
 Each sub-tab supports filtering by category, event type, and delivery status.
 
+When a driver deletes the account, the log loses the recipient and the text of the notifications sent to that driver. The rows stay, so the number of notifications sent remains correct.
+
 The dispatcher writes a row for every dispatch attempt, including the ones it has to skip. When the row's status is `failed`, the Email and SMS tabs show a short reason below the badge. It tells you whether the issue is the configuration, the recipient, or the upstream provider:
 
 | Reason | What it means |

@@ -15,6 +15,7 @@ The credit counts only on the equipment above the connection point:
 - At a transformer, the credit counts on that transformer only.
 - At a panel, it counts on the panels and the transformer above that panel, not on the panel itself.
 - **Not Connected** counts nowhere.
+- At a top-level panel without a linked transformer, the credit counts nowhere, because nothing is above the panel. The asset then says "This credit counts nowhere". Connect it at a transformer or at a sub-panel.
 
 A credit never lifts a transformer or panel above what the equipment it feeds can carry, so the panels and circuits below keep their own limits.
 
@@ -49,7 +50,7 @@ A fresh reading is not enough on its own. Load management uses the credit in a c
 
 ## Simulated Readings
 
-**Simulated (Development and Demos)** computes readings in the CSMS: solar from the site's position and the time of day, and a battery that follows the site type. At a Depot site it discharges overnight while the buses charge and charges at midday. At other sites it discharges in the evening peak and charges at midday, and also at night when **Grid Charging** allows it. It is offered only where the API and worker run with `ENERGY_ASSETS_ALLOW_SIMULATED` on, which is off in production by default. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#load-management).
+**Simulated (Development and Demos)** computes readings in the CSMS: solar from the site's position and the time of day, and a battery that follows the site type. At a Depot site it discharges overnight while the buses charge and charges at midday. At other sites it discharges in the evening peak and charges at midday, and also at night when **Grid Charging** allows it. The asset shows **Simulated now** beside such a reading. A simulated solar array needs its peak power and the latitude and longitude of the site. Without them it counts as no supply. Simulated readings are offered only where the API and worker run with `ENERGY_ASSETS_ALLOW_SIMULATED` on, which is off in production by default. See [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables#load-management).
 
 ## Energy Management Systems
 

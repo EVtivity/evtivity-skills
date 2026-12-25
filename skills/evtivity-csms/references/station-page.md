@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/csms/station-page. Do not edit.
 
 Every tab of the station page, what it shows and which permission it needs.
 
-Click any station in the list to open the detail page. The detail page has the following tabs.
+Click any station in the list to open the detail page. The tabs are in one row that scrolls sideways, with tabs on one subject side by side. A tab shows only when the station and your permissions allow it. The detail page has the following tabs.
 
 ![Station page with the tabs, the online badge, the status badge and the Details card](https://www.evtivity.com/screenshots/csms/station-detail.png)
 
@@ -15,6 +15,8 @@ The header shows the online badge, the station status badge, and the **Enable St
 ## Details
 
 Edit station metadata: model, serial number, site, location, and SIM details. Change the security profile and the password on the **Security** tab. The station's OCPP connection URL is displayed for configuration reference.
+
+**Last Fault** shows the newest fault of the station and of each EVSE in the last 30 days. It names the time and the cause the station gave, such as **Ground Fault** or **High Temperature**. **Block Station** shows on this tab, and **Delete** for a station that never connected. See [Disable, Block or Delete a Station](https://www.evtivity.com/docs/csms/station-disable).
 
 After the station first boots, its model is the one it reports and cannot be edited here, and so is its serial number when the station reports one. A station that boots without a serial number keeps the field editable, so you can type it from the label. Before the first boot both are editable. The edit form says when the station reports these values. The API answers a change with 409 `STATION_REPORTED_FIELD_LOCKED`.
 
@@ -45,6 +47,8 @@ Upload and manage station photos. Set a main image that shows on the station's *
 ## Metrics
 
 Station performance metrics including uptime percentage, utilization, total sessions, session success rate, energy delivered, average session duration, disconnect count, and average downtime, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit**. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard).
+
+Uptime counts only the time the CSMS knows: from the day an EVSE had its first status or session, at most 13 months back. A station without such time shows `-`. An EVSE is down while at least one of its connectors is faulted or unavailable and none of its connectors works.
 
 ![Station metrics tab](https://www.evtivity.com/screenshots/csms/station-metrics-tab.png)
 
@@ -88,7 +92,7 @@ The SIM status, cellular data sessions, SIM alerts and modem signal of a cellula
 
 ## Certificates
 
-Available for OCPP 2.0.1 and 2.1 stations. View installed certificates, install new CA certificates, query the station for its certificate inventory, and delete certificates. See [Certificates](https://www.evtivity.com/docs/csms/certificates) for details.
+Available for OCPP 2.0.1 and 2.1 stations. View installed certificates, install new CA certificates, query the station for its certificate inventory, and delete certificates. The result of each command shows on the tab. See [Certificates](https://www.evtivity.com/docs/csms/certificates) for details.
 
 ![Station certificates tab](https://www.evtivity.com/screenshots/csms/station-certificates-tab.png)
 
@@ -116,7 +120,7 @@ An expanded row:
 
 ## Configurations
 
-View the station's current OCPP configuration as a read-only table. Click **Refresh from Station** to pull the latest configuration from the station via GetConfiguration (1.6) or GetBaseReport (2.0.1 and 2.1). Push a configuration template to update station settings.
+View the station's current OCPP configuration as a read-only table. Click **Refresh from Station** to pull the latest configuration from the station via GetConfiguration (1.6) or GetBaseReport (2.0.1 and 2.1). Push a configuration template to update station settings. **Template Differences** lists the settings that differ from the templates of the station. See [Drift Detection](https://www.evtivity.com/docs/csms/station-configuration-templates#drift-detection).
 
 ![Station configurations tab](https://www.evtivity.com/screenshots/csms/station-configurations-tab.png)
 
@@ -126,7 +130,7 @@ Set the data plan of the station, **Wi-Fi or Wired** or **Cellular**, or choose 
 
 ## Firmware Updates
 
-View the firmware update operations for this station, including status (downloading, downloaded, installing, installed, failed) and timestamps. A station that is installing firmware is unavailable. A failed install marks the station faulted until the next install or until an operator enables the station.
+View the firmware update operations for this station, including status (such as **Downloading**, **Installing**, **Installed** or **Installation Failed**) and timestamps. A station that is installing firmware is unavailable. A failed install marks the station faulted until the next install or until an operator enables the station.
 
 ![Station Firmware Updates tab](https://www.evtivity.com/screenshots/csms/station-firmware-history-tab.png)
 

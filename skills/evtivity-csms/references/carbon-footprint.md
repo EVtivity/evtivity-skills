@@ -40,7 +40,7 @@ CO₂ avoided values appear throughout the CSMS:
 | Session detail | CO₂ row with Leaf icon |
 | Sustainability report | Full breakdown with charts and tables |
 
-Sessions without a carbon region assignment show `--` in the CO₂ column. When a site references a carbon region code that no factor row exists for (a typo, or a factor deleted out-of-band), the CSMS skips the calculation. It writes a warning to the log with the session, station, and region code, so operators can spot and correct the assignment.
+Sessions without a carbon region assignment show no CO₂ value and are left out of the totals. They are never counted as 0 kg. The **Sustainability** tab says how many sessions it left out. When a site references a carbon region code that no factor row exists for (a typo, or a factor deleted out-of-band), the CSMS skips the calculation. It writes a warning to the log with the session, station, and region code, so operators can spot and correct the assignment.
 
 ## Next Steps
 

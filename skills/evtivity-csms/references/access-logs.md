@@ -19,6 +19,8 @@ Open **Logs** in the sidebar.
 - **API Log**: all `/v1/*` requests, including both session-authenticated and API-key-authenticated calls. Use the **Method** and **Status** filters to narrow results. **Status** picks a class of HTTP status: **All Statuses**, `2xx`, `3xx`, `4xx` or `5xx`.
 - **Workers**: background job runs from the BullMQ worker. Filter by **Queue** (`cron-jobs`, `load-management`, `guest-session-events`) or **Status** (`started`, `completed`, `failed`).
 
+Search a name, an email address, an action or a path in the search field of a tab. Failed sign-ins are not in the CSMS Log. They are entries of the [audit log](https://www.evtivity.com/docs/csms/audit-logs), and the page links to them.
+
 Each filter applies to the whole log, not only the page you see: the list, its pages and its total count show only the matching entries. A filter change opens page 1. The filters stay in the page URL, so a reload or a shared link keeps them. Switching to another tab clears them.
 
 Every tab has **From** and **To** day filters. Both days are included and count in your browser's time zone. Set one of them for an open range. **To** cannot be before **From**, and **Clear Dates** removes both. The days stay in the page URL, so a reload or a shared link keeps them.
@@ -27,7 +29,7 @@ Server-sent event streams (`/v1/events/stream`) are excluded so long-lived conne
 
 ## Log Fields
 
-Each row records timestamp, user (or API key name on the API tab), action or path, HTTP method and status (API tab), and duration. Click a row to expand the request IP address, user agent, and request body when one was captured.
+Each row records timestamp, user (or API key name on the API tab), action or path, HTTP method and status (API tab), and duration. Actions read in plain words, such as **OCPP Command: Sent or Created** or **Passkey Added**. Click a row to expand the request IP address, user agent, and request body when one was captured.
 
 The Workers tab shows job name, queue, start time, duration, and the full error stack when a job failed.
 
@@ -42,7 +44,7 @@ The notification dispatcher redacts sensitive content before persisting it to th
 
 The redaction applies to both subject and body fields. Other operator emails and audit log entries are unaffected.
 
-Request bodies in the API, CSMS and Portal tabs are stored with passwords, secrets, API keys, HMAC keys, one-time and recovery codes, private keys and settings values replaced by `[REDACTED]`. A CSV upload keeps only its size and row count. The list applies the same redaction again when it shows an entry.
+Request bodies in the API, CSMS and Portal tabs are stored with passwords, secrets, API keys, HMAC keys, one-time and recovery codes, private keys and settings values replaced by `[REDACTED]`. A CSV upload keeps only its size and row count. Secret codes in a path, such as the one of a guest session, are left out. Email addresses in Portal requests are shortened, such as `w***@example.com`. The list applies the same redaction again when it shows an entry.
 
 ## Retention
 

@@ -61,6 +61,8 @@ Simulates removing the EV cable from the connector. Behavior depends on whether 
 
 Simulates a driver tapping an RFID card or presenting an authorization token.
 
+In the Simulate tab, a note says when no driver of the CSMS has the token you typed. The station still asks the CSMS, which accepts such a token only as the token of a roaming partner.
+
 In the Simulate tab, the driver search button next to the **ID Token** field opens a list of a driver's RFID cards. It starts with the simulator test driver of the dev and demo seed. Pick another driver to see that driver's cards. Click a card to fill the field. Inactive, revoked and expired cards show but cannot be picked. You need `drivers:read` to see the button.
 
 - **Action**: `authorize`
@@ -206,6 +208,7 @@ The simulator responds to the CSMS-initiated commands. When the CSMS sends a com
 - **Reset** - Simulates a station reboot
 - **ChangeAvailability** - Changes connector availability
 - **SetChargingProfile** - Stores the profile and applies power limits
+- **CostUpdated** and a new cost limit - A session that waits at its cost limit goes on charging when the CSMS sends a higher limit
 - **SendLocalList** - Updates the local authorization list
 - **TriggerMessage** - Sends the requested message immediately
 - **GetDiagnostics / GetLog** - Uploads a generated log file to the location over FTP, FTPS, SFTP, HTTP or HTTPS and reports Uploading, then Uploaded or UploadFailure.

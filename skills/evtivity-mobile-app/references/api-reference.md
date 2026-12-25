@@ -33,10 +33,11 @@ During device attestation (on sensitive auth endpoints such as login, register, 
 
 ## Authentication and Account Access
 
-What it powers: the login, registration, MFA, and biometric-unlock flows, plus device attestation.
+What it powers: the login, registration, email confirmation and two-factor flows, plus device attestation.
 
 - Login, register, refresh, and the current-driver profile (`/me`).
-- MFA challenge, verify, and resend.
+- Two-factor challenge, verify, and resend. `sentTo` names the shortened email address or phone number the code went to. Verify also takes a recovery code.
+- Email confirmation: `POST /v1/portal/auth/resend-verification` sends the link again. `POST /v1/portal/auth/correct-email` corrects a mistyped address with the password, only while the address is not confirmed.
 - Device attestation: request a challenge and register the attestation, which the CSMS verifies before sensitive actions.
 
 Reference: [Portal Auth](https://www.evtivity.com/api-reference/portal-auth).
@@ -54,10 +55,30 @@ Reference: [Settings](https://www.evtivity.com/api-reference/settings).
 
 What it powers: the Charge tab, charger search, the QR-scan landing, the station detail screen, and the live charging session.
 
-- Search and nearby chargers, station detail, and resolved pricing.
+- Search and nearby chargers, station detail, and resolved pricing. Search and nearby answer `pricing` per charger (see [Price Fields](#price-fields)).
 - Connector status check before starting (triggers a fresh status from the station).
-- Start a session, stop a session, and list the driver's active sessions.
-- Reservations: create and cancel a reservation for a connector.
+- Start a session, stop a session, and list the driver's active sessions. When the answer to a start is lost, the app asks `GET /v1/portal/chargers/sessions/active` before it offers another try.
+- Reservations: `GET /v1/portal/chargers/:stationId/reservation-quote` gives the fees of the chosen port and time, then create and cancel a reservation. The quote has a `termsKey` that names its fees. Send it back as `agreedTermsKey` when you create the reservation. When the fees are others by then, no reservation is made, and the answer is 409 `RESERVATION_FEES_CHANGED` with the new quote in `details`. Without the key, the fees of the moment apply. The reservation lists its `charges`. See [Cancel a Reservation](#cancel-a-reservation) for its fee.
+
+### Price Fields
+
+Prices are decimal strings. The app turns them into text with the driver's **Show prices** choice.
+
+| Field | Where | What it holds |
+|---|---|---|
+| `pricing` | Each row of search and nearby | `currency`, `taxBasis` (`net` or `gross`), `isFree`, and `prices`: the prices of the moment, one entry, or one each for AC and DC (`chargingKind`). Null when the charger has no price. A request with a driver token gets the prices of that driver, any other request the public ones. |
+| `currentPrice` | Session list, session detail and active sessions | The prices a running session is charged with at the moment: `pricePerKwh`, `pricePerMinute`, `pricePerSession`, `idleFeePricePerMinute`, `taxRate`, `taxBasis`. Null after the end and at a free vend site. |
+| `stoppedReason` | Session list and session detail | The reason the station gave for the end, for example `EVDisconnected`. The app words it in its own language. |
+| `chargingKind` in `evseFree` | Prices of a charger | How the EVSE charges: `ac` or `dc`. Null with both kinds or when it is not known. The app shows the prices of the chosen connector first. |
+| `pausedBy` | Session list, session detail, active sessions and guest session status | Who paused a running session: `vehicle` or `charger`. Null while it charges and after the end. |
+
+An older CSMS does not send these fields. The app then leaves the line out.
+
+### Cancel a Reservation
+
+- `cancelCause` of a cancelled reservation says why the driver did not cancel it: `port_in_use`, `station_unavailable`, `not_confirmed`, `not_available` or `operator`. It is null when the driver cancelled.
+- `cancellationFeeNow` of a reservation is what a cancel costs at that moment: `grossCents` with tax (`0` when it is free), `taxRate` and `currency`. It is null when the reservation is not open, and absent when the CSMS could not work it out. The app then names the fee from the terms of the reservation and sends no `agreedFeeCents`.
+- `DELETE /v1/portal/reservations/:id?agreedFeeCents=<grossCents>` cancels at the amount the driver agreed to. When the cancel costs another amount, it answers 409 `RESERVATION_CANCEL_FEE_CHANGED` with the new amount in `details`, and changes nothing. Without `agreedFeeCents`, the fee that applies is charged.
 
 Reference: [Portal Chargers](https://www.evtivity.com/api-reference/portal-chargers).
 
@@ -66,7 +87,8 @@ Reference: [Portal Chargers](https://www.evtivity.com/api-reference/portal-charg
 What it powers: the Activity tab, the session detail screen, and the monthly statement.
 
 - Session list (filterable by month), session detail, and live power and energy history.
-- Monthly summary and monthly statement totals.
+- Monthly summary and monthly statement totals, with the `reservationCharges` of the month. `totalChargedCents` is `totalCostCents` plus `reservationFeeCents` less `refundedCents`.
+- `payment` of each session in the lists and the statement: its `status` and `refundedCents`. Null for a free or prepaid session and one billed to a fleet.
 - Set the vehicle on a session for mileage estimates.
 
 Reference: [Portal Sessions](https://www.evtivity.com/api-reference/portal-sessions).
@@ -122,7 +144,7 @@ Reference: [Portal Support](https://www.evtivity.com/api-reference/portal-suppor
 
 What it powers: the notification bell, the in-app drawer, and native push delivery.
 
-- List notifications, the unread count, and mark-as-read.
+- List notifications, the unread count, and mark-as-read. Each notification has its full text in `body` and names what it is about: `reservationId`, `sessionId`, `supportCaseId`, `invoiceId` or `stationId`.
 - Register and remove the device push token (Expo push). See [Push notifications](https://www.evtivity.com/docs/mobile-app/push).
 
 Reference: [Portal Notifications](https://www.evtivity.com/api-reference/portal-notifications).

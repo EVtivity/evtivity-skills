@@ -47,13 +47,13 @@ This is how the simulator participates in smart charging and site-level load man
 
 ## Energy Integration
 
-Energy is the integral of power over time. With a 10-second tick:
+Energy is the integral of power over time. Each reading adds the energy of the time since the last one:
 
 ```
-meterWh += power × 10 / 3600          // Wh = W × hours
+meterWh += power × seconds / 3600     // Wh = W × hours
 ```
 
-A 7 kW charger adds ~19.4 Wh per tick. The energy register is cumulative across the session and reported as `Energy.Active.Import.Register` on each meter value message.
+`seconds` is the time since the last reading: at least 10 seconds, at most two intervals. A 7 kW charger adds ~19.4 Wh in 10 seconds and ~116.7 Wh in 60 seconds. The energy register is cumulative across the session and reported as `Energy.Active.Import.Register` on each meter value message.
 
 ## Other Simulated State
 

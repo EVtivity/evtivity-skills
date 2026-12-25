@@ -30,6 +30,8 @@ A paused session resumes as soon as its floor fits again:
 
 A paused session stays paused for at least 15 minutes. It resumes earlier only when another session under the same top-level panel or transformer ends and frees power. The hold protects cars that fail to resume after repeated pauses. A 2024 study by Brinkel and others found that about a third of the car models tested did not resume after a pause. The ElaadNL 2025 smart charging test also pauses for at least 15 minutes.
 
+The hold does not apply when load management paused the car only because a station did not confirm its limit. That car resumes as soon as enough power is free.
+
 ## A Station That Ignores a Pause
 
 Some stations keep a car at 6 A when they receive a 0 A limit. Load management reads the first meter reading after the pause is in force. When the paused car still draws more than 1 A on any phase (AC) or more than 1 kW (DC), load management ends the session with `RequestStopTransaction`. The driver gets the usual session receipt.

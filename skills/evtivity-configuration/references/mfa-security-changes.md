@@ -18,7 +18,7 @@ Adding a passkey, setting up a code method, regenerating recovery codes, changin
 
 An account can have none of these, such as an SSO account after SSO was turned off. It cannot add a factor or create an API key until an admin resets its password.
 
-Removing a passkey and turning MFA off need a factor the account holds or one of its recovery codes. The password alone never removes a factor. Removing a passkey or turning MFA off signs out the account's other sessions.
+Removing a passkey and turning two-factor authentication off need a factor the account holds or one of its recovery codes. The password alone never removes a factor. Removing a passkey or turning two-factor authentication off signs out the account's other sessions.
 
 A missing proof, or a proof of another kind, returns 400 `VALIDATION_ERROR` with the accepted kinds in `proofKinds`. Each proof works once.
 
@@ -44,5 +44,5 @@ An SSO sign-in must finish in the browser that started it. The CSMS sets a short
 
 ## Next Steps
 
-- [How MFA Sign-In Works](https://www.evtivity.com/docs/configuration/mfa-sign-in) for how the factors are checked at sign-in
-- [Users](https://www.evtivity.com/docs/csms/users) to reset the MFA or password of an operator
+- [How Two-Factor Sign-In Works](https://www.evtivity.com/docs/configuration/mfa-sign-in) for how the factors are checked at sign-in
+- [Users](https://www.evtivity.com/docs/csms/users) to reset the two-factor authentication or password of an operator

@@ -9,7 +9,7 @@ On this page you change your avatar, your profile, your billing address and the 
 ## Before You Start
 
 - You are signed in to the Portal. See [Sign In](https://www.evtivity.com/docs/portal/sign-in).
-- To change your phone number while MFA is on, you have your verification method or a passkey at hand.
+- To change your phone number while two-factor authentication is on, you have your verification method or a passkey at hand.
 
 ## Avatar
 
@@ -40,7 +40,7 @@ The Personal Info page holds your profile and display settings.
 2. Edit any of the following fields:
    - **First name** and **Last name**
    - **Email** (shown only: ask the operator to change it)
-   - **Phone** (used for SMS notifications and MFA)
+   - **Phone** (used for SMS notifications and sign-in codes)
    - **Language** (English, Deutsch, Español, 简体中文, or 繁體中文)
    - **Timezone** (affects how timestamps are displayed)
    - **Theme** (Default, Soft, or High Contrast, see [Themes](https://www.evtivity.com/docs/csms/profile-appearance#themes))

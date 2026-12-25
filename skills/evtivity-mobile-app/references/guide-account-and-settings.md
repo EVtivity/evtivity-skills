@@ -30,7 +30,7 @@ Tap **Personal Info** to edit your first and last name and your phone number. Yo
 |---|---|
 | **Language** | The app changes its language when you save. |
 | **Theme** | **Default**, **Soft** or **High Contrast**, with a description of the selected one. See [Themes](https://www.evtivity.com/docs/csms/profile-appearance#themes). The app follows the light or dark setting of your phone. |
-| **Distance unit** | Miles or kilometers. The app and the driver portal show the distance to a station and the estimated range in this unit. |
+| **Distance unit** | Miles or kilometers. Search, Nearby and the estimated range use this unit, in the driver portal too. |
 | **Timezone** | Used for session and statement times. |
 | **Show prices** | **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It shows charger prices and session costs with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too. |
 
@@ -38,7 +38,7 @@ Save to apply your changes.
 
 ## Home Screen
 
-Tap **Home Screen** to choose the 2 to 4 cards the home screen shows.
+Tap **Home Screen** to choose the 2 to 4 shortcuts the home screen shows. Touch and hold a shortcut to reorder. The driver portal has its own setting.
 
 ## Invoices and Billing Address
 
@@ -52,9 +52,9 @@ While your operator has fleet management turned off, the Billing Address row is 
 
 Tap **Security** to protect your account. Here you can:
 
-- Change your password.
-- Set up two-factor authentication with an authenticator app, email or SMS. To turn it off, use the driver portal: this needs a code of your second factor or a recovery code, which the app cannot send.
-- Turn on **Require Face ID / fingerprint** so the app opens only with biometrics.
+- Change your password. The new password must differ from the current one.
+- Set up two-factor authentication with an authenticator app, email or SMS, and save your recovery codes. This needs your password. When no code arrives, tap **Resend Verification Code**. The app says where it went. To turn it off, use the driver portal, because the app cannot send the code.
+- Turn on **Lock the App**, so the app opens only with your face, fingerprint or the screen lock of your phone. See [Lock the App](https://www.evtivity.com/docs/mobile-app/guide/getting-started#lock-the-app).
 
 ## Notifications
 
@@ -62,7 +62,7 @@ Tap **Security** to protect your account. Here you can:
 
 Tap **Notifications** to choose which notifications you get on each channel: **Email**, **SMS** and **Push**. They are listed in groups, with one switch per notification and channel. The top row, **All Notifications**, turns every notification of a channel on or off.
 
-The app shows email and SMS only when the operator has set them up. A row with a lock is **Required by your operator** and is always sent on that channel. Account and security messages, such as password resets and sign-in codes, are always sent. See [How It Decides](https://www.evtivity.com/docs/csms/notifications-driver-choice#how-it-decides).
+The app shows email and SMS only when the operator has set them up. A row with a lock is **Required by your operator** and is always sent on that channel. Account and security messages, such as password resets and verification codes, are always sent. See [How It Decides](https://www.evtivity.com/docs/csms/notifications-driver-choice#how-it-decides).
 
 These choices control delivery. The bell in the header always keeps a copy in the app. See [Support](https://www.evtivity.com/docs/mobile-app/guide/support) for the notification inbox.
 
@@ -81,7 +81,7 @@ Tap **Legal Information** to read the legal documents of your operator at any ti
 Tap **Your Data and Account** to download your data or delete your account. Both also show on the **Review the Legal Documents** screen, so you can use them without accepting.
 
 - **Download My Data** - saves a copy of your data as a JSON file and opens the share sheet, so you can save or send it. The app deletes the file from your phone when the share sheet closes. It holds the same data as the portal download, with RFID card values masked to their last 4 characters. You can download it 3 times in 10 minutes. Every download sends you a security notice by email. See [Download My Data](https://www.evtivity.com/docs/portal/your-data#download-my-data).
-- **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. The app cannot confirm an account that uses only a passkey. It then shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out after the deletion.
+- **Delete Account** - deletes your account and your personal data. It cannot be undone. Under **Confirm With**, confirm with **Authenticator App**, **Email Code**, **Text Message Code**, **Recovery Code**, or **Password**, then tap **Delete My Account**. While your account has a second factor, your password alone is not enough. The app cannot confirm an account that uses only a passkey. It then shows "Your account is confirmed with a passkey, which this app cannot use. Delete your account in the driver portal." The app signs you out and shows **Account Deleted**.
 
 A charging session in progress, an open payment, an unpaid invoice or charges that are not settled yet stop the deletion, and the app says which one. When your RFID cards hold prepaid credit, the dialog warns that it is lost and not refunded. Open reservations are cancelled without a fee. See [Delete Account](https://www.evtivity.com/docs/portal/your-data#delete-account) for what is removed and what is kept.
 
@@ -93,7 +93,7 @@ Tap **About** for the app and CSMS version numbers, the Terms of Service and Pri
 
 ## Sign Out
 
-Tap **Sign Out** at the bottom of the Account tab to sign out of the app. You need your email and password, plus any MFA code, to sign back in.
+Tap **Sign Out** at the bottom of the Account tab to sign out of the app. You need your email and password, plus a verification code or recovery code when two-factor authentication is on, to sign back in.
 
 ## Next Steps
 

@@ -11,14 +11,16 @@ Move an installation to another chart version, or return to an earlier revision.
 
 ## Upgrade
 
-Upgrade with `helm upgrade`, not with the install script. Use the version you want:
+Upgrade with `helm upgrade`. Use the version you want:
 
 ```bash
-helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.56 \
+helm upgrade evtivity oci://ghcr.io/evtivity/charts/evtivity-csms --version 0.1.57 \
   -n evtivity --reset-then-reuse-values
 ```
 
 Each release has one chart version with the same number. `--reset-then-reuse-values` keeps the values you set and takes the defaults of the new chart for all others.
+
+You can also run `scripts/install.sh` of the new version. On a working installation it asks "Upgrade and keep all settings?" Press Enter for yes: it runs the command above and checks HTTPS at the end. `KEEP_SETTINGS=true` answers the question for you. To change a value of the script during the upgrade, set its variable too, for example `DOMAIN` (see [Use Your Own Domain with HTTPS](https://www.evtivity.com/docs/deployment/helm-own-domain#move-a-running-installation)).
 
 From a checkout, run `git checkout main` and `git pull`, then use `.` in place of the package address and its version.
 

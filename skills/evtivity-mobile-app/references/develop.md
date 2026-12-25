@@ -23,7 +23,8 @@ This guide shows how the codebase is organized and how you add a screen.
 
 - **Styling**: NativeWind. Use Tailwind classes via `className`. Prefer responsive classes over JavaScript branching for layout.
 - **Text and theme**: use the `Text` component variants and the surface system so text color resolves correctly on the branded backdrop and inside cards.
-- **i18n**: every user-facing string goes through `react-i18next` and `src/lib/i18n`. Add keys to `en.json` first.
+- **i18n**: every user-facing string goes through `react-i18next` and `src/lib/i18n`. Add keys to `en.json` first. A test fails when a text is missing in one of the five languages.
+- **Errors**: show an API error only through `apiErrorMessage` in `src/lib/api.ts`. It looks up the text `errors.<code>` in the app language, and a code without a text shows a general message. A test compares the texts with the error codes of the API.
 - **Data**: server state is TanStack Query. Mutations invalidate or write back to the cache; lists and details share keys so one update refreshes both.
 
 > **Warning:**

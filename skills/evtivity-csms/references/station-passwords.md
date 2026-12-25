@@ -26,7 +26,11 @@ Basic Auth passwords are 16 to 40 characters for OCPP 2.0.1 and 2.1 and 16 to 20
 
 ## How the New Password Reaches the Station
 
-When the station is online on Basic Auth or TLS + Basic Auth, the CSMS sends the new password to the station: `SetVariables(SecurityCtrlr.BasicAuthPassword)` for OCPP 2.0.1 and 2.1, `ChangeConfiguration(AuthorizationKey)` with the hex-encoded password for OCPP 1.6. The CSMS saves the new password only after the station accepts it. If the station rejects it or does not answer, the old password stays valid. When the station is offline, the CSMS saves the password and you configure the station to match on site. A password command is never queued: if the station disconnects before the command reaches it, the change fails and the old password stays valid.
+When the station is online on Basic Auth or TLS + Basic Auth, the CSMS sends the new password to the station: `SetVariables(SecurityCtrlr.BasicAuthPassword)` for OCPP 2.0.1 and 2.1, `ChangeConfiguration(AuthorizationKey)` with the hex-encoded password for OCPP 1.6. The CSMS saves the new password only after the station accepts it. If the station rejects it or does not answer, the old password stays valid. When the station is offline, the CSMS saves the password but cannot send it. Set the same password at the station, for example with the software of the manufacturer. Until then the station cannot connect. A password command is never queued: if the station disconnects before the command reaches it, the change fails and the old password stays valid.
+
+## Password Refused
+
+**Password Refused** on the **Security** tab means that the station is offline because its last connection used another password. Set the same password on the station and in the CSMS. The next connection with the right password removes the notice.
 
 ## Failed Login Throttling
 

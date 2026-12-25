@@ -26,6 +26,13 @@ Run both after a change. They catch the majority of issues before the app even l
    npx eslint <changed-files>
    ```
 
+3. After a change to a plugin or to `app.config.ts`, check what the app asks the phone for:
+   ```bash
+   npm run check:permissions
+   ```
+
+The permission check compares the native configuration with a fixed list, so no plugin adds a permission or takes one away. With `node scripts/check-permissions.mjs --apk <file>` it reads a built Android app, and with `--ipa <file>` an iOS app.
+
 The TypeScript config is strict (`strict`, `noUncheckedIndexedAccess`, `noImplicitReturns`). Index access returns `T | undefined`, so read array and record values into a local with a fallback before using them.
 
 ## On-Device Verification

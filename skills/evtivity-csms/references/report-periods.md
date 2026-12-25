@@ -8,7 +8,7 @@ A report covers a period you choose, and filters narrow it to a site, a station 
 
 ## Report Period
 
-The **Generate** tab and the schedule form have a **Report Period** select. **Custom** (the default) uses the dates you enter, or all time without dates. Every other period sets the dates itself, so the date inputs hide:
+The **Generate** tab and the schedule form have a **Report Period** select. On the **Generate** tab, **Custom** is the default. It uses the dates you enter, or all time without dates. A new schedule starts with the last full day, week or month, by its frequency. Every other period sets the dates itself, so the date inputs hide:
 
 | Period | Covers |
 |--------|--------|
@@ -27,6 +27,8 @@ The **Generate** tab and the schedule form have a **Report Period** select. **Cu
 - The period is resolved to days in the company timezone (Settings > Company Info > Timezone). A week starts on the day set in Settings > Company Info > Week Start (Monday by default).
 - **Week to Date**, **Month to Date** and **Year to Date** end today when you run a report by hand (the Generate tab or Run Now). A scheduled run covers whole days only and ends them yesterday: it covers the period that holds yesterday, so a scheduled **Month to Date** run on the first of a month covers the whole month before.
 - A schedule resolves its period at the time the run was due, so a run that starts late or is retried covers the same days as an on-time run. Run Now and the Generate tab resolve it when you click.
+- An end date before the start date is refused.
+- A schedule with **Custom** covers the same dates on every run.
 - A schedule of the monthly frequency on day 1 with **Previous Month** sends last month's report on the first of every month.
 - The report shows the covered days in its **Period** line, and the file name carries them: `energy-report-2026-11-01-to-2026-11-30.csv`. A report with only a start or end day is named `<report>-from-<day>` or `<report>-until-<day>`.
 - The scheduled email names the period in each recipient's language, such as Previous month followed by its first and last day, in a **Period** row and in the subject.

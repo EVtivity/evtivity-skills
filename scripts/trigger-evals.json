@@ -35,7 +35,8 @@
     { "prompt": "Onboard a driver and register an RFID card in the dashboard", "expect": "evtivity-csms", "terms": ["rfid card", "dashboard"] },
     { "prompt": "Link our Hologram SIM provider", "expect": "evtivity-integrations", "terms": ["hologram", "sim provider"] },
     { "prompt": "Publish our driver app in the App Store", "expect": "evtivity-mobile-app", "terms": ["app store"] },
-    { "prompt": "Report a bug in EVtivity on GitHub", "expect": "evtivity-report-issue", "terms": ["bug", "github"] }
+    { "prompt": "Report a bug in EVtivity on GitHub", "expect": "evtivity-report-issue", "terms": ["bug", "github"] },
+    { "prompt": "Refund a credit card payment in EVtivity", "expect": "evtivity-billing", "terms": ["refund"] }
   ],
   "answers": [
     { "prompt": "Which email and password sign me in to the EVtivity dashboard with the demo data?", "expect": "evtivity-getting-started", "facts": ["admin@evtivity.local", "admin123"] },
@@ -52,6 +53,10 @@
     { "prompt": "How many slots can one bulk reservation of an EVtivity fleet hold?", "expect": "evtivity-csms", "facts": ["100"] },
     { "prompt": "In which mode does the EVtivity Local Controller work with the CSMS of another vendor?", "expect": "evtivity-local-controller", "facts": ["Universal"] },
     { "prompt": "How does an MCP client sign in to EVtivity, and which setting lets it change data?", "expect": "evtivity-integrations", "facts": ["Bearer", "Allow Writes"] },
-    { "prompt": "Where do I report a bug in EVtivity?", "expect": "evtivity-report-issue", "facts": ["github.com/EVtivity/evtivity-csms/issues"] }
+    { "prompt": "Where do I report a bug in EVtivity?", "expect": "evtivity-report-issue", "facts": ["github.com/EVtivity/evtivity-csms/issues"] },
+    { "prompt": "EVtivity shows the buttons It Was Taken and It Was Not Taken on an Adyen payment. What do I do before I click one?", "expect": "evtivity-billing", "facts": ["Customer Area", "PSP reference"] },
+    { "prompt": "Our EVtivity roaming partner is connected but gets no locations. Why?", "expect": "evtivity-troubleshoot", "facts": ["Approved Roles", "EMSP"] },
+    { "prompt": "Nobody can sign in to EVtivity because of reCAPTCHA. How do I get back in on the server?", "expect": "evtivity-troubleshoot", "facts": ["RECAPTCHA_DISABLED"] },
+    { "prompt": "We deploy EVtivity with Argo CD into our own Istio mesh. Which chart value keeps the Istio rules in the update to 0.1.57?", "expect": "evtivity-troubleshoot", "facts": ["istio.keepEarlierRules"] }
   ]
 }

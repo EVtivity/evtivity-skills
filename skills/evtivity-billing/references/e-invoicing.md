@@ -39,7 +39,7 @@ Driver invoices and member invoices get the default format like fleet invoices. 
 
 - Every invoice and credit note email (fleet, member, and driver) carries the e-invoice. A ZUGFeRD PDF replaces the plain PDF, so the recipient gets one PDF. For the XML formats (XRechnung, Peppol BIS, and PINT), the email carries the plain PDF and the XML file. A driver invoice email carries the XML file alone while **Attach the PDF to Driver Invoice Emails** is off.
 - When the e-invoice cannot be made, the email carries the plain PDF.
-- In the CSMS, the **E-Invoice** card on the invoice page shows the format, the reason, and **Ready** or **Missing**. **Download E-Invoice** downloads it. An invoice without an e-invoice offers no download.
+- In the CSMS, the **E-Invoice** card on the invoice page shows the format, the reason, and **Ready** or **Missing**. **Download E-Invoice** downloads it. An invoice without an e-invoice offers no download, and the card says why.
 - In the driver portal, **Download E-Invoice** appears on an invoice with an e-invoice.
 - **Print** on the CSMS invoice page prints the invoice PDF, the same file **Download** saves.
 

@@ -33,11 +33,11 @@ Some stations never send a follow-up `StatusNotification` after a state change. 
 ## Fix
 
 1. Open the station and select the **EVSE & Connectors** tab.
-2. Click the **Refresh connector status** icon (circular arrow) on the EVSE row.
+2. Click the **Refresh connector status** icon (circular arrow) on the EVSE card.
 
 The button dispatches an OCPP `TriggerMessage` to the station, waits up to ~10 seconds for the station to report back, and refreshes the dashboard with the latest value.
 
-![EVSE & Connectors tab of a station with a refresh icon on each EVSE row](https://www.evtivity.com/screenshots/csms/station-connectors-tab.png)
+![EVSE & Connectors tab of a station with a refresh icon on each EVSE card](https://www.evtivity.com/screenshots/csms/station-connectors-tab.png)
 
 The CSMS picks the right `requestedMessage` based on protocol and whether a transaction is active, because OCPP 2.1 splits the state across two channels:
 

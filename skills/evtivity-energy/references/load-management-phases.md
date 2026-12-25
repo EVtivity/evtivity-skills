@@ -20,7 +20,7 @@ Cars on the same phase share that phase's current. The station gives each sessio
 
 ## Limits in Watts and Amps
 
-A limit in watts bounds the total power only. A single-phase car may draw all of it on one phase, so load management counts an AC station's limit in watts in full on every phase of its circuit. A station whose EVSEs are all DC counts its limit in watts a third on each phase. A limit in amps counts a third on each phase. A station that takes amps gets the most out of a three-phase circuit.
+A limit in watts bounds the total power only. A single-phase car may draw all of it on one phase, so load management counts an AC station's limit in watts in full on every phase of its circuit. A station whose EVSEs are all DC counts its limit in watts a third on each phase. A limit in amps counts a third on each phase. An AC station that takes amps gets the most out of a three-phase circuit.
 
 ## When the Phases Are Not Known
 

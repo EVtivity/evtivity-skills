@@ -64,7 +64,7 @@ The tab starts with a warning: chaos mode and large networks need large storage.
 | **AI** | **Automatic Insights** | `aiInsights.retentionDays` | 90 | 1 to 3,650 |
 | **SIM Data** | **SIM Sessions and Alerts** | `sim.sessions.retentionDays` | 90 | 7 to 730 |
 
-A value of 0 keeps the data forever for the settings whose range starts at 0. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) for the tables each setting covers and the prune jobs.
+A value of 0 keeps the data forever for the settings whose range starts at 0. The connector status changes that begin or end an outage stay at least 400 days, also when **Connector Status History** is shorter. The uptime figures and the NEVI report need them. See [Data Retention](https://www.evtivity.com/docs/configuration/data-retention) for the tables each setting covers and the prune jobs.
 
 ## System
 

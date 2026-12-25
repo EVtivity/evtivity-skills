@@ -17,22 +17,22 @@ The Account page is the last tab in the Portal bottom navigation. It lists a row
 
 ## Security
 
-The Security section lets you change your password and manage MFA, passkeys and security keys, and recovery codes.
+The Security section lets you change your password and manage two-factor authentication, passkeys and security keys, and recovery codes.
 
 ### Change Password
 
 1. Tap **Security**.
 2. Enter your current password.
-3. Enter your new password.
+3. Enter your new password. It must differ from the current one.
 4. Tap **Change password**.
 
-### Multi-Factor Authentication
+### Two-Factor Authentication
 
-The Security section shows your current MFA status, your passkeys and security keys, and how many recovery codes are left. See [Multi-Factor Authentication](https://www.evtivity.com/docs/portal/mfa#multi-factor-authentication-mfa) for setup, recovery codes and disabling MFA, and [Passkeys and Security Keys](https://www.evtivity.com/docs/portal/mfa#passkeys-and-security-keys) for passkeys.
+The Security section shows your current second factor, your passkeys and security keys, and how many recovery codes are left. See [Two-Factor Authentication](https://www.evtivity.com/docs/portal/mfa#two-factor-authentication) for setup, recovery codes and turning it off, and [Passkeys and Security Keys](https://www.evtivity.com/docs/portal/mfa#passkeys-and-security-keys) for passkeys.
 
-## Home Screen
+## Home Page
 
-Tap **Home Screen** to choose the cards the home page shows.
+Tap **Home Page** to choose which shortcuts the Home page shows, and in which order. You can have 2 to 4. The mobile app has its own setting.
 
 ## Fleet Invitations
 

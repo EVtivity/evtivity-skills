@@ -48,7 +48,22 @@ An OCPP 2.1 station that reports local generation (a `LocalGeneration` charging 
 
 ## Amps or Watts
 
-The limit goes out in amps per phase (A) whenever the station reports that it takes amps (OCPP 2.1 `SmartChargingCtrlr.RateUnit`, OCPP 1.6 `ChargingScheduleAllowedChargingRateUnit`). It also goes out in amps to a station with an AC EVSE that reports no unit. Such a station gets watts (W) only after it refused a limit in amps. A station that reports units without amps gets watts, and so does a station with no typed AC connector that reports nothing. A limit in amps is computed from the circuit's voltage and phases. The **Limit Unit** on the station pane shows which unit the station gets.
+The unit depends on the connectors of the station and on the units it reports (OCPP 2.1 `SmartChargingCtrlr.RateUnit`, OCPP 1.6 `ChargingScheduleAllowedChargingRateUnit`):
+
+| The station | Unit of its limit |
+|---|---|
+| Has an AC EVSE and reports amps, or reports no unit | Amps per phase (A). Without a reported unit it gets watts (W) only after it refused a limit in amps. |
+| Has DC connectors only and reports watts, watts and amps, or no unit | Watts (W) |
+| Has DC connectors only and reports amps only | Amps per phase (A) |
+| Reports units without amps | Watts (W) |
+
+A limit in amps is computed from the circuit's voltage and phases. The **Limit Unit** on the station pane shows which unit the station gets.
+
+### DC Stations Get Watts
+
+A DC station can read a limit in amps as the current of its DC output. At 400 V to 920 V, 8 A is 3.2 kW to 7.4 kW at the output, while 8 A on a 240 V circuit is only 1.9 kW. A limit in watts has one meaning, so every station with DC connectors only gets watts when it supports them. The limits of such a station show in kW.
+
+A DC station that refuses watts gets amps when it supports them. Until it accepts a limit, it counts at its full rating, so other cars at the site can get less power or pause for about 30 seconds. This happens once for the station. It can happen again after a reboot, because a station that reports watts then gets watts once more.
 
 ## Next Steps
 

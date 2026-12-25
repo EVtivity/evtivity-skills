@@ -44,6 +44,16 @@ Simulated stations accept password and security profile changes from the CSMS th
 
 An HTTP server on the health port (default 8082) responds with `{"status":"ok"}`. This is used for Kubernetes liveness and readiness probes and Docker Compose health checks.
 
+### Dynamic QR Code of a Simulated Display
+
+A simulated station has no screen, so the same port tells you what the display shows. `GET /display/<station ID>/<EVSE>` returns the dynamic QR code of one EVSE:
+
+```bash
+curl http://localhost:8082/display/CS-001/1
+```
+
+The answer holds `current`, the code the display shows at this moment, and `expired`, a code of one day ago. Use `expired` to check that the portal refuses an old code. A station without dynamic QR codes answers 404. Docker Compose does not publish this port, so call it from a container of the same network with the host name `simulator`.
+
 ## Reconnection Behavior
 
 Simulated stations reconnect indefinitely when the OCPP server goes down, matching real charging station behavior. The backoff schedule:

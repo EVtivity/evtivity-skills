@@ -22,6 +22,7 @@ Non-sensitive environment variables are stored in a shared ConfigMap that the AP
 | `OCPI_COUNTRY_CODE` | `ocpi.env.countryCode` | OCPI country code |
 | `OCPI_PARTY_ID` | `ocpi.env.partyId` | OCPI party ID |
 | `TRUST_PROXY` | `api.env.trustProxy` | Proxy IPs or CIDRs whose `X-Forwarded-For` the API and OCPI trust (empty by default) |
+| `RECAPTCHA_DISABLED` | `api.env.recaptchaDisabled` | `true` switches reCAPTCHA off when it refuses every sign-in (default `false`). See [Set Up reCAPTCHA](https://www.evtivity.com/docs/configuration/recaptcha#get-back-in-when-nobody-can-sign-in) |
 | `WEBAUTHN_RP_ID` | `api.env.webauthnRpId` | Passkey relying party ID, rendered only when set (empty by default) |
 
 `CORS_ORIGIN` is automatically derived from gateway route hostnames. No manual configuration needed.
@@ -30,20 +31,20 @@ Non-sensitive environment variables are stored in a shared ConfigMap that the AP
 
 ## Runtime Config
 
-The CSMS and Portal frontends need the API URL at runtime. Since each service has its own hostname in Kubernetes, the API URL cannot be baked into the Docker image.
+The CSMS and Portal frontends need the API URL at runtime. The host names of an installation are not known when the Docker image is built, so the image cannot hold the URL.
 
 Each frontend's nginx ConfigMap serves a `/runtime-config.js` endpoint that returns:
 
 ```javascript
 window.__RUNTIME_CONFIG__ = {
-  apiUrl: "http://api.evtivity.local",
+  apiUrl: "http://csms.evtivity.local",
   portalUrl: "http://portal.evtivity.local",
   csmsUrl: "http://csms.evtivity.local",
   ocppUrl: "ws://ocpp.evtivity.local"
 };
 ```
 
-Values are derived automatically from the gateway configuration. No separate values key is needed. The frontend `config.ts` module reads `window.__RUNTIME_CONFIG__` with fallbacks to `VITE_*` env vars for local development.
+Values are derived automatically from the gateway configuration. `apiUrl` is the host of the page itself, because the API answers there under `/v1`. The dashboard and the portal pods restart by themselves when a host name changes. No separate values key is needed. The frontend `config.ts` module reads `window.__RUNTIME_CONFIG__` with fallbacks to `VITE_*` env vars for local development.
 
 ## Storage Image Origins
 
@@ -102,8 +103,9 @@ Key sections in `values.yaml`:
 | `css.*` | Simulator config, TLS client certs, file transfer hosts (`css.env.fileTransferAllowedHosts`) and SFTP host key (`css.env.sftpHostKeySha256`) |
 | `worker.*` | Background job processor resources, autoscaling |
 | `credentialRotation.*` | Scheduled PostgreSQL and Redis password rotation |
-| `gatewayAPI.*` | Gateway creation, routes, listeners |
-| `istio.*` | PeerAuthentication mode, enable toggle |
+| `gatewayAPI.*` | Domain, certificate, Gateway creation, routes, listeners |
+| `istio.*` | Istio as the gateway, encryption between the services, client IP address |
+| `networkPolicy.*` | Restriction of the traffic between the services with Envoy Gateway |
 | `secrets.*` | Secret management mode and values |
 | `dependencies.*` | PostgreSQL and Redis host/port for init containers |
 | `initialAdmin.*` | Admin user creation settings |
@@ -132,7 +134,7 @@ An empty value is skipped, so the stored value stays. A rerun with the same valu
 | `appSettings.guest.declinesPerIpPerHour` | Whole number, 0 to 10000 (0 means no limit) | empty (5 on a fresh install) | Settings > Integrations & Features > Guest Charging > Declined Cards per IP per Hour. Needs `api.env.trustProxy` behind a gateway or load balancer. |
 | `appSettings.system.updateCheckEnabled` | `true` or `false` | empty (on on a fresh install) | Settings > System > Update Check. See [Update check](https://www.evtivity.com/docs/csms/settings-system#update-check). |
 
-Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (MFA, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, notifications, sustainability, smart charging, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every upgrade. The publishable and identifier values are dashboard settings too: the Stripe publishable key, the reCAPTCHA site key, the Twilio account SID and number, the Hubject URLs and client ID, and the Google tags.
+Every other setting is set in the CSMS Settings, and the database is its only home. This covers the company details, the security policy (two-factor authentication, passwords, sessions), OCPP timing and data plans, payments, AI, SIM providers, notifications, sustainability, smart charging, and every feature switch. Each one has a default on a fresh install, and a change in the dashboard is kept at every upgrade. The publishable and identifier values are dashboard settings too: the Stripe publishable key, the reCAPTCHA site key, the Twilio account SID and number, the Hubject URLs and client ID, and the Google tags.
 
 A values file that still sets a dashboard setting does not fail. The chart ignores the value:
 
@@ -156,7 +158,7 @@ api:
     webauthnRpId: "example.com"  # csms.example.com, portal.example.com
 ```
 
-Set the multi-factor authentication policy in Settings > Security > MFA. See [Multi-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
+Set the two-factor authentication policy in Settings > Security > Two-Factor Authentication. See [Two-Factor Authentication](https://www.evtivity.com/docs/configuration/multi-factor-authentication).
 
 ### Storage Settings
 

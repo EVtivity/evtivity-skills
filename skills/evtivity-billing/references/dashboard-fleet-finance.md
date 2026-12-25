@@ -12,7 +12,7 @@ While **Enable Fleet** is on (see [Fleet](https://www.evtivity.com/docs/csms/set
 
 | Card | Shows |
 | --- | --- |
-| Fleet Sessions | Sessions billed to the fleets that started in the date range. |
+| Fleet Sessions | Sessions billed to the fleets that started in the date range. The invoice and the monthly limits go by the month a session ends in. |
 | Fleet Energy | Energy delivered by those sessions. |
 | Fleet Cost | Cost of those sessions in the company currency. Needs `payments:read`. |
 | Credit Limit Used | For all fleets, the fleet closest to its credit limit: what it owes now (unbilled, invoiced and running sessions) as a share of its limit, with the fleet named under the value. With one fleet picked, that fleet's own share. Needs `payments:read`. |
@@ -28,8 +28,8 @@ A fleet user with `sessions:read` also sees the **Charging Sessions** card: the 
 The **Finance** block shows in Live mode to a [Finance Manager](https://www.evtivity.com/docs/csms/finance-manager): a user with the `invoices:read` permission and access to all sites who has no `dashboard:read` permission. Admins and operators do not see it and cannot add its panels with **Customize**. They use the [Invoices](https://www.evtivity.com/docs/csms/invoices) and [Payments](https://www.evtivity.com/docs/csms/payments) pages. Fleet users do not see it.
 
 - The **Finance** section header holds its own date range for the stat cards.
-- With `payments:read`, seven revenue cards sit above the **Invoiced** card, in rows that wrap to the screen: revenue with and without tax, revenue per session, transactions, tax collected, electricity cost and profit, all totals for the date range.
+- With `payments:read`, eight revenue cards sit above the **Invoiced** card, in rows that wrap to the screen: revenue with and without tax, revenue per session, transactions, tax collected, electricity cost, profit and uncollected, all totals for the date range.
 - The stat cards show invoiced and received money for the date range, and the outstanding and overdue amounts. Each card is one link: click anywhere on it to open the matching filtered list of invoices or payments. A small arrow in its corner marks the link.
-- The **Revenue by Month**, **Outstanding by Age**, **Overdue Invoices** and **Payments to Assign** panels show by default. Like the other panels, you can move or hide them in [customize mode](https://www.evtivity.com/docs/csms/dashboard-customize).
+- The **Invoiced and Received by Month**, **Outstanding by Age**, **Overdue Invoices** and **Payments to Assign** panels show by default. Like the other panels, you can move or hide them in [customize mode](https://www.evtivity.com/docs/csms/dashboard-customize).
 
 A Finance Manager sees this block and no charging cards or charts. It never sees the financial row of admins and operators. No figure shows twice: the revenue cards count session revenue, and the other **Finance** cards count invoices and payments. See [Finance Cards on the Dashboard](https://www.evtivity.com/docs/csms/finance-cards) for each card.

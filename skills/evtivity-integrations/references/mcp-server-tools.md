@@ -20,7 +20,7 @@ Pick other toolsets with the `toolsets` query parameter:
 POST https://<your API host>/v1/mcp?toolsets=stations,sessions,ocpp-2-1-commands
 ```
 
-A toolset name is the API category in lowercase with hyphens, such as `ocpp-2-1-commands`, `ocpp-1-6-commands`, `load-management`, or `reports`. An unknown name answers 400 with the list of available toolsets.
+Station commands are in no default toolset: name `ocpp-2-1-commands` or `ocpp-1-6-commands` to list them. A toolset name is the API category in lowercase with hyphens, such as `ocpp-2-1-commands`, `ocpp-1-6-commands`, `load-management`, or `reports`. An unknown name answers 400 with the list of available toolsets.
 
 The tool list is the same for every key. A tool the key has no permission for returns the API's 403 as an error result.
 

@@ -35,7 +35,7 @@ NOTIFICATIONS_TEST_SINK_URL=http://notify-sink:8080
 
 `scripts/docker-build.sh` sets them for its own run only, when you choose the dev tools. A later `docker compose up -d` without them sends SMS and push to Twilio and Expo again.
 
-pgAdmin starts without a saved connection. Add a server with the host `postgres`, the port `5432`, and `evtivity` as the user, password and database.
+pgAdmin starts without a saved connection. Add a server with the host `postgres`, the port `5432`, and `evtivity` as the user and database. `./scripts/compose-secrets-env.sh --show-database-password` prints the password.
 
 ### Monitoring
 
