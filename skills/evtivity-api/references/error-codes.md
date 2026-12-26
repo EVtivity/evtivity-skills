@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -24,7 +24,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `AI_CONTEXT_NOT_FOUND` | 404 | Explain context not found |
 | `AI_CONVERSATION_BUSY` | 409 | The assistant is still answering in this conversation. Wait for it to finish or stop it |
 | `AI_CONVERSATION_NOT_FOUND` | 404 | Conversation not found |
-| `AI_ERROR` |  | Failed to process AI request |
+| `AI_ERROR` |  | The AI provider did not answer this request. An administrator can check the API key and the model under Settings > AI. |
 | `AI_INSIGHTS_DISABLED` | 400 | Automatic insights are turned off |
 | `AI_INSIGHTS_NOT_IN_SCOPE` | 409 | AI insights are not on for this site or station. Add it to the AI insights scope in Settings first |
 | `AI_INSIGHT_COOLDOWN` | 429 | This insight was regenerated recently. Try again later |
@@ -56,10 +56,17 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `CAMPAIGN_NOT_ACTIVE` | 409 | Only active campaigns can be cancelled |
 | `CAMPAIGN_NOT_FOUND` | 404 | Campaign not found |
 | `CASE_NOT_FOUND` | 404 | Case not found |
+| `CA_CERTIFICATE_EXISTS` | 409 | This CA certificate is already stored. |
 | `CA_CERT_NOT_FOUND` | 404 | CA certificate not found |
+| `CDR_CREDIT_NOT_OPEN` | 409 | Only a credit that was not sent to the partner yet can be settled outside. |
 | `CDR_NOT_CREDITED` | 409 | Credit every CDR of the session before reissuing it |
 | `CDR_NOT_FOUND` | 404 | CDR not found |
 | `CDR_PUSH_NOT_FAILED` | 409 | Only a CDR whose push failed can be pushed again |
+| `CERTIFICATE_CHAIN_ORDER` | 400 | The certificates are in the wrong order. Put the station's certificate first, then the certificates of the authority. |
+| `CERTIFICATE_EXPIRED` | 400 | This certificate is expired. Use a certificate that is still valid. |
+| `CERTIFICATE_NOT_FOR_REQUEST` | 400 | This certificate does not belong to the request. Sign the request of this station and paste the certificate that was made from it. |
+| `CERTIFICATE_NOT_YET_VALID` | 400 | The certificate is not valid yet. Check its start date and the clock of the authority that signed it. |
+| `CERTIFICATE_REVOKED` | 409 | This certificate was revoked, so the station does not get it again. Sign the request again and paste the new certificate. |
 | `CHARGING_PROFILE_ID_RESERVED` | 400 | The charging profile ID must be above the station's MaxExternalConstraintsId. |
 | `CHARGING_PROFILE_LOAD_MANAGED` | 400 | Load management sets the limit of this station. Use a ChargingStationMaxProfile with stack level 0 and an ID other than the load management profile ID. |
 | `CIRCUIT_NOT_FOUND` | 404 | Circuit not found |
@@ -81,6 +88,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DEPARTURE_MANAGED_BY_DEPOT_SYSTEM` | 409 | This departure is managed by a bus depot system; change it there, or disable the depot system. |
 | `DEPARTURE_NOT_FOUND` | 404 | Departure not found |
 | `DEPARTURE_NOT_SCHEDULED` | 409 | Only a scheduled departure can change. |
+| `DEPARTURE_SAME_TIME` | 409 | This vehicle already has a departure at this time. Choose another time or edit the existing departure. |
 | `DEPARTURE_SCHEDULE_NOT_FOUND` | 404 | Departure schedule not found |
 | `DEPOT_SYSTEM_ID_IN_USE` | 409 | Another bus depot system uses this system ID. |
 | `DEPOT_SYSTEM_NOT_FOUND` | 404 | Bus depot system not found. |
@@ -98,9 +106,9 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DRIVER_NOT_FOUND` | 400, 404 | Driver not found |
 | `DUPLICATE_ALERT_RULE` | 409 | An alert rule for this component and variable already exists |
 | `DUPLICATE_API_KEY_NAME` | 409 | An API key with this name already exists |
-| `DUPLICATE_CONNECTOR_ID` | 409 | Connector ID ... already exists on this EVSE |
+| `DUPLICATE_CONNECTOR_ID` | 409 | Connector ID {{connectorId}} already exists on this EVSE |
 | `DUPLICATE_EMAIL` | 409 | Email already in use |
-| `DUPLICATE_EVSE_ID` | 409 | EVSE ID ... already exists on this station |
+| `DUPLICATE_EVSE_ID` | 409 | EVSE ID {{evseId}} already exists on this station |
 | `DUPLICATE_HOLIDAY` | 409 | A holiday already exists for this date |
 | `DUPLICATE_PARTNER` | 409 | Partner with this country code and party ID already exists |
 | `DUPLICATE_SITE_NAME` |  | A site with this name already exists |
@@ -113,6 +121,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `EMAIL_NOT_VERIFIED` |  | Email not verified |
 | `EMAIL_REQUIRED` | 400 | Email required for paid charging |
 | `EMAIL_SEND_FAILED` | 500 | Failed to send email |
+| `EMAIL_SET_BY_OPERATOR` | 409 | The operator entered this email address. Ask the operator to change it. |
 | `ENCRYPTION_KEY_MISSING` | 500 | SETTINGS_ENCRYPTION_KEY not configured on server |
 | `ENERGY_ASSET_NOT_FOUND` | 404 | Battery or solar array not found |
 | `ENERGY_ASSET_READING_OUTDATED` | 409 | A newer reading of this battery or solar array is already stored |
@@ -152,9 +161,13 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `FLEET_USAGE_LIMIT_REACHED` | 402 | A usage limit of the fleet your charging is billed to is reached. |
 | `FLEET_USER_NO_FLEETS` |  | No fleets are assigned to you. Contact your operator. |
 | `FLEET_USER_PERMISSION_NOT_ALLOWED` | 400 | A fleet user cannot hold this permission |
+| `FLOOR_PLAN_BUSY` | 503 | Other floor plans are being processed. Try again in a minute |
 | `FORBIDDEN` | 403 | Forbidden |
 | `FORBIDDEN_DRIVER_TOKEN` |  | Forbidden: driver token required |
 | `GUEST_CHARGING_DISABLED` |  | Guest charging is disabled |
+| `GUEST_EMAIL_LOCKED` | 409 | The email address of this session cannot be changed any more. |
+| `GUEST_START_CLOSED` | 409 | This start was closed before it reached the charger. Please start again. |
+| `GUEST_START_IN_PROGRESS` | 409 | This start is still running. Please wait a moment. |
 | `HOLIDAY_NOT_FOUND` | 404 | Holiday not found |
 | `IMAGE_NOT_FOUND` | 404 | Image not found |
 | `INSERT_FAILED` | 500 | Failed to create run |
@@ -190,11 +203,13 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `INVOICE_NUMBERING_INVALID` |  | The number pattern of the invoice template is no longer valid, so no invoice was issued. Open the template and save it with a valid number pattern. |
 | `INVOICE_NUMBER_PATTERN_OVERLAP` | 409 | The number pattern could issue a number that another series or template issues. Choose another pattern. |
 | `INVOICE_NUMBER_TAKEN` |  | The invoice number is already issued, so no invoice was created. Check the number patterns of your invoice templates. |
+| `INVOICE_PAYMENTS_CHANGED` | 409 | The payments of these sessions just changed. Try again. |
 | `INVOICE_PAYMENT_EXCEEDS_OUTSTANDING` | 409 | The payment is more than the invoice still owes |
 | `INVOICE_RULES_MISSING` |  | The invoice template misses what the invoice rules of its country require, so no invoice was issued. Open the template and check its rules list. |
 | `INVOICE_TEMPLATE_ARCHIVED` | 409 | The invoice template is archived. Restore it before you change it. |
 | `INVOICE_TEMPLATE_IN_USE` | 409 | The invoice template is the default, a system template, or assigned to a fleet or driver, so it cannot be archived. |
 | `INVOICE_TEMPLATE_NOT_FOUND` | 404 | Invoice template not found |
+| `INVOICE_TOTAL_CHANGED` | 409 | The total of the invoice changed since you were shown it. Check the new total, then issue the invoice. |
 | `LEGAL_ACCEPTANCE_REQUIRED` | 400, 403 | Accept or acknowledge the legal documents to continue. |
 | `LEGAL_ACCEPTANCE_UNAVAILABLE` | 503 | The legal documents cannot be checked right now. Try again shortly. |
 | `LEGAL_DOCUMENT_ARCHIVED` |  | The legal document is archived. Bring it back before changing it. |
@@ -225,8 +240,11 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LOCAL_CONTROLLER_DNS_NAME_TAKEN` | 409 | Another local controller uses this DNS name |
 | `LOCAL_CONTROLLER_EXTENSION_UNSUPPORTED` | 409 | Power sharing needs the EVtivity Local Controller in EVtivity mode |
 | `LOCAL_CONTROLLER_IN_USE` | 409 | Remove the members and the delegated panel of this local controller first |
+| `LOCAL_CONTROLLER_LIST_REFUSED` | 409 | The Local Controller did not take its list of stations, so the station was not added. Check the connection and the messages of the Local Controller, then try again. |
 | `LOCAL_CONTROLLER_MEMBER_INVALID` | 409 | This station cannot join the local controller |
 | `LOCAL_CONTROLLER_NOT_FOUND` | 404 | Local controller not found |
+| `LOCAL_CONTROLLER_OFFLINE` | 409 | The Local Controller is offline. Connect it first, then add the station. |
+| `LOCAL_CONTROLLER_SETUP_UNAVAILABLE` | 409 | Setup codes are not available for this local controller |
 | `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | 409 | Local controllers support Equal Share and station priority only |
 | `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | 409 | Update the local controller to a compatible version |
 | `LOCAL_CPO_SUB_CA_EXISTS` | 409 | The local contract CA already has its CPO Sub-CAs |
@@ -246,20 +264,24 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `MESSAGE_REFRESH_FAILED` | 502 | Failed to refresh display messages |
 | `MESSAGE_SEND_FAILED` | 502 | Failed to send display message |
 | `MESSAGE_TIMEOUT` | 504 | Display message command timed out |
-| `MFA_ALREADY_ENABLED` | 409 | MFA is already enabled. Disable it first before setting up a new method. |
+| `MFA_ALREADY_ENABLED` | 409 | Two-factor authentication is already on. Turn it off before you set up a new method. |
 | `MFA_CHALLENGE_EXHAUSTED` | 400 | Too many failed attempts. Request a new code. |
 | `MFA_CODE_INVALID` | 400 | Invalid verification code |
-| `MFA_ENROLLMENT_REQUIRED` | 401, 403 | Set up multi-factor authentication to sign in. |
+| `MFA_EMAIL_REQUIRED` | 400 | Add an email address before you turn on email codes. |
+| `MFA_ENROLLMENT_REQUIRED` | 401, 403 | Set up two-factor authentication to sign in. |
 | `MFA_LOCKED` | 429 | Too many wrong codes. Wait before you try again. |
-| `MFA_METHOD_DISABLED` | 403 | MFA method is disabled |
-| `MFA_NOT_CONFIGURED` | 400 | MFA not configured |
-| `MFA_POLICY_UNAVAILABLE` | 503 | The MFA settings could not be checked. Try again in a few minutes. |
-| `MFA_REQUIRED` |  | MFA verification required |
-| `MFA_REQUIRED_BY_POLICY` | 409 | MFA is required for your role and cannot be turned off. |
+| `MFA_METHOD_DISABLED` | 403 | This two-factor method is switched off |
+| `MFA_METHOD_IN_USE` | 409 | Accounts have only the two-factor methods this switches off. At their next sign-in they use a recovery code, or the old method once more when they have none, and then set up another one |
+| `MFA_NOT_CONFIGURED` | 400 | Two-factor authentication is not set up |
+| `MFA_OWN_METHOD_REQUIRED` | 409 | Nothing was saved: this would switch off your own two-factor method. Set up a passkey or another method that stays switched on in your profile first |
+| `MFA_PHONE_REQUIRED` | 400 | Add a phone number before you turn on SMS codes. |
+| `MFA_POLICY_UNAVAILABLE` | 503 | The two-factor settings could not be checked. Try again in a few minutes. |
+| `MFA_REQUIRED` |  | Confirm the sign-in with your second factor |
+| `MFA_REQUIRED_BY_POLICY` | 409 | Two-factor authentication is required for your role and cannot be turned off. |
 | `MFA_RESEND_LIMITED` | 429 | Too many codes sent. Wait before you request another one. |
-| `MFA_SETUP_UNAVAILABLE` | 403 | MFA is required to sign in, but no MFA method can be set up. Contact your administrator. |
-| `MFA_TOKEN_EXPIRED` | 401 | Invalid or expired MFA token |
-| `MFA_TOKEN_INVALID` | 400 | Invalid MFA token |
+| `MFA_SETUP_UNAVAILABLE` | 403 | Two-factor authentication is required to sign in, but no two-factor method can be set up. Contact your administrator. |
+| `MFA_TOKEN_EXPIRED` | 401 | The sign-in took too long. Sign in again |
+| `MFA_TOKEN_INVALID` | 400 | This sign-in is no longer valid. Sign in again |
 | `MFA_TOTP_NO_RESEND` | 400 | Cannot resend TOTP codes |
 | `MISSING_PAYMENT_INTENT` | 400 | Payment intent missing |
 | `MISSING_VERSION_URL` | 400 | Partner version URL is required for registration |
@@ -283,23 +305,30 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `NO_TARIFFS` | 404 | No active tariffs found |
 | `NO_VALID_ENTRIES` | 400 | No valid entries found |
 | `NO_VALID_TOKENS` | 400 | No valid tokens found |
+| `NUMBER_NOT_CLEAR` |  | Nothing was saved: a number on this page cannot be read. Correct the marked field. |
 | `OCPP_COMMAND_FAILED` | 502 | OCPP command failed |
 | `OCPP_VERSION_MISMATCH` | 400 | The command is for a different OCPP version than the station uses |
 | `OCTT_RUN_NOT_FOUND` | 404 | Conformance run not found |
-| `OVERSUBSCRIPTION_EXCEEDED` | 400 | Total connected capacity ({{connectedKw}} kW) exceeds panel effective capacity ({{allowedKw}} kW) |
+| `OFFLINE` |  | You are offline. Nothing was saved. Check your connection and try again. |
+| `OVERSUBSCRIPTION_EXCEEDED` | 400 | Total connected capacity ({{connectedKw}} kW) exceeds panel effective capacity ({{allowedKw}} kW). Raise the Oversubscription Ratio of the panel, or connect less. |
 | `PANEL_NOT_FOUND` | 404 | Panel not found |
 | `PARTNER_ALREADY_CONNECTED` | 409 | Partner is already connected |
 | `PARTNER_NOT_CONNECTED` | 400 | Partner must be connected to sync |
 | `PARTNER_NOT_FOUND` | 404 | Partner not found |
 | `PARTNER_NOT_REGISTERED` | 409 | A partner becomes connected through the OCPI credentials handshake |
+| `PARTNER_REGISTRATION_TOKEN_REQUIRED` | 400 | The registration token of the partner is missing. Ask the partner for it and enter it, then register. |
+| `PARTNER_SUSPENDED` | 409 | This partner is suspended and cannot register. Resume it, or disconnect it and register it again. |
 | `PASSKEY_LIMIT_REACHED` | 409 | You have registered the maximum number of passkeys and security keys. Remove one first. |
 | `PASSKEY_NOT_FOUND` | 404 | Passkey or security key not found. |
 | `PASSWORD_REQUIRED` | 400 | Password required when upgrading to Basic Auth or TLS + Basic Auth |
+| `PASSWORD_UNCHANGED` | 400 | The new password must differ from the current one. |
 | `PAYLOAD_TOO_LARGE` |  | The request is too large |
 | `PAYMENT_ALLOCATION_ALREADY_RELEASED` | 409 | The allocation was already released |
 | `PAYMENT_ALLOCATION_EXCEEDS_REMAINDER` | 409 | The allocations are more than the payment has left |
 | `PAYMENT_ALLOCATION_EXISTS` | 409 | The payment is already allocated to this invoice |
 | `PAYMENT_ALREADY_REVERSED` | 409 | The payment was already reversed |
+| `PAYMENT_CAPTURE_NOT_CONFIRMED` | 503 | The payment provider did not answer, so it is not known yet whether the held amount was charged or released. EVtivity asks again on its own, and nothing is charged twice. |
+| `PAYMENT_CAPTURE_REFUSED` | 409 | The payment provider refused the request. The held amount did not change. Reason from the payment provider: {{reason}} |
 | `PAYMENT_CONFIG_NOT_FOUND` | 404 | No payment config for this site |
 | `PAYMENT_CURRENCY_MISMATCH` | 400 | The payment and the invoice are in different currencies |
 | `PAYMENT_CURRENCY_UNSUPPORTED` | 400 | The currency is neither the company currency nor a supported currency |
@@ -310,16 +339,23 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_NOT_CONFIGURED` | 400 | Payment not configured for this station |
 | `PAYMENT_NOT_FOUND` | 404 | No payment record for this session |
 | `PAYMENT_OPERATION_PENDING` | 409 | The payment has an operation waiting for the provider's confirmation. Try again later. |
+| `PAYMENT_PART_REFUNDED` | 409 | This part of the payment was refunded, so it was taken. Choose It Was Taken to close the question. |
 | `PAYMENT_PAYER_MISMATCH` | 409 | The invoice is billed to another payer than the payment. Confirm the allocation to another payer |
 | `PAYMENT_PREAUTH_FAILED` | 402 | Payment authorization declined |
 | `PAYMENT_PROVIDER_CONNECTION_FAILED` | 400 | Payment provider connection test failed |
 | `PAYMENT_PROVIDER_NOT_CONFIGURED` | 400, 409 | Payment provider is not configured |
 | `PAYMENT_PROVIDER_PERMISSION_MISSING` | 400 | The payment provider credential lacks a required permission |
+| `PAYMENT_PROVIDER_UNAVAILABLE` |  | The selected payment provider cannot be used, so nobody can pay for this charge. Check its keys under Settings, Payments. |
 | `PAYMENT_PROVIDER_UPGRADE_PENDING` | 409 | A process older than v0.1.38 is still connected. Finish the upgrade, then select Adyen. |
 | `PAYMENT_RECORD_NOT_RECOVERABLE` | 409 | Payment record is not in a recoverable state |
+| `PAYMENT_REFERENCE_IN_USE` | 409 | Another payment already has this payment reference. Copy the reference of this charge from the dashboard of the payment provider. |
 | `PAYMENT_REFUND_EXCEEDS_REMAINDER` | 409 | The refund is more than the payment has left |
+| `PAYMENT_REQUEST_CLOSED` | 409 | This request is no longer open. The answer of the payment provider arrived, or somebody answered it. Reload the page to see the result. |
 | `PAYMENT_REQUEST_ID_REUSED` | 409 | The request ID was already used for another payment. Start a new payment |
+| `PAYMENT_REQUEST_NOT_SETTLED` | 409 | The payment provider can no longer say whether an earlier request was carried out. Check the payment in the dashboard of the payment provider, then choose It Was Taken or It Was Not Taken. |
 | `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this station changed. The payment form was reloaded. Please pay again. |
+| `PAYMENT_SETUP_FAILED` | 400 | The card setup failed. Start it again. |
+| `PAYMENT_SIMILAR_RECORDED` | 409 | The same payment was recorded a few minutes ago: same payer, amount, date and reference. |
 | `PAYMENT_TERMINAL_BUSY` | 409 | The payment terminal already has a payment in progress |
 | `PAYMENT_TERMINAL_DEVICE_TAKEN` | 409 | This device is already registered as a payment terminal |
 | `PAYMENT_TERMINAL_EVSE_TAKEN` | 409 | Another active payment terminal is paired to this connector |
@@ -329,15 +365,18 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_TERMINAL_INACTIVE` | 409 | The payment terminal is inactive |
 | `PAYMENT_TERMINAL_NOT_FOUND` | 404 | Payment terminal not found |
 | `PAYMENT_TERMINAL_NOT_PAIRED` | 409 | The payment terminal is not paired to a charging station |
+| `PAYMENT_TERMINAL_OFFLINE` | 409 | The payment terminal is offline. Check its power and its network connection. Its Details tab shows when it was last seen. |
 | `PAYMENT_TERMINAL_PROVIDER_ERROR` | 502 | The payment terminal provider request failed |
 | `PAYMENT_TERMINAL_PROVIDER_NOT_CONFIGURED` | 400 | The payment terminal provider is off or has no credentials |
 | `PAYMENT_TERMINAL_PROVIDER_UNVERIFIED` | 400 | The ID TECH integration is not verified for production use yet |
 | `PAYMENT_TOP_UP_FAILED` | 502 | Payment top-up rejected |
+| `PAYMENT_TOP_UP_NOT_CONFIRMED` | 503 | The payment provider did not answer, so it is not known yet whether the rest was charged. EVtivity asks again on its own, and the driver is not charged twice. |
 | `PAYMENT_WEBHOOK_EXISTS` | 409 | An EVtivity webhook already exists for this provider |
 | `PAYOUT_ACCOUNT_EXISTS` | 409 | The site already has a payout account |
 | `PAYOUT_ACCOUNT_NOT_READY` | 409 | The site's payout account cannot receive payments yet |
 | `PERMISSIONS_EXCEED_OWN` | 403 | Permissions must be a subset of your own permissions |
 | `PHONE_REGISTRATION_LIMITED` | 429 | Too many accounts were registered with this phone number. Try again later. |
+| `PHONE_REQUIRED_FOR_SMS_CODES` | 400 | Your sign-in codes are sent to this phone number. Turn off SMS codes before you remove it. |
 | `PKI_ROOT_REFRESH_FAILED` | 502 | Root certificate refresh from the PKI provider failed |
 | `PNC_CONTRACT_NOT_FOUND` | 404 | Plug & Charge contract not found |
 | `PNC_CONTRACT_TOKEN_LOCKED` | 409 | This token belongs to a Plug & Charge contract. Manage it through the driver's contracts. |
@@ -346,6 +385,10 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PORTAL_ALREADY_ACTIVE` | 409 | Driver already has portal access |
 | `PORTAL_REGISTRATION_DISABLED` | 403 | Driver self-registration is disabled. Contact your operator to be invited. |
 | `PREPAID_BALANCE_CONFLICT` | 409 | The prepaid balance changed since you opened the form, for example after a session. Reload the token and enter the balance again. |
+| `PREPAID_BALANCE_GONE` | 409 | The money cannot go back to the RFID card that paid for this session: the RFID card holds no prepaid balance in this currency any more. Refund the driver another way. |
+| `PREPAID_CARD_MOVED` | 409 | The RFID card that paid for this session belongs to another driver now, so the money cannot go back to it. Refund the driver who paid another way. |
+| `PREPAID_CARD_UNUSABLE` | 409 | The RFID card that paid for this session cannot be used now. Confirm that the money goes to its balance anyway. |
+| `PREPAID_REQUEST_REUSED` | 409 | This request already added another amount. Check the balance of the RFID card, then add the money again. |
 | `PRE_AUTH_FAILED` |  | Payment pre-authorization failed |
 | `PRICING_ASSIGNMENT_NOT_FOUND` | 404 | No pricing group is assigned to this entity |
 | `PRICING_GROUP_DEFAULT_EXISTS` | 409 | Another pricing group is already the default |
@@ -355,34 +398,45 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PRICING_NOT_FOUND` | 404 | No pricing found |
 | `PRIVATE_URL` | 400 | Version URL must not point to a private or internal address |
 | `PROFILE_ID_ALLOC_FAILED` |  | Could not allocate a free profileId |
-| `PROFILE_ID_IN_USE` | 409 | profileId ... is already used by another template |
+| `PROFILE_ID_IN_USE` | 409 | profileId {{profileId}} is already used by another template |
 | `PROVIDER_PAYMENT_LOCKED` | 409 | A payment captured by a payment provider cannot be allocated, released, reversed or refunded by hand |
 | `PROVIDER_TEST_FAILED` |  | Provider returned ... |
 | `PUSH_NOT_FOUND` | 404 | Push not found |
 | `PUSH_REJECTED` | 502 | Station rejected push: ... |
-| `QR_SCAN_REQUIRED` | 403 | Scan the QR code shown on the station to start charging. |
+| `QR_SCAN_REQUIRED` | 403 | Someone is already starting a session here. Please try again in a few minutes. |
 | `RATE_LIMITED` | 429 | Too many requests. Wait a moment and try again. |
+| `RECAPTCHA_CHECK_FAILED` | 400 | The reCAPTCHA keys did not pass the check, so nothing was saved |
+| `RECAPTCHA_CHECK_OUTDATED` | 409 | The reCAPTCHA Secret Key changed while the check ran, nothing was saved. Save again to check the new key |
+| `RECAPTCHA_CHECK_REQUIRED` | 400 | reCAPTCHA is switched on in Settings > Security > reCAPTCHA only: the keys are checked in the browser first |
 | `RECAPTCHA_FAILED` | 403 | reCAPTCHA verification failed |
 | `RECAPTCHA_REQUIRED` | 400 | reCAPTCHA token is required |
 | `RECAPTCHA_SECRET_REQUIRED` | 400 | A reCAPTCHA secret key is required to enable reCAPTCHA |
+| `RECAPTCHA_SITE_KEY_REQUIRED` | 400 | A reCAPTCHA site key is required to enable reCAPTCHA |
 | `RECEIVED_PAYMENT_NOT_FOUND` | 404 | Received payment not found |
 | `REFUND_EXCEEDS_REMAINING` | 400, 409 | Refund amount exceeds remaining ... |
+| `REFUND_NOT_CONFIRMED` | 503 | The payment provider did not answer, so it is not known yet whether the refund was made. EVtivity asks again on its own, and nothing is refunded twice. |
+| `REFUND_PARTLY_NOT_CONFIRMED` | 503 | The payment provider refunded {{refunded}} and did not answer for the rest, so it is not known yet whether the rest was refunded. EVtivity asks again on its own, and nothing is refunded twice. |
+| `REFUND_PARTLY_REFUSED` | 409 | The payment provider refunded {{refunded}} and refused the rest. Reason from the payment provider: {{reason}} |
+| `REFUND_REFUSED` | 409 | The payment provider refused the refund. Nothing was refunded. Reason from the payment provider: {{reason}} |
 | `REFUND_TOP_UP_UNKNOWN` | 409 | This payment includes a top-up charge with no recorded payment id. Refund the top-up in the payment provider's dashboard. |
 | `REGION_NOT_FOUND` | 404 | Region not found |
 | `REPORT_NOT_FOUND` | 404 | Report not found |
 | `RESERVATION_BUFFER_ACTIVE` | 409 | This connector has an upcoming reservation and cannot start a new session |
+| `RESERVATION_CANCEL_FEE_CHANGED` | 409 | The cancellation costs another amount now. Check it before you cancel. |
 | `RESERVATION_CONFLICT` | 409 | An active reservation already exists for this station |
 | `RESERVATION_CREATE_FAILED` | 500 | Failed to create reservation |
 | `RESERVATION_DISABLED` | 403 | Reservations are disabled |
 | `RESERVATION_DURING_MAINTENANCE` | 409 | Reservation falls within a scheduled maintenance window |
 | `RESERVATION_EXPIRES_TOO_SOON` | 400 | Reservation must end at least 60 seconds in the future |
+| `RESERVATION_FEES_CHANGED` | 409 | The fees changed while you were choosing. Check them and reserve again. |
 | `RESERVATION_FEE_ALREADY_INVOICED` | 409 | The reservation fee is already invoiced |
 | `RESERVATION_NOT_ACTIVE` | 400, 409 | Reservation is not active |
 | `RESERVATION_NOT_FOUND` | 404 | Reservation not found |
 | `RESERVATION_REJECTED` | 400, 502 | Station rejected reservation: ... |
 | `RESERVATION_STARTS_IN_PAST` | 400 | Reservation start time cannot be in the past |
+| `RESERVATION_START_FIXED` | 409 | The station already holds this reservation, so its start time can no longer be changed |
 | `RESERVATION_TIMEOUT` | 504 | Reservation command timed out |
-| `RESERVATION_TOO_LONG` | 400 | Reservation cannot exceed ... hours |
+| `RESERVATION_TOO_LONG` | 400 | Reservation cannot exceed {{maxHours}} hours |
 | `RESERVATION_WINDOW_TOO_SHORT` | 400 | Reservation must end at least 60 seconds after it starts |
 | `RFID_SELF_SERVICE_DISABLED` | 403 | Your operator manages your RFID cards. Contact the operator to add, change, deactivate or remove a card. |
 | `ROAMING_DISABLED` |  | Roaming is disabled |
@@ -393,6 +447,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SCHEMA_NOT_FOUND` | 404 | Schema not found |
 | `SECURITY_PROFILE_DOWNGRADE` | 400 | A connected station cannot be moved to a lower security profile |
 | `SELF_EDIT_FORBIDDEN` | 403 | Cannot edit your own role, status, or site access |
+| `SESSION_ACCOUNT_CHANGED` |  | Someone else has signed in on this browser. The page is loading again. |
 | `SESSION_ALREADY_ACTIVE` | 400 | You already have an active charging session |
 | `SESSION_ALREADY_INVOICED` | 409 | The session is already invoiced |
 | `SESSION_CREATE_FAILED` | 500 | Failed to create session |
@@ -401,13 +456,17 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SESSION_NOT_LINKED` | 400 | Session not linked to this case |
 | `SESSION_NOT_ON_ACCOUNT` | 409 | The session is not billed on account to a fleet |
 | `SESSION_NO_VEHICLE_ID` | 409 | The station sent no vehicle id for this session. |
+| `SESSION_ON_INVOICE` | 409 | The session is on an invoice, and the invoice collects the cost. Nothing more can be taken from the credit card. |
+| `SESSION_PAYMENT_NOT_CONFIRMED` | 409 | The payment provider has not said yet whether this session was paid. Create the invoice when the answer is known, so the driver does not pay twice. |
 | `SESSION_REBILL_IN_PROGRESS` | 409 | The session is being billed. Try again in a few minutes. |
 | `SESSION_REBILL_NOT_ELIGIBLE` | 409 | This session cannot be billed |
 | `SESSION_REBILL_PAYMENT_PENDING` | 409 | The session has a payment the provider has not settled yet. Try again later. |
 | `SESSION_REQUIRED` | 403 | This action needs a signed-in session. API keys cannot use it. |
+| `SESSION_STOP_QUEUED` | 409 | The station is offline. The stop is sent when it reconnects, and the session keeps running until then. |
 | `SESSION_STOP_REJECTED` | 409 | The station rejected the stop request. The session is still charging. |
 | `SESSION_VEHICLE_OPERATOR_ASSIGNED` | 409 | An operator assigned the vehicle of this session for the depot charging plan; only an operator can change it. |
 | `SETTING_NOT_FOUND` | 404 | Setting not found |
+| `SETUP_CODE_INVALID` | 404 | The setup code is unknown, used or expired |
 | `SIMULATOR_CLIENT_CERTIFICATE_REQUIRED` | 409 | This simulator uses security profile 3 and has no client certificate, on its station record or in the simulator deployment, so it cannot connect |
 | `SIM_ACTION_UNSUPPORTED` | 409 | The SIM provider does not support this action for this SIM |
 | `SIM_ATTACHED` | 409 | Detach the SIM from its station before deleting it |
@@ -423,25 +482,31 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SIM_RESET_UNAVAILABLE` | 503 | The network reset cannot be started right now. Try again in a minute |
 | `SIM_TEST_UNAVAILABLE` | 503 | The connection test cannot run right now. Try again in a minute |
 | `SITE_HAS_STATIONS` | 409 | Cannot delete site with stations. Remove or reassign stations first. |
+| `SITE_LAYOUT_DESIGN_STALE` | 409 | Another user saved this site layout after you opened it. Reload the layout, then make your changes again. |
 | `SITE_NOT_FOUND` | 404 | Site not found |
 | `SITE_PAYMENT_CONFIG_IN_USE` | 409 | This site's payment configuration has payments and cannot be deleted. Disable it instead. |
 | `SITE_SIMULATION_RUNNING` | 409 | A simulation already runs at this site. |
 | `SITE_SIMULATION_UNAVAILABLE` | 409 | This site cannot run a simulation now. |
 | `SMS_NOT_CONFIGURED` | 400 | SMS provider not configured |
 | `SMS_SEND_FAILED` | 500 | Failed to send SMS |
-| `SSO_DISABLED` | 400 | SSO is not configured |
+| `SSO_DISABLED` |  | SSO is not configured |
 | `START_REJECTED` | 502 | Station rejected start request: ... |
 | `STATION_ALREADY_AVAILABLE` | 409 | Station already has an available connector |
 | `STATION_ALREADY_IN_FLEET` | 409 | Station is already in this fleet |
+| `STATION_BLOCKED` | 403 | The operator blocked this station. Try another station. |
+| `STATION_CHANGE_IN_PROGRESS` | 409 | Another change of this station is in progress. Try again in a moment. |
 | `STATION_CREDENTIALS_ROUTE_REQUIRED` | 400 | Station passwords are changed with POST /v1/stations/:id/credentials, not with a generic OCPP command |
 | `STATION_ENDPOINT_URL_UNKNOWN` | 400 | The address this station connects on is not known yet. It is recorded when the station next connects. |
-| `STATION_HAS_ACTIVE_SESSION` | 409 | The station has an active charging session. Stop it before deleting the station. |
+| `STATION_HAS_ACTIVE_SESSION` | 409 | The station has an active charging session. Stop it before blocking the station. |
+| `STATION_HAS_RECORDS` | 409 | The station connected before, or sessions, invoices or logs refer to it. Block it instead of deleting it. |
 | `STATION_HAS_SIM` | 409 | This station already has a SIM attached. Detach it first |
 | `STATION_ID_EXISTS` | 409 | A station with this name already exists. Please choose a different name. |
+| `STATION_IN_LOCAL_CONTROLLER` | 409 | The station belongs to a Local Controller. Remove it there before you delete it. |
 | `STATION_NOT_FOUND` | 400, 404 | Station not found |
 | `STATION_NOT_ON_SITE` |  | The station has no site. |
 | `STATION_OFFLINE` | 400, 403, 409 | Station is offline |
 | `STATION_ONLINE` | 409 | The station is online. Stop the session at the station instead. |
+| `STATION_PENDING` | 403 | This station is not open for charging yet. Try another station. |
 | `STATION_REJECTED` | 502 | Station rejected start: ... |
 | `STATION_REPORTED_FIELD_LOCKED` | 409 | The station reports this value when it boots, so it cannot be changed here. |
 | `STATION_SECURITY_CHANGE_REJECTED` | 502 | The station did not accept the security change; its current settings are unchanged. To move it to TLS, install the CA certificate of the server on the station first |
@@ -481,8 +546,10 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `TOKEN_BLOCKED_BY_OPERATOR` | 403 | This card was deactivated by the operator. Contact the operator to reactivate it. |
 | `TOKEN_DUPLICATE` | 409 | Token already registered |
 | `TOKEN_IN_USE` | 409 | Token is currently in use by an active charging session |
+| `TOKEN_IS_VEHICLE_ID` | 400 | This is the ID of a vehicle, not the number of an RFID card. |
 | `TOKEN_MANAGED_BY_FLEET` | 403 | This RFID card belongs to your fleet. Contact your fleet to change it. |
 | `TOKEN_NOT_FOUND` | 404 | Token not found |
+| `TOKEN_NOT_PREPAID` | 409 | This RFID card has no prepaid balance. Turn on Prepaid card on the RFID card first. |
 | `TOO_MANY_WATCHES` | 409 | You are watching too many stations |
 | `TOTP_NOT_CONFIGURED` | 400 | TOTP not set up |
 | `TRANSACTION_NOT_FOUND` | 404 | Transaction not found |
@@ -511,6 +578,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `WEBHOOK_SIGNATURE_INVALID` | 400, 401 | Invalid signature |
 | `WEBHOOK_SIGNATURE_MISSING` | 400, 401 | Missing webhook signature or credentials |
 | `WEB_PAYMENTS_NOT_SUPPORTED` | 409 | The station does not support dynamic QR codes |
+| `checkFields` |  | Check these fields: {{fields}} |
 | `networkError` |  | The server could not be reached. Check your connection and try again. |
 | `retry` |  | Try Again |
 | `serverDown` |  | Unable to Connect |

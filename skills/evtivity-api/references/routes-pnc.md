@@ -1,6 +1,6 @@
 # EVtivity API routes: PnC
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -17,7 +17,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/pnc/ca-certificates` | certificates:write | Upload a CA certificate |
 | DELETE | `/v1/pnc/ca-certificates/{id}` | certificates:write | Delete a CA certificate |
 | GET | `/v1/pnc/csr-requests` | certificates:read | List CSR requests |
-| POST | `/v1/pnc/csr-requests/{id}/sign` | certificates:write | Sign a pending CSR request |
+| POST | `/v1/pnc/csr-requests/{id}/sign` | certificates:write | Sign a CSR request |
 | POST | `/v1/pnc/csr-requests/{id}/reject` | certificates:write | Reject a pending CSR request |
 | GET | `/v1/pnc/station-certificates` | certificates:read | List station certificates |
 | POST | `/v1/pnc/refresh-root-certificates` | certificates:write | Refresh root certificates from provider |

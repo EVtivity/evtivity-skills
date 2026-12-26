@@ -1,6 +1,6 @@
 # EVtivity API routes: Portal Auth
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -24,6 +24,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/portal/auth/reset-password` | public | Reset driver password using a token from the reset email |
 | POST | `/v1/portal/auth/verify-email` | public | Verify driver email address using a token from the verification email |
 | POST | `/v1/portal/auth/resend-verification` | driver | Resend email verification link |
+| POST | `/v1/portal/auth/correct-email` | driver | Correct the email address of an account that is not verified yet |
 | GET | `/v1/portal/legal/current` | public | Current legal document versions for registration and guest checkout |
 | POST | `/v1/portal/auth/webauthn/options` | public | Start the passkey or security key MFA step |
 | POST | `/v1/portal/auth/webauthn/verify` | public | Complete the MFA step with a passkey or security key |

@@ -1,6 +1,6 @@
 # EVtivity API routes: Users
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -32,6 +32,7 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/roles` | users:read | List all available roles |
 | POST | `/v1/auth/mfa/verify` | public | Verify MFA code and complete login |
 | POST | `/v1/auth/mfa/resend` | public | Resend MFA verification code |
+| POST | `/v1/users/{id}/unlock` | users:write | Lift the sign-in lock of a user |
 | POST | `/v1/users/{id}/mfa/reset` | users:write | Turn off the MFA of a user |
 | GET | `/v1/users/me/mfa` |  | Get current MFA status |
 | DELETE | `/v1/users/me/mfa` |  | Disable MFA |

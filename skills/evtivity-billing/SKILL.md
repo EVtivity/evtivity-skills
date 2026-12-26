@@ -4,9 +4,9 @@ description: "EVtivity money: tariffs, pricing groups, tax, Stripe, Stripe Conne
 license: MIT
 compatibility: Needs a running EVtivity CSMS (v0.1.38 or later for Adyen and the provider-neutral payment API). API examples use curl and jq. Stripe or Adyen setup needs an account with that provider. Provider webhooks need a public HTTPS URL for the API.
 metadata:
-  evtivity-version: "0.1.56"
-  evtivity-release: "v0.1.56"
-  evtivity-commit: "bc9e5310c4eb12cc5b2128bdbdd870575f4036d4"
+  evtivity-version: "0.1.57"
+  evtivity-release: "v0.1.57-beta.1"
+  evtivity-commit: "4a9c51b3cbf90e187bdc4656dc3d460d890168a1"
 ---
 
 # EVtivity billing and payments

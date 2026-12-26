@@ -1,6 +1,6 @@
 # EVtivity API routes: Support Cases
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -19,6 +19,7 @@ A `write` permission includes `read` for the same resource.
 | PATCH | `/v1/support-cases/{id}` | support:write | Update a support case |
 | POST | `/v1/support-cases/{id}/read` | support:read | Mark a support case as read by the current operator |
 | POST | `/v1/support-cases/{id}/messages` | support:write | Add a message to a support case |
+| POST | `/v1/support-cases/{id}/attachments/upload-url` | support:write | Get a presigned upload URL for a file of a message to send |
 | POST | `/v1/support-cases/{id}/messages/{messageId}/attachments/upload-url` | support:write | Get a presigned S3 upload URL for an attachment |
 | POST | `/v1/support-cases/{id}/messages/{messageId}/attachments` | support:write | Confirm an attachment after uploading to S3 |
 | GET | `/v1/support-cases/{id}/messages/{messageId}/attachments/{attachmentId}/download-url` | support:read | Get a presigned S3 download URL for an attachment |

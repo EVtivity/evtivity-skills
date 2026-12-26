@@ -1,6 +1,6 @@
 # EVtivity API routes: Sites
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -30,7 +30,6 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/sites/{id}/meter-values` | sites:read | Get meter value time series for a site |
 | GET | `/v1/sites/{id}/sessions` | sites:read | List charging sessions at a site |
 | GET | `/v1/sites/{id}/layout` | sites:read | Get station layout positions for a site |
-| PUT | `/v1/sites/{id}/layout` | sites:write | Update station layout positions for a site |
 | GET | `/v1/sites/{id}/layout/replay` | sites:read | Replay one day of the site layout |
 | GET | `/v1/sites/{id}/pricing-groups` | sites:read | Get the pricing group for a site |
 | POST | `/v1/sites/{id}/pricing-groups` | sites:write | Assign a pricing group to a site |
@@ -42,6 +41,8 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/sites/{id}/electricity-rates` | sites:write | Create an electricity rate period for a site |
 | PATCH | `/v1/sites/{id}/electricity-rates/{periodId}` | sites:write | Update an electricity rate period |
 | DELETE | `/v1/sites/{id}/electricity-rates/{periodId}` | sites:write | Delete an electricity rate period |
+| GET | `/v1/sites/{id}/electricity-cost/stored` | sites:write | Count the stored electricity costs of a period |
+| POST | `/v1/sites/{id}/electricity-cost/replace` | sites:write | Replace stored electricity costs of a period |
 | POST | `/v1/sites/{id}/electricity-cost/recalculate` | sites:write | Fill missing electricity costs from the site rates |
 | GET | `/v1/lookups/sites` | sites:search | Search site names for a picker |
 | GET | `/v1/lookups/sites/{id}` | sites:search | Read the name of one site for a picker |
@@ -49,4 +50,11 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/sites/{id}/simulation` | stations:read | Get the automatic simulation of a site |
 | POST | `/v1/sites/{id}/simulation` | stations:write | Start the automatic simulation of a site |
 | POST | `/v1/sites/{id}/simulation/stop` | stations:write | Stop the automatic simulation of a site |
+| GET | `/v1/sites/{id}/web-payments` | stations:read | List the dynamic QR code status of the stations of a site |
+| POST | `/v1/sites/{id}/web-payments/batch` | stations:write | Enable or disable dynamic QR codes on stations of a site |
+| GET | `/v1/sites/{id}/layout-design` | sites:read | Get the layout design of a site |
+| PUT | `/v1/sites/{id}/layout-design` | sites:write | Save the layout design of a site |
+| POST | `/v1/sites/{id}/layout-design/floor-plans/upload-url` | sites:write | Get a presigned upload URL for a site floor plan picture |
+| POST | `/v1/sites/{id}/layout-design/floor-plans` | sites:write | Confirm an uploaded site floor plan picture |
+| GET | `/v1/sites/{id}/layout-design/floor-plans/{planId}/download-url` | sites:read | Get a presigned download URL for a site floor plan picture |
 | GET | `/v1/sites/{id}/neighbors` | sites:read | Get previous and next entity IDs in default list order |

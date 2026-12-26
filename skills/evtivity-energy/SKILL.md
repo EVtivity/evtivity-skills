@@ -3,9 +3,9 @@ name: evtivity-energy
 description: "EVtivity power control: load management with panels, circuits, transformers, battery and solar, sharing and pausing, Charging Limit Check, smart charging profiles and schedules, fleet departures, bus depot systems, how EVs behave. Use to limit or share site power, schedule charging or explain a low or zero limit. Not for tariffs (evtivity-billing)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.56"
-  evtivity-release: "v0.1.56"
-  evtivity-commit: "bc9e5310c4eb12cc5b2128bdbdd870575f4036d4"
+  evtivity-version: "0.1.57"
+  evtivity-release: "v0.1.57-beta.1"
+  evtivity-commit: "4a9c51b3cbf90e187bdc4656dc3d460d890168a1"
 ---
 
 # EVtivity energy and load management

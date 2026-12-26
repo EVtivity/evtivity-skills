@@ -3,9 +3,9 @@ name: evtivity-csms
 description: "Operate the EVtivity dashboard: onboard stations, sites, sessions, drivers, RFID cards, fleets, reservations, notifications, station messages, maintenance, firmware, roaming, certificates, SIMs, reports, AI, users, roles, settings, branding. Not for prices and payments (evtivity-billing) or power limits (evtivity-energy)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.56"
-  evtivity-release: "v0.1.56"
-  evtivity-commit: "bc9e5310c4eb12cc5b2128bdbdd870575f4036d4"
+  evtivity-version: "0.1.57"
+  evtivity-release: "v0.1.57-beta.1"
+  evtivity-commit: "4a9c51b3cbf90e187bdc4656dc3d460d890168a1"
   evtivity-docs-section: csms
 ---
 

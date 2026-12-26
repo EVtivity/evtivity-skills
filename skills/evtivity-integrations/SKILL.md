@@ -3,9 +3,9 @@ name: evtivity-integrations
 description: "Link EVtivity to other systems: webhooks and event streams, the MCP server for AI agents, SIM providers (1NCE, Hologram), station signal. Use to link an AI agent, receive events in another system or set up a SIM provider. Not for Stripe, Adyen and payments (evtivity-billing), bus depot systems (evtivity-energy) or the REST API (evtivity-api)."
 license: MIT
 metadata:
-  evtivity-version: "0.1.56"
-  evtivity-release: "v0.1.56"
-  evtivity-commit: "bc9e5310c4eb12cc5b2128bdbdd870575f4036d4"
+  evtivity-version: "0.1.57"
+  evtivity-release: "v0.1.57-beta.1"
+  evtivity-commit: "4a9c51b3cbf90e187bdc4656dc3d460d890168a1"
   evtivity-docs-section: integrations
 ---
 

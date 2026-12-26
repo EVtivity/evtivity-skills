@@ -1,6 +1,6 @@
 # EVtivity API routes: Stations
 
-Generated from EVtivity CSMS v0.1.56 (https://github.com/EVtivity/evtivity-csms, commit bc9e5310c4eb) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -16,10 +16,12 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/stations` | stations:write | Create a new station |
 | GET | `/v1/stations/{id}` | stations:read | Get a station by ID |
 | PATCH | `/v1/stations/{id}` | stations:write | Update a station |
-| DELETE | `/v1/stations/{id}` | stations:write | Delete a station (marks as removed) |
+| DELETE | `/v1/stations/{id}` | stations:write | Block a station (the same as POST /v1/stations/{id}/block) |
 | POST | `/v1/stations/{id}/ai-insights/suppress` | stations:write | Suppress the AI insights of a station |
 | POST | `/v1/stations/{id}/ai-insights/resume` | stations:write | Resume the AI insights of a station |
 | POST | `/v1/stations/{id}/configurations/refresh` | stations:write | Refresh station configurations from the station via OCPP |
+| POST | `/v1/stations/{id}/block` | stations:write | Block a station |
+| DELETE | `/v1/stations/{id}/permanent` | stations:write | Delete a station that never connected |
 | GET | `/v1/stations/{id}/connectors` | stations:read | List EVSEs and connectors for a station |
 | POST | `/v1/stations/{id}/evses` | stations:write | Add an EVSE with connectors to a station |
 | PATCH | `/v1/stations/{id}/evses/{evseId}` | stations:write | Update connectors on an EVSE |
@@ -55,6 +57,7 @@ A `write` permission includes `read` for the same resource.
 | POST | `/v1/stations/{id}/unblock` | stations:write | Unblock a station (sets status to pending) |
 | POST | `/v1/stations/{id}/reject` | stations:write | Reject a pending station |
 | GET | `/v1/stations/{id}/security-events` | stations:read | List security events for a station |
+| GET | `/v1/stations/{id}/faults` | stations:read | Get the last fault of a station and of each of its EVSEs |
 | GET | `/v1/stations/{id}/events` | stations:read | List OCPP events for a station |
 | GET | `/v1/stations/{id}/variables` | stations:read | List reported variables for a station |
 | GET | `/v1/stations/{id}/firmware-history` | stations:read | List firmware update history for a station |
@@ -110,9 +113,12 @@ A `write` permission includes `read` for the same resource.
 | PUT | `/v1/local-controllers/{id}/station-certificate-organization` | stations:write | Set the local controller station certificate organization |
 | POST | `/v1/local-controllers/{id}/held-messages/retry` | stations:write | Ask the local controller to send its held messages again |
 | POST | `/v1/local-controllers/{id}/firmware-update` | stations:write | Update the local controller software |
+| POST | `/v1/local-controllers/{id}/setup-code` | stations:write | Create the setup code of a local controller |
+| DELETE | `/v1/local-controllers/{id}/setup-code` | stations:write | Revoke the open setup code of a local controller |
 | POST | `/v1/local-controllers/{id}/members/install-ca` | stations:write | Install the Local Controller CA certificate on every member |
 | GET | `/v1/local-controllers/{id}/eligible-stations` | stations:read | Stations of the controller site that can join it |
 | GET | `/v1/local-controllers/dashboard` | stations:read | Local controller figures for the Dashboard |
+| POST | `/v1/local-controller-setup` | public | Exchange a local controller setup code for its settings |
 | GET | `/v1/stations/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/local-controllers/{id}/neighbors` | stations:read | Get previous and next entity IDs in default list order |
 | GET | `/v1/config-templates/{id}/neighbors` | settings.stationConfig:read | Get previous and next entity IDs in default list order |
