@@ -56,12 +56,13 @@ calls() { [ "$(wc -l < "$FAKE_LOG" | tr -d ' ')" = "$1" ] || { echo "FAIL: expec
 
 total=$(python3 -c 'import json; d = json.load(open("scripts/trigger-evals.json")); print(len(d["evals"]) + len(d["answers"]))')
 skills=$(find skills -name SKILL.md | wc -l | tr -d ' ')
+answers=$(python3 -c 'import json; print(len(json.load(open("scripts/trigger-evals.json"))["answers"]))')
 check right 0 "$total of $total prompts passed, $skills skills tested"
 calls "$total"
 grep -qF '"--tools", "Skill"' "$FAKE_LOG" || { echo "FAIL: a trigger run gets more than the Skill tool"; exit 1; }
 if grep -E '"--tools", "[^"]*(Bash|Write|Edit|Web)' "$FAKE_LOG"; then echo "FAIL: an agent can change something"; exit 1; fi
 grep -qF '"files": [".claude"]' "$FAKE_LOG" || { echo "FAIL: the project holds more than the skills"; exit 1; }
-check right 0 "$skills of $skills prompts passed" --only answers
+check right 0 "$answers of $answers prompts passed" --only answers
 check bad-answer 1 "the answer lacks EXPO_PUBLIC_API_URL" --only answers
 check plugin 0 "prompts passed" --skill evtivity-billing
 check wrong 1 "expected evtivity-billing, got evtivity-csms" --only triggers
