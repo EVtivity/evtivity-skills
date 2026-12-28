@@ -57,7 +57,7 @@ The driver and the card are now linked. Every session that starts with this card
 The driver portal lets each driver add their own cards, which is convenient for individual EV owners on a workplace or hospitality network.
 
 1. Driver signs into the portal and opens **Account &rarr; RFID Cards**.
-2. They tap **Add RFID Card**, paste the captured value into **Card number**, and tap **Add**.
+2. They tap **Add RFID Card**, paste the captured value into **RFID card number**, and tap **Add**.
 
 Same end result, no operator step required.
 

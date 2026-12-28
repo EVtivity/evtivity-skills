@@ -10,6 +10,8 @@ The Users page manages operator accounts that access the CSMS dashboard. Each us
 
 ![Users list with roles and status](https://www.evtivity.com/screenshots/csms/users-list.png)
 
+The page address keeps the search, the filters and the sort order of the list. A reload, the browser Back button and a shared link open the same list.
+
 ## In This Section
 
 - [Create a User](https://www.evtivity.com/docs/csms/user-create): Create an operator user with a role and an access, and send the invitation.

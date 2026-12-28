@@ -36,11 +36,13 @@ The **Site Layout** bar at the bottom changes the size of the drawing. Click **S
 | **Curbside** | **Left Curb Chargers** and **Right Curb Chargers** (0 to 100 each, at least 1 in all), left and right as seen driving along the street |
 | **Depot** | **Bus Bays** and **Truck Lanes** (0 to 100 each, at least 1 in all), **Turn 90 Degrees** |
 
-Click plus or minus to change a count by one, or click the number to type it. The other site types have no such values.
+Click plus or minus to change a count by one, or click the number to type it. The other site types have no such values. The two counts of a street or a depot change one at a time.
 
-What you drew or moved stays where it still fits. When something must go, the layout first asks and names it, for example "This removes 1 tree".
+What you drew or moved stays where it still fits. The layout asks before it removes something, for example "This removes 1 tree".
 
-You cannot make the site smaller than its stations need. **Example:** a parking lot of 2 rows with 10 spots has 20 spots and holds 16 stations. **Rows** cannot go down to 1, because 10 spots cannot hold 16 stations.
+You cannot make the site smaller than its stations need. **Example:** a parking lot of 2 rows with 10 spots has 20 spots and holds 16 stations with one spot each. **Rows** cannot go down to 1, because 10 spots are too few.
+
+The counts are spots, not chargers. A charger for several vehicles needs its spots side by side in one row. **Example:** a street has 4 AC stations with two EVSEs each, so they need 8 spots. With 4 spots on each side, neither count can go down to 3, because a side of 3 spots holds only one of these stations.
 
 ![Edit mode of a Depot with the Site Layout bar](https://www.evtivity.com/screenshots/csms/site-layout-3d-fleet-depot-settings.png)
 
@@ -55,11 +57,12 @@ The site is drawn as the new type around the same stations and equipment. The qu
 
 - A site that stops being a **Depot** loses its **Fleet Readiness** tab, and depot systems cannot choose it. Its counts of bays and truck positions are kept for when it is a Depot again.
 - A **Parking Lot** with **Lot Edge** gives that placement up. A parking lot drawn later starts with **Islands**.
+- A **Parking Lot** with a solar canopy gives up the **Row** the canopy covers: the **Load Management** tab no longer offers it. The row is kept for when the site is a parking lot again.
 - **Office or Retail** and **Curbside** do not show transformers, switchboards, batteries and solar canopies. They stay in Load Management.
 
 ## Move Power Equipment
 
-Drag a transformer, a switchboard, a panelboard or a battery to its place. On a Parking Lot and a Depot, a transformer stays on the grass, clear of the paving. The cables follow the equipment. Select a transformer and press R to turn it.
+Drag a transformer, a switchboard, a panelboard or a battery to its place. On a Parking Lot and a Depot, a transformer stays on the grass. The cables follow the equipment. Select a transformer and press R to turn it. A battery, a switchboard and a panelboard cannot be turned or mirrored.
 
 Solar canopies move and turn on every type but the **Parking Lot**. There a canopy covers one row. You pick the **Row** on the **Load Management** tab before you save the layout for the first time.
 
@@ -67,8 +70,8 @@ You add, rename, rate and delete this equipment on the **Load Management** tab. 
 
 ## Save or Discard
 
-- **Not Saved** shows while the server does not have your changes. They are kept in this browser, so a reload keeps them. Other users do not see them.
-- **Save** stores the whole drawing. The site then has a saved layout, and you change its **Site Type** here, not on the **Details** tab.
+- **Not Saved** shows while the server does not have your changes. This browser keeps them, also after a reload. Other users do not see them. It goes away when you undo back to the saved layout.
+- **Save** stores the whole drawing. The site then has a saved layout, and you change its **Site Type** here, not on the **Details** tab. When an item cannot be saved, the page names and selects it and says what to do. For example, move the corners of a paved area whose edges cross.
 - **Discard Changes** in the **File** menu deletes your changes and opens the saved layout again.
 - Signing out, or signing in as another user, deletes changes you did not save.
 
@@ -79,11 +82,13 @@ When another user saved the layout after you opened it, **Save** asks what to do
 - **Keep My Version** saves your drawing over theirs.
 - **Open Their Version** opens their drawing and removes your unsaved changes.
 
-Changes from an earlier visit can also be older than the saved layout. A note then offers **Open My Changes** and **Delete My Changes**.
+Changes from an earlier visit can be older too. A note then offers **Open My Changes** and **Delete My Changes**. You can go on drawing and save before you answer: this browser keeps your earlier changes.
+
+When you drew something meanwhile, **Open My Changes** asks before it replaces that. **Undo** brings it back.
 
 ## Undo and History
 
-**Undo** and **Redo** step through your changes since you opened the layout. **History** at the bottom shows each change as an icon. Click one to go back to it. To take out only some changes, select them with Ctrl or Cmd and a click, then press Delete. Later changes stay.
+**Undo** and **Redo** step through your changes since you opened the layout. **History** at the bottom shows each change as an icon. Click one to go back to it. To take out some changes, Ctrl-click or Cmd-click them and press Delete. Later changes stay.
 
 ## Keep a Copy
 

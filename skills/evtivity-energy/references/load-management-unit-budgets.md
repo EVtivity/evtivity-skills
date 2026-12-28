@@ -10,9 +10,9 @@ On a station with [units](https://www.evtivity.com/docs/csms/station-units) (a m
 
 - **Fuse Rating per Phase (AC)**: 7.5 to 1000 A. **Phases** names the phases that feed the box, 1 or 3 (the circuit's phases by default). Select **1 Phase** when the box is connected to one phase.
 - **Power Rating (DC)**: 0.01 to 5000 kW, for a box with DC connectors only.
-- **Continuous Load (%)**: the share of the rating the box may carry continuously, 50 to 100. Leave it empty to use the default of the site's country, as for circuits.
+- **Continuous Load (%)**: the share of the rating the box may carry continuously, 50 to 100. Leave it empty to use the default of the site's country, as for circuits. The details of the unit show the percent in use.
 
-Load management keeps each box at its **Continuous Load (%)** of its rating. For example, at 80 percent a 32 A fuse allows 25.6 A, and 25.6 A shared by two charging cars gives each 12.8 A. At 100 percent the same fuse allows 32 A, 16 A for each car. On an AC box, the fuse rating times the percent must reach the 6 A a car needs, or the CSMS refuses it. For example, 7.5 A at 80 percent gives 6 A.
+Load management keeps each box at its **Continuous Load (%)** of its rating. For example, at 80 percent a 32 A fuse allows 25.6 A, and 25.6 A shared by two charging cars gives each 12.8 A. At 100 percent the same fuse allows 32 A, 16 A for each car. On an AC box, the fuse rating times the percent must reach the 6 A a car needs. The smallest **Fuse Rating** is 7.5 A at 80 percent or more, 8.6 A at 70 percent and 12 A at 50 percent. The form refuses a smaller one and names the lowest value (`UNIT_LOAD_BUDGET_TOO_LOW`).
 
 A box with DC connectors only takes a power rating in kW. When such a box has an AC fuse rating, its card says "This box has an AC budget but only DC connectors. Edit it and enter the power rating in kW." Until you do, load management counts the power of its DC EVSEs evenly on the phases of the box.
 

@@ -47,7 +47,7 @@ When your device has no connection, the Portal says "You are offline. Nothing wa
 
 ## The Bank Refuses the Credit Card
 
-Charging does not start. The page shows the reason, for example "Insufficient funds. Try a different card." Use another credit card, or ask your bank.
+Charging does not start. The page shows the reason, for example "Insufficient funds. Try a different credit card." Use another credit card, or ask your bank.
 
 For a guest, the page also says what happened to the money:
 

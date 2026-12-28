@@ -13,7 +13,7 @@ One password policy applies to operators and drivers. Admins set it in [Settings
 - The API checks the policy on every route that sets a new password. A password that misses a rule answers 400 `WEAK_PASSWORD`, and the `missing` list of the body names the rules it misses (`minLength`, `uppercase`, `lowercase`, `number`, `symbol`, `maxLength`). A password under 8 or over 128 characters answers 400 `VALIDATION_ERROR`.
 - Sign-in never checks the policy, so a stricter policy locks nobody out. It applies the next time someone sets a password.
 - `GET /v1/security/public` (no sign-in) returns the policy in effect as `passwordPolicy` (`minLength`, `requireUppercase`, `requireLowercase`, `requireNumber`, `requireSymbol`), so a client can list the rules.
-- `PUT /v1/security/password-policy` sets the five policy fields, and `PUT /v1/security/sessions` sets the four session lifetimes below. Both take every field, need `settings.security:write` and access to all sites. `GET /v1/security/settings` (`settings.security:read`) returns the values in effect as `passwordPolicy` and `sessionLifetimes`.
+- `PUT /v1/security/password-policy` sets the five policy fields, and `PUT /v1/security/sessions` sets the four session lifetimes below. Both need `settings.security:write` and access to all sites. A field you leave out keeps its stored value, and an unknown field answers 400 `VALIDATION_ERROR`. The routes of two-factor authentication, single sign-on and reCAPTCHA follow the same rule. `GET /v1/security/settings` (`settings.security:read`) returns the values in effect as `passwordPolicy` and `sessionLifetimes`.
 
 ## Session Management
 

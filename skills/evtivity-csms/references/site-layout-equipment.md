@@ -14,13 +14,15 @@ A DC station with three or more EVSEs is a split system, as Kempower and other m
 
 The chargers, vehicles and power equipment are generic models of their kind, sized from typical products and not copied from one product. You can pick another look for a station. See [Choose Charger Styles](https://www.evtivity.com/docs/csms/site-layout-styles).
 
-While Local Controllers are on, each Local Controller of the site shows too: an enclosure on the wall beside the switchboard, or the style you picked.
+While Local Controllers are on, each Local Controller of the site shows too: an enclosure beside the switchboard, or the style you picked. The enclosure hangs on the building wall beside a wall panelboard. Where no wall stands, it hangs on a frame. On a site without a switchboard or transformer, a Local Controller stands on free ground near a charger, never in a parking space or where vehicles drive.
 
 ## Chargers That Serve Two Spots
 
 On a Parking Lot, an AC station with two EVSEs and a DC dispenser with two EVSEs stand on the line between two spots and serve both. Each spot that is plugged in has a car. EVSE 1 serves the left spot, seen from the front of the charger. Spots pair up along each row from the first spot.
 
 On an Office or Retail site, a two-port wall box (**Wall Boxes on the Facade**) hangs on the facade between two spots. A two-port post (**Posts at the Spots**) stands on the sidewalk between two stalls. Both take one car per port. A DC charger there keeps one spot.
+
+On a Curbside site, an AC station with two EVSEs stands between two parking spots and serves both. On a Depot, a plug-in bus charger with two EVSEs stands between two bus bays and serves both.
 
 A station with one EVSE keeps its own spot. On an automatic layout, a station keeps both spots only while the second one is free: when another station holds it, the station serves its own spot only. When every charger of a group serves two spots, the accessible charging space is one of the paired spots.
 
@@ -46,7 +48,7 @@ A reserved station and a station in maintenance show a translucent **Reserved** 
 
 ## Logo and Plate Colors
 
-The back panel of every DC charger and AC pedestal carries your company logo from **Settings** > **Company Info**, or stays plain without one. A wall box carries no logo. The front plate of each charger takes the **AC Station Plate Color** or the **DC Station Plate Color** from **Settings** > **Company Info**, else the **Brand Color**.
+The back panel of every DC charger and AC pedestal carries your company logo from **Settings** > **Company Info**, or stays plain without one. On a split system, the back of each dispenser carries it. A wall box carries no logo. The front plate of each charger takes the **AC Station Plate Color** or the **DC Station Plate Color** from **Settings** > **Company Info**, else the **Brand Color**.
 
 ## Connectors and Cables
 
@@ -64,7 +66,7 @@ Every charger has an RFID reader where a driver taps an RFID card: a pad with a 
 
 A payment terminal paired to a station shows as a small card reader on the front of the charger, on every site type: on the left for connector 1, on the right for connector 2, and in the middle when it is paired to the whole station. On a split system it is on the front of the dispenser of its EVSE, below the screen. A reader with its own screen (VP6825) shows the screen; a VP7200 shows its contactless area. The light on the reader is green while it is online and grey otherwise.
 
-Click the reader to open its station. You need `paymentTerminals:read` to see terminals.
+Click the reader to open the details of its station. You need `paymentTerminals:read` to see terminals.
 
 On the public demo sites every DC fast charger has a card reader of its own, paired to the whole charger. The Level 2 chargers and the fleet depot have none. That is a choice of the demo: payment rules such as the US NEVI rules and California's also allow a nearby payment kiosk or other payment options.
 

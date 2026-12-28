@@ -54,7 +54,7 @@ The dialog shows what the station answered in one sentence, with the reason the 
 
 **Destructive commands require confirmation.** The quick buttons for Reset, ChangeAvailability, and ClearCache each open a confirmation dialog before dispatching. A misclick can wipe runtime state, disable a revenue-generating EVSE, or force every cached idToken to re-authorize. **Advanced Command** sends without a confirmation.
 
-**Offline stations queue the command.** When the target station is not connected, the API returns `202 Accepted` with code `COMMAND_QUEUED`. The dialog says that the command is sent when the station connects again. The command is held in the offline queue and dispatched on the next reconnect. The command dialog then shows no **Send** button, so the same command cannot be queued twice from it.
+**Offline stations queue the command.** When the target station is not connected, the API returns `202 Accepted` with code `COMMAND_QUEUED`. The dialog says that the command is sent when the station connects again. The command is held in the offline queue and dispatched on the next reconnect. The command dialog then shows no **Send** button, so the same command cannot be queued twice from it. When the station refuses the queued command because it is still starting up, the CSMS sends it again once the station has started. **Start Session** and **Unlock Connector** are never queued, because they are for a driver who stands at the station now. The API then returns `409` with code `STATION_OFFLINE`, and nothing is sent later.
 
 ![A command queued for an offline station](https://www.evtivity.com/screenshots/csms/station-command-queued.png)
 

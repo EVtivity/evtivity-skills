@@ -42,15 +42,15 @@ New spaces and aisles have the standard sizes of the country of the site. See [L
 
 - Drag a corner to resize an item, and the round handle beside it to turn it.
 - Drag the end of a parking row to add or remove spaces, or click the number of spaces to type it (1 to 200).
-- Drag a point of an area, a street or a wall to reshape it. Drag the middle of an edge to add a point.
+- Drag a point of an area, a street or a wall to reshape it. Drag the middle of an edge to add a point. On straight entrances, lanes and streets, the handle in the middle moves the item. The small handle beside it adds the point.
 - Trees, poles, signs, bollards, gates, pillars, and stair and elevator cores have a fixed standard size. You can move and turn them.
 - **Material and Color** changes the look of paving, islands, walls, fences and other surfaces.
 
 **Example.** A row of 12 spaces of 2.6 m each is 31.2 m long. Place a parking row, click its number of spaces, type `12` and press Enter. Each space keeps its width, and the row grows to 31.2 m.
 
-Two items help with details. An **Entrance** laid across the edge of a lot opens the curb there. A **Wall Sign** placed within 2 m of a wall or building goes onto the wall.
+Two items help with details. An **Entrance** laid across the edge of a lot opens the curb there. A **Wall Sign** placed within 2 m of a wall or building goes onto the wall. This works when you drag it and when you move it with the arrow keys, also with Shift.
 
-The text of a label lies on the ground, readable in 3D and in the 2D Plan View. Click a text on a label, a sign or a parking space to type your own. A sign text can have up to 40 characters.
+The text of a label lies on the ground, readable in 3D and in the 2D Plan View. Click a text on a label, a sign or a parking space to type your own. A sign takes up to 40 characters, a label up to 80 and the number of a space up to 12.
 
 ## Keep a Distance
 
@@ -70,7 +70,7 @@ A space that belongs to a charger cannot be deleted.
 ## Add Floors
 
 1. In the **Items** panel, click **Add Floor** beside **Floors**.
-2. Click the new floor to show it. Double-click its name to change it.
+2. Click the new floor to show it. Double-click its name to change it. A name can have up to 80 characters.
 3. Draw the floor.
 
 The arrows beside a floor move it up or down. You can remove a floor only while it holds no stations or equipment, and a site always has at least one. The Dashboard card shows the first floor.

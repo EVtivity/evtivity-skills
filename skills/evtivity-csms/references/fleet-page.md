@@ -14,7 +14,7 @@ The **Metrics** card covers the sessions started in the last 12 months: **Total 
 
 ## Sessions
 
-View the charging sessions of the fleet's drivers and of its RFID cards across all stations. Filter the list by **Member**, by **RFID Card** (with the `fleetCards:read` permission) and by the start date with **From** and **To**. A member filter lists only sessions of that member of the fleet, and an RFID card filter only sessions of that fleet RFID card. The page address keeps both filters.
+View the charging sessions of the fleet's drivers and of its RFID cards across all stations. Filter the list by **Member**, by **RFID Card** (with the `fleetCards:read` permission) and by the start date with **From** and **To**. A member filter lists only sessions of that member of the fleet, and an RFID card filter only sessions of that fleet RFID card. The page address keeps both filters. **From** and **To** are days in the time zone of each session's site, in the export too.
 
 A [fleet user](https://www.evtivity.com/docs/csms/fleet-users) sees a line with the sum of all sessions the filters select, for example "42 sessions, 1,250.40 kWh, $487.66 incl. tax". The cost shows with `payments:read`. A click on a session shows the driver, the reason it ended and, with `payments:read`, the parts of its cost and the prices it was charged at.
 

@@ -31,7 +31,7 @@ The page lists all saved credit cards with:
 
 1. On the Payment Methods page, tap **Create Payment Method**.
 2. Enter your credit card number, expiration date, and CVC in the card form. The form comes from the payment provider, so the card data goes straight to the provider.
-3. Tap **Add Card**.
+3. Tap **Add Credit Card**.
 
 ![Payment Methods page with the empty card form above a saved credit card](https://www.evtivity.com/screenshots/portal/payment-methods-add-card.png)
 
@@ -42,7 +42,7 @@ If this is your first credit card, it is automatically set as your default payme
 Your bank can ask you to confirm the credit card:
 
 - **Stripe**: the bank's verification opens over the page. Confirm the card there, and the card is saved.
-- **Adyen**: the page shows "Complete the verification from your bank to continue." and opens your bank's page. After you confirm, the browser returns to the Card Verification page (`/payments/return`). It shows "Finishing the verification with your bank...", then takes you back to Payment Methods with the message "Card saved.". If the verification cannot finish, the page shows the reason and **Back to payment methods**.
+- **Adyen**: the page shows "Complete the verification from your bank to continue." and opens your bank's page. After you confirm, the browser returns to the Card Verification page (`/payments/return`). It shows "Finishing the verification with your bank...", then takes you back to Payment Methods with the message "Credit card saved.". If the verification cannot finish, the page shows the reason and **Back to payment methods**.
 
 If the bank refuses the card, or the verification fails, the card is not saved. The page shows the reason, for example "Your card was declined. Try a different card." or "Authentication failed. The card was not saved." If the Card Verification page says the link is incomplete, start again from the card form.
 

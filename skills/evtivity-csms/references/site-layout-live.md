@@ -76,7 +76,7 @@ While load management is on for the site, click **Load Management**, under **Liv
 
 Click a station in the 3D view to see only that station. **Open Load Management** opens the site's Load Management tab.
 
-Only one of the two windows is open at a time. The window does not show while you replay a day or edit the layout. You need `loadManagement:read` to open it.
+Only one of the two windows is open at a time. The window does not show while you replay a day or edit the layout.
 
 ## Replay a Day
 
@@ -87,7 +87,7 @@ Only one of the two windows is open at a time. The window does not show while yo
 
 The stations stand where the layout has them today. The replay shows each station's online state, connector statuses, session energy and power, averaged over 5 minutes. Data that exists only live does not show: the display message, maintenance and AI insights.
 
-A replayed moment shows the same car and driver avatar as the live view: each session's car color and body type with `sessions:read`, its driver with `drivers:read` too, at the connector the session used. Sessions show only from the station's time at this site.
+A replayed moment shows the same car and driver avatar as the live view: each session's car color and body type with `sessions:read`, its driver with `drivers:read` too, at the connector the session used. Sessions show only from the station's time at this site. The session details count the time up to that moment.
 
 A replay of today stops at the current time. **Edit** is hidden while you replay.
 

@@ -33,7 +33,7 @@ With **Wall Boxes on the Facade** (the default), an AC charger is a wall box on 
 
 ## Curbside
 
-A **Curbside** site is a street with road markings, curbs and sidewalks. Cars park parallel to the curb, and the chargers stand on posts at the curb on one or both sides of the street.
+A **Curbside** site is a street with road markings, curbs and sidewalks. Cars park parallel to the curb, and the chargers stand on posts at the curb on one or both sides of the street. Each side has room for 100 parking spots.
 
 ![Curbside site in 3D](https://www.evtivity.com/screenshots/csms/site-layout-3d-curbside.png)
 
@@ -42,7 +42,7 @@ A **Curbside** site is a street with road markings, curbs and sidewalks. Cars pa
 A **Depot** is a paved fleet yard for buses and trucks. Buses park nose in to a row of straight 4.3 by 14 m bus bays, with their chargers on a strip at the head of the bays. Trucks drive through 5 by 25 m pull-through lanes beside them and never reverse. The dispensers of the lanes stand on islands on the driver's left, as CharIN recommends for drive-through bays (4.7 to 5.05 m wide, charger on the left). Arrows mark the one-way roads into and out of the lanes. A two-way drive aisle runs along the front. The drive aisle and the roads are as wide as the design turning radius of the vehicle that turns there (the AASHTO design vehicles): 12.7 m in front of the bus bays for a city bus, 13.7 m in front of the truck lanes and on the truck roads for a tractor-trailer. The radius serves as a minimum width, not as a published aisle width, so the yard is no larger than its bays and lanes need. One station charges at each of the bus bays and truck lanes:
 
 - A station with a pantograph connector (OCPP connector type **OppCharge**, pantograph down, or **Pan**, pantograph up) shows a depot pantograph pole with its boom over the bay.
-- A plug-in DC station in a bus bay shows a dispenser with a cable arm above the bus.
+- A plug-in DC station in a bus bay shows a dispenser with a cable arm above the bus. With two EVSEs, it stands between two bus bays and serves both.
 - A DC station in the truck lanes shows a megawatt dispenser with its short heavy cable and connector holder.
 
 ![Northgate Fleet Depot in 3D](https://www.evtivity.com/screenshots/csms/site-layout-3d-fleet-depot.png)

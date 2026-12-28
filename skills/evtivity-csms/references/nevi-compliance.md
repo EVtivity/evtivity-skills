@@ -84,6 +84,8 @@ API endpoints are available under `/v1/nevi/` for programmatic access:
 | NEVI station data | Read and save station compliance data |
 | Excluded downtime management | Add, update, and remove excluded downtime periods |
 
+`PUT /v1/nevi/station-data/{stationId}` saves the fields you send. A field you leave out keeps its stored value, and `null` clears it. An unknown field answers 400 `VALIDATION_ERROR`.
+
 ## Next Steps
 
 - [Reports](https://www.evtivity.com/docs/csms/reports) for the other reports

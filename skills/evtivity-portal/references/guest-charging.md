@@ -18,7 +18,7 @@ Guest charging lets drivers use a charging station without creating a Portal acc
 1. A driver scans the QR code on a charging station.
 2. The Portal opens the guest landing page showing station info, connector details, and pricing.
 3. If the tariff is free, the driver taps **Start Charging** directly.
-4. If the tariff requires payment, the driver taps **Pay with card** to proceed to checkout.
+4. If the tariff requires payment, the driver taps **Pay with credit card** to proceed to checkout.
 5. The session starts, and the driver follows it on the session page. An email with the link to that page goes to the address the driver entered.
 
 ## Guest Landing Page
@@ -61,14 +61,14 @@ This page shows the details for a specific connector:
 
 Two buttons appear at the bottom:
 
-- **Pay with card** - proceed to the card checkout for guest charging
+- **Pay with credit card** - proceed to the card checkout for guest charging
 - **Sign In** - redirect to the login page for authenticated charging with an account
 
 If the driver is already logged in, the page redirects automatically to the authenticated charging flow at `/start/:stationId`.
 
 On a station divided into units, the page names the unit charger as the signed-in page does: the unit name as the title, then the station ID and the site name, and the connector shows its port number.
 
-When the charger does not take guest payment, the page shows **Sign In** and **Register** in place of **Pay with card**, so the guest charges with an account. **Register** appears only while drivers may create their own account. After sign-in the driver returns to the same charger.
+When the charger does not take guest payment, the page shows **Sign In** and **Register** in place of **Pay with credit card**, so the guest charges with an account. **Register** appears only while drivers may create their own account. After sign-in the driver returns to the same charger.
 
 ![Guest landing page](https://www.evtivity.com/screenshots/portal/guest-charging.png)
 
@@ -94,7 +94,7 @@ Some stations are configured for free charging. On these stations:
 
 1. The guest landing page shows **Free** pricing with no cost components.
 2. No credit card is required.
-3. The **Pay with card** button is replaced with **Start Charging**.
+3. The **Pay with credit card** button is replaced with **Start Charging**.
 4. Tap **Start Charging** to begin the session immediately without entering payment details.
 
 ## Notes

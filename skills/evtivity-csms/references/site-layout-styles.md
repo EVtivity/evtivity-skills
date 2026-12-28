@@ -49,7 +49,7 @@ The picker shows only styles that fit the EVSEs and connectors of the station:
 
 ## Styles of a Local Controller
 
-A Local Controller stands on the drawing where it is installed: **Wall Enclosure Beside the Switchboard** (the standard), **Enclosure on a Post**, **DIN Rail Module in the Switchboard**, **Outdoor Cabinet** or **Inside a Charger**.
+A Local Controller stands on the drawing where it is installed: **Wall Enclosure Beside the Switchboard** (the standard), **Enclosure on a Post**, **DIN Rail Module in the Switchboard**, **Outdoor Cabinet** or **Inside a Charger**. Where no wall stands beside the switchboard, the wall enclosure hangs on a frame.
 
 ## Next Steps
 

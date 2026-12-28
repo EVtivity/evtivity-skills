@@ -19,7 +19,7 @@ The **Driver Events** tab groups them:
 - **Maintenance**: `maintenance.SessionStopped`
 - **Station Watch**: `watch.StationAvailable`
 - **Fleet Billing**: `fleet.AccountBillingChanged`, `fleet.InvitationExistingDriver`
-- **Prepaid Cards**: `prepaid.LowCredit`, `prepaid.CreditExhausted` (see [Prepaid Cards](https://www.evtivity.com/docs/csms/token-prepaid))
+- **Prepaid RFID Cards**: `prepaid.LowCredit`, `prepaid.CreditExhausted` (see [Prepaid Cards](https://www.evtivity.com/docs/csms/token-prepaid))
 
 `supportCase.AiAnswered` goes out when the [driver AI support](https://www.evtivity.com/docs/csms/support-case-driver-ai) stores its automatic answer to a case. It has email and SMS templates. The push notification uses the SMS text.
 

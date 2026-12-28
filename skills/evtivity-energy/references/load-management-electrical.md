@@ -80,7 +80,7 @@ The panel voltage is the voltage of a single-phase panel or the phase-to-neutral
 
 A circuit uses the panel voltage unless you set its **Circuit Voltage (V)**. Only a circuit on a single-phase panel can set one, at or below the panel voltage, for example a 120 V circuit on a 240 V split-phase panel. Capacity and current limits use the circuit voltage. A lower-voltage circuit draws from one leg of the panel, so the panel check counts its load in proportion: a 120 V load counts twice on a 240 V panel.
 
-A circuit uses all panel phases unless its **Phase Connections** name one or two of them, and its capacity counts only the phases it uses.
+A circuit uses all panel phases unless its **Phase Connections** name one or two of them, and its capacity counts only the phases it uses. A panel stays three-phase while a three-phase battery or solar array is connected to it.
 
 A single-phase sub-panel under a three-phase panel can name the parent phases that feed it in **Feeding Phases**. The choices are L1, L2 or L3 line to neutral, or L1-L2, L1-L3 or L2-L3 line to line. Its load then counts only on those phases. With **Unknown (counts on every phase)**, the default, its load counts in full on every phase of the parent panel.
 

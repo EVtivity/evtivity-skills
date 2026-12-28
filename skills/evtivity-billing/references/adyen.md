@@ -64,7 +64,7 @@ Open Settings > Payment > Adyen and fill in the fields:
 
 The secret fields never show the stored value, to any user. A stored secret shows **Configured**. Type a value to replace it, or click **Remove stored value** to remove it when you save. Click **Save**, then **Test connection**. The test calls Adyen Checkout with your API key and lists the roles of the credential. A warning appears when the webhook role is missing.
 
-Set the company country too. Adyen's card form does not start without a country, so open **Settings > Company Info** and select the **Country** (`company.country`, stored as a two-letter ISO code). Without it, adding a card in the portal shows "Card setup failed", and the guest charger page offers only **Sign In** and **Register**.
+Set the company country too. Adyen's card form does not start without a country, so open **Settings > Company Info** and select the **Country** (`company.country`, stored as a two-letter ISO code). Without it, adding a card in the portal shows "Credit card setup failed", and the guest charger page offers only **Sign In** and **Register**.
 
 Enter the plain values in the dashboard. On Helm, you can pass the secrets as `appSettings.sensitive.adyenApiKey`, `adyenHmacKey`, `adyenHmacKeyPrevious`, and `adyenWebhookPassword`. On AWS (CDK), enter the secrets in the dashboard. See [Helm Chart](https://www.evtivity.com/docs/deployment/helm-chart) and [AWS](https://www.evtivity.com/docs/deployment/aws).
 

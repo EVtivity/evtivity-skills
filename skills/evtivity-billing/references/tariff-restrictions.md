@@ -34,14 +34,14 @@ Restrictions determine when a tariff is active. Each restriction type has an aut
 
 ### Time Windows
 
-- The end time is exclusive. An end time of `00:00` means midnight, so `18:00-00:00` runs from 18:00 to the end of the day.
+- The end time is exclusive. An end time of `00:00` means midnight, so `18:00-00:00` runs from 18:00 to the end of the day. The start and end time must differ.
 - A window that ends before it starts stays on the same calendar day. `Fri 22:00-06:00` applies on Friday from 00:00 to 06:00 and from 22:00 to 24:00. It does not apply on Saturday morning.
 - Days of the week without a time window apply all day. Tick **All day** in the tariff form.
 - Times and days are evaluated in the site's timezone.
 
 ### Date Ranges
 
-Dates use the MM-DD format and both dates are included. Ranges can wrap the year end (for example 11-01 to 03-31). An end date of `02-29` includes the leap day, so `12-01` to `02-29` covers all of February in a leap year. `12-01` to `02-28` does not include February 29.
+Dates use the MM-DD format and both dates are included. Ranges can wrap the year end (for example 11-01 to 03-31). An end date of `02-29` includes the leap day, so `12-01` to `02-29` covers all of February in a leap year. `12-01` to `02-28` does not include February 29. Both dates must exist: `02-30` is refused.
 
 ### Energy Thresholds
 

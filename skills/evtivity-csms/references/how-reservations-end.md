@@ -48,12 +48,12 @@ System paths (every `station_*`, `evse_*` and `system_cleanup` reason above) har
 
 ## Fees
 
-Reservation creation **requires** a default payment method on a driver-attached reservation but does **not** place a Stripe hold at that point - it only verifies that a credit card is saved. There is no PaymentIntent until a fee actually fires.
+Reservation creation **requires** a default payment method on a driver-attached reservation but does **not** place a Stripe hold at that point - it only verifies that a credit card is saved. There is no PaymentIntent until a fee fires.
 
 **No-Show Fee.** The `reservation-expiry-check` cron job (runs every minute) charges it when an `active` reservation reaches `expires_at` and all of these are true:
 
 - The station confirmed the hold.
-- No session is linked.
+- No start became a session or [waives the fee](https://www.evtivity.com/docs/csms/reservation-no-show-fee).
 - No other driver took the EVSE.
 - The station had no outage during the hold.
 

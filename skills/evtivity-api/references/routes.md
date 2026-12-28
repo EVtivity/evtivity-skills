@@ -1,6 +1,6 @@
 # EVtivity API route catalog
 
-Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.2 (https://github.com/EVtivity/evtivity-csms, commit fb0a24d3a882) by `scripts/generate-api-reference.py`. Do not edit by hand.
 
 One file per API tag. Find a route without reading every file:
 `grep -n '<path or word>' references/routes-*.md`.
@@ -19,7 +19,7 @@ A `write` permission includes `read` for the same resource.
 | SIMs | 19 | `references/routes-sims.md` |
 | Sessions | 12 | `references/routes-sessions.md` |
 | Users | 65 | `references/routes-users.md` |
-| Drivers | 36 | `references/routes-drivers.md` |
+| Drivers | 37 | `references/routes-drivers.md` |
 | Pricing | 19 | `references/routes-pricing.md` |
 | OCPP 2.1 Commands | 57 | `references/routes-ocpp-2-1-commands.md` |
 | OCPP 1.6 Commands | 27 | `references/routes-ocpp-1-6-commands.md` |
@@ -32,7 +32,7 @@ A `write` permission includes `read` for the same resource.
 | Documentation | 1 | `references/routes-documentation.md` |
 | Payments | 41 | `references/routes-payments.md` |
 | Events | 1 | `references/routes-events.md` |
-| Load Management | 48 | `references/routes-load-management.md` |
+| Load Management | 47 | `references/routes-load-management.md` |
 | Notifications | 15 | `references/routes-notifications.md` |
 | Reservations | 9 | `references/routes-reservations.md` |
 | Maintenance | 11 | `references/routes-maintenance.md` |

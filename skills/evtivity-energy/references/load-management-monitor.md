@@ -8,8 +8,8 @@ What each tab of the Load Management tab shows, from the tree and the live view 
 
 Each tab of the Load Management tab shows part of the status:
 
-- **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. Select an item to see its details on the right. The arrows after the item name (**Previous item** and **Next item**) move through the items of the same kind under the same parent, in tree order. For a station, that is every station on the circuits of its panel. The arrows are disabled at the first and last item. Each station in the tree shows its icon in the color of its [limit status](https://www.evtivity.com/docs/csms/load-management-station-status). A selected station shows its badges (**Active Session** and its limit status) with the status message under them, and its limit settings. It also shows the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
-  - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment.
+- **Electrical Infrastructure**: a tree of transformers, panels, circuits, stations and units, with a search bar. The search keeps everything below an item it finds. Select an item to see its details on the right. The arrows after the item name (**Previous item** and **Next item**) move through the items of the same kind under the same parent, in tree order. For a station, that is every station on the circuits of its panel. The arrows are disabled at the first and last item. Each station in the tree shows its icon in the color of its [limit status](https://www.evtivity.com/docs/csms/load-management-station-status). A selected station shows its badges (**Active Session** and its limit status) with the status message under them, and its limit settings. It also shows the **Station Limit Profiles** and the **EVSE Limit Profiles** it was sent, each with the reason that set the limit.
+  - **Power bar**: Visual representation of total available vs. consumed power, with the **Local Supply** credit of batteries and solar as its own segment. Each panel and each transformer has one.
   - **Transformer cards**: Each linked transformer's load against its capacity, per phase for a three-phase transformer.
   - **Per-Phase Utilization**: the measured load on each phase of a three-phase panel, circuit or transformer. Each car counts on the phases it charges on.
   - **Oversubscribed** badge: a panel or circuit shows it beside its **Capacity** when the max power of the stations connected to it is more than its continuous capacity. The badge names the ratio, for example **Oversubscribed 2.23x**. Load management still holds the panel or circuit to its capacity.
@@ -40,6 +40,8 @@ Each card shows:
   - **Driver**, with `drivers:read`: the driver's name, linked to the driver.
 
 Under the table, each paused session says why it is paused and until when. A paused car waits at least 15 minutes, or until another session on the same supply ends. After that it resumes as soon as enough power is free.
+
+A session shows **Waiting** when its car waits until the stations on the same supply confirm their limits. Charging then starts by itself.
 
 The cards refresh with the rest of the tab. The tab also holds the **Automatic Simulation** card on a site with simulator stations. See [Automatic Simulation](https://www.evtivity.com/docs/simulator/automatic-simulation).
 

@@ -54,7 +54,7 @@ This covers these resources:
 
 History rows of the automatic site simulation leave out the chosen driver for users without `drivers:read`.
 
-Entity types, actions, field names and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action or field without a label shows its code in words. Notes about money and stations read as sentences, such as "12.40 USD refunded" or "Station approved".
+Entity types, actions, field names and actors show as labels in your CSMS language, such as **Invoice sent** for `invoice_sent`. An action or field without a label shows its code in words. Notes about money and stations read as sentences, such as "12.40 USD refunded" or "Station approved". A maintenance window shows as its site and its planned times in the time zone of the site, such as "Harbor Plaza, 2026-12-28 22:00 - 2026-12-29 04:00".
 
 ![Audit Log page](https://www.evtivity.com/screenshots/csms/audit.png)
 

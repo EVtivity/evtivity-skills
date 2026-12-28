@@ -19,7 +19,7 @@ SMTP email server configuration.
 - **From Address** - sender email address for outgoing emails (e.g., `noreply@example.com`).
 - **Send to** input + **Send Test** button - sends a test email to the address you type. Defaults to the From Address on first load; edit it to send the test to any inbox you control. The button is disabled while **Host** or **Send to** is empty.
 
-A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again. When a password is stored and you change the **Host** or the **Port** without typing one, saving removes the stored password, and the card warns about it. Enter the **Password** again to keep sending email. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`.
+A change of the **Host** or the **Port** decides where the password and every email go, so saving it asks you to confirm your sign-in again. When a password is stored and you change the **Host** or the **Port** without typing one, saving removes the stored password, and the card warns about it. Enter the **Password** again to keep sending email. An API key cannot change the host or the port (`403 SESSION_REQUIRED`). It can still change the user name, the password and the From Address. The mail server settings are saved only with this card or `PUT /v1/settings/smtp`. A field you leave out of the request keeps its stored value. A new `password` needs `host` and `port` in the same request (400 `VALIDATION_ERROR`).
 
 When the test email fails, the card says why:
 

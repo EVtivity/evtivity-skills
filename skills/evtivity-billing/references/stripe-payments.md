@@ -8,7 +8,7 @@ This page explains what EVtivity does with a hold, a platform fee, 3D Secure and
 
 ## Pre-Authorization and Top-Ups
 
-The hold is a PaymentIntent with manual capture. For a registered driver it is charged off-session to the saved card. The amount is the site's pre-auth amount when the site has an enabled payment configuration, otherwise the **Default Pre-Auth Amount** of the General tab. At session end, EVtivity captures at most the hold, because Stripe rejects a capture above it. A cost above the hold is charged as a separate off-session top-up on the same card and connected account.
+The hold is a PaymentIntent with manual capture. For a registered driver it is charged off-session to the saved card. The amount is the site's pre-auth amount while the site uses its own payment settings, otherwise the **Default Pre-Auth Amount** of the General tab. At session end, EVtivity captures at most the hold, because Stripe rejects a capture above it. A cost above the hold is charged as a separate off-session top-up on the same card and connected account.
 
 When Stripe does not answer, the payment is not treated as declined. EVtivity asks again and charges once. See [How Session Payments Are Settled](https://www.evtivity.com/docs/csms/payment-outcomes).
 
@@ -22,7 +22,7 @@ The fee is never set on the pre-authorization hold, because the final amount is 
 - **Top-up** when the final cost exceeds the hold, for the extra amount
 - **Reservation fees** charged to a saved card
 
-Set the global fee in **Platform Fee %** on the General tab and a per-site fee in **Platform Fee % Override** under Site Configurations. Refunds of destination charges reverse the transfer and refund the application fee proportionally.
+Set the global fee in **Platform Fee %** on the General tab and a per-site fee in **Platform Fee % Override** under Site Configurations. Refunds of destination charges reverse the transfer and refund the application fee proportionally. The per-site fee counts only while the site uses its own payment settings.
 
 ## 3D Secure
 

@@ -32,11 +32,19 @@ A port that is in use or reserved can still be reserved for later. The port card
 - "Busy right now, but you can reserve it for the time you chose.": select it as usual.
 - "Busy right now. Choose a later start to reserve it.": move **Starts at** to a later time.
 
-By default, a port that is in use can be reserved from 3 hours ahead. The operator can change this time. For example, at 14:00 you can reserve a port where a car is charging for 17:00 or later. When another driver holds the port, your start must also be after the end of that reservation.
+By default, a port that is in use can be reserved from 3 hours ahead. The operator can change this time. For example, at 14:00 you can reserve a port where a car is charging for 17:00 or later. A port that is reserved but has no car plugged in can be reserved again for any start from the end of that reservation. For example, at 14:00 you can reserve a port that is held until 15:00 for 15:00 or later. When a car is plugged in too, both rules count.
 
 ## Start on Your Reservation
 
 When you hold a reservation on the station, start as usual on the reserved connector. The session is linked to your reservation. The list shows the reservation as **Charging** under **Upcoming**, with a link to the session. Starting with the RFID card you last used works the same way. Another driver cannot use your reservation: if someone else starts on the connector, you are notified and pay no reservation fee.
+
+## Start Early
+
+The operator can keep the connector for you some minutes before your reservation starts. Come early, plug in and start as usual. You pay no reservation fee for the minutes before the start.
+
+An early start uses your reservation up. When you stop before the reservation starts, you have no reservation any more, and others can use the connector.
+
+Start charging as soon as you have plugged in. When a car is plugged in but not charging at the moment the reservation starts, the reservation is cancelled without a fee. You can still start while the connector is free for you.
 
 ## Fees
 

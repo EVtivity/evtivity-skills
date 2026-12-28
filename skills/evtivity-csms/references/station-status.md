@@ -40,7 +40,7 @@ New stations start with a **pending** onboarding status. Operators can approve o
 
 ## Station Status
 
-The station list, the station detail page, the site **Stations** and **Layout** tabs, and the fleet **Stations** tab show one status per station. Station-level conditions come first. Otherwise the status summarizes the connectors in this order: charging, EV connected, reserved, faulted, unknown, available, unavailable. **Charging** shows only while a connector charges or a session runs at a connector with a vehicle on it. A vehicle that is plugged in without charging shows **EV Connected**.
+The station list, the station detail page, the site **Stations** and **Layout** tabs, and the fleet **Stations** tab show one status per station. Station-level conditions come first. Otherwise the status summarizes the connectors in this order: charging, EV connected, reserved, faulted, unknown, available, unavailable. **Charging** shows only while a connector charges or a session runs at a connector with a vehicle on it. A vehicle that is plugged in without charging shows **EV Connected**. **Available** shows while at least one EVSE is free, also when another one is out of service.
 
 Hover the status badge to see why a station is unavailable or faulted. The **Status** row on the **Details** tab shows the same reason.
 

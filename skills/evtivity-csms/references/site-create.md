@@ -29,11 +29,29 @@ Create the site where your stations stand first. Add one by hand, or import many
 
 **Export CSV** downloads the sites that match the current search and filters, with their stations, EVSEs, and connectors. **Download Template** downloads an example file. **Import CSV** creates sites by name and, from rows with a station ID, creates stations with their EVSEs and connectors. Turn on **Update existing records** to change sites and stations that already exist. Rows with a station ID need the `stations:write` permission as well as `sites:write`.
 
-The last column, **stationUsesUnits**, holds `true` or `false` for each station row: the station's **This station has multiple physical units** checkbox. On import, an empty cell leaves an existing station unchanged and a new station unchecked. A refused row changes nothing of its station, and the other rows still import. A row is refused when it does one of these:
+The import checks every row by itself. A wrong row is left out, and the other rows still import. **Import errors** then lists each problem with its row, column and reason, for example "Row 3: evseId is 0. The lowest value is 1." Row 1 is the first row after the header. A file holds at most 10,000 rows with these columns, in any order:
+
+| Column | Values |
+|---|---|
+| `siteName` | 1 to 255 characters. Required. |
+| `stationId` | 1 to 128 letters, digits and `* - _ = : + | @ .` |
+| `stationModel` | At most 100 characters |
+| `stationSerialNumber` | At most 100 characters |
+| `stationStatus` | `available`, `unavailable`, `faulted` |
+| `evseId` | A whole number from 1. Needs a `stationId`. |
+| `connectorId` | A whole number from 1. Needs an `evseId`. |
+| `connectorType` | `CCS1`, `CCS2`, `CHAdeMO`, `Type1`, `Type2`, `GBT`, `Tesla`, `NACS` |
+| `maxPowerKw` | 0 to 10,000. Required for `GBT`, `Tesla` and `NACS`, because it decides between AC and DC. |
+| `maxCurrentAmps` | 0 to 1,000, at most one decimal |
+| `stationVendor` | The name of a vendor in the CSMS. With an unknown name, the station gets no vendor. |
+| `stationUsesUnits` | `true`, `false` or empty |
+
+The column **stationUsesUnits** holds `true` or `false` for each station row: the station's **This station has multiple physical units** checkbox. On import, an empty cell leaves an existing station unchanged and a new station unchecked. A refused row changes nothing of its station, and the other rows still import. A row with correct values is still refused when it does one of these:
 
 - It sets `true` while **Enable Station Units** is off.
 - It sets `false` for a station that has units.
 - It changes a model or serial number the station reported at its boot.
+- It moves a station that belongs to a [Local Controller](https://www.evtivity.com/docs/csms/local-controllers) to another site.
 - It creates a station whose ID has other characters than letters, digits and `* - _ = : + | @ .`, or more than 128 characters. Such a station could not connect.
 
 ## Next Steps

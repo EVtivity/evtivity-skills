@@ -11,7 +11,7 @@ An RFID card runs one charging session at a time unless you allow more. To let o
 
 Enter a whole number from 1 to 100. The **Details** tab shows the RFID card's value, or, when the RFID card has none, the company setting with its value, such as **Company setting (2)**. Changing it needs `tokens:write`, and also `fleetCards:write` for a fleet RFID card. Drivers cannot change it in the portal or the mobile app.
 
-- A prepaid RFID card always runs one session at a time. Its **Details** tab shows **1 (prepaid card)**.
+- A prepaid RFID card always runs one session at a time. Its **Details** tab shows **1 (prepaid RFID card)**.
 - An Autocharge vehicle runs one session at a time.
 - A start past the limit is refused with `ConcurrentTx`, and the Authorize Log records the outcome `concurrent_tx`.
 - A station that starts a session from its local authorization list or while offline is not checked against the limit. On OCPP 2.1 a postpaid RFID card can therefore run more sessions than its value. This happens when it is authorized at several stations before they start, or when a station starts it from its local list.

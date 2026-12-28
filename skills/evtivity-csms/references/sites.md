@@ -10,6 +10,10 @@ A site represents a physical location (parking garage, office building, retail c
 
 The search matches any part of a site's ID, name, address, city, state, postal code or country, or the **Location** the list shows (for example `Springs, NY`). It runs as you type, after a short pause, and stays in the page address, so a reload or a shared link keeps it.
 
+The filters **Location**, **Load Management** and **AI Insights** and the sort order stay in the page address too.
+
+With the `loadManagement:read` permission, the **Power Draw** column shows the draw and the capacity of a site, for example `42 kW / 475 kW`. The capacity is the sum of the site's top-level panels. A rated service transformer counts in place of the panels it feeds. Safety margins are taken off. A site without a panel shows no capacity.
+
 ## In This Section
 
 - [Create or Import Sites](https://www.evtivity.com/docs/csms/site-create): Add a charging site by hand, or many sites with their stations from a CSV file.

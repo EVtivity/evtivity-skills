@@ -25,7 +25,7 @@ Drivers you create in the CSMS have no portal password. The **Driver Portal Acce
 2. Click **Invite to Driver Portal**, then **Send Invite**.
 3. The driver receives an email with a link to set a password. The link works once and expires after 7 days.
 
-The driver keeps their sessions, tokens, payment methods, and invoices. If the link expires or the email is lost, click **Resend Invite**. Each new invitation replaces the earlier link. The button is disabled for an inactive driver or one without an email address, and needs the `drivers:write` permission.
+The driver keeps their sessions, tokens, payment methods, and invoices. If the link expires or the email is lost, click **Resend Invite**. Each new invitation replaces the earlier link. The button is disabled for an inactive driver or one without an email address, and needs the `drivers:write` permission. To invite a driver without an email address, first add one on the **Details** tab of the driver. Through the API, the answer is `DRIVER_EMAIL_REQUIRED`.
 
 A driver without a password cannot register a new account with the same email, sign in, or request a password reset. Only an invitation from the operator sets the first password, so knowing a driver's email is not enough to take over the account. Edit the email text on the **Notifications** page under the **Driver Portal Invite** event.
 

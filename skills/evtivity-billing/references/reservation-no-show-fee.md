@@ -15,10 +15,15 @@ Per-tariff field: `tariffs.reservation_fee_per_minute` (per minute in the compan
 The reaper job `reservation-expiry-check` runs every minute. A reservation that expires is charged a no-show fee only when all of these hold:
 
 - It was `active` and the station confirmed the hold (accepted ReserveNow). A hold the station never confirmed is never charged.
-- No charging session is linked to it.
+- No start with the reservation became a charging session. A start the charger refused, a start without a car plugged in and a start with a declined credit card do not count as coming.
+- No start failed with a car plugged in or through a fault on your side. No fee is charged when a car was plugged in at the EVSE at the start or later during the reservation. No fee is charged either when the charger did not answer or was out of service, or when the payment could not be recorded.
 - No other driver took the held EVSE.
 - The station had no outage during the hold. An outage cancels the reservation instead (see [Station Outage During a Reservation](https://www.evtivity.com/docs/csms/reservation-page#station-outage-during-a-reservation)).
 - It has a driver, the recorded rate is not zero, and the driver has a default credit card.
+
+Example: a driver starts from home in the portal. The charger refuses the start, and no car is plugged in until the reservation expires. The fee is due.
+
+While an accepted start still waits for the car, the reservation does not expire. It expires once that start is closed.
 
 The fee is charged once. The expiry marks the fee as due in the same database write that expires the reservation, and the next run settles a fee that a crash left unsettled. A charge the payment provider has not answered stays due until the answer is known, so the driver never pays twice. A fee whose charge was never sent within 24 hours is marked failed and recorded as **Fee charge failed** in the **History** tab. The driver gets one notice that the reservation expired, once the fee is settled. It names the fee that was charged. A station that reports the reservation expired gets the same check.
 
@@ -35,7 +40,7 @@ The rate is in the company tax basis. On the net basis the tax rate is added, on
 
 ## Session Link
 
-A session starts the reservation (`active → in_use`) when the station echoes the reservation ID, or when the reservation holder starts on the station inside the window without one. The holder is the reservation's driver or token, so a portal start or an RFID start both count. A portal start by the holder links the session directly.
+A session starts the reservation (`active → in_use`) when the station echoes the reservation ID, or when the reservation holder starts at the reserved connector. The holder can start inside the window or within the [Buffer Time](https://www.evtivity.com/docs/csms/reservation-settings) before it. An early start uses the reservation up: no fee is charged for it, and it is over when the session ends. The holder is the reservation's driver or token, so a portal start or an RFID start both count. A portal start by the holder links the session directly.
 
 A start by another driver never uses the holder's reservation. The CSMS records **Taken by another driver**, notifies the holder, and waives the no-show fee for that reservation.
 
@@ -56,6 +61,8 @@ The rate, tax rate and tax basis are the ones stored when the reservation was ma
 Example: the driver books at 0.10 per minute from 14:00. You raise the tariff to 0.20 at 14:05. The driver starts at 14:10 and pays 10 x 0.10 = 1.00 without tax for the reservation.
 
 The same rate applies whether or not the holder charges. The session page and the receipt name it as **Reservation fee**.
+
+A session keeps its first reservation. When a driver goes on charging into the next reservation, they pay the reservation fee of the first one only. The next reservation is used at once and costs nothing.
 
 ## Next Steps
 

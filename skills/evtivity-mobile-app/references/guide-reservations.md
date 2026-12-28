@@ -32,7 +32,7 @@ A reservation that starts now is sent to the station, and the app waits for the 
 
 ### Reserve a Port That Is Busy
 
-A port that is in use or reserved can still be reserved for later. Its tile says "Busy right now, but you can reserve it for the time you chose." or "Busy right now. Choose a later start to reserve it." By default, a port in use can be reserved from 3 hours ahead. The operator can change this time.
+A port that is in use or reserved can still be reserved for later. Its tile says "Busy right now, but you can reserve it for the time you chose." or "Busy right now. Choose a later start to reserve it." By default, a port in use can be reserved from 3 hours ahead. The operator can change this time. A port that is reserved but has no car plugged in can be reserved from the end of that reservation.
 
 ### What It Costs
 

@@ -26,6 +26,13 @@ Add a battery or solar array to a site and send its readings through the API.
    - **Reading Lifetime (Seconds)**: how long a reading stays fresh, 15 to 600 seconds, default 120. A lifetime of 70 seconds or less gives no credit (see [When the Credit Is Used](https://www.evtivity.com/docs/csms/load-management-battery-solar#when-the-credit-is-used)).
 3. Save the form.
 
+The CSMS refuses two combinations and names the reason at the field:
+
+- A connected battery that may charge from the grid needs **Max Charge (kW)** or **Inverter Output (kW)** (`ENERGY_ASSET_CHARGE_POWER_REQUIRED`).
+- A three-phase battery or solar array connects only to a three-phase panel or transformer (`ENERGY_ASSET_NEEDS_THREE_PHASES`).
+
+The panel or transformer then stays three-phase. When you change its **Phases** to single-phase, its form refuses it with the same message. First connect the battery or solar array to another panel or transformer, or set it to **Not Connected**.
+
 ![Edit Battery or Solar form for a battery](https://www.evtivity.com/screenshots/csms/site-energy-asset-battery.png)
 
 A solar array has fewer fields:

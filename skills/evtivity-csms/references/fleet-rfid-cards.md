@@ -24,7 +24,7 @@ The **RFID Cards** tab lists the RFID cards the fleet owns, with the RFID card v
 
 ## Actions on the Tab
 
-- **Add RFID Card** - enter the RFID card value and type, an optional label, and an optional member. A fleet user picks the type from two choices: **RFID card or key fob (most cards)**, the default, or **Other RFID card (ISO 15693)**. Operators pick from ISO14443, ISO15693, KeyCode, eMAID and Local, each with a short hint. A number that cannot be added shows a fleet user the same message at the **RFID Card** field, whatever the reason. The message asks to check the number, and then to ask the operator.
+- **Add RFID Card** - enter the RFID card value and type, an optional label, and an optional member. A fleet user picks the type from two choices: **RFID card or key fob (most RFID cards)**, the default, or **Other RFID card (ISO 15693)**. Operators pick from ISO14443, ISO15693, KeyCode, eMAID and Local, each with a short hint. A number that cannot be added shows a fleet user the same message at the **RFID Card** field, whatever the reason. The message asks to check the number, and then to ask the operator.
 - **Edit RFID Card** - change the label, give the RFID card to an active member of the fleet or leave it with no member. Uncheck **Active** to turn the RFID card off. Check **Active** again to turn it on. A session that is running goes on, and the fleet pays for it until it ends. An operator can stop it.
 - **Deactivate** - operators only. Deactivates the RFID card for good after a confirmation. The RFID card stops working at every station, cannot be turned on again, and stays in the list as **Deactivated**.
 

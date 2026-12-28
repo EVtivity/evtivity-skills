@@ -21,7 +21,7 @@ Contact information has a **Make contact info public** toggle. When off (the def
 The Details tab also shows a read-only summary of the layout. Examples for a site without a saved layout:
 
 - **Parking Lot, 2 x 10 spots, 2 transformers**
-- **Office or Retail, 12 stations on the wall**
+- **Office or Retail, 12 charger spots on the wall**
 - **Curbside, 4 + 6 stations**
 - **Depot, 6 bus bays, 3 truck lanes**
 - **Custom, stations placed freely**
@@ -30,7 +30,7 @@ A Parking Lot with Lot Edge adds **stations along the lot edge**. The summary li
 
 To remove an address, coordinate, or contact detail, empty the field and save. A removed contact email or phone no longer appears to drivers. Changes to the name, address, coordinates, timezone, hours, or public contact reach roaming partners right away.
 
-**Delete** asks for confirmation. A site with stations cannot be deleted. This includes stations deleted from the site, which keep their site for their history: move them to another site first. A site whose payment configuration has payments cannot be deleted either.
+**Delete** asks for confirmation. A site with stations cannot be deleted: move every station to another site first. A blocked station counts too, because it stays at its site. While the button is disabled, point at it to see the reason. A site whose payment configuration has payments cannot be deleted either.
 
 The **AI Insights** row shows whether [automatic AI insights](https://www.evtivity.com/docs/csms/ai-insights) watch the site: **In Scope**, **Off** with the reason, or **Suppressed** with **Until** and the end date or **Until resumed**, who suppressed them and why. **Off** means the site is outside the AI insights scope, or system-initiated AI is off: the reason names which, with a link to the **AI Insights Scope** card in [Settings](https://www.evtivity.com/docs/csms/settings-ai-insights). **Suppress** shows only for a site in the scope. Users with the `sites:write` permission click **Suppress**, enter a reason and an optional end date, and confirm. While the site is suppressed:
 
@@ -48,7 +48,7 @@ Only operators suppress or resume insights. The AI assistant cannot. The API is 
 
 ## Metrics
 
-Site performance metrics including total stations, uptime percentage, utilization, total sessions, and energy delivered, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit** (revenue excluding tax minus electricity cost). A site whose ports have no recorded status yet shows no uptime figure. Two more figures show only when they apply: **Billed on Account** for account sessions whose fleet invoice is not paid yet, and **Uncollected** for ended sessions nobody can be billed for. Neither is part of revenue or profit. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard): final costs of ended sessions and reservation fees charged at the site, minus refunds.
+Site performance metrics including total stations, uptime percentage, utilization, total sessions, and energy delivered, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit** (revenue excluding tax minus electricity cost). A site whose ports have no recorded status yet shows no uptime figure. Two more figures show only when they apply: **Billed on Account** for account sessions whose fleet invoice is not paid yet, and **Uncollected** for ended sessions nobody can be billed for. Neither is part of revenue or profit. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard): final costs of ended sessions and reservation fees charged at the site, minus refunds. The figures cover the last 12 months. The charts below have their own dates, at most 90 days. When the site was deleted in the meantime, the tab says "Site not found".
 
 ![Site metrics tab](https://www.evtivity.com/screenshots/csms/site-metrics-tab.png)
 
@@ -98,7 +98,7 @@ Enter what you pay for electricity at the site, so EVtivity can work out electri
 
 ## Reservations
 
-Available when reservations are enabled in settings. View and manage reservations across all stations at this site.
+Available when reservations are enabled in settings. View and manage reservations across all stations at this site. The list shows to users with `reservations:read`. A user with `sites:write` but without `reservations:read` sees only the switch.
 
 The **Reservations** switch at the top of the tab allows or blocks new reservations at every station of the site. Turning it off keeps existing reservations. You need `sites:write` to change it.
 

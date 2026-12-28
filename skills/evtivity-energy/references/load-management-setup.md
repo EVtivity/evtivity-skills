@@ -31,16 +31,18 @@ At the end of this page, the site has its panels, circuits and stations, and loa
    - Continuous Load (%) (optional, the site country default when empty)
    - Circuit voltage (single-phase panels, optional, the panel voltage by default)
    - Phase connections (three-phase panels, **Auto** uses all panel phases)
-5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on the station pane takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Unmanaged**. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-check) on each station you add.
+5. On each circuit, click **Add Station** and pick the stations it feeds. **Remove** on the station pane takes the station off the circuit after a confirmation. The station is not deleted. Stations of the site on no circuit show under **Stations Not on a Circuit**. Run the [Charging Limit Check](https://www.evtivity.com/docs/csms/load-management-limit-check) on each station you add.
 6. Add unmanaged loads to panels or circuits if applicable.
 7. Add the site's transformers and link them to their panels (see [Transformers](https://www.evtivity.com/docs/csms/load-management-transformers)).
 8. Add batteries and solar arrays and their connection points (see [Battery and Solar](https://www.evtivity.com/docs/csms/load-management-battery-solar)).
 
 A panel also has a **Safety Margin (kW)**, held back from its capacity. It must be below the capacity of the panel, or the form refuses it. For DC chargers, see [DC Chargers Draw More Than They Deliver](https://www.evtivity.com/docs/csms/load-management-capacity#dc-chargers-draw-more-than-they-deliver).
 
+When the CSMS refuses a value, the form names the reason at its field. Nothing is saved until you correct it.
+
 The **Oversubscription Ratio** of a panel, from 1 to 3 (default 1), says how much station power may be connected to it, as a multiple of its capacity. A station that takes the panel past the ratio is refused (`400 OVERSUBSCRIPTION_EXCEEDED`). Raise the ratio to connect more stations. Load management then shares the capacity between the cars that charge. Click **Add Sub-Panel** to place a panel under a **Parent Panel**.
 
-Stations must be on a circuit to take part in load management (**Add Station** on the circuit). Stations on no circuit show under **Unmanaged** and are excluded from allocation.
+Stations must be on a circuit to take part in load management (**Add Station** on the circuit). Stations on no circuit show under **Stations Not on a Circuit** and are excluded from allocation.
 
 ![Add Station dialog of a circuit](https://www.evtivity.com/screenshots/csms/site-load-management-assign-station.png)
 
@@ -67,6 +69,24 @@ Example: a 10 A breaker on a 240 V single-phase circuit gives 10 A x 240 V x 0.8
 3. Save the configuration.
 
 Some chargers keep a running session at the default limit it started with (OCPP 1.6 firmware before errata 3.8). On such a charger, a session that already charges when you turn load management on is not held by load management until it ends: the station counts at its rating, and the site's operators get the **Charging Station Not Load Managed** alert.
+
+## Change the Settings Through the API
+
+These routes need `loadManagement:write`:
+
+| Route | Fields |
+|---|---|
+| `PUT /v1/sites/{id}/load-management` | `strategy`, `isEnabled`, `departureBufferMinutes` |
+| `PUT /v1/sites/{id}/stations/{stationId}/load-limit-settings` | `mode`, `method` |
+| `PUT /v1/sites/{id}/stations/{stationId}/units/{unitId}/load-budget` | `kind`, `maxCurrentA`, `phases`, `maxPowerKw`, `continuousLoadPercent` |
+
+- A field you leave out keeps its stored value. Two people who change different fields keep both changes.
+- `null` for `phases` takes the phases of the circuit. `null` for `continuousLoadPercent` takes the default of the site's country.
+- A new `mode` also changes a stored `method` that does not fit it.
+- The first fuse or power rating of a unit needs `kind` and the rating.
+- An unknown field, or `null` for any other field, answers 400 `VALIDATION_ERROR`, and nothing is saved.
+
+Example: a unit has a fuse of 32 A, 3 phases and a continuous load of 80 percent. The request `{ "maxCurrentA": 40 }` raises the fuse to 40 A. The phases and the 80 percent stay, so the unit may draw 40 A x 0.8 = 32 A per phase.
 
 ## Next Steps
 

@@ -8,6 +8,8 @@ Drivers are EV owners who charge at your stations. Each driver has an account wi
 
 ![Drivers page with the name, email and status of each driver](https://www.evtivity.com/screenshots/csms/drivers-list.png)
 
+The page address keeps the search, the filters and the sort order of the list. A reload, the browser Back button and a shared link open the same list.
+
 ## In This Section
 
 - [Create a Driver](https://www.evtivity.com/docs/csms/driver-create): Add a driver account in the CSMS, and see how email addresses and timezones are checked.

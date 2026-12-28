@@ -1,6 +1,6 @@
 # EVtivity API routes: Drivers
 
-Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.2 (https://github.com/EVtivity/evtivity-csms, commit fb0a24d3a882) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -30,6 +30,7 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/drivers/{id}/vehicles/{vehicleId}/usage` | drivers:write | What deleting a vehicle takes along |
 | POST | `/v1/drivers/{id}/vehicles/{vehicleId}/block` | drivers:write | Block a vehicle: its VIN and EVCCID are refused at every start |
 | POST | `/v1/drivers/{id}/vehicles/{vehicleId}/unblock` | drivers:write | Unblock a vehicle |
+| GET | `/v1/vehicles/known-id` | drivers:read | Whether a vehicle of a driver holds a vehicle ID |
 | GET | `/v1/vehicles/lookup` | drivers:read | List known vehicle makes and models for autocomplete |
 | POST | `/v1/drivers/{id}/erase` | drivers:write | Erase a driver (GDPR right to erasure) |
 | GET | `/v1/drivers/{id}/sessions` | drivers:read | List charging sessions for a driver |

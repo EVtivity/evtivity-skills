@@ -25,10 +25,10 @@ Below the state templates, the list holds the messages a station shows once when
 - **Unauthorized**
 - **Prepaid Credit Used Up**
 - **Fleet Credit Limit Reached**
-- **Card Monthly Limit Reached**
+- **RFID Card Monthly Limit Reached**
 - **RFID Card Not Allowed Here** (a fleet RFID card used at a station outside its charge area)
 - **Usage Limit Reached** (a session a fleet usage limit stopped)
-- The payment terminal prompts **Payment Terminal: Present Card**, **Payment Terminal: Result** and **Payment Terminal: Receipt**
+- The payment terminal prompts **Payment Terminal: Present Credit Card**, **Payment Terminal: Result** and **Payment Terminal: Receipt**
 
 Every install has the default text of each in the five display languages.
 

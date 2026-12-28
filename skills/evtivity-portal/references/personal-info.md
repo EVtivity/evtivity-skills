@@ -47,7 +47,7 @@ The Personal Info page holds your profile and display settings.
    - **Mode** (Light or Dark)
    - **Distance Unit** (miles or km, affects station distances, vehicle range estimates and session summaries)
    - **Show prices** (**Operator default**, **Including tax (gross)**, or **Excluding tax (net)**)
-3. Tap **Save** to apply changes. All fields are saved together, and a new language applies at once.
+3. Tap **Save** to apply changes. Only the fields you edited are saved, so a change made in the mobile app or by the operator at the same time stays. A new language applies at once.
 
 ![Theme field on Personal Info](https://www.evtivity.com/screenshots/portal/account-personal-theme.png)
 

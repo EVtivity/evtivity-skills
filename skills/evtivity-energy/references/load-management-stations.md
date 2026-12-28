@@ -19,7 +19,7 @@ Set which stations keep their power longest, the least power of a DC session, an
 
 Min Power applies to DC EVSEs only. On a station with AC and DC EVSEs it applies only to a DC session. An AC session needs no Min Power. It always gets 0 A or at least 6 A per phase, the lowest current the charging pilot signal offers (IEC 61851-1, SAE J1772). The field does not show on a station without a DC EVSE, and the CSMS refuses a value there with `LOAD_MIN_POWER_DC_ONLY`.
 
-Min Power is 0 to 1000 kW and at most the station's max power. When you save it, the CSMS adds the Min Power of every DC station under each circuit, panel, transformer and DC unit fuse above the station. When the sum is more than the continuous capacity of one of them, it refuses the value with `LOAD_MIN_POWER_EXCEEDS_CAPACITY` and names it.
+Min Power is 0 to 1000 kW and at most the station's max power. A higher value is refused with `LOAD_MIN_POWER_EXCEEDS_STATION`, and the field names both values. When you save it, the CSMS adds the Min Power of every DC station under each circuit, panel, transformer and DC unit fuse above the station. When the sum is more than the continuous capacity of one of them, it refuses the value with `LOAD_MIN_POWER_EXCEEDS_CAPACITY` and names it.
 
 When the 6 A floors and the Min Power values do not fit, load management pauses sessions at 0 A or 0 W. It pauses the lowest priority and the newest first, and resumes them when power frees up. See [How Load Management Shares Power](https://www.evtivity.com/docs/csms/load-management-pausing#when-cars-do-not-fit-pausing).
 
@@ -30,7 +30,7 @@ The station pane has a **Balancing** select:
 - **Station Shares One Limit** (default): load management sends one limit for the whole station, which the station firmware divides among its EVSEs its own way.
 - **Separate Limit per EVSE**: load management gives each charging EVSE its own share, so it holds each session's limit itself.
 
-**Limit Method** next to it decides which OCPP profile carries the limit. **Save** sends both picks together. See [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) for the methods offered with each balancing mode and for the Charging Limit Check.
+**Limit Method** next to it decides which OCPP profile carries the limit. **Save** stores the picks you changed in one step. See [Limit Methods](https://www.evtivity.com/docs/csms/load-management-limit-methods) for the methods offered with each balancing mode and for the Charging Limit Check.
 
 An AC session with a tariff current limit gets its own EVSE limit in either mode. Under Priority Based, so does every session of a station whose charging sessions have different tariff priorities (see [Tariff Load Priority](https://www.evtivity.com/docs/csms/load-management-tariffs#tariff-load-priority)). A station that refuses an EVSE limit stays balanced per EVSE. Load management sends the limit again after a wait (30 seconds, doubling up to 5 minutes) and counts the station at its rating meanwhile.
 

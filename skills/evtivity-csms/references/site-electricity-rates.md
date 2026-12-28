@@ -24,9 +24,9 @@ Record your wholesale cost of electricity for this site so the dashboard can rep
 Restriction types:
 
 - **Always (flat rate)** - a flat rate that applies whenever no more specific period matches. Use a single Always period for a simple flat rate.
-- **Time of day** - applies during a daily time window. Windows that cross midnight (for example 22:00 to 06:00) are supported.
+- **Time of day** - applies during a daily time window. Windows that cross midnight (for example 22:00 to 06:00) are supported. The start and end time must differ.
 - **Day and time** - applies during a time window on the selected days of the week.
-- **Date range** - a seasonal rate that applies between two calendar dates (MM-DD). Ranges that wrap the year end (for example 11-01 to 03-31) are supported.
+- **Date range** - a seasonal rate that applies between two calendar dates (MM-DD). Ranges that wrap the year end (for example 11-01 to 03-31) are supported. Both dates must exist: `02-29` is accepted, `02-30` is not.
 
 ## How the Cost Is Calculated
 
@@ -35,7 +35,7 @@ When a session ends, EVtivity stores its electricity cost. Each part of the ener
 Example: electricity costs $0.30 per kWh until 21:00 and $0.10 after it. A session from 20:00 to 23:00 delivers 20 kWh before 21:00 and 10 kWh after it. Its electricity cost is 20 x $0.30 + 10 x $0.10 = $7.00.
 
 - A session without meter readings between its start and its end takes the rate in force at its end, for all of its energy.
-- The cost is computed once, at the end. A session that ended without a cost keeps none until you recalculate it (see below).
+- The cost is computed once, at the end, with the rates stored at that moment. A rate you save while a car charges counts for that session too. A session that ended without a cost keeps none until you recalculate it (see below).
 - When no rate covers a time at which the session took energy, the session completes as usual without an electricity cost. It never gets a cost for a part of its energy.
 
 Electricity cost and profit (revenue excluding tax minus electricity cost) appear on the dashboard financial cards and the site and station Metrics tabs.
@@ -61,7 +61,7 @@ Use this after you corrected a wrong rate, to calculate the stored costs of past
 1. On the **Electricity Rates** tab, click **Recalculate electricity cost**.
 2. Check **Also replace costs that are already stored**.
 3. Pick the first and the last day, in site time. The current month shows first. The dialog says how many sessions started on these days with a stored cost.
-4. Click **Replace Stored Costs**.
+4. Click **Replace Stored Costs**. The button stays off until the dialog knows the number of sessions.
 
 ![Question before the stored electricity costs of chosen days are replaced](https://www.evtivity.com/screenshots/csms/site-electricity-recalculate.png)
 

@@ -25,7 +25,7 @@ A transformer limits the power of everything it feeds. Two types exist:
    - **Transformer Type**: **Service Transformer** or **Step-Down Transformer**
    - **Transformer Name**
    - **Rated Power (kVA)**: the nameplate rating. Pick a standard rating (45 to 3750 kVA for a service transformer, 75 to 500 kVA for a step-down transformer), **Custom Rating** for another value, or **Not Rated**.
-   - **Phases** and **Secondary Voltage (V)**. A three-phase transformer does not accept a line-to-line secondary voltage, as for panels.
+   - **Phases** and **Secondary Voltage (V)**. A three-phase transformer does not accept a line-to-line secondary voltage, as for panels. A transformer stays three-phase while a three-phase battery or solar array is connected to it.
    - **Power Factor**: turns kVA into kW, 0.80 to 1.00, default 0.95.
    - **Loading Limit (%)**: the share of the nameplate rating load management may use, 50 to 100 percent, default 100.
    - **Safety Margin (kW)**: optional. Power held back from the capacity. It must be below the capacity of the transformer.
@@ -44,7 +44,9 @@ A transformer is a limit only once a panel names it. Open the panel's form and p
 
 A transformer without a rating limits nothing and cannot feed a panel. Transformers that limit nothing yet (not rated, or no panel names them) show under **Transformers Not Linked**. Transformers entered in the site layout before they became load management equipment also show there, with their names and ratings, and limit nothing until you link them.
 
-A linked transformer shows as a row above the panels it feeds. Click it for its type, kVA, power factor, loading limit, phases, its maximum in kW and its load against its capacity, with one bar per phase for a three-phase transformer.
+While a transformer feeds a panel, it keeps its type, its feeding panel and a rating. Its form offers no other type, no other panel in **Fed from Panel** and no **Not Rated**, and names the panel it feeds. To change one of them, first choose another transformer or **None** in that panel. The API refuses such a change with `TRANSFORMER_FEEDS_PANEL`.
+
+A linked transformer shows as a row above the panels it feeds. Click it for its type, kVA, power factor, loading limit, phases, its maximum in kW and its load against its capacity in one bar. A three-phase transformer also has one bar per phase.
 
 ## Capacity of a Transformer
 
@@ -60,7 +62,7 @@ Below a three-phase panel, a three-phase step-down transformer carries the load 
 
 ## Delete a Transformer or Panel
 
-Deleting a transformer keeps the panels it feeds. They no longer have its limit. Deleting a panel also deletes the step-down transformers fed from it.
+Deleting a transformer keeps the panels it feeds. They no longer have its limit. Deleting a panel also deletes its circuits and the step-down transformers fed from it. The stations on these circuits are then on no circuit, so load management no longer limits them. The sub-panels of the panel stay and become top-level panels.
 
 ## Next Steps
 

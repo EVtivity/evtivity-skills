@@ -49,7 +49,7 @@ The layout updates live. Station states, connector statuses, charging, power, se
 
 ## Summary Chip and Station List
 
-The summary chip in the corner of the view counts the **Faulted**, **Offline** and **Charging** stations. Click a count to turn the view to the next station in that state and open its details. **Stations** in the toolbar opens the **Items** panel. Its **Stations and Controllers** part lists every station with its ID, state, power now, session energy and driver name. From 8 stations on, **Search Stations** finds one by its ID or state, for example `faulted`. Choose a station to turn the view to it, mark it with a ring and open its details. When it stands on another floor, that floor opens. The list works with the keyboard, where Up and Down move between stations, and with screen readers.
+The summary chip in the corner of the view counts the **Faulted**, **Offline** and **Charging** stations. Click a count to turn the view to the next station in that state and open its details. **Stations** in the toolbar opens the **Items** panel. Its **Stations and Controllers** part lists every station with its ID, state, power now, session energy and driver name. From 8 stations on, **Search Stations** finds one by its ID or state, for example `faulted`. Choose a station to turn the view to it, mark it with a ring and open its details. When it stands on another floor, that floor opens. Click a Local Controller in the list to turn the view to it. The list works with the keyboard, where Up and Down move between stations, and with screen readers.
 
 ## Driver Avatars
 

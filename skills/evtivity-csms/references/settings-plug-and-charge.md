@@ -12,7 +12,7 @@ ISO 15118 Plug and Charge configuration.
 - **Create Contract CA** button - creates the local contract CA once (Local provider). See [Certificates](https://www.evtivity.com/docs/csms/plug-and-charge#local-contract-ca).
 - **Hubject API Base URL** - OPCP API base URL.
 - **OAuth2 Client ID** - OAuth2 client ID.
-- **OAuth2 Client Secret** - OAuth2 client secret (stored encrypted). Shows **Configured** when stored. Leave it empty to keep it, or type a new one to replace it.
+- **OAuth2 Client Secret** - OAuth2 client secret (stored encrypted). Shows **Configured** when stored. Leave it empty to keep it, or type a new one to replace it. Through `PUT /v1/pnc/settings`, a new `hubjectClientSecret` needs `hubjectBaseUrl` and `hubjectTokenUrl` in the same request (400 `VALIDATION_ERROR`).
 - **OAuth2 Token URL** - OAuth2 token endpoint.
 - **Expiration Warning (days)** - days before certificate expiry to show warnings (default 30).
 - **Auto-Renewal Threshold (days)** - days before certificate expiry to trigger auto-renewal (default 7).

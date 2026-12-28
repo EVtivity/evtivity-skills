@@ -65,3 +65,53 @@ The **EVSE & Connectors** tab of a station shows each status as a colored badge:
 | unavailable | Gray | Out of service |
 
 When a connector is faulted, its EVSE card shows the last fault with the cause the station named and its time. The **Details** tab of the station lists the same faults for 30 days. See [Station Page](https://www.evtivity.com/docs/csms/station-page#details).
+
+## Words and Colors
+
+The CSMS shows operators the OCPP terms. The driver portal and the mobile app show drivers plain words, and other colors: green is a connector to use, blue one in use, and red one that does not work.
+
+| Status | CSMS | Color in the CSMS | Portal and App | Color for Drivers |
+| --- | --- | --- | --- | --- |
+| available | Available | Blue | Available | Green |
+| reserved | Reserved | Orange | Reserved | Orange |
+| preparing | Preparing | Cyan | Preparing | Cyan |
+| occupied | Occupied | Blue | Plugged In | Blue |
+| ev_connected | EV Connected | Cyan | Plugged In | Cyan |
+| charging | Charging | Green | Charging | Blue |
+| discharging | Discharging | Green | Discharging | Blue |
+| suspended_ev | Suspended EV | Yellow | Paused by the Car | Yellow |
+| suspended_evse | Suspended EVSE | Yellow | Paused by the Charger | Yellow |
+| idle | Idle | Yellow | Idle | Yellow |
+| finishing | Finishing | Violet | Unplug to Finish | Violet |
+| unavailable | Unavailable | Gray | Unavailable | Red |
+| faulted | Faulted | Red | Faulted | Red |
+
+## What Each Status Allows
+
+EVtivity decides from these statuses in the same way for OCPP 1.6, 2.0.1 and 2.1.
+
+| Status | Car Plugged In | Driver Can Start | Delete or Retire | Status for Roaming Partners |
+| --- | --- | --- | --- | --- |
+| available | No | Yes | Yes | `AVAILABLE` |
+| reserved | No | No | Yes | `RESERVED` |
+| preparing | Yes | Yes | No | `CHARGING` |
+| occupied | Yes | Yes | No | `CHARGING` |
+| ev_connected | Yes | Yes | No | `CHARGING` |
+| charging | Yes | No | No | `CHARGING` |
+| discharging | Yes | No | No | `CHARGING` |
+| suspended_ev | Yes | No | No | `CHARGING` |
+| suspended_evse | Yes | No | No | `CHARGING` |
+| idle | Yes | No | No | `CHARGING` |
+| finishing | Yes | Yes | Yes | `BLOCKED` |
+| unavailable | As before | No | Yes | `INOPERATIVE` |
+| faulted | As before | No | Yes | `OUTOFORDER` |
+
+**As before** means that a faulted or unavailable connector says nothing about the cable. The site layout keeps the car the connector had. A driver can also start on a reserved connector that they reserved.
+
+## One Status for Several Connectors
+
+A station, a station unit or an EVSE with several connectors shows one status. The first one in the list that applies wins:
+
+- **Operators**: charging, EV connected, reserved, faulted, available, unavailable. **Available** needs one free connector, not all of them.
+- **Drivers**, for each EVSE: in use, reserved, available, faulted, unavailable. A faulted connector does not hide a free one next to it.
+- **Roaming partners**, for each EVSE: `OUTOFORDER`, `CHARGING`, `BLOCKED`, `RESERVED`, `INOPERATIVE`, `AVAILABLE`.

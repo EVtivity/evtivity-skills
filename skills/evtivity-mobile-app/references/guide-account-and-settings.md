@@ -24,7 +24,7 @@ An operator with the permission can also set or remove your avatar in the CSMS.
 
 ![Personal info screen](https://www.evtivity.com/screenshots/mobile/personal.png)
 
-Tap **Personal Info** to edit your first and last name and your phone number. Your email is shown but cannot be changed here. With two-factor authentication on, the app tells you to change the phone number in the driver portal, where you confirm the change. A phone number without a country code takes the code of the operator's country. Set your preferences below:
+Tap **Personal Info** to edit your first and last name and your phone number. You cannot change your email here. With two-factor authentication on, the app tells you to change the phone number in the driver portal, where you confirm the change. A phone number without a country code takes the code of the operator's country. Set your preferences below:
 
 | Setting | What it does |
 |---|---|
@@ -34,7 +34,7 @@ Tap **Personal Info** to edit your first and last name and your phone number. Yo
 | **Timezone** | Used for session and statement times. |
 | **Show prices** | **Including tax (gross)**, **Excluding tax (net)**, or the operator default. It shows charger prices and session costs with or without tax. You pay the same amount either way. The choice is saved on your account, so the driver portal uses it too. |
 
-Save to apply your changes.
+Save your changes. Only edited fields are saved.
 
 ## Home Screen
 

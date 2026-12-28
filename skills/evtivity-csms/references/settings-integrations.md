@@ -59,7 +59,7 @@ OCPI roaming feature toggle.
 Reservation feature toggle and settings.
 
 - **Enable Reservations** - toggle for the reservation system.
-- **Buffer Time (minutes)** - minutes before a reservation starts in which no one else can start a session on the reserved EVSE (default 0).
+- **Buffer Time (minutes)** - minutes before a reservation starts in which only its driver can start a session in the portal and the mobile app (default 0). See [Reservation Settings](https://www.evtivity.com/docs/csms/reservation-settings).
 - **Maximum reservation duration (hours)** - longest reservation, in hours (default 3).
 - **Cancellation Window (minutes)** - minutes before the start time within which a cancellation is charged the cancellation fee (default 0).
 - **Cancellation Fee** - amount in the company currency, charged for a cancellation inside the cancellation window (default 0). It excludes or includes tax as **Tariff prices are entered** sets, and the label says which. The fee is taxed at the tax rate of the station's tariff. A reservation is charged the fee in effect when it was made.
@@ -93,7 +93,7 @@ Guest charging feature toggle and card testing limits.
 
 - **Enable Guest Charging** - toggle for guest (unauthenticated) charging via the portal. When disabled, the guest checkout flow is hidden.
 - **Guest Starts per IP per Hour** - guest starts one client IP address may make in an hour (default 30). Setting `guest.startsPerIpPerHour`.
-- **Declined Cards per IP per Hour** - after this many declined credit cards in an hour, the address can place no new payment hold (default 5). Setting `guest.declinesPerIpPerHour`.
+- **Declined Credit Cards per IP per Hour** - after this many declined credit cards in an hour, the address can place no new payment hold (default 5). Setting `guest.declinesPerIpPerHour`.
 
 0 means no limit. The limits apply only when the server knows the guest's real IP address: set `TRUST_PROXY` behind a load balancer or ingress. A public address reaching the API directly is limited as is. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-checkout#start-protection).
 

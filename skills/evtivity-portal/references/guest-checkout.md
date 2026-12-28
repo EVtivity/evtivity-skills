@@ -8,7 +8,7 @@ On this page you pay at a charger with a credit card or a wallet, without an acc
 
 ## Before You Start
 
-- The charger takes guest payment. Its page then shows **Pay with card**. Otherwise it shows **Sign In** and **Register**, and you charge with an account. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
+- The charger takes guest payment. Its page then shows **Pay with credit card**. Otherwise it shows **Sign In** and **Register**, and you charge with an account. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
 - Have your credit or debit card ready.
 - You have an email address for the receipt.
 
@@ -16,7 +16,7 @@ On this page you pay at a charger with a credit card or a wallet, without an acc
 
 When the tariff requires payment:
 
-1. Tap **Pay with card** on the guest landing page.
+1. Tap **Pay with credit card** on the guest landing page.
 2. The **Guest Checkout** page opens with the card form of the operator's payment provider (Stripe or Adyen). Card data goes straight to the provider.
 3. Read the prices at the top. Tap **Show all prices** to see the prices of other times.
 4. Enter your credit or debit card number, expiration date, and CVC.
@@ -42,7 +42,7 @@ Every guest start, free or paid, is checked before the station is asked to start
 
 - **reCAPTCHA**: when the operator turns reCAPTCHA on, the guest start needs a passing reCAPTCHA score, as the sign-in pages do.
 - **Starts per address**: one client IP address can start at most **Guest Starts per IP per Hour** guest sessions in an hour (default 30).
-- **Declined cards per address**: after **Declined Cards per IP per Hour** declined cards from one IP address in an hour (default 5), that address can place no new payment hold.
+- **Declined cards per address**: after **Declined Credit Cards per IP per Hour** declined cards from one IP address in an hour (default 5), that address can place no new payment hold.
 
 Over a limit, the start returns `RATE_LIMITED`. The operator sets both limits under Settings > Integrations & Features > Guest Charging, where 0 means no limit. They apply only when the server knows the guest's real IP address: behind a load balancer or ingress, set `TRUST_PROXY` (see [Environment Variables](https://www.evtivity.com/docs/configuration/environment-variables)). When the API is reached directly on a public address, they apply as is.
 

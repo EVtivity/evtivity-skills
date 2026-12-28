@@ -26,7 +26,7 @@ Drivers add credit cards on [Payment Methods](https://www.evtivity.com/docs/port
 A driver without an account scans the QR code on the station. Every station can have a printed QR code. An OCPP 2.1 station with a screen can also show a dynamic QR code that changes over time. Both work side by side. See [Guest Charging](https://www.evtivity.com/docs/portal/guest-charging).
 
 1. The driver scans the QR code, picks a connector on the page and sees every part of the price and the amount of the hold.
-2. On a paid tariff, the driver taps **Pay with card** and enters a credit card in the browser. On a free tariff, the driver starts without a credit card.
+2. On a paid tariff, the driver taps **Pay with credit card** and enters a credit card in the browser. On a free tariff, the driver starts without a credit card.
 3. The payment provider places a hold on the credit card before the station is asked to start. On a decline, the session does not start.
 4. The session starts. The driver follows it on a session page in the browser. An email with the link to that page arrives, so the driver finds the session again.
 5. When the session ends, the actual cost is captured, at most the hold, and the rest is released.

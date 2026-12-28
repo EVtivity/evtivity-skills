@@ -1,6 +1,6 @@
 # EVtivity API routes: Load Management
 
-Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`. Do not edit by hand.
+Generated from EVtivity CSMS v0.1.57-beta.2 (https://github.com/EVtivity/evtivity-csms, commit fb0a24d3a882) by `scripts/generate-api-reference.py`. Do not edit by hand.
 Index of all tags: `references/routes.md`.
 
 Permission column: the RBAC permission an operator JWT or API key needs. `public` needs no
@@ -43,7 +43,6 @@ A `write` permission includes `read` for the same resource.
 | GET | `/v1/stations/{id}/limit-checks/{checkId}` | loadManagement:read | A Charging Limit Check run |
 | POST | `/v1/stations/{id}/limit-checks/{checkId}/run` | loadManagement:write | Confirm a Charging Limit Check and run its sending steps |
 | POST | `/v1/stations/{id}/limit-checks/{checkId}/cancel` | loadManagement:write | Cancel a Charging Limit Check |
-| POST | `/v1/stations/{id}/limit-checks/{checkId}/apply` | loadManagement:write | Apply the method a Charging Limit Check passed |
 | GET | `/v1/sites/{siteId}/energy-assets` | loadManagement:read | List the batteries and solar arrays of a site |
 | POST | `/v1/sites/{siteId}/energy-assets` | loadManagement:write | Create a battery or solar array |
 | PATCH | `/v1/sites/{siteId}/energy-assets/{assetId}` | loadManagement:write | Update a battery or solar array |

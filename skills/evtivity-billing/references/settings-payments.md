@@ -4,9 +4,9 @@ Generated from https://www.evtivity.com/docs/csms/settings-payments. Do not edit
 
 Set up the payment provider, holds, prepaid RFID cards, dynamic QR codes and site payouts.
 
-**Permission:** `settings.payment:read` / `settings.payment:write`. Changing site configurations and payout accounts needs `payments:write` and `sites:write`. Without them, the site fields are read-only and the payout buttons are hidden.
+**Permission:** `settings.payment:read` / `settings.payment:write`. Changing site configurations and payout accounts needs `payments:write` and `sites:write`. Without them, the site fields are read-only and the payout buttons are hidden. The tab opens with `settings.payment:read`. A sub-tab that needs another permission is hidden without it. **Prepaid RFID Cards** and **Dynamic QR Codes** need `settings.system:read`. **Invoices** needs `settings.system:read` or `settings.invoiceTemplates:read`. **Site Configurations** needs `payments:read` and `sites:read`.
 
-Configuration of credit card payments, prepaid RFID cards, dynamic QR codes and invoices. The sub-tabs are **General**, **Prepaid Cards**, **Dynamic QR Codes**, **Invoices**, **Stripe**, **Adyen**, **Payment Terminals**, and **Site Configurations**. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
+Configuration of credit card payments, prepaid RFID cards, dynamic QR codes and invoices. The sub-tabs are **General**, **Prepaid RFID Cards**, **Dynamic QR Codes**, **Invoices**, **Stripe**, **Adyen**, **Payment Terminals**, and **Site Configurations**. The tab opens on General. Saving a provider's keys does not select it: select the provider on the General tab. See [Payment Providers](https://www.evtivity.com/docs/integrations/payment-providers) for the providers and how the active one is chosen.
 
 Each sub-tab has its own link: `/settings?tab=payment&sub=<id>`, where `<id>` is `general`, `prepaid`, `dynamicQr`, `invoices`, `stripe`, `adyen`, `terminals`, or `siteConfigs`.
 
@@ -29,13 +29,13 @@ The **Payment Terminals** sub-tab holds the ID TECH account of the card readers 
 
 Save sends only the changed fields. When the selection is refused, the previous provider stays selected and the panel shows the details.
 
-A site-restricted user does not see the General, Stripe, Adyen, and Payment Terminals sub-tabs. It sees **Site Configurations**, and **Prepaid Cards** and **Invoices** read-only when it can read system settings, without the **Invoice Seller Details** and **Invoice Payment Information** cards. The tab then opens on Prepaid Cards. See [Company-Wide Features](https://www.evtivity.com/docs/csms/site-access#company-wide-features).
+A site-restricted user does not see the General, Stripe, Adyen, and Payment Terminals sub-tabs. It sees **Site Configurations**, and **Prepaid RFID Cards** and **Invoices** read-only when it can read system settings, without the **Invoice Seller Details** and **Invoice Payment Information** cards. The tab then opens on the first sub-tab the user can read. A user who can read none of them sees a message that names the missing permissions. See [Company-Wide Features](https://www.evtivity.com/docs/csms/site-access#company-wide-features).
 
 ## Prepaid Cards
 
 **Permission:** `settings.system:read` to view, `settings.system:write` and access to all sites to change.
 
-The **Prepaid Cards** card holds **Low Credit Notice Threshold**, the balance below which a debit sends the driver the low credit notice `prepaid.LowCredit`. Enter it in the company currency (default 5.00). 0 turns the notice off. Setting `prepaid.lowCreditThresholdCents`. See [Prepaid Cards](https://www.evtivity.com/docs/csms/token-prepaid).
+The **Prepaid RFID Cards** card holds **Low Credit Notice Threshold**, the balance below which a debit sends the driver the low credit notice `prepaid.LowCredit`. Enter it in the company currency (default 5.00). 0 turns the notice off. Setting `prepaid.lowCreditThresholdCents`. See [Prepaid Cards](https://www.evtivity.com/docs/csms/token-prepaid).
 
 ![Payment settings, Prepaid Cards tab](https://www.evtivity.com/screenshots/csms/settings-prepaid-cards.png)
 
@@ -93,7 +93,12 @@ Adyen configuration. Adyen cannot be selected on the General tab while services 
 
 ## Site Configurations
 
-Per-site payment configuration. The left panel lists all sites with an enable/disable toggle. Selecting a site shows its configuration.
+The payment settings of single sites. The left panel lists all sites, each with the switch **Use own payment settings for** the site. Selecting a site shows its payout account, pre-auth amount and platform fee.
+
+- **On**: the site uses its own payout account, pre-auth amount and platform fee.
+- **Off**, the default: the company payment settings apply at the site, and the money goes to your platform account. The values of the site are kept but not used. The **Payout Account** card then shows **Not Used**.
+
+The first **Save** at a site without payment settings of its own turns the switch on. **Create Stripe account** leaves it off. Turn it on when the site host is ready to receive the money.
 
 ![Site payout account card](https://www.evtivity.com/screenshots/csms/settings-payment-site-payout.png)
 
@@ -102,13 +107,13 @@ The **Payout Account** card shows the site's Stripe connected account:
 - No account: **Create Stripe account** opens a dialog. **Contact email** is required, because Stripe requires a contact email for the site host's account. It is prefilled with the site contact email. **Country code** is optional: a two-letter ISO code, empty to use the site's country. EVtivity creates an Express account for the site host with the site name, this email, and the country.
 - With an account: the status, the `card_payments` and `transfers` capabilities, and when Stripe was last checked. The status is Onboarding, Action required with the number of requirements due, Pending, Active, Disabled with the reason, or Not checked.
 - **Copy onboarding link** - copies a 7-day EVtivity link for the site host. The link opens Stripe-hosted onboarding. Earlier links stop working.
-- **Email site contact** - sends the link to the site's contact email. Disabled when the site has no contact email.
+- **Email site contact** - sends the link to the site's contact email. Disabled when the site has no contact email. Add one on the site's **Details** tab. The API answers `SITE_CONTACT_EMAIL_REQUIRED`.
 - Both link actions are hidden while the account is Active, because the link is revoked then.
 - **Refresh** - reads the account status from Stripe.
-- A warning appears when payments are enabled for the site and the account is not Active. Card payments at the site are refused until it is.
+- A warning appears when the site uses its own payment settings and the account is not Active. Credit card payments at the site are refused until it is.
 
 See [Stripe Connect](https://www.evtivity.com/docs/integrations/stripe-connect) for the onboarding flow.
 
 - **Connected Account ID** - Stripe Connect account ID for this site (e.g., `acct_...`), for an account onboarded in Stripe. Accounts created above fill this in. Saving it checks the account with Stripe.
-- **Default Pre-Auth Amount** - per-site hold amount, entered in the company currency. It replaces the General tab value at this site. Below the session fee of the site, the save shows a warning, and a guest is held the session fee plus this amount.
+- **Default Pre-Auth Amount** - per-site hold amount, entered in the company currency. It starts with the **Default Pre-Auth Amount** of the General tab and replaces it at this site. Below the session fee of the site, the save shows a warning, and a guest is held the session fee plus this amount.
 - **Platform Fee % Override** - per-site platform fee percentage. Blank uses the General tab value.

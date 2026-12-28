@@ -1,6 +1,6 @@
 # EVtivity API error codes
 
-Generated from EVtivity CSMS v0.1.57-beta.1 (https://github.com/EVtivity/evtivity-csms, commit 4a9c51b3cbf9) by `scripts/generate-api-reference.py`: the English
+Generated from EVtivity CSMS v0.1.57-beta.2 (https://github.com/EVtivity/evtivity-csms, commit fb0a24d3a882) by `scripts/generate-api-reference.py`: the English
 messages of the CSMS and the statuses in its OpenAPI spec. Do not edit by hand.
 Catalog with localized messages: https://www.evtivity.com/api-reference/error-codes
 
@@ -96,6 +96,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DOWNTIME_NOT_FOUND` | 404 | Excluded downtime record not found |
 | `DRIVER_AI_NOTICE_OUTDATED` | 409 | The AI notice has changed. Read it and choose again |
 | `DRIVER_ALREADY_IN_FLEET` | 409 | Driver is already in this fleet |
+| `DRIVER_EMAIL_REQUIRED` | 400 | The driver has no email address. Add one on the Details tab of the driver, then try again. |
 | `DRIVER_ERASED` | 409 | The driver was erased |
 | `DRIVER_HAS_ACTIVE_SESSION` | 409 | The driver has an active charging session |
 | `DRIVER_HAS_OPEN_PAYMENT_HOLD` | 409 | A payment is still open. Try again once it is settled. |
@@ -111,7 +112,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `DUPLICATE_EVSE_ID` | 409 | EVSE ID {{evseId}} already exists on this station |
 | `DUPLICATE_HOLIDAY` | 409 | A holiday already exists for this date |
 | `DUPLICATE_PARTNER` | 409 | Partner with this country code and party ID already exists |
-| `DUPLICATE_SITE_NAME` |  | A site with this name already exists |
+| `DUPLICATE_SITE_NAME` | 409 | A site with this name already exists |
 | `DUPLICATE_STATION_ID` | 409 | Station ID already exists |
 | `EINVOICE_DATA_INCOMPLETE` | 422 | The e-invoice could not be created because required data is missing, for example the country code, address or VAT ID of the seller or recipient. The PDF invoice is not affected. |
 | `EINVOICE_NOT_AVAILABLE` | 404 | This invoice has no e-invoice. |
@@ -123,11 +124,15 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `EMAIL_SEND_FAILED` | 500 | Failed to send email |
 | `EMAIL_SET_BY_OPERATOR` | 409 | The operator entered this email address. Ask the operator to change it. |
 | `ENCRYPTION_KEY_MISSING` | 500 | SETTINGS_ENCRYPTION_KEY not configured on server |
+| `ENERGY_ASSET_CHARGE_POWER_REQUIRED` | 400 | A connected battery that may charge from the grid needs a Max Charge or an Inverter Output value. |
+| `ENERGY_ASSET_NEEDS_THREE_PHASES` | 400 | A three-phase battery or solar array connects only to a three-phase panel or transformer. |
 | `ENERGY_ASSET_NOT_FOUND` | 404 | Battery or solar array not found |
 | `ENERGY_ASSET_READING_OUTDATED` | 409 | A newer reading of this battery or solar array is already stored |
+| `EVSE_ALREADY_RESERVED` | 409 | This connector is reserved now. Choose another connector or a later start. |
 | `EVSE_HAS_HISTORY` | 409 | The EVSE or connector has charging history and cannot be deleted. Retire it instead. |
 | `EVSE_IN_USE` | 409 | Another session is already active on this connector |
 | `EVSE_NOT_FOUND` | 404 | EVSE not found on this station |
+| `EVSE_OUT_OF_SERVICE` | 409 | This connector is out of service now, for example for maintenance. Choose another connector or a later start. |
 | `EVSE_RESERVED` | 409 | The EVSE has an active or upcoming reservation. Cancel it before retiring the EVSE. |
 | `FAVORITE_NOT_FOUND` | 404 | Favorite not found |
 | `FINANCE_ROLE_ALL_SITES_REQUIRED` | 400 | A Finance Manager has access to every site |
@@ -219,9 +224,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LEGAL_DOCUMENT_SYSTEM` | 400 | The Terms of Service and the Privacy Policy cannot be archived or renamed. |
 | `LEGAL_DOCUMENT_VERSION_STALE` | 409 | A newer version of the document was published. Read it and answer again. |
 | `LIMIT_CHECK_CONFIRMATION_REQUIRED` |  | Confirm sending without a full profile check. |
-| `LIMIT_CHECK_METHOD_NOT_PASSED` |  | This Charging Limit Check did not pass that method. |
 | `LIMIT_CHECK_NOT_FOUND` |  | Charging limit check not found. |
-| `LIMIT_CHECK_NOT_NEWEST` |  | Only the newest finished check, run on the station's current firmware and OCPP version, can be applied. |
 | `LIMIT_CHECK_NO_PROFILE_ID` |  | The station leaves no free profile ID for the test limits. |
 | `LIMIT_CHECK_RUNNING` |  | A charging limit check is already running for this station. |
 | `LIMIT_CHECK_STATION_NOT_IDLE` |  | The station is not idle: every connector must report Available. |
@@ -230,11 +233,12 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LOAD_LIMIT_METHOD_NEEDS_STATION_MODE` | 409 | This station has unit fuse ratings and EVtivity balances each EVSE, so it takes EVSE Default Limits only. To use the Whole-Station Limit, let the station balance its EVSEs. |
 | `LOAD_MIN_POWER_DC_ONLY` | 400 | A minimum power applies to DC EVSEs only, and this station has none. AC sessions keep their 6 A floor. |
 | `LOAD_MIN_POWER_EXCEEDS_CAPACITY` | 400 | Together with the DC minimums of all other stations under {{nodeName}}, the minimum power ({{minPowerKw}} kW) exceeds its continuous capacity ({{capacityKw}} kW). |
+| `LOAD_MIN_POWER_EXCEEDS_STATION` | 400 | The minimum power ({{minPowerKw}} kW) is above the maximum power of the station ({{maxPowerKw}} kW). |
 | `LOAD_NOT_FOUND` | 404 | Load not found |
 | `LOCAL_CA_EXISTS` | 409 | A local contract CA already exists |
 | `LOCAL_CA_NOT_CONFIGURED` | 409 | Create the local contract CA first |
 | `LOCAL_CONTROLLER_CA_NOT_CONFIGURED` | 409 | Set up the Local Controller CA in Settings first |
-| `LOCAL_CONTROLLER_CIRCUIT_INVALID` | 409 | The station cannot be placed there: it conflicts with a panel delegated to a local controller |
+| `LOCAL_CONTROLLER_CIRCUIT_INVALID` | 409 | This change conflicts with a panel that is delegated to a local controller. |
 | `LOCAL_CONTROLLER_DELEGATION_INVALID` | 409 | The panel cannot be delegated to this local controller |
 | `LOCAL_CONTROLLER_DISABLED` | 400 | Local controllers are turned off in Settings |
 | `LOCAL_CONTROLLER_DNS_NAME_TAKEN` | 409 | Another local controller uses this DNS name |
@@ -245,13 +249,14 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `LOCAL_CONTROLLER_NOT_FOUND` | 404 | Local controller not found |
 | `LOCAL_CONTROLLER_OFFLINE` | 409 | The Local Controller is offline. Connect it first, then add the station. |
 | `LOCAL_CONTROLLER_SETUP_UNAVAILABLE` | 409 | Setup codes are not available for this local controller |
-| `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | 409 | Local controllers support Equal Share and station priority only |
+| `LOCAL_CONTROLLER_STRATEGY_UNSUPPORTED` | 409 | Local controllers support only the strategies Equal Share and Priority Based |
 | `LOCAL_CONTROLLER_VERSION_UNSUPPORTED` | 409 | Update the local controller to a compatible version |
 | `LOCAL_CPO_SUB_CA_EXISTS` | 409 | The local contract CA already has its CPO Sub-CAs |
 | `LOCAL_LIST_PUSH_IN_PROGRESS` | 409 | Another push to this station is in progress. Try again in a moment. |
 | `LOCATION_NOT_FOUND` | 404 | Location not found |
 | `MAINTENANCE_ACTIVE` | 409 | Site is currently under maintenance |
-| `MAINTENANCE_ALREADY_ACTIVE` | 409 | Maintenance event is already active |
+| `MAINTENANCE_ALREADY_ACTIVE` | 409 | The maintenance window does not allow this change any more. It has started, ended or been changed by somebody else. Load the page again. |
+| `MAINTENANCE_IMPACT_CHANGED` | 409 | More sessions or reservations are affected now than shown, so nothing was saved. Check the new numbers and confirm again. |
 | `MAINTENANCE_INVALID_RANGE` | 400 | Maintenance end must be after start |
 | `MAINTENANCE_NOT_FOUND` | 404 | Maintenance event not found |
 | `MAINTENANCE_OVERLAPS_EXISTING` | 409 | Maintenance window overlaps an existing event |
@@ -266,7 +271,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `MESSAGE_TIMEOUT` | 504 | Display message command timed out |
 | `MFA_ALREADY_ENABLED` | 409 | Two-factor authentication is already on. Turn it off before you set up a new method. |
 | `MFA_CHALLENGE_EXHAUSTED` | 400 | Too many failed attempts. Request a new code. |
-| `MFA_CODE_INVALID` | 400 | Invalid verification code |
+| `MFA_CODE_INVALID` | 400 | This code is wrong or no longer valid. |
 | `MFA_EMAIL_REQUIRED` | 400 | Add an email address before you turn on email codes. |
 | `MFA_ENROLLMENT_REQUIRED` | 401, 403 | Set up two-factor authentication to sign in. |
 | `MFA_LOCKED` | 429 | Too many wrong codes. Wait before you try again. |
@@ -354,7 +359,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `PAYMENT_REQUEST_ID_REUSED` | 409 | The request ID was already used for another payment. Start a new payment |
 | `PAYMENT_REQUEST_NOT_SETTLED` | 409 | The payment provider can no longer say whether an earlier request was carried out. Check the payment in the dashboard of the payment provider, then choose It Was Taken or It Was Not Taken. |
 | `PAYMENT_SETUP_CHANGED` | 409 | The payment setup of this station changed. The payment form was reloaded. Please pay again. |
-| `PAYMENT_SETUP_FAILED` | 400 | The card setup failed. Start it again. |
+| `PAYMENT_SETUP_FAILED` | 400 | The credit card setup failed. Start it again. |
 | `PAYMENT_SIMILAR_RECORDED` | 409 | The same payment was recorded a few minutes ago: same payer, amount, date and reference. |
 | `PAYMENT_TERMINAL_BUSY` | 409 | The payment terminal already has a payment in progress |
 | `PAYMENT_TERMINAL_DEVICE_TAKEN` | 409 | This device is already registered as a payment terminal |
@@ -406,7 +411,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `QR_SCAN_REQUIRED` | 403 | Someone is already starting a session here. Please try again in a few minutes. |
 | `RATE_LIMITED` | 429 | Too many requests. Wait a moment and try again. |
 | `RECAPTCHA_CHECK_FAILED` | 400 | The reCAPTCHA keys did not pass the check, so nothing was saved |
-| `RECAPTCHA_CHECK_OUTDATED` | 409 | The reCAPTCHA Secret Key changed while the check ran, nothing was saved. Save again to check the new key |
+| `RECAPTCHA_CHECK_OUTDATED` | 409 | The reCAPTCHA settings changed while the check ran, nothing was saved. Save again to check the new values |
 | `RECAPTCHA_CHECK_REQUIRED` | 400 | reCAPTCHA is switched on in Settings > Security > reCAPTCHA only: the keys are checked in the browser first |
 | `RECAPTCHA_FAILED` | 403 | reCAPTCHA verification failed |
 | `RECAPTCHA_REQUIRED` | 400 | reCAPTCHA token is required |
@@ -425,7 +430,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `RESERVATION_CANCEL_FEE_CHANGED` | 409 | The cancellation costs another amount now. Check it before you cancel. |
 | `RESERVATION_CONFLICT` | 409 | An active reservation already exists for this station |
 | `RESERVATION_CREATE_FAILED` | 500 | Failed to create reservation |
-| `RESERVATION_DISABLED` | 403 | Reservations are disabled |
+| `RESERVATION_DISABLED` | 403 | Reservations are turned off in the company settings, at the site or at the station. |
 | `RESERVATION_DURING_MAINTENANCE` | 409 | Reservation falls within a scheduled maintenance window |
 | `RESERVATION_EXPIRES_TOO_SOON` | 400 | Reservation must end at least 60 seconds in the future |
 | `RESERVATION_FEES_CHANGED` | 409 | The fees changed while you were choosing. Check them and reserve again. |
@@ -438,7 +443,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `RESERVATION_TIMEOUT` | 504 | Reservation command timed out |
 | `RESERVATION_TOO_LONG` | 400 | Reservation cannot exceed {{maxHours}} hours |
 | `RESERVATION_WINDOW_TOO_SHORT` | 400 | Reservation must end at least 60 seconds after it starts |
-| `RFID_SELF_SERVICE_DISABLED` | 403 | Your operator manages your RFID cards. Contact the operator to add, change, deactivate or remove a card. |
+| `RFID_SELF_SERVICE_DISABLED` | 403 | Your operator manages your RFID cards. Contact the operator to add, change, deactivate or remove an RFID card. |
 | `ROAMING_DISABLED` |  | Roaming is disabled |
 | `ROLE_NOT_FOUND` | 400 | Role does not exist |
 | `ROTATION_NOT_APPLICABLE` | 400 | Credential rotation only applies to security profiles 1 and 2 |
@@ -481,6 +486,7 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `SIM_PROVIDER_RATE_LIMITED` | 429 | Too many SIM requests, try again later |
 | `SIM_RESET_UNAVAILABLE` | 503 | The network reset cannot be started right now. Try again in a minute |
 | `SIM_TEST_UNAVAILABLE` | 503 | The connection test cannot run right now. Try again in a minute |
+| `SITE_CONTACT_EMAIL_REQUIRED` | 400 | The site has no contact email address. Add one on the Details tab of the site, then try again. |
 | `SITE_HAS_STATIONS` | 409 | Cannot delete site with stations. Remove or reassign stations first. |
 | `SITE_LAYOUT_DESIGN_STALE` | 409 | Another user saved this site layout after you opened it. Reload the layout, then make your changes again. |
 | `SITE_NOT_FOUND` | 404 | Site not found |
@@ -497,13 +503,13 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `STATION_CHANGE_IN_PROGRESS` | 409 | Another change of this station is in progress. Try again in a moment. |
 | `STATION_CREDENTIALS_ROUTE_REQUIRED` | 400 | Station passwords are changed with POST /v1/stations/:id/credentials, not with a generic OCPP command |
 | `STATION_ENDPOINT_URL_UNKNOWN` | 400 | The address this station connects on is not known yet. It is recorded when the station next connects. |
-| `STATION_HAS_ACTIVE_SESSION` | 409 | The station has an active charging session. Stop it before blocking the station. |
+| `STATION_HAS_ACTIVE_SESSION` | 409 | The station has an active charging session. Stop the session first, then try again. |
 | `STATION_HAS_RECORDS` | 409 | The station connected before, or sessions, invoices or logs refer to it. Block it instead of deleting it. |
 | `STATION_HAS_SIM` | 409 | This station already has a SIM attached. Detach it first |
 | `STATION_ID_EXISTS` | 409 | A station with this name already exists. Please choose a different name. |
 | `STATION_IN_LOCAL_CONTROLLER` | 409 | The station belongs to a Local Controller. Remove it there before you delete it. |
 | `STATION_NOT_FOUND` | 400, 404 | Station not found |
-| `STATION_NOT_ON_SITE` |  | The station has no site. |
+| `STATION_NO_FREE_CONNECTOR` | 409 | The station has no free connector now. Choose another station or a later start. |
 | `STATION_OFFLINE` | 400, 403, 409 | Station is offline |
 | `STATION_ONLINE` | 409 | The station is online. Stop the session at the station instead. |
 | `STATION_PENDING` | 403 | This station is not open for charging yet. Try another station. |
@@ -543,21 +549,23 @@ Match on `code`, never on the message. HTTP lists the statuses the spec document
 | `TERMINAL_TRANSACTION_NOT_FOUND` | 404 | Terminal payment not found |
 | `TERMINAL_TRANSACTION_STATE` | 409 | The terminal payment cannot do this in its current state |
 | `TOKEN_ALREADY_CHARGING` | 409 | This RFID card already has an active charging session |
-| `TOKEN_BLOCKED_BY_OPERATOR` | 403 | This card was deactivated by the operator. Contact the operator to reactivate it. |
+| `TOKEN_BLOCKED_BY_OPERATOR` | 403 | This RFID card was deactivated by the operator. Contact the operator to reactivate it. |
 | `TOKEN_DUPLICATE` | 409 | Token already registered |
 | `TOKEN_IN_USE` | 409 | Token is currently in use by an active charging session |
 | `TOKEN_IS_VEHICLE_ID` | 400 | This is the ID of a vehicle, not the number of an RFID card. |
 | `TOKEN_MANAGED_BY_FLEET` | 403 | This RFID card belongs to your fleet. Contact your fleet to change it. |
 | `TOKEN_NOT_FOUND` | 404 | Token not found |
-| `TOKEN_NOT_PREPAID` | 409 | This RFID card has no prepaid balance. Turn on Prepaid card on the RFID card first. |
+| `TOKEN_NOT_PREPAID` | 409 | This RFID card has no prepaid balance. Turn on Prepaid RFID card for it first. |
 | `TOO_MANY_WATCHES` | 409 | You are watching too many stations |
 | `TOTP_NOT_CONFIGURED` | 400 | TOTP not set up |
 | `TRANSACTION_NOT_FOUND` | 404 | Transaction not found |
+| `TRANSFORMER_FEEDS_PANEL` | 400 | The transformer feeds {{panels}} and could no longer do so after this change. Choose another transformer or none in the panel first. |
 | `TRANSFORMER_NOT_FOUND` | 404 | Transformer not found |
 | `UNAUTHORIZED` | 401 | Unauthorized |
 | `UNIT_LOAD_BUDGET_EVSE_KIND_MISMATCH` | 409 | The EVSE's charging kind does not match the load budget of the unit |
 | `UNIT_LOAD_BUDGET_KIND_MISMATCH` | 400 | The budget kind does not match the EVSEs of the unit |
 | `UNIT_LOAD_BUDGET_MIXED_UNIT` | 400 | The unit holds AC and DC EVSEs, so it takes no budget |
+| `UNIT_LOAD_BUDGET_TOO_LOW` | 400 | The Fuse Rating must be at least {{minimumA}} A per phase. At a Continuous Load of {{percent}}% the fuse must still leave the 6 A a car needs. |
 | `UNKNOWN_ACTION` | 404 | Unknown OCPP action |
 | `UNSUPPORTED_MEDIA_TYPE` |  | Unsupported content type |
 | `USER_NOT_FOUND` | 400, 404 | User not found |

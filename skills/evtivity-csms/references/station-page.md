@@ -46,7 +46,7 @@ Upload and manage station photos. Set a main image that shows on the station's *
 
 ## Metrics
 
-Station performance metrics including uptime percentage, utilization, total sessions, session success rate, energy delivered, average session duration, disconnect count, and average downtime, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit**. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard).
+Station performance metrics including uptime percentage, utilization, total sessions, session success rate, energy delivered, average session duration, disconnect count, and average downtime, plus **Total Revenue (incl. tax)**, **Revenue (excl. tax)**, **Tax Collected**, electricity cost, and **Profit**. Revenue follows the [dashboard definition](https://www.evtivity.com/docs/csms/dashboard). When the station was deleted in the meantime, the tab says "Station not found".
 
 Uptime counts only the time the CSMS knows: from the day an EVSE had its first status or session, at most 13 months back. A station without such time shows `-`. An EVSE is down while at least one of its connectors is faulted or unavailable and none of its connectors works.
 

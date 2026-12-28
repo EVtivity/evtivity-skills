@@ -22,6 +22,8 @@ Sessions represent individual charging transactions between a driver and a stati
 
 The sessions list shows all charging sessions with filters for site, station, driver, start date (**Started From** and **Started To**), status, and electricity cost. You can search by session ID, transaction ID, station ID, site name, driver name (first, last or full name) or email, or vehicle ID. Each row displays the charging point on one line (site, station, unit, EVSE, and connector type, such as `Parkhaus Lindenhof / EM4-MASTER-01 / Box 3 / EVSE 5 / CCS2`), driver, status, energy delivered, duration, and cost.
 
+**Started From** and **Started To** are days in the time zone of each session's site. A session that starts at 23:30 at its site belongs to that day, wherever you are.
+
 Free vend sessions show a "Free Vend" label in the driver column instead of a driver name.
 
 The search runs as you type, after a short pause, and matches any part of the text, `%` and `_` included. Screen readers announce the number of results. The list keeps its filters and search in the page address, so a copied link, a reload, or the back button opens the same view.
@@ -34,7 +36,7 @@ Three choices of the status filter find sessions whose money needs a look:
 - **Uncollected** lists ended sessions with a cost that nobody can be billed for: no driver, no fleet account and no guest payment. An example is a session a station started for an unknown RFID card. The filter finds sessions only while a payment provider is selected.
 - **Check Billing** lists the sessions whose station sent a value that does not fit. See [Check the Billing of a Session](https://www.evtivity.com/docs/csms/session-check-billing).
 
-**Export CSV** downloads the sessions of the list with its search and filters. The file holds at most 50,000 sessions from at most 366 days. Without dates, it holds the last 366 days. A message tells you when sessions were left out.
+**Export CSV** downloads the sessions of the list with its search and filters. The file holds at most 50,000 sessions from at most 366 days. Without dates, it holds the last 366 days. A message tells you when sessions were left out. It counts the days in the time zone of each site too.
 
 Select **Missing** in the electricity cost filter to list the billed sessions that delivered energy but have no electricity cost, so profit leaves them out. A notice above the table reads **These sessions have no electricity cost and are left out of profit.** With a site selected, **Recalculate electricity cost** fills their cost from the site's current rates. See [Recalculate Electricity Cost](https://www.evtivity.com/docs/csms/site-electricity-rates#recalculate-electricity-cost).
 

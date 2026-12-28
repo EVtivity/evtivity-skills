@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/deployment/aws-options. Do not edit
 
 Every option of the CDK config file, with its default and its value in production.
 
-This page lists every option of `config/{dev,qa,prod}.yaml` in the CDK repository, version 0.1.56. Put your own values in `config/<env>.local.yaml`, which wins over the shipped file. [AWS Configuration](https://www.evtivity.com/docs/deployment/aws-config) explains the ones most installs change. The `prod.yaml` column shows only the values that differ from the default.
+This page lists every option of `config/{dev,qa,prod}.yaml` in the CDK repository, version 0.1.57. Put your own values in `config/<env>.local.yaml`, which wins over the shipped file. [AWS Configuration](https://www.evtivity.com/docs/deployment/aws-config) explains the ones most installs change. The `prod.yaml` column shows only the values that differ from the default.
 
 ## Environment
 

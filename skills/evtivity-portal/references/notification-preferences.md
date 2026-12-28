@@ -20,7 +20,7 @@ Choose which notifications you get on each channel.
 1. Tap **Notifications**.
 2. Each group has a table: **Charging Sessions**, **Payments**, **Reservations**, **Invoices**, **Support Cases**, **RFID Cards**, **Maintenance**, **Station Watch**, **Prepaid Balance** and **Fleet Billing**. Each row is one notification, with one checkbox per channel.
 3. Check or uncheck a notification for **Email** or **SMS**. The top row, **All Notifications**, turns every notification of a channel on or off. It shows a mixed state when only some are on.
-4. Tap **Save** to apply changes.
+4. Tap **Save** to apply changes. Only the choices you changed are saved.
 
 The portal shows the channels your operator has set up. When the operator has set up none, a note says so. Push notifications are set in the mobile app.
 

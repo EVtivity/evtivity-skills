@@ -14,11 +14,13 @@ No settings tab and no settings API read returns a stored secret, such as an API
 
 ## Save Your Changes
 
-- **Only changed fields are saved.** Two people can work on the same tab. When another person changed a field you did not touch, their change is kept and a note names it.
+- **Only changed fields are saved.** In the whole CSMS, two people can edit the same record or settings tab. When another person changed a field you did not touch, their change is kept. On a settings tab, a note names it.
 - **The same field changed twice.** When another person changed a field you changed too, nothing is saved, and a message names the field. Save again to replace their value with yours, or reload the page to see theirs.
-- **Values are checked first.** A number outside its range, an unclear number or a wrong web address shows a message at its field, and nothing is saved.
+- **Values are checked first.** A text that is not a number, a number outside its range, an unclear number or a wrong web address shows a message at its field, and nothing is saved.
 - **Leaving a form.** In the whole CSMS, a link, a tab or the back button asks before it drops unsaved changes. **Keep Editing** stays on the form, **Leave Without Saving** drops them.
 - **No connection.** In the whole CSMS, a change without a connection fails at once: "You are offline. Nothing was saved. Check your connection and try again." The CSMS sends nothing later by itself.
+- **A loaded page stays.** Without a connection, a loaded page keeps its data and what you typed. A line at the top says "You are offline. Some features may not work."
+- **A record that is gone.** When a record was deleted, or you may no longer open it, its data leaves the page at the next refresh.
 
 Example: you and a colleague open **Company Info**. Your colleague saves a new **Support Phone**, then you save a new **Support Email**. Both values are stored.
 

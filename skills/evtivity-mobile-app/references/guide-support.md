@@ -84,6 +84,8 @@ The case then shows **We sent your request to the support team.** A case the AI 
 
 A case is a chat thread. Your messages appear on the right, the operator replies on the left, and grey system messages mark status changes. Type in the box at the bottom and send. You keep replying until the case is resolved.
 
+The app keeps a new case or a reply you have not sent while you use another tab or the app is locked. It is deleted when you sign out or close the app.
+
 The case header shows the case number, the category, and a status badge so you always know where it stands. Open any case again from the Support list, where the newest cases are on top.
 
 > **Tip:**

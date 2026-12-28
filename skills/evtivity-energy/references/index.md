@@ -24,7 +24,7 @@ Every documentation page of this skill, in website menu order. The files are in 
 - `load-management-battery-solar.md`: Battery and Solar. How a battery or solar array raises the power a site can share, and when its credit counts.
 - `load-management-battery-setup.md`: Add a Battery or Solar Array. Add a battery or solar array to a site and send its readings through the API.
 - `load-management-limit-methods.md`: Limit Methods. Which OCPP charging profile carries the load management limit of a station, and what each method supports.
-- `load-management-limit-check.md`: Test a Station with the Charging Limit Check. Find out which limit method a station follows and apply it, or pick a method yourself.
+- `load-management-limit-check.md`: Test a Station with the Charging Limit Check. Find out which limit method a station follows, and use it or any other method.
 - `load-management-profiles.md`: Load Management Charging Profiles. Which OCPP charging profiles carry the load management limit, and which other profiles the CSMS refuses.
 - `load-management-monitor.md`: Monitor Load Management. What each tab of the Load Management tab shows, from the tree and the live view to the allocation chart and the log.
 - `load-management-station-status.md`: Station Limit Status. Every limit status of a load-managed station, what it means and what ends it.

@@ -10,7 +10,7 @@ The **Fleet Readiness** tab shows on Depot sites. It lists the departures from 2
 
 The **Charging Plan** chart shows the planned power of each vehicle over the next 24 hours against the **Site Capacity** line. Shaded periods have a higher electricity price than the rest of the day. **Recalculate** plans the site again within a few seconds (`loadManagement:write`).
 
-Each departure shows its state and reason beside the vehicle, its **Priority**, its **Delivered** energy with the time it was last measured, and its **Source**, as on the **Departures** tab. The **Scheduled** and **Cancelled** buttons switch the list. **Cancelled** lists the departures cancelled in the last 7 days or for the next 48 hours, each with why it was cancelled, without readiness. An ad hoc request shows no departure time and charges as soon as its bus plugs in. A departure with a maximum state of charge counts as ready once it reaches its minimum.
+Each departure shows its state and reason beside the vehicle, its **Priority**, its **Delivered** energy with the time it was last measured, and its **Source**, as on the **Departures** tab. The **Scheduled** and **Cancelled** buttons switch the list. **Cancelled** lists the departures cancelled in the last 7 days or for the next 48 hours, each with why it was cancelled, without readiness. An ad hoc request shows no departure time and charges as soon as its bus plugs in. A departure with a maximum state of charge counts as ready once it reaches its minimum. **Predicted Ready** shows when the vehicle reaches its target. With a maximum state of charge, it also shows when the vehicle gets there, for example "Reaches 90% at 5:30 AM".
 
 While planning is off (**Fleet Charging** is off, or the site does not use the **Departure Aware** strategy), the tab lists the departures and names what turns planning on. It leaves out the chart, the states and **Recalculate**.
 
@@ -56,7 +56,7 @@ The CSMS matches a charging session to a vehicle in this order:
 
 A session with a vehicle that has a departure at the site charges for the earliest such departure.
 
-A session without a match shows under **Sessions Without a Vehicle** and takes an equal share of the power, while vehicles with a departure wait. The top of the tab says how many there are. Click **Assign Vehicle** and pick a vehicle. The list holds the vehicles of the session's driver and those with a departure at this site. Only the vehicle changes, never the driver or the billing. Assigning needs the `sessions:write` permission.
+A session without a match shows under **Sessions Without a Vehicle** and takes an equal share of the power, while vehicles with a departure wait. The top of the tab says how many there are. Click **Assign Vehicle** and pick a vehicle. The list holds the vehicles of the session's driver, and those with a departure at this site whose driver shares a fleet with that driver. For a session without a driver, it holds the vehicles with a departure whose driver is in a fleet of the station. Only the vehicle changes, never the driver or the billing. Assigning needs the `sessions:write` permission.
 
 ## 3D Layout
 

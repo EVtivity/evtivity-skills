@@ -38,9 +38,9 @@ On a Parking Lot, an Office or Retail site and a Curbside site, the two kinds of
 - On a lot for more than 20 stations, each kind fills whole rows. The two never share a row.
 - On such a lot, the stations fed by one transformer stand together, and the transformer stands at the end of their rows. When you connect a station to a circuit of another transformer, it moves to the stations of that transformer.
 - A station whose connectors are not known yet is placed with the AC stations on a large lot.
-- The layout grows with its stations, up to 100 spots along a building, 100 stations on each side of a street, and 100 bus bays and 100 truck lanes. Further stations stand on the grass.
+- The layout grows with its stations, up to 100 spots along a building, 100 parking spots on each side of a street, and 100 bus bays and 100 truck lanes. Further stations stand on the grass.
 
-On a Depot, stations with a Megawatt Charging System (MCS) connector stand in the truck lanes and the other DC stations in the bus bays. The Depot has one bay or truck position for each such station. A Depot charges DC only: an AC station stands on the grass behind the yard. On a Custom site, each station stands to the right of the ones before it.
+On a Depot, stations with a Megawatt Charging System (MCS) connector stand in the truck lanes and the other DC stations in the bus bays. The Depot has one bay or truck position for each such station, and two bays for a plug-in bus charger with two EVSEs. A Depot charges DC only: an AC station stands on the grass behind the yard. On a Custom site, each station stands to the right of the ones before it.
 
 ## New Stations on a Saved Layout
 

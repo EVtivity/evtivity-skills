@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/csms/site-layout-power-equipment. D
 
 What the transformers, batteries, solar canopies, switchboards and power links in the 3D layout show.
 
-The layout shows the power equipment you added on the **Load Management** tab, and nothing else. The sizes and routes here are those of the automatic drawing. In **Edit** mode you move the equipment. See [Edit the Layout](https://www.evtivity.com/docs/csms/site-layout-edit#move-power-equipment).
+The layout shows the power equipment you added on the **Load Management** tab, and nothing else. The sizes and routes here are those of the automatic drawing. In **Edit** mode you move the equipment. See [Edit the Layout](https://www.evtivity.com/docs/csms/site-layout-edit#move-power-equipment). On a touch screen, tap a piece of equipment to see its name until you tap somewhere else.
 
 ## Transformers
 
@@ -22,7 +22,7 @@ Batteries and solar canopies show the batteries and solar arrays of **Battery an
 
 On a Parking Lot, a solar canopy is a galvanized steel carport over the spots of one row. Two rows that share an island get one canopy over both, with a single line of columns on the island. The drive aisles stay open. Columns stand about every three spots at the head of the spots, on the island or past the lot edge. They never stand in a spot or a drive aisle, and never where a dual-port charger or an accessible charging space stands. Each column stands on a concrete pier that rises as its bollard and carries a girder across the spots. Purlins run under the panels. The panels are tilted 7 degrees with 14 ft of clearance underneath.
 
-Point at one, or tap it, to see its name and its capacity in kWh or kWp. With load management on, it also shows the supply it gives now in kW, or **No fresh reading**. A connected battery or canopy then has a cable on the ground to its connection point. While it gives supply, the cable carries a green flow toward the equipment.
+Point at one, or tap it, to see its name and its capacity in kWh or kWp. With load management on, it also shows the supply that load management counts for it now, in kW, or **No fresh reading**. A connected battery or canopy then has a cable on the ground to its connection point. While it gives supply, the cable carries a green flow toward the equipment. While it gives none, or without a fresh reading, the cable is a dim line without a light.
 
 Office or Retail and Curbside sites show neither. They show again when you switch the site back.
 
@@ -54,7 +54,7 @@ The cables, their glow and the limits show only while it is on; with it off, poi
 
 ## Live Power on the Links
 
-The links also show live power. A station link carries the station's draw, a circuit link the sum of its stations, and a panel link everything under it. A link grows brighter and thicker as its share of the limit grows. Each panel label carries a bar of its live draw against its limit. The bar is green below 80 percent of the limit, amber from 80 percent (near the limit) and red from 100 percent (at the limit).
+The links also show live power. A station link carries the station's draw, a circuit link the sum of its stations, and a panel link everything under it. Other loads on a circuit or panel, such as heating, count too. A link grows brighter and thicker as its share of the limit grows. Each panel label carries a bar of its live draw against its limit. The bar is green up to the limit and red above it.
 
 ## Circuits of the Demo Sites
 

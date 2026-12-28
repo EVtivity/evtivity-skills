@@ -49,7 +49,9 @@ Example questions:
 
 ## Confirm Changes
 
-The assistant reads data without asking. Any change, such as creating, updating, or deleting a record, stops the answer and shows a **Confirm This Change** card. The card shows what the change does and its **Details**.
+The assistant reads data without asking. Any change, such as creating, updating, or deleting a record, stops the answer and shows a **Confirm This Change** card. The card shows what the change does and its **Details**. When a change applies to every station of a site or of a template, the card says so.
+
+The **Details** of a maintenance window hold how many sessions it stops and how many reservations it cancels. When there are more by the time you confirm, nothing is saved.
 
 - Click **Confirm** to run the change. The assistant then continues its answer.
 - Click **Reject** to cancel it.

@@ -12,7 +12,7 @@ When a driver adds a card in the portal, or an operator adds one for a driver in
 
 1. The browser opens the issuer's page.
 2. The cardholder confirms the card there.
-3. The browser comes back to `/payments/return` on the portal (`https://<portal host>/payments/return`) or the dashboard (`https://<csms host>/payments/return`). The page finishes the verification and goes back to the payment methods (in the dashboard, to the driver) with the message "Card saved.". For guest checkout, the portal page (`?flow=guest`) places the hold, starts the session, and opens the session page.
+3. The browser comes back to `/payments/return` on the portal (`https://<portal host>/payments/return`) or the dashboard (`https://<csms host>/payments/return`). The page finishes the verification and goes back to the payment methods (in the dashboard, to the driver) with the message "Credit card saved.". For guest checkout, the portal page (`?flow=guest`) places the hold, starts the session, and opens the session page.
 
 A refused card shows the reason Adyen gives ("The card was refused (...). Try a different card."), and nothing is saved. A failed verification shows "Authentication failed. The card was not saved." Both return pages must be reachable at the same host as the card form, and both hosts must be in the client key's allowed origins. EVtivity stores only Adyen's card token, the brand, and the last four digits.
 

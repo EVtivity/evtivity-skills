@@ -8,6 +8,8 @@ The pricing system uses pricing groups that contain one or more tariffs. Each ta
 
 ![Pricing page with the pricing groups and the default group](https://www.evtivity.com/screenshots/csms/pricing-list.png)
 
+Search the list by the name or description of a group. When none matches, the page says "No pricing groups found".
+
 ## In This Section
 
 - [Create Pricing Groups and Tariffs](https://www.evtivity.com/docs/csms/pricing-create): Create a pricing group, its default tariff, more tariffs, and the holiday dates.

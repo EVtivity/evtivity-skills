@@ -119,7 +119,10 @@ The API rejects reservations with malformed time windows:
 | `404 STATION_NOT_FOUND` | The station does not exist or is not at one of your sites |
 | `404 EVSE_NOT_FOUND` | The station has no such EVSE in service |
 | `409 RESERVATION_START_FIXED` | An edit moves the start of a reservation the station already holds |
-| `409 EVSE_IN_USE` | The reservation starts within the next 3 hours and a connector of the EVSE is not available. For a reservation of the whole station: no EVSE is free. |
+| `409 EVSE_IN_USE` | The reservation starts within the next 3 hours and a car is plugged in at the EVSE |
+| `409 EVSE_ALREADY_RESERVED` | The reservation starts within the next 3 hours, before the end of a reservation that holds the EVSE now |
+| `409 EVSE_OUT_OF_SERVICE` | The reservation starts within the next 3 hours and a connector of the EVSE is out of service, for example with a fault |
+| `409 STATION_NO_FREE_CONNECTOR` | A reservation of the whole station starts within the next 3 hours and no EVSE is free |
 | `409 STATION_UNAVAILABLE` | The station is out of service |
 | `409 RESERVATION_DURING_MAINTENANCE` | The window overlaps a planned maintenance event |
 | `502 RESERVATION_REJECTED` | The command could not be sent to the station |

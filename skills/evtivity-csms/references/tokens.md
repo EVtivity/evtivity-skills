@@ -10,6 +10,8 @@ The Tokens page needs the `tokens:read` permission. Adding, editing, importing, 
 
 ![Tokens page with the type, label, driver and status of each token](https://www.evtivity.com/screenshots/csms/tokens-list.png)
 
+The page address keeps the search, the filters and the sort order of the list. A reload, the browser Back button and a shared link open the same list.
+
 ## In This Section
 
 - [Create, Import and Delete Tokens](https://www.evtivity.com/docs/csms/token-create): Add an RFID card or another token, import many from a CSV file, and delete a token.

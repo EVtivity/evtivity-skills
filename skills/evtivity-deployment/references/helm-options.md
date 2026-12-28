@@ -4,7 +4,7 @@ Generated from https://www.evtivity.com/docs/deployment/helm-options. Do not edi
 
 Every option of the Helm chart, with its default.
 
-This page lists every option of the chart's `values.yaml` in version 0.1.56. Set them in your own values file or with `--set`. [Helm Values](https://www.evtivity.com/docs/deployment/helm-values) explains the ones most installs change.
+This page lists every option of the chart's `values.yaml` in version 0.1.57. Set them in your own values file or with `--set`. [Helm Values](https://www.evtivity.com/docs/deployment/helm-values) explains the ones most installs change.
 
 ## Names and Images
 
@@ -98,6 +98,7 @@ Replace `<component>` with `prometheus`, `grafana`, `loki` or `alloy`. Alloy kee
 | `api.env.cookieDomain` | Empty | Domain of the sign-in cookies, to share them across subdomains |
 | `api.env.trustProxy` | Empty | IP addresses or CIDRs of the proxies in front of the API and OCPI server, comma-separated. Required behind an HTTPS gateway or a gateway the chart does not create |
 | `api.env.webauthnRpId` | Empty | Domain that passkeys belong to. Empty uses the host of the CSMS or the portal |
+| `api.env.recaptchaDisabled` | `false` | Turns reCAPTCHA off when it refuses every sign-in, whatever the settings say. Correct the keys, then set it back |
 | `api.env.stationTlsUrl` | Empty | Public `wss://` address for security profiles 2 and 3, without the station ID. Empty uses the OCPP route when the gateway serves HTTPS |
 | `api.env.internalUrl` | Empty | Address other pods use to reach the API. Empty uses the API service of the release |
 
@@ -139,15 +140,25 @@ Replace `<component>` with `prometheus`, `grafana`, `loki` or `alloy`. Alloy kee
 | Option | Default | Description |
 | --- | --- | --- |
 | `gatewayAPI.enabled` | `true` | Creates the gateway and the routes |
+| `gatewayAPI.domain` | `evtivity.local` | Domain of the web addresses: `csms.`, `portal.`, `api.`, `ocpp.` and `ocpi.` before it |
+| `gatewayAPI.hosts` | `{}` | Full host names in place of the ones made from the domain, by service, for example `csms` |
+| `gatewayAPI.tls.secretName` | Empty | TLS Secret with the certificate of the hosts. Set: HTTPS on port 443, and port 80 only redirects. Empty: HTTP, for tests |
+| `gatewayAPI.tls.ocppSecretName` | Empty | Another certificate for the OCPP host. Stations refuse a wildcard certificate by default |
+| `gatewayAPI.ocppHttpHosts` | `[]` | Hosts where stations may connect without TLS while the gateway serves HTTPS, for example `ocpp` |
 | `gatewayAPI.gateway.create` | `true` | Creates a gateway. Off uses the existing one in `gatewayAPI.parentRefs` |
 | `gatewayAPI.gateway.gatewayClassName` | `istio` | Gateway implementation, for example `istio` |
 | `gatewayAPI.gateway.annotations` | `{}` | Annotations of the gateway |
-| `gatewayAPI.gateway.listeners` | See `values.yaml` | Listeners of the gateway: name, host name, port, protocol and TLS certificate |
+| `gatewayAPI.gateway.listeners` | `[]` | Your own listeners: name, host name, port, protocol and TLS certificate. Empty makes them from the domain and the certificate. Excludes `gatewayAPI.tls.secretName` |
 | `gatewayAPI.parentRefs` | `[]` | Existing gateway the routes attach to. Required when the chart creates none |
 | `gatewayAPI.annotations` | `{}` | Annotations of every route |
 | `gatewayAPI.routes` | See `values.yaml` | Host names, and the path and service of each |
-| `istio.enabled` | `false` | Creates the Istio access policies. Use it only with Istio as the gateway |
-| `istio.peerAuthentication.mode` | `STRICT` | Mutual TLS between the pods: `STRICT`, `PERMISSIVE` or `DISABLE` |
+| `istio.enabled` | `false` | Istio is the gateway |
+| `istio.peerAuthentication.mode` | `STRICT` | Only with `istio.mesh: ambient`. `STRICT` refuses unencrypted connections and unknown callers. `PERMISSIVE` refuses nothing, the step in between when you turn the encryption on or off |
+| `istio.mesh` | `none` | `ambient` encrypts the traffic between the services and lets each one accept only the callers it needs. `none` does neither |
+| `istio.externalTrafficPolicy` | Empty | Traffic policy of the Istio load balancer. `Local` keeps the real IP address of the client. Empty leaves it as it is |
+| `istio.keepEarlierRules` | `false` | Only with `istio.mesh: none`. Keeps the rules for pods that you put into an Istio mesh yourself. Needed for `helm template` and Argo CD |
+| `networkPolicy.enabled` | `false` | Lets each service accept only the callers it needs, with Envoy Gateway. The cluster network must enforce network policies |
+| `networkPolicy.gatewayFrom` | `[]` | Where the gateway connects from, as network policy peers. Empty: the pods of Envoy Gateway |
 | `storage.imgSrc` | Empty | Origins the CSMS and the portal may load stored images from, separated by spaces. Amazon S3 needs none |
 
 ## Secrets, Database and Redis

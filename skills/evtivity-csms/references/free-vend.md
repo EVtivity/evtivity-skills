@@ -22,7 +22,7 @@ Toggle free vend per site from the **Free Vend** tab on the Site Detail page. Yo
 
 3. **Templates Push to Stations**
 
-   The generated templates are pushed to all online stations at that site. Offline stations receive the configuration when they reconnect.
+   The generated templates are pushed to all online stations at that site. Offline stations receive the configuration when they reconnect. A station that lost the settings in a restart gets them again, also when it had refused one of them.
 
 4. **Check the Answers**
 
@@ -41,7 +41,7 @@ Free vend uses these enforcement layers so a session starts without identificati
 | TransactionEvent Started projection | Skips the payment gate and sets `free_vend=true` on the session record |
 | OCPP config template push | Configures stations to start charging on plug-in without asking for a token |
 
-The site lookup behind the first two layers is cached in-process for 60 seconds. So toggling free vend takes effect immediately on the pod handling the toggle and within a minute everywhere else.
+The site lookup behind the first two layers is cached in-process for 60 seconds. A switch clears it in every process, so the next start follows the switch. If that message between the processes is lost, the switch applies within 60 seconds.
 
 ## OCPP Variables
 
@@ -66,7 +66,7 @@ Turning free vend off pushes authorization back to the online stations through t
 
 ## Customization
 
-Operators can edit the generated config templates to add vendor-specific keys. The templates follow the same format as standard OCPP configuration templates.
+Operators can edit the generated config templates to add vendor-specific keys. The templates follow the same format as standard OCPP configuration templates. The **Configurations** tab of a station compares it with the template that applies now: the Free Vend templates while free vend is on, the restore templates while it is off.
 
 ## Visual Indicators
 

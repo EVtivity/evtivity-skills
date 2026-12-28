@@ -2,24 +2,28 @@ Generated from https://www.evtivity.com/docs/csms/load-management-limit-check. D
 
 # Test a Station with the Charging Limit Check
 
-Find out which limit method a station follows and apply it, or pick a method yourself.
+Find out which limit method a station follows, and use it or any other method.
 
 ## Before You Start
 
 - You need the `loadManagement:write` permission. With `loadManagement:read` only, you can view earlier checks.
-- The station is on a circuit and online.
+- The station is online. It does not have to be on a circuit yet, so you can run the check before you add it.
 - The station is idle: no charging session, and every connector reports Available.
-- Every EVSE has a known max power, which the check uses as its test limit. See [Max power](https://www.evtivity.com/docs/csms/station-evses).
+- Every EVSE has a rating, which the check uses as its test limit. A DC connector needs **Max Power (kW)**. An AC connector needs **Max Current (A)**; on a station that is on a circuit, its max power is enough. See [Max power](https://www.evtivity.com/docs/csms/station-evses).
+
+**Example.** A new AC station is on no circuit, and its connector has only a max power of 22 kW. Enter **Max Current (A)** `32` at the connector before you run the check. Without a rating, the check sends nothing at that step and says: "An EVSE has no rating to test with, so nothing was sent."
 
 ## Run the Check
 
 1. Open the site and select the **Load Management** tab.
 2. In **Electrical Infrastructure**, select the station in the tree.
 3. Click **Run Charging Limit Check**. The dialog **Charging Limit Check** opens with the station ID.
-4. Read the notice and click **Run Charging Limit Check** in the dialog. The check reads the station settings and the profiles it already holds.
-5. Review the confirmation. It lists every test limit the check will send to each EVSE.
-6. Click **Send**. The check runs every remaining step by itself.
-7. When it ends, click **Apply** with the name of the method that passed, then confirm in the **Apply** dialog.
+4. Read the notice and click **Run Charging Limit Check** in the dialog. The check runs every step by itself.
+5. If the dialog **Send Without a Full Profile Check?** opens, some EVSEs could not be checked for other charging profiles. Click **Send** to go on. **Cancel** ends the check.
+6. When the check ends, **General** names the method that passed.
+7. Open the tab of the method you want and click **Use** with its name, then confirm. You can use any method, also one the check did not pass or did not try. The one exception is the Whole-Station Limit on a station with unit fuse ratings balanced per EVSE: its tab gives the reason in place of **Use**.
+
+While a check runs, **Use** is off. The CSMS refuses the change while the station has a charging session (`STATION_HAS_ACTIVE_SESSION`).
 
 The **Add Station** dialog of a circuit also reminds you to run the check.
 
@@ -27,7 +31,17 @@ The **Add Station** dialog of a circuit also reminds you to run the check.
 
 ## What You'll See
 
-Each step shows its result in one line, for example "Followed on 16 EVSEs" or "Refused on 2 of 16 EVSEs". Expand a step to see each EVSE's request, reply, reason code and schedule limit. After **Apply**, the dialog shows **Switching Over** until the new limits are in force and the old ones are cleared.
+The dialog shows the state of the check from your click to its end:
+
+- **Starting the check...**: the check reads the settings and profiles of the station.
+- **Running**: each step shows its result when it ends. You can close the dialog. The check goes on, and you see it when you open the dialog again. **Cancel Check** ends it early.
+- **Cancelling**: the check sends no further test limit and removes the ones it sent.
+
+Each step shows its result in one line, for example "Followed on 16 EVSEs" or "Refused on 2 of 16 EVSEs". Expand a step to see each EVSE's request, reply, reason code and schedule limit.
+
+Each method has one result, the same in **General** and on its own tab. A method passes when the station follows its test limit and the **Limit Change** replaces it. When the station accepts the limit but keeps the old one after the change, the method is **Failed**.
+
+After you pick a method, **General** shows **Switching Over** until the new limits are in force and the old ones are cleared. It names each EVSE that refused its limit or did not answer. When load management does not limit the station, it says that no limits are sent.
 
 The station pane shows the method status:
 
@@ -39,7 +53,7 @@ The station pane shows the method status:
 | Check Failed | The newest check passed no method |
 | Not Checked | No check finished |
 
-A confirmed method also reads **(Confirmed)** in the Limit Method select. **History** in the dialog lists earlier checks.
+A confirmed method also reads **(Confirmed)** in the Limit Method select. **History** in the dialog lists every check. Click a row to show that check on the other tabs. The row of the shown check is marked. A past check keeps the name of its method when you change **Balancing** later. The CSMS records the method you pick on the newest finished check, also when you save it on the station pane. **Applied** names that method and the time. Without a finished check there is nothing to record it on.
 
 ## What the Check Does
 
@@ -52,10 +66,11 @@ A confirmed method also reads **(Confirmed)** in the Limit Method select. **Hist
 | **Pause Limit** | Sends a 0 limit to one EVSE and checks the station accepts it. This is for your information only |
 | **Follows a Change While Charging** | Stays **Pending**. It needs a charging car, so the check does not run it on an idle station |
 
-The check tries the methods in order and stops at the first that passes:
+The check tries the methods in the same order on every station and stops at the first that passes:
 
-- A station with unit fuse ratings: EVSE Default Limits Stack Level 1, then Stack Level 0, then the Whole-Station Limit.
-- Every other station: the Whole-Station Limit, then EVSE Default Limits Stack Level 1, then Stack Level 0.
+1. The Whole-Station Limit.
+2. EVSE Default Limits, Stack Level 1.
+3. EVSE Default Limits, Stack Level 0.
 
 Each test limit is the EVSE's own rating, so it never limits charging. The check removes every test limit when its step ends. It never replaces a profile the station holds: when another profile holds the same slot, the step shows **Conflict** and names it.
 
@@ -69,6 +84,11 @@ The check ends as **Incomplete** and removes its test limits when:
 - The station goes offline. Its test limits are removed when it reconnects.
 - Nobody continues the check for 30 minutes.
 - A command to the station fails.
+- You cancel the check.
+- EVtivity restarts. The test limits are removed at the stop, or within minutes after it.
+- A Local Controller takes over the station and sets its limits. The check then sends no further test limit.
+
+The steps that did not run show **Skipped** with "Not finished: the check ended before." Results the check already has stay. Run the check again to test the rest.
 
 > **Note:**
 >
@@ -78,7 +98,7 @@ The check ends as **Incomplete** and removes its test limits when:
 
 1. Select the station in the **Electrical Infrastructure** tree.
 2. Pick **Balancing** and **Limit Method**.
-3. Click **Save**. The two picks are saved together.
+3. Click **Save**. The picks you changed are saved in one step.
 
 The CSMS refuses the change while the station has a charging session (`STATION_HAS_ACTIVE_SESSION`), and refuses the Whole-Station Limit on a station with unit fuse ratings balanced per EVSE (`LOAD_LIMIT_METHOD_NEEDS_STATION_MODE`). A method the check did not pass can still be picked: its status then reads **Not Using Confirmed** or **Not Checked**.
 

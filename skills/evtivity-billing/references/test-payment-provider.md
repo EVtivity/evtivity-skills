@@ -25,7 +25,7 @@ To make it the active provider, select **Test provider** in Settings > Payment >
 
 The test provider accepts only these card numbers. The outcome is fixed per card, so a test gives the same result every time and in every process.
 
-| Card number | Outcome |
+| Credit card number | Outcome |
 |---|---|
 | `4242424242424242` | Approved (Visa) |
 | `4111111111111111` | Approved (Visa) |
@@ -48,7 +48,7 @@ Any other number is refused. Cards seeded by the demo data have no fixed outcome
 Where the test provider is active, the card forms accept only the test cards above:
 
 - **Portal**, Payment Methods and guest checkout, and the **mobile app**: an empty form with the card number, the expiration date and the CVC, like a real one. Nothing on the screen says that it is a test. Type the number of a test card, any date in the future and any 3 digits. A number that is not a test card is declined on the device and never sent.
-- **Dashboard**, a driver's payment methods: the notice "Test mode, no real money. Pick a test card." and a **Test card** select with each card's outcome, for an operator who adds a card for a driver.
+- **Dashboard**, a driver's payment methods: the notice "Test mode, no real money. Pick a test card." and a **Test credit card** select with each card's outcome, for an operator who adds a card for a driver.
 
 A guest types the card at checkout:
 

@@ -57,7 +57,7 @@ In **View** mode the toolbar is small: **Stations**, **Full Screen**, **Edit** a
 | Shift and drag in 2D | Selects everything in the box |
 | Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y (Cmd on a Mac) | Undo, redo |
 | G | Changes the snap setting |
-| Escape | Clears the selection or stops a drag |
+| Escape | Closes an open menu, else clears the selection or stops a drag. In a field, drops what you typed |
 | Double-click | Zooms to an item |
 
 With nothing selected, the arrow keys and R move the view, as in [View mode](https://www.evtivity.com/docs/csms/site-layout-live#use-the-keyboard).
@@ -67,8 +67,8 @@ With nothing selected, the arrow keys and R move the view, as in [View mode](htt
 On a phone or tablet the toolbar is one row. **More Tools** (**More**) holds every group.
 
 - Tap an item to select it. Press and hold an item to add it to the selection or take it away.
-- Drag a selected item to move it. A second finger cancels the move.
-- Drag with one finger to turn or pan the view, pinch to zoom, and drag with two fingers to pan.
+- Drag a selected item to move it. A second finger cancels the move. Drag its handles to turn or resize it.
+- Drag with one finger to turn or pan the view, pinch to zoom, and drag with two fingers to pan. Two fingers always move the view, also when they start on an item, a handle or a station.
 - Tap a tile to place it in the middle of the view. **Box Select** draws a selection box with one finger.
 
 These need a mouse and keyboard: dragging tiles or files onto the drawing, the keys, and taking single changes out of the history.
@@ -79,8 +79,8 @@ These need a mouse and keyboard: dragging tiles or files onto the drawing, the k
 |---|---|
 | **Floors** | The floors, the highest on top |
 | **Floor Plan** | The plan of the shown floor, when it has one |
-| **Stations and Controllers** | Every station with its state, and every Local Controller |
-| **Layers** | The drawn items by layer: **Ground**, **Spaces**, **Markings**, **Structures**, **Site Furniture**, **Signs**, **Planting**, **Labels** |
+| **Stations and Controllers** | Every station with its state, and every Local Controller. Click a Local Controller to turn the view to it |
+| **Layers** | The drawn items by layer: **Ground**, **Spaces**, **Markings**, **Structures**, **Site Furniture**, **Signs**, **Planting**, **Labels**. Each item has the name of its tile, for example **Retail Store** or **Chain-Link Fence** |
 | **Equipment** | Chargers, transformers, switchboards and panelboards, batteries, solar canopies |
 | **Groups** | The groups you made |
 
@@ -104,8 +104,11 @@ A warning never stops you from saving.
 | Width of a street, walkway or wall | 0.05 to 100 m |
 | Spaces in one row | 1 to 200 |
 | Text on a sign | 40 characters |
+| Text of a label | 80 characters |
+| Number of a space | 12 characters |
+| Name of a floor | 80 characters |
 
-You can type numbers with a point or a comma as the decimal separator. A value outside the range is refused, and the field stays open. The layout always measures in meters.
+You can type numbers with a point or a comma as the decimal separator. A value outside the range is refused, and the field stays open. The layout always measures in meters. A text that is too long stays open too, with its limit. Press Enter or leave the field to apply what you typed.
 
 ## Next Steps
 

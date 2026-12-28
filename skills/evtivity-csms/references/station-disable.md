@@ -27,7 +27,7 @@ Operators with the `stations:write` permission see an **Enable Station** or **Di
 
 Drivers cannot start charging at a disabled station until you enable it. Sessions in progress are not stopped.
 
-The header shows **Enable Station** when the station is disabled or its last firmware install failed. Enabling sends `ChangeAvailability` (Operative) and clears a failed firmware install.
+The header shows **Enable Station** when the station is disabled or its last firmware install failed. Enabling sends `ChangeAvailability` (Operative) and clears a failed firmware install. While a maintenance window covers the station, the CSMS stores the change, and the station stays out of service until the window ends. The question before it says so.
 
 To take a whole site out of service for a planned window, use a [maintenance window](https://www.evtivity.com/docs/csms/maintenance) instead.
 

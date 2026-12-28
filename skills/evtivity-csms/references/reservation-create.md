@@ -25,7 +25,7 @@ At the end the station holds the EVSE for the driver, now or from the start time
 
 ### Whole Station or One EVSE
 
-A reservation of the whole station needs one free EVSE at the start. Example: a station has 2 EVSEs, and a car charges at EVSE 1. You can still reserve the station, and it keeps EVSE 2 free. You cannot reserve EVSE 1 for a start within the next 3 hours.
+A reservation of the whole station needs one free EVSE at the start. Example: a station has 2 EVSEs, and a car charges at EVSE 1. You can still reserve the station, and it keeps EVSE 2 free. You cannot reserve EVSE 1 for a start within the next 3 hours. When EVSE 1 is only reserved until 15:00 and no car is plugged in, you can reserve it again for any start from 15:00.
 
 When the driver charges at another connector than the one the station kept free, the station frees that connector.
 
